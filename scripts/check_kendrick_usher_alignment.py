@@ -42,7 +42,9 @@ for g in r['groups']:
             expected = expected.difference(Polygon(models[g['adjacentSourceExclusion']['modelId']]['footprint']))
         assert reference.symmetric_difference(expected).area<.06
         assert abs(reference.difference(source).area-c['addedAreaM2'])<.03
-        assert (52<c['addedAreaM2']<54 if g['id']=='kendrick-north-factory' else 127<c['addedAreaM2']<129)
+        # Task I moved the supplied outlines onto the print, which covers more of each traced completion
+        # (52.9 and 127.8 m² added in the GeoPackage frame).
+        assert (36<c['addedAreaM2']<37 if g['id']=='kendrick-north-factory' else 116<c['addedAreaM2']<117)
     else:assert reference.symmetric_difference(source).area<.05,g['id']
     assert target.symmetric_difference(reference).area<.04,g['id']
     assert actual.symmetric_difference(target).area<.05,(g['id'],actual.symmetric_difference(target).area)
@@ -62,6 +64,8 @@ original = set_precision(Polygon(world(c['mosaicPixels'])),.001)
 base = unary_union([Polygon(p[0],p[1:]) for p in r['structures'][0]['sourcePolygons']])
 engine = Polygon(cs['site570-range-4']['worldFootprint'])
 reference = original.difference(engine).difference(set_precision(base,.001))
+# Task I: the moved engine house can cut off a fragment under 0.5 m²; one range holds one polygon.
+reference = max(getattr(reference,'geoms',[reference]), key=lambda q: q.area)
 b = models[c['modelId']]
 assert len(b['worldHoles'])==1 and base.area>2
 assert b['footprintSource']=='os-1893-direct-trace' and 'sourceFootprintFids' not in b

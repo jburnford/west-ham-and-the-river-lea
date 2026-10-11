@@ -9,6 +9,7 @@ from pyproj import Transformer
 from shapely import make_valid
 from shapely.geometry import Polygon, LineString, Point, shape, box
 from shapely.ops import transform, unary_union
+from footprint_frame import bng_to_scene_bng
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/data/regional-footprints'
@@ -58,7 +59,7 @@ with gzip.open(REF/'west-ham-buffer-buildings-bng.geojson.gz','rt') as stream:
 source_count=len(features)
 used=masked=0
 for f in features:
-    g=shape(f['geometry'])
+    g=bng_to_scene_bng(shape(f['geometry']))  # into the mosaic frame
     if g.intersects(mask):
         g=g.difference(mask);masked+=1
     g=g.intersection(extent)

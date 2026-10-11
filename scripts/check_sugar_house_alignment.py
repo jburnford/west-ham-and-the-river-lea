@@ -5,6 +5,7 @@ from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Polygon, Point, LineString, box
 from shapely.ops import unary_union
+from footprint_frame import to_gpkg_frame  # figures recorded before task I are in the GeoPackage frame
 
 ROOT = Path(__file__).resolve().parents[1]
 load = lambda p: json.loads((ROOT/p).read_text())
@@ -53,7 +54,7 @@ for group in r['groups']:
         for id in seam['models'] if id not in group['modelIds']])
     assert target.difference(actual).difference(allowed.buffer(.002)).area < .08, (group['id'],'unreviewed clipping')
     assert actual.difference(target).area < .05, group['id']
-    before = old.intersection(source).area / old.union(source).area
+    before = old.intersection(to_gpkg_frame(source)).area / old.union(to_gpkg_frame(source)).area
     after = actual.intersection(source).area / actual.union(source).area
     assert abs(before-group['previousUnionIoU']) < .0001
     assert after > .998 and (group['additional'] or after>before), (group['id'],before,after)

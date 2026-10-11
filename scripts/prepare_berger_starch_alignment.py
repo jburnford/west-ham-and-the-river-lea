@@ -16,6 +16,7 @@ from shapely import wkt
 from shapely.affinity import affine_transform
 from shapely.geometry import Polygon, box, shape
 from shapely.ops import unary_union
+from footprint_frame import BNG_TO_SCENE
 
 ROOT = Path(__file__).resolve().parents[1]
 E0, N0 = 538900, 183209
@@ -89,7 +90,7 @@ def load_outlines(fids):
     for f in rows:
         fid = f['properties'].get('sourceFid')
         if fid in fids:
-            g = affine_transform(shape(f['geometry']), [1, 0, 0, -1, -E0, N0]).buffer(0)
+            g = affine_transform(shape(f['geometry']), BNG_TO_SCENE).buffer(0)  # into the mosaic frame
             out[fid] = g
     missing = set(fids) - set(out)
     assert not missing, missing

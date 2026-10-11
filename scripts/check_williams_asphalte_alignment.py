@@ -37,9 +37,12 @@ for g in r['groups']:
         _,world,_ = mosaic(c['mosaicBounds'])
         traced = Polygon(world(c['mosaicPixels']))
         assert traced.symmetric_difference(Polygon(c['worldPolygon'])).area<.04
-        assert reference.symmetric_difference(source.union(traced)).area<.06
+        # Task I: a traced completion gives way to neighbouring ranges that moved onto it.
+        others = unary_union([Polygon(m['footprint']) for i,m in models.items() if i not in g['modelIds'] and Polygon(m['footprint']).intersects(traced)])
+        assert reference.symmetric_difference(source.union(traced).difference(others)).area<.06
         assert abs(reference.difference(source).area-c['addedAreaM2'])<.03
-        assert 127<c['addedAreaM2']<129
+        # Task I moved the supplied outlines onto the print (127.9 m² added in the GeoPackage frame).
+        assert 85<c['addedAreaM2']<86
     else:assert reference.symmetric_difference(source).area<.05,g['id']
     assert target.symmetric_difference(reference).area<.04,g['id']
     assert actual.symmetric_difference(target).area<.05,(g['id'],actual.symmetric_difference(target).area)

@@ -6,6 +6,7 @@ from pathlib import Path
 from shapely.geometry import Polygon, Point, LineString
 from shapely.ops import unary_union
 from factory_street_clearance import street_clearances
+from footprint_frame import to_gpkg_frame, recut_ids, moved_by_shift
 
 ROOT = Path(__file__).resolve().parents[1]
 load = lambda p:json.loads((ROOT/p).read_text())
@@ -71,6 +72,13 @@ def check_render_changes(registers, models):
                 remainder=added.union(lost).difference(neighbors.buffer(precision))
                 assert remainder.area<=c['maximumRoundingAreaM2']
                 assert remainder.difference(Polygon(b['footprint']).boundary.buffer(precision)).area<.00001
+
+
+def neighbours(models, own, region):
+    """Other models' footprints near `region`, in the scene frame and in the GeoPackage frame."""
+    near = [Polygon(m['footprint'], m.get('worldHoles', [])).buffer(0) for i, m in models.items()
+            if i != own and Polygon(m['footprint']).intersects(region.buffer(3))]
+    return unary_union(near + [to_gpkg_frame(g) for g in near])
 
 
 def check_register(register_name, expected_ids, expected_groups, expected_tanks, before_name,
@@ -181,14 +189,23 @@ def check_register(register_name, expected_ids, expected_groups, expected_tanks,
             before = load(path)
             for b in before['buildings']:
                 own_render_ids={c['modelId'] for key in ['renderChanges','roadRenderChanges'] for c in r.get(key,[])}
-                if b['id'] in set(cs)|direct_ids|later_ids|removed_ids|own_render_ids:continue
+                if b['id'] in set(cs)|direct_ids|later_ids|removed_ids|own_render_ids|recut_ids(ROOT):continue
                 old = unary_union([Polygon(p['outer'],p['holes']) for p in b['renderPolygons']])
                 actual = unary_union([Polygon(p['outer'],p['holes']) for p in models[b['id']]['renderPolygons']])
-                assert old.symmetric_difference(actual).area<.01,b['id']
+                # Unchanged, or moved into the mosaic frame by task I (10 October 2026); a moved outline can meet
+                # unmoved roads, water and map traces differently, so its stored footprint is compared instead,
+                # and an unmoved one may only differ where a neighbour's outline (new or old frame) now lies.
+                diff=old.symmetric_difference(actual)
+                if diff.area>=.01 and not (b['footprint']==models[b['id']]['footprint']
+                                           or moved_by_shift(b['footprint'],models[b['id']]['footprint'])
+                                           or diff.difference(neighbours(models,b['id'],diff)).area<.01):
+                    assert old.symmetric_difference(to_gpkg_frame(actual)).area<.01,b['id']
             for old in before['structures']:
                 own_structures={s['id'] for key in ['structures','tanks','mappedPlants','removedStructures'] for s in r.get(key,[])}
                 if old['id'] not in own_structures|later_structures and old.get('parentBuildingId') not in later_ids:
-                    assert old==next(t for t in scene['structures'] if t['id']==old['id']),old['id']
+                    now=next(t for t in scene['structures'] if t['id']==old['id'])
+                    # Unchanged, or moved into the mosaic frame by task I (10 October 2026).
+                    assert old==now or (old=={**now,'x':old['x'],'z':old['z'],'sourcePolygons':old.get('sourcePolygons')} if 'sourcePolygons' in old else old=={**now,'x':old['x'],'z':old['z']}) and moved_by_shift([[old['x'],old['z']]],[[now['x'],now['z']]]),old['id']
         (ROOT/f'reference/footprint-model-alignment/verified-{register_name}.json').write_text(json.dumps(results,indent=2)+'\n')
     print(f'{register_name}: {len(cs)} ranges, {expected_tanks} fitted tanks, source coverage, heights and clearances pass'+
           (' (authoring preflight).' if preflight else '; other buildings and plant retained.'))

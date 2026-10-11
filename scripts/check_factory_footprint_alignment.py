@@ -5,6 +5,7 @@ from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Polygon,Point,box
 from shapely.ops import unary_union
+from footprint_frame import to_gpkg_frame  # figures recorded before task I are in the GeoPackage frame
 ROOT=Path(__file__).resolve().parents[1]
 reg=json.loads((ROOT/'data/maps/factory-footprint-alignment.json').read_text())['buildings']
 scene=json.loads((ROOT/'docs/data/factory-buildings.json').read_text());models={b['id']:b for b in scene['buildings']}
@@ -13,7 +14,7 @@ results=[]
 for r in reg:
  b=models[r['modelId']];target=Polygon(r['worldFootprint']);original=Polygon(r['priorFootprint'])
  rendered=unary_union([Polygon(p['outer'],p['holes']) for p in b['renderPolygons']])
- before=target.intersection(original).area/target.union(original).area
+ before=to_gpkg_frame(target).intersection(original).area/to_gpkg_frame(target).union(original).area
  after=target.intersection(rendered).area/target.union(rendered).area
  assert target.is_valid and rendered.is_valid
  assert after>before and after>.85,(b['id'],before,after)
@@ -63,7 +64,7 @@ for group in compound['groups']:
   originals.append(Polygon(r['priorFootprint']));targets.append(target);rendered.append(actual)
  target=unary_union(targets);actual=unary_union(rendered);original=unary_union(originals)
  assert target.symmetric_difference(source).area<.1,(group['id'],'missing boundary or hole')
- before=original.intersection(source).area/original.union(source).area
+ before=original.intersection(to_gpkg_frame(source)).area/original.union(to_gpkg_frame(source)).area
  after=actual.intersection(source).area/actual.union(source).area
  assert after>.998 and after>before,(group['id'],before,after)
  if 'boundaryOverlapReview' in group:

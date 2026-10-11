@@ -6,9 +6,10 @@ from shapely.geometry import shape,box,Polygon
 from shapely import affinity
 from shapely.ops import unary_union
 from abbey_support import build_support
+from footprint_frame import BNG_TO_SCENE, DX, DZ
 ROOT=Path(__file__).resolve().parents[1]
 fs=json.loads((ROOT/'reference/historic-building-footprints-2026-09-28/current-scene-buildings-bng.geojson').read_text())['features']
-byid={f['properties']['sourceFid']:affinity.affine_transform(shape(f['geometry']),[1,0,0,-1,-538900,183209]) for f in fs}
+byid={f['properties']['sourceFid']:affinity.affine_transform(shape(f['geometry']),BNG_TO_SCENE) for f in fs}  # into the mosaic frame
 target=byid[459]
 # Period-map inspection separates the rear boiler band from the ornate cross.
 # Local measurements follow the long straight mapped edges; minor projections
@@ -19,8 +20,8 @@ def footprint(v):
  return affinity.translate(affinity.rotate(p,angle,origin=(0,0)),x,z)
 def score(v):
  p=footprint(v);return 1-p.intersection(target).area/p.union(target).area
-fit=differential_evolution(score,[(-182,-179),(-15,-12),(35,37)],seed=1868,tol=1e-8,popsize=10,maxiter=120,polish=True)
-v=fit.x;p=footprint(v);old=box(-212,-23,-158,-3).union(box(-195,-37,-175,11))
+fit=differential_evolution(score,[(-182+DX,-179+DX),(-15+DZ,-12+DZ),(35,37)],seed=1868,tol=1e-8,popsize=10,maxiter=120,polish=True)
+v=fit.x;p=footprint(v);old=affinity.translate(box(-212,-23,-158,-3).union(box(-195,-37,-175,11)),DX,DZ)
 theta=math.radians(v[2]);cs,sn=math.cos(theta),math.sin(theta)
 def world(x,z):return [round(v[0]+x*cs-z*sn,3),round(v[1]+x*sn+z*cs,3)]
 maincentre=world(0,4.75)

@@ -5,6 +5,7 @@ from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Polygon, Point, LineString, box
 from shapely.ops import unary_union
+from footprint_frame import to_gpkg_frame  # figures recorded before task I are in the GeoPackage frame
 
 ROOT = Path(__file__).resolve().parents[1]
 load = lambda p: json.loads((ROOT/p).read_text())
@@ -77,7 +78,7 @@ prior = lane['lascellesUltramarineAlignment']['priorPoints']
 assert lane['williamsAsphalteAlignment']['priorPoints'][:-1]==prior[:-1] and lane['width']==5.2
 assert lane['points'][-1]==[round(prior[-1][0]-3.5,3),prior[-1][1]]
 old_corridor = LineString(prior).buffer(3.7,cap_style=2,join_style=2)
-assert old_corridor.intersection(Polygon(models['site566-range-1']['footprint'])).area>34
+assert old_corridor.intersection(to_gpkg_frame(Polygon(models['site566-range-1']['footprint']))).area>34
 # No adjacent works may depend on clipping away a newly aligned range.
 body = unary_union([Polygon(models[id]['footprint'],models[id]['worldHoles']) for id in cs])
 for b in s['buildings']:

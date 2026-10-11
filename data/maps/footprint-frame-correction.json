@@ -1,0 +1,864 @@
+{
+  "description": "The author's 1891-96 footprint GeoPackage (london_buildings_1891-96_corr_v1.gpkg, project extract reference/historic-building-footprints-2026-09-28/west-ham-buffer-buildings-bng.geojson.gz) is registered 1.95 m west and 0.16 m north of the NLS OS London five-foot mosaic (os-london-five-foot-1893) that roads, rivers, banks, railways and spot heights are traced on. The difference lies in the source georeferencing, not in this project's projection code: both sources pass through the same EPSG:3857 to EPSG:27700 transform. The scene keeps the mosaic frame; GeoPackage geometry is moved by +1.95 m east and -0.16 m in z (north). Scripts read the shift from scripts/footprint_frame.py.",
+  "date": "2026-10-10",
+  "shift": {
+    "dx": 1.95,
+    "dz": -0.16,
+    "units": "scene metres, x east, z south"
+  },
+  "method": "In each 120 m window, the footprints were rasterised on the mosaic pixel grid (zoom 18, about 0.37 m) and shifted by whole pixels within 6 m to maximise the share of the footprint area on the printed building tint (grey 120-215); the peak was refined to sub-pixel by a parabola through its neighbours. Windows on a 350 m x 400 m grid over the whole model (x -1250..400, z -1100..1200); windows with fewer than five footprints were skipped. Median of 29 windows: dx 1.95, dz -0.16 (standard deviation 0.04 m in each); one window with seven footprints (-550, 900) found a different local peak and is excluded. The shift is the same in every part of the model, so it is a translation, with no rotation or scale.",
+  "tool": "reference/task-e-tools/infill/footprint_offset.py, with sub-pixel refinement",
+  "windows": [
+    {
+      "centre": [
+        -1248.05,
+        -700.16
+      ],
+      "dx": 1.93,
+      "dz": -0.21,
+      "score": 0.961,
+      "scoreAtZero": 0.825,
+      "footprints": 9
+    },
+    {
+      "centre": [
+        -1248.05,
+        99.84
+      ],
+      "dx": 2.0,
+      "dz": -0.14,
+      "score": 0.931,
+      "scoreAtZero": 0.777,
+      "footprints": 77
+    },
+    {
+      "centre": [
+        -1248.05,
+        499.84
+      ],
+      "dx": 1.94,
+      "dz": -0.19,
+      "score": 0.581,
+      "scoreAtZero": 0.499,
+      "footprints": 158
+    },
+    {
+      "centre": [
+        -1248.05,
+        899.84
+      ],
+      "dx": 1.92,
+      "dz": -0.17,
+      "score": 0.48,
+      "scoreAtZero": 0.389,
+      "footprints": 36
+    },
+    {
+      "centre": [
+        -1248.05,
+        1199.84
+      ],
+      "dx": 1.96,
+      "dz": -0.16,
+      "score": 0.98,
+      "scoreAtZero": 0.859,
+      "footprints": 24
+    },
+    {
+      "centre": [
+        -898.05,
+        -1100.16
+      ],
+      "dx": 1.89,
+      "dz": -0.16,
+      "score": 0.968,
+      "scoreAtZero": 0.888,
+      "footprints": 34
+    },
+    {
+      "centre": [
+        -898.05,
+        -300.16
+      ],
+      "dx": 1.95,
+      "dz": -0.2,
+      "score": 0.931,
+      "scoreAtZero": 0.827,
+      "footprints": 52
+    },
+    {
+      "centre": [
+        -898.05,
+        99.84
+      ],
+      "dx": 1.99,
+      "dz": -0.2,
+      "score": 0.949,
+      "scoreAtZero": 0.849,
+      "footprints": 74
+    },
+    {
+      "centre": [
+        -898.05,
+        499.84
+      ],
+      "dx": 1.95,
+      "dz": -0.19,
+      "score": 0.517,
+      "scoreAtZero": 0.472,
+      "footprints": 160
+    },
+    {
+      "centre": [
+        -898.05,
+        899.84
+      ],
+      "dx": 1.93,
+      "dz": -0.14,
+      "score": 0.553,
+      "scoreAtZero": 0.481,
+      "footprints": 165
+    },
+    {
+      "centre": [
+        -898.05,
+        1199.84
+      ],
+      "dx": 1.96,
+      "dz": -0.13,
+      "score": 0.954,
+      "scoreAtZero": 0.85,
+      "footprints": 81
+    },
+    {
+      "centre": [
+        -548.05,
+        -700.16
+      ],
+      "dx": 1.95,
+      "dz": -0.11,
+      "score": 0.896,
+      "scoreAtZero": 0.819,
+      "footprints": 258
+    },
+    {
+      "centre": [
+        -548.05,
+        -300.16
+      ],
+      "dx": 1.95,
+      "dz": -0.15,
+      "score": 0.513,
+      "scoreAtZero": 0.425,
+      "footprints": 143
+    },
+    {
+      "centre": [
+        -548.05,
+        499.84
+      ],
+      "dx": 2.09,
+      "dz": -0.16,
+      "score": 0.785,
+      "scoreAtZero": 0.726,
+      "footprints": 14
+    },
+    {
+      "centre": [
+        -548.05,
+        899.84
+      ],
+      "dx": -0.73,
+      "dz": -0.68,
+      "score": 0.622,
+      "scoreAtZero": 0.558,
+      "footprints": 7
+    },
+    {
+      "centre": [
+        -548.05,
+        1199.84
+      ],
+      "dx": 1.92,
+      "dz": -0.14,
+      "score": 0.981,
+      "scoreAtZero": 0.861,
+      "footprints": 16
+    },
+    {
+      "centre": [
+        -198.05,
+        -1100.16
+      ],
+      "dx": 1.95,
+      "dz": -0.18,
+      "score": 0.961,
+      "scoreAtZero": 0.856,
+      "footprints": 152
+    },
+    {
+      "centre": [
+        -198.05,
+        -700.16
+      ],
+      "dx": 1.93,
+      "dz": -0.16,
+      "score": 0.905,
+      "scoreAtZero": 0.796,
+      "footprints": 136
+    },
+    {
+      "centre": [
+        -198.05,
+        -300.16
+      ],
+      "dx": 1.97,
+      "dz": -0.24,
+      "score": 0.305,
+      "scoreAtZero": 0.29,
+      "footprints": 39
+    },
+    {
+      "centre": [
+        -198.05,
+        99.84
+      ],
+      "dx": 1.96,
+      "dz": -0.16,
+      "score": 0.273,
+      "scoreAtZero": 0.208,
+      "footprints": 5
+    },
+    {
+      "centre": [
+        -198.05,
+        499.84
+      ],
+      "dx": 1.98,
+      "dz": -0.27,
+      "score": 0.874,
+      "scoreAtZero": 0.855,
+      "footprints": 17
+    },
+    {
+      "centre": [
+        151.95,
+        -1100.16
+      ],
+      "dx": 1.89,
+      "dz": -0.16,
+      "score": 0.892,
+      "scoreAtZero": 0.823,
+      "footprints": 120
+    },
+    {
+      "centre": [
+        151.95,
+        -700.16
+      ],
+      "dx": 1.91,
+      "dz": -0.18,
+      "score": 0.907,
+      "scoreAtZero": 0.823,
+      "footprints": 244
+    },
+    {
+      "centre": [
+        151.95,
+        -300.16
+      ],
+      "dx": 1.98,
+      "dz": -0.2,
+      "score": 0.563,
+      "scoreAtZero": 0.446,
+      "footprints": 30
+    },
+    {
+      "centre": [
+        151.95,
+        99.84
+      ],
+      "dx": 1.93,
+      "dz": -0.16,
+      "score": 0.428,
+      "scoreAtZero": 0.363,
+      "footprints": 24
+    },
+    {
+      "centre": [
+        151.95,
+        1199.84
+      ],
+      "dx": 1.96,
+      "dz": -0.15,
+      "score": 0.972,
+      "scoreAtZero": 0.858,
+      "footprints": 87
+    },
+    {
+      "centre": [
+        401.95,
+        -1100.16
+      ],
+      "dx": 1.93,
+      "dz": -0.16,
+      "score": 0.576,
+      "scoreAtZero": 0.509,
+      "footprints": 111
+    },
+    {
+      "centre": [
+        401.95,
+        -700.16
+      ],
+      "dx": 1.93,
+      "dz": -0.17,
+      "score": 0.944,
+      "scoreAtZero": 0.85,
+      "footprints": 86
+    },
+    {
+      "centre": [
+        401.95,
+        -300.16
+      ],
+      "dx": 1.96,
+      "dz": -0.11,
+      "score": 0.614,
+      "scoreAtZero": 0.571,
+      "footprints": 99
+    },
+    {
+      "centre": [
+        401.95,
+        1199.84
+      ],
+      "dx": 2.04,
+      "dz": -0.08,
+      "score": 0.991,
+      "scoreAtZero": 0.921,
+      "footprints": 50
+    }
+  ],
+  "whichFrameIsTrue": "Not established. Moving the footprints makes the model consistent with the larger body of mosaic-traced data; whether the mosaic or the GeoPackage is closer to true BNG has not been checked (EPFL text positions or 2003 LiDAR on surviving streets would settle it, and would move the whole scene if the mosaic is off).",
+  "notMoved": "Data already traced on the mosaic: roads, rivers, banks, walls, railways, spot heights, drainage, housing rows, High Street frontages (re-registered to the printed building line in T17), map-traced buildings, map completions and yards (their stored world outlines equal their recorded mosaic pixels), Goad sheets fitted to the georeferenced OS. Records of earlier states (prior*, removed*, render-change records) and review records that carry their own source transform (woolwich-northern-connection.json stationFormationReview) are left as recorded.",
+  "registers": {
+    "abbey-supporting-buildings.json": {
+      "shifted": 12,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "abbey-west-footprint-alignment.json": {
+      "shifted": 61,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "albion-footprint-alignment.json": {
+      "shifted": 10,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "alderson-rope-footprint-alignment.json": {
+      "shifted": 20,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "berger-starch-footprint-alignment.json": {
+      "shifted": 27,
+      "shiftedXZ": 2,
+      "kept": 0,
+      "forced": 0
+    },
+    "bow-brewery-footprint-alignment.json": {
+      "shifted": 29,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "bow-flour-footprint-alignment.json": {
+      "shifted": 23,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "bow-magnet-footprint-alignment.json": {
+      "shifted": 50,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "bow-works-footprint-alignment.json": {
+      "shifted": 41,
+      "shiftedXZ": 2,
+      "kept": 0,
+      "forced": 0
+    },
+    "bromley-g10-footprint-alignment.json": {
+      "shifted": 25,
+      "shiftedXZ": 18,
+      "kept": 0,
+      "forced": 0
+    },
+    "bromley-g8-footprint-alignment.json": {
+      "shifted": 18,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "bromley-g9-footprint-alignment.json": {
+      "shifted": 33,
+      "shiftedXZ": 12,
+      "kept": 0,
+      "forced": 0
+    },
+    "bromley-gasworks-footprint-alignment.json": {
+      "shifted": 88,
+      "shiftedXZ": 34,
+      "kept": 0,
+      "forced": 0
+    },
+    "cook-soap-footprint-alignment.json": {
+      "shifted": 111,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "core-infill-footprint-alignment.json": {
+      "shifted": 118,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "crown-johnson-footprint-alignment.json": {
+      "shifted": 64,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "crystal-barber-footprint-alignment.json": {
+      "shifted": 92,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "east-channelsea-north-footprint-alignment.json": {
+      "shifted": 218,
+      "shiftedXZ": 0,
+      "kept": 1,
+      "forced": 1
+    },
+    "east-channelsea-south-footprint-alignment.json": {
+      "shifted": 500,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 2
+    },
+    "east-channelsea-upper-footprint-alignment.json": {
+      "shifted": 90,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "factory-footprint-alignment.json": {
+      "shifted": 26,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "howards-footprint-alignment.json": {
+      "shifted": 239,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "hunt-works-footprint-alignment.json": {
+      "shifted": 35,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "imperial-street-works-footprint-alignment.json": {
+      "shifted": 49,
+      "shiftedXZ": 12,
+      "kept": 0,
+      "forced": 0
+    },
+    "ink-works-footprint-alignment.json": {
+      "shifted": 42,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "jeffrey-glue-footprint-alignment.json": {
+      "shifted": 40,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "kendrick-usher-footprint-alignment.json": {
+      "shifted": 38,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "lascelles-ultramarine-footprint-alignment.json": {
+      "shifted": 26,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "leather-cloth-footprint-alignment.json": {
+      "shifted": 35,
+      "shiftedXZ": 2,
+      "kept": 0,
+      "forced": 0
+    },
+    "lime-works-footprint-alignment.json": {
+      "shifted": 17,
+      "shiftedXZ": 2,
+      "kept": 1,
+      "forced": 0
+    },
+    "manure-works-footprint-alignment.json": {
+      "shifted": 18,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "marshgate-chemical-footprint-alignment.json": {
+      "shifted": 30,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "mill-brush-footprint-alignment.json": {
+      "shifted": 72,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "mineral-water-footprint-alignment.json": {
+      "shifted": 12,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "north-infill-footprint-alignment.json": {
+      "shifted": 192,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "oil-wharf-footprint-alignment.json": {
+      "shifted": 34,
+      "shiftedXZ": 10,
+      "kept": 0,
+      "forced": 0
+    },
+    "ratner-footprint-alignment.json": {
+      "shifted": 13,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "refinery-printing-footprint-alignment.json": {
+      "shifted": 82,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "ritchie-jute-footprint-alignment.json": {
+      "shifted": 32,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "rubber-felt-footprint-alignment.json": {
+      "shifted": 27,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "safety-oil-wharf-footprint-alignment.json": {
+      "shifted": 2,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "sawmill-footprint-alignment.json": {
+      "shifted": 37,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "sugar-house-footprint-alignment.json": {
+      "shifted": 58,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "three-mills-landmark-footprint-alignment.json": {
+      "shifted": 31,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "three-mills-north-footprint-alignment.json": {
+      "shifted": 74,
+      "shiftedXZ": 4,
+      "kept": 2,
+      "forced": 0
+    },
+    "three-mills-south-footprint-alignment.json": {
+      "shifted": 29,
+      "shiftedXZ": 6,
+      "kept": 0,
+      "forced": 0
+    },
+    "west-sugar-footprint-alignment.json": {
+      "shifted": 139,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "western-trades-footprint-alignment.json": {
+      "shifted": 62,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    },
+    "williams-asphalte-footprint-alignment.json": {
+      "shifted": 67,
+      "shiftedXZ": 0,
+      "kept": 0,
+      "forced": 0
+    }
+  },
+  "recut": [
+    {
+      "item": "east-channelsea-north-footprint-alignment.json east-north-brush-main",
+      "rule": "moved supplied outline clipped again against the drawn water",
+      "sourceRemovedAreaM2": 0.0
+    },
+    {
+      "item": "kendrick-usher-footprint-alignment.json site569-range-3",
+      "rule": "supplied part moved, traced map completion kept",
+      "areaBeforeM2": 289.54,
+      "areaAfterM2": 272.94
+    },
+    {
+      "item": "kendrick-usher-footprint-alignment.json site571-range-1",
+      "rule": "supplied part moved, traced map completion kept",
+      "areaBeforeM2": 204.59,
+      "areaAfterM2": 193.0
+    },
+    {
+      "item": "williams-asphalte-footprint-alignment.json site568-range-3",
+      "rule": "supplied part moved, traced map completion kept",
+      "areaBeforeM2": 138.74,
+      "areaAfterM2": 138.74
+    },
+    {
+      "item": "williams-asphalte-footprint-alignment.json site568-range-4",
+      "rule": "supplied part moved, traced map completion kept",
+      "areaBeforeM2": 242.69,
+      "areaAfterM2": 242.7
+    },
+    {
+      "item": "williams-asphalte-footprint-alignment.json site568-range-10",
+      "rule": "supplied part moved, traced map completion kept",
+      "areaBeforeM2": 269.86,
+      "areaAfterM2": 234.25
+    },
+    {
+      "item": "williams-asphalte-footprint-alignment.json site568-range-11",
+      "rule": "supplied part moved, traced map completion kept",
+      "areaBeforeM2": 66.75,
+      "areaAfterM2": 59.73
+    },
+    {
+      "item": "abbey-west-footprint-alignment.json locallyTransferredBuildings[0] site254-range-12",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 574.8,
+      "areaAfterM2": 497.32
+    },
+    {
+      "item": "alderson-rope-footprint-alignment.json mapTracedBuildings[0] site791-ropewalk",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 566.06,
+      "areaAfterM2": 571.56
+    },
+    {
+      "item": "bow-works-footprint-alignment.json mapTracedBuildings[0] site254-range-12",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 903.34,
+      "areaAfterM2": 885.19
+    },
+    {
+      "item": "bow-works-footprint-alignment.json mapTracedBuildings[2] site254-range-2",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 544.12,
+      "areaAfterM2": 544.12
+    },
+    {
+      "item": "bow-works-footprint-alignment.json mapTracedBuildings[3] site254-range-5",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 537.37,
+      "areaAfterM2": 493.62
+    },
+    {
+      "item": "bow-works-footprint-alignment.json mapTracedBuildings[4] site254-range-6",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 494.16,
+      "areaAfterM2": 497.07
+    },
+    {
+      "item": "bow-works-footprint-alignment.json locallyTransferredBuildings[0] site564-range-1",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 480.37,
+      "areaAfterM2": 466.92
+    },
+    {
+      "item": "crown-johnson-footprint-alignment.json mapTracedBuildings[0] site398-range-7",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 127.86,
+      "areaAfterM2": 132.31
+    },
+    {
+      "item": "east-channelsea-north-footprint-alignment.json mapTracedBuildings[0] east-north-hardware-main-direct",
+      "rule": "follows its moved additionalBuildings copy"
+    },
+    {
+      "item": "east-channelsea-south-footprint-alignment.json mapTracedBuildings[0] east-875-main-direct",
+      "rule": "follows its moved additionalBuildings copy"
+    },
+    {
+      "item": "howards-footprint-alignment.json mapTracedBuildings[0] howards-644",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 286.01,
+      "areaAfterM2": 285.02
+    },
+    {
+      "item": "howards-footprint-alignment.json locallyTransferredBuildings[0] howards-524",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 6.38,
+      "areaAfterM2": 3.74
+    },
+    {
+      "item": "kendrick-usher-footprint-alignment.json mapTracedBuildings[0] site570-range-2",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 192.17,
+      "areaAfterM2": 181.02
+    },
+    {
+      "item": "williams-asphalte-footprint-alignment.json mapTracedBuildings[0] site568-range-6",
+      "rule": "re-cut traced outline against moved supplied outlines",
+      "areaBeforeM2": 181.54,
+      "areaAfterM2": 155.54
+    },
+    {
+      "item": "alderson-rope-footprint-alignment.json directTrace",
+      "rule": "direct-trace record re-derived from its re-cut ranges"
+    },
+    {
+      "item": "bow-works-footprint-alignment.json directTrace",
+      "rule": "direct-trace record re-derived from its re-cut ranges"
+    },
+    {
+      "item": "crown-johnson-footprint-alignment.json directTrace",
+      "rule": "direct-trace record re-derived from its re-cut ranges"
+    },
+    {
+      "item": "factory-building-traces.json site873-os-1",
+      "rule": "re-cut OS envelope against moved supplied outlines",
+      "areaBeforeM2": 2442.0,
+      "areaAfterM2": 2422.08
+    },
+    {
+      "item": "core-infill-footprint-alignment.json b9205-infill-200191",
+      "rule": "bank trim at render",
+      "waterAreaM2": 2.58
+    },
+    {
+      "item": "core-infill-footprint-alignment.json b9205-infill-316492",
+      "rule": "bank trim at render",
+      "waterAreaM2": 1.94
+    },
+    {
+      "item": "core-infill-footprint-alignment.json b9205-infill-394832",
+      "rule": "bank trim at render",
+      "waterAreaM2": 2.34
+    },
+    {
+      "item": "core-infill-footprint-alignment.json b9217-infill-22175",
+      "rule": "bank trim at render",
+      "waterAreaM2": 4.34
+    },
+    {
+      "item": "core-infill-footprint-alignment.json b9205-infill-637013",
+      "rule": "bank trim at render",
+      "waterAreaM2": 4.31
+    },
+    {
+      "item": "core-infill-footprint-alignment.json b9205-infill-679060",
+      "rule": "bank trim at render",
+      "waterAreaM2": 4.5
+    },
+    {
+      "item": "north-infill-footprint-alignment.json b872-infill-118238",
+      "rule": "bank trim at render",
+      "waterAreaM2": 9.5
+    },
+    {
+      "item": "mill-brush-footprint-alignment.json site257-mill",
+      "rule": "water-interface overlap re-measured",
+      "observedOverlapAreaM2": [
+        29.84,
+        14.95
+      ]
+    },
+    {
+      "item": "mill-brush-footprint-alignment.json site258-dry",
+      "rule": "water-interface overlap re-measured",
+      "observedOverlapAreaM2": [
+        10.61,
+        0.0
+      ]
+    }
+  ],
+  "recutDroppedParts": [
+    {
+      "item": "abbey-west-footprint-alignment.json locallyTransferredBuildings[0] site254-range-12",
+      "droppedAreaM2": 37.84
+    },
+    {
+      "item": "bow-works-footprint-alignment.json mapTracedBuildings[2] site254-range-2",
+      "droppedAreaM2": 1.51
+    }
+  ],
+  "keptItems": {
+    "three-mills-north-footprint-alignment.json": {
+      ".buildings[0].worldFootprint": "site419-range-1 outline already sits on the OS print (IoU with its source 0.63 as stored, 0.83 moved back; tint 0.87 vs 0.72).",
+      ".groups[0].reconciledPolygons[0]": "Reconciled copy of the same site419-range-1 outline."
+    },
+    "east-channelsea-north-footprint-alignment.json": {
+      ".additionalBuildings[37]": "east-north-abbey-south-direct: traced directly from the OS hatch and walls (its directMapTraces record), no supplied exterior."
+    },
+    "lime-works-footprint-alignment.json": {
+      ".mappedPlants[1]": "Circular apparatus fitted on the OS print (GeoPackage cover 0.50 as stored, 0.65 moved back; tint 0.66 vs 0.55)."
+    }
+  },
+  "forcedItems": {
+    "east-channelsea-south-footprint-alignment.json": {
+      ".directMapTraces[0].worldFootprint": "Copy of additionalBuildings east-875-main-direct, tied to source159 shared wall.",
+      ".directMapTraces[0].worldHoles": "Holes of the same outline."
+    },
+    "east-channelsea-north-footprint-alignment.json": {
+      ".directMapTraces[0].rawWorldFootprint": "Raw trace of east-north-hardware-main-direct, reconciled to the supplied neighbour walls and moved with its additionalBuildings copy."
+    }
+  }
+}

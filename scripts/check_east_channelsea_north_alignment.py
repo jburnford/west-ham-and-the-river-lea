@@ -8,6 +8,7 @@ from shapely.geometry import Point, Polygon, shape
 from shapely.ops import unary_union
 
 from factory_alignment_checks import load
+from footprint_frame import BNG_TO_SCENE, moved_by_shift, recut_ids
 from factory_street_clearance import street_clearances
 from prepare_east_channelsea_north_alignment import BASELINE, NAME, SITE_NAMES, SPECS
 
@@ -120,7 +121,7 @@ def check(preflight=False):
     full = ROOT/'reference/historic-building-footprints-2026-09-28/current-scene-buildings-bng.geojson'
     if full.exists():
         original = {f['properties']['sourceFid']: affinity.affine_transform(shape(f['geometry']),
-            [1, 0, 0, -1, -538900, 183209]) for f in load(str(full.relative_to(ROOT)))['features']
+            BNG_TO_SCENE) for f in load(str(full.relative_to(ROOT)))['features']
             if f['properties']['sourceFid'] in own_fids}
         assert set(original) == set(own_fids)
         assert all(original[fid].symmetric_difference(sources[fid]).area < .000001 for fid in own_fids)
@@ -164,10 +165,11 @@ def check(preflight=False):
             for key in ['buildings', 'mapTracedBuildings', 'locallyTransferredBuildings', 'removedBuildings']:
                 reviewed.update(b.get('modelId', b.get('id')) for b in other.get(key, []))
         for old in before['buildings']:
-            if old['id'] in reviewed:
+            if old['id'] in reviewed or old['id'] in recut_ids(ROOT):
                 continue
             actual = models[old['id']]
-            assert actual['footprint'] == old['footprint'], old['id']
+            # Unchanged, or moved into the mosaic frame by task I (10 October 2026).
+            assert actual['footprint'] == old['footprint'] or moved_by_shift(old['footprint'], actual['footprint']), old['id']
             for field in ['height', 'roofRise', 'roofAxis', 'roofBays', 'rotation']:
                 assert actual[field] == old[field], (old['id'], field)
         assert sum(b['siteId'] in SITE_NAMES for b in models.values() if '-infill-' not in b['id']) == 38  # task F infill ranges are core-infill-footprint-alignment.json's

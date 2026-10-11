@@ -5,6 +5,7 @@ from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Polygon, Point, LineString, box
 from shapely.ops import unary_union
+from footprint_frame import to_gpkg_frame  # figures recorded before task I are in the GeoPackage frame
 
 ROOT = Path(__file__).resolve().parents[1]
 load = lambda p: json.loads((ROOT / p).read_text())
@@ -87,7 +88,7 @@ for c in bank['replacements']:
     baseline[c['vertex']] = c['priorPoint']
 old, new = Polygon(baseline), Polygon(ring)
 assert new.is_valid and new.difference(old).area < .001 and new.area < old.area
-assert Polygon(models['site564-furnaces']['footprint']).intersection(old).area > 15
+assert to_gpkg_frame(Polygon(models['site564-furnaces']['footprint'])).intersection(old).area > 15
 channel = LineString(ring[39:42]).distance(LineString(ring[126:134]))
 assert channel > 10, channel
 (ROOT/'reference/footprint-model-alignment/verified-hunt-works.json').write_text(json.dumps(results,indent=2)+'\n')

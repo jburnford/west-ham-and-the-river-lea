@@ -98,10 +98,10 @@
     99.7
    ],
    "movedMetres": 0.0,
-   "headingDegrees": 105.9,
+   "headingDegrees": 121.8,
    "setting": "yard",
    "place": "Albion Wharf yard",
-   "distanceToTargetMetres": 1.42,
+   "distanceToTargetMetres": 2.47,
    "positionEvidence": "OS five-foot crane symbol: dot left of 'C' in the wharf yard.",
    "headingEvidence": "Jib turned away from the nearest modelled building, over the open yard (interpretation: the OS gives no direction)."
   },
@@ -165,7 +165,7 @@
    "headingDegrees": -151.6,
    "setting": "yard",
    "place": "small walled structure in the oil wharf yard",
-   "distanceToTargetMetres": 4.0,
+   "distanceToTargetMetres": 5.64,
    "positionEvidence": "OS five-foot crane symbol: dot upper right of 'c' inside a small drawn enclosure.",
    "headingEvidence": "Jib turned away from the nearest modelled building, over the open yard (interpretation: the OS gives no direction)."
   },
@@ -187,18 +187,18 @@
   },
   {
    "id": "crane-howards-three-mill-wall",
-   "x": -638.918,
-   "z": -210.876,
+   "x": -638.9,
+   "z": -210.9,
    "mapped": [
     -638.9,
     -210.9
    ],
-   "movedMetres": 0.03,
+   "movedMetres": 0.0,
    "headingDegrees": 22.1,
    "setting": "wharf",
    "place": "Three Mill Wall River bank by Howards' works",
-   "distanceToTargetMetres": 2.49,
-   "positionEvidence": "OS five-foot crane symbol: dot right of 'c.'. Moved 0.03 m onto open ground clear of the drawn water or a modelled wall.",
+   "distanceToTargetMetres": 2.48,
+   "positionEvidence": "OS five-foot crane symbol: dot right of 'c.'.",
    "headingEvidence": "Jib turned toward the nearest drawn water edge (interpretation: the OS gives no direction)."
   }
  ],
@@ -223,7 +223,7 @@
  "registerSha256": "cd6638d10bc5dcc6dc7c9778c503a35f65baf1a6ae8cb697822492102e084bf8",
  "inputHashes": {
   "docs/data/ground-plan.json": "6434c94c9a9d3997f95a7035a31d3afc3124da7f8453bcac839b157d8b34f3cc",
-  "docs/data/river-system-1900.json": "06a9fe6f9379d45f67aa35357fd4a1720c141152ed01a8c98e1e09ab5b4dee1d",
-  "docs/data/factory-buildings.json": "914eef7fbf2153c6cefd36fca20c48b893ef8385d6faa8fb4d5c092abac2c835"
+  "docs/data/river-system-1900.json": "d8ddc2e35876593b3384ad2c16d90a3a3404e660a538e1f66cca23c7fde493e9",
+  "docs/data/factory-buildings.json": "db6c3966aeab450588ab44c38b3f08bbd6f8a76ba5e4e687c4b940044e862e12"
  }
 }

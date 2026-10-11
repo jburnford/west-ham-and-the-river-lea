@@ -8287,7 +8287,55 @@
       "footprintEvidence": "Individual OS range envelope, rounded to metres.",
       "heightEvidence": "Inferred storey count, not supplied by OS.",
       "roofEvidence": "Industrial pitched form inferred.",
-      "eavesHeight": 8.5
+      "eavesHeight": 8.5,
+      "worldFootprint": [
+        [
+          -235.384,
+          -497.54
+        ],
+        [
+          -235.384,
+          -497.608
+        ],
+        [
+          -234.724,
+          -497.612
+        ],
+        [
+          -232.142,
+          -486.957
+        ],
+        [
+          -232.365,
+          -486.622
+        ],
+        [
+          -233.928,
+          -486.168
+        ],
+        [
+          -228.447,
+          -460.378
+        ],
+        [
+          -196.168,
+          -467.239
+        ],
+        [
+          -211.553,
+          -539.622
+        ],
+        [
+          -243.832,
+          -532.761
+        ],
+        [
+          -236.294,
+          -497.295
+        ]
+      ],
+      "footprintRotationDegrees": -12.0,
+      "footprintFrameNote": "Envelope re-cut in task I (10 October 2026) where a supplied outline moved into the mosaic frame now meets it; see data/maps/footprint-frame-correction.json."
     },
     {
       "id": "site873-os-2",

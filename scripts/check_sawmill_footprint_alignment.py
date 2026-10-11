@@ -6,6 +6,7 @@ from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Polygon, Point, LineString
 from shapely.ops import unary_union
+from footprint_frame import to_gpkg_frame  # figures recorded before task I are in the GeoPackage frame
 
 ROOT = Path(__file__).resolve().parents[1]
 load = lambda path: json.loads((ROOT/path).read_text())
@@ -51,7 +52,7 @@ for group in register['groups']:
         originals.append(Polygon(r['priorFootprint'])); targets.append(target); rendered.append(actual)
     original, target, actual = map(unary_union, [originals, targets, rendered])
     assert target.symmetric_difference(source).area < .1, (group['id'], 'incomplete group')
-    before = original.intersection(source).area / original.union(source).area
+    before = original.intersection(to_gpkg_frame(source)).area / original.union(to_gpkg_frame(source)).area
     after = actual.intersection(source).area / actual.union(source).area
     assert math.isclose(before, group['previousUnionIoU'], abs_tol=.0001)
     assert after > (.995 if 'boundaryOverlapReview' in group else .999) and after > before, (group['id'], before, after)

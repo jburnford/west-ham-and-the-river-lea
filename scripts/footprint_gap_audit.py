@@ -19,6 +19,7 @@ import geopandas as gpd
 from shapely.affinity import affine_transform
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
+from footprint_frame import BNG_TO_SCENE
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'docs/data'
@@ -94,7 +95,7 @@ def main():
     x0, z0, x1, z1 = WINDOW
     window_bng = box(E0 + x0, N0 - z1, E0 + x1, N0 - z0)
     fp = gpd.read_file(f'/vsigzip/{SOURCE.relative_to(ROOT)}', engine='pyogrio', bbox=tuple(window_bng.bounds))
-    to_scene = lambda g: affine_transform(g, [1, 0, 0, -1, -E0, N0])
+    to_scene = lambda g: affine_transform(g, BNG_TO_SCENE)  # into the mosaic frame
     models, sites, started = model_polygons()
     model_union = unary_union([g for _, _, g in models])
     site_union = unary_union([g for _, g in sites.values()])

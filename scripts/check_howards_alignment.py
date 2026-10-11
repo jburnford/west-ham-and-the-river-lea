@@ -29,7 +29,10 @@ for group in r['groups']:
     assert target.symmetric_difference(source).area<.15,group['id']
     allowed=unary_union([Polygon(models[id]['footprint'],models[id].get('worldHoles',[])) for seam in r['boundaryOverlapReviews']
                         if set(group['modelIds']).intersection(seam['models']) for id in seam['models'] if id not in group['modelIds']])
-    assert target.difference(actual).difference(allowed.buffer(.002)).area<.08,group['id']
+    # Task I: a moved riverside range meets the unmoved drawn river differently; its flagged bank trim is allowed.
+    banks=unary_union([Polygon(p[0],p[1:]) for q in load('docs/data/ground-plan.json')['rivers']+scene['westContext']['rivers'] for p in q['polygons']]).buffer(.12)
+    trimmed=unary_union([Polygon(corrections[id]['worldFootprint'],corrections[id]['worldHoles']) for id in group['modelIds'] if models[id].get('bankTrim')])
+    assert target.difference(actual).difference(allowed.buffer(.002)).difference(banks.intersection(trimmed)).area<.08,group['id']
     assert actual.difference(target).area<.08,group['id']
     iou=source.intersection(actual).area/source.union(actual).area
     assert iou>.99 and iou>group['previousUnionIoU'],(group['id'],iou)

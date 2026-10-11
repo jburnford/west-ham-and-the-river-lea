@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 from shapely.geometry import Polygon, Point, LineString
 from shapely.ops import unary_union
+from footprint_frame import to_gpkg_frame  # figures recorded before task I are in the GeoPackage frame
 
 ROOT=Path(__file__).resolve().parents[1]
 load=lambda p:json.loads((ROOT/p).read_text())
@@ -34,7 +35,8 @@ for group in r['groups']:
     iou=actual.intersection(source).area/actual.union(source).area
     assert iou>.998,id
     if not group['newModel']:
-        old=Polygon(c['priorFootprint']);before=old.intersection(source).area/old.union(source).area
+        old=Polygon(c['priorFootprint']);recorded=to_gpkg_frame(source)
+        before=old.intersection(recorded).area/old.union(recorded).area
         assert iou>before and math.isclose(before,group['previousUnionIoU'],abs_tol=.0001),id
     for key,saved in [('height','preservedHeight'),('roofRise','preservedRoofRise'),('roofBays','preservedRoofBays'),('roofAxis','preservedRoofAxis')]:
         assert b[key]==c[saved],(id,key)

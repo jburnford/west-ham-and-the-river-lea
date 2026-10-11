@@ -5,6 +5,7 @@ from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Polygon,Point,LineString,box
 from shapely.ops import unary_union
+from footprint_frame import to_gpkg_frame  # figures recorded before task I are in the GeoPackage frame
 
 ROOT=Path(__file__).resolve().parents[1]
 load=lambda p:json.loads((ROOT/p).read_text())
@@ -90,7 +91,7 @@ old,new=Polygon(baseline),Polygon(ring);assert old.is_valid and new.is_valid
 assert new.difference(old).area<.001 and new.area<old.area
 assert min(LineString(ring[30:40]).distance(LineString(ring[a:b])) for a,b in [(6,18),(133,140)])>6,'Local Lea channel pinched shut'
 # Corrected source volumes would be crossed by the former bank.
-assert sum(Polygon(models[id]['footprint']).intersection(old).area for id in cs)>60
+assert sum(to_gpkg_frame(Polygon(models[id]['footprint'])).intersection(old).area for id in cs)>60
 c=r['locallyTransferredBuildings'][0];b=models[c['modelId']]
 assert c['modelId']=='site564-range-1' and c['localOffsetMetres']==[0,2]
 assert b['footprintSource']=='author-os-footprints-1891-96' and b['sourceFootprintFids']==[1461,938428]
