@@ -545,7 +545,11 @@ function buildPlan(container, { viewBox, labels = true, markerRadius = 8, stroke
   }
   const region = data.regionalFootprints,
     [rx, rz, rx1, rz1] = region.bounds;
-  for (const file of [region.waterContext, region.overview])
+  // Phones use the half-size plans here too; the 2710 px originals are ~33 MB each once decoded.
+  const [waterFile, overviewFile] = lite
+    ? [region.waterContextLite || region.waterContext, region.overviewLite || region.overview]
+    : [region.waterContext, region.overview];
+  for (const file of [waterFile, overviewFile])
     element('image', {
       href: window.sceneAssetUrl?.(`./data/regional-footprints/${file}`) || `./data/regional-footprints/${file}`,
       x: rx,
@@ -553,7 +557,7 @@ function buildPlan(container, { viewBox, labels = true, markerRadius = 8, stroke
       width: rx1 - rx,
       height: rz1 - rz,
       preserveAspectRatio: 'none',
-      class: file === region.overview ? 'regional-building-plan' : 'regional-water-plan',
+      class: file === overviewFile ? 'regional-building-plan' : 'regional-water-plan',
     });
   [...data.rivers, ...data.factoryBuildings.westContext.rivers].forEach((r) =>
     element('path', { d: planPath(r.polygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' })

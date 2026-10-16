@@ -33,7 +33,7 @@ export function regionalFootprints({
     return texture;
   };
   const overview = setupTexture(
-    loader.load(asset(data.overview), () => {
+    loader.load(asset((lite && data.overviewLite) || data.overview), () => {
       stats.overviewReady = true;
       render();
     })
@@ -91,7 +91,9 @@ export function regionalFootprints({
   const ground = new THREE.Mesh(groundGeometry, landMaterial);
   ground.name = 'Provisional regional ground';
   scene.add(ground);
-  const waterTexture = setupTexture(loader.load(asset(data.waterContext), () => render()));
+  const waterTexture = setupTexture(
+    loader.load(asset((lite && data.waterContextLite) || data.waterContext), () => render())
+  );
   const waterOutline = new THREE.Shape(
     [
       [x0, z0],
