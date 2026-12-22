@@ -20,8 +20,11 @@ roads = load('data/maps/district-road-traces.json')['roads']
 prior = load('data/maps/mill-brush-context-alignment.json')
 north = next(q for q in roads if q['name'] == r['road']['name'])
 west = next(q for q in roads if q['name'] == prior['road']['name'])
-assert north['points'] == r['road']['points']
-assert north['points'][:9] == prior['additionalRoad']['points'][:9]
+# Task I: controls 0-5 and 7-9 were re-read on the print afterwards; compare the controls held before.
+north_points = north.get('taskIRetrace', {}).get('priorPoints', north['points'])
+assert north_points == r['road']['points']
+assert north_points[:9] == prior['additionalRoad']['points'][:9]
+assert len(north['points']) == len(north_points)
 assert r['road']['priorPoints'] == prior['additionalRoad']['points']
 assert len(north['points']) == 14 and not north['bridgeSpans']
 remaining=Path(__file__).resolve().parents[1]/'data/maps/remaining-trades-context-alignment.json'
@@ -47,11 +50,12 @@ if 't18Retrace' in west:
     assert deviations[len(deviations)//2]<=.5 and len(readings)>40
 else:
     assert west['points']==expected_west['points'] and west['bridgeSpans']==expected_spans
-assert west['width'] == north['width'] == r['road']['width'] == 7
+# Task I: Marshgate Lane was narrowed to its printed kerbs afterwards (taskIRetrace.priorWidth).
+assert west.get('taskIRetrace', {}).get('priorWidth', west['width']) == north['width'] == r['road']['width'] == 7
 assert not north.get('buildingClearanceReviews')
 assert sum(q['name'] == north['name'] for q in roads) == 1
 _, world, pixel = mosaic(r['road']['reviewedSourceBounds'])
-assert world(r['road']['reviewedSourcePixels']).round(3).tolist() == north['points'][9:]
+assert world(r['road']['reviewedSourcePixels']).round(3).tolist() == north_points[9:]
 _, _, source_pixel = mosaic(north['sourceBounds'])
 assert source_pixel(north['points']).round(3).tolist() == north['sourcePixels']
 scene = load('docs/data/factory-buildings.json')
@@ -80,7 +84,7 @@ for c in r['inheritedInkAlignmentLimits']:
     p = Polygon(b['footprint'], b.get('worldHoles', []))
     assert c['evidence'] and c['priorOverlapAreaM2'] > 0
     assert abs(p.intersection(old_line.buffer(4.6, cap_style=2, join_style=2)).area-c['priorOverlapAreaM2']) < .000001
-    assert abs(p.intersection(line.buffer(4.6, cap_style=2, join_style=2)).area-c['overlapAreaM2']) < .000001
+    assert abs(p.intersection(LineString(north_points).buffer(4.6, cap_style=2, join_style=2)).area-c['overlapAreaM2']) < .000001
 if not args.preflight:
     infra = load('docs/data/infrastructure.json')
     for road in [west, north]:

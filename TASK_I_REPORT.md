@@ -125,3 +125,51 @@ Rebuild order that works: factory buildings, High Street frontages, housing deta
 `prepare_os_ground_levels.py`, regional footprints, the cascade through `river_system`, then
 `build_regional_landscape.py`, then `main_landscape` onward (the regional landscape pins the river system and the main
 landscape pins the regional landscape).
+
+## Follow-up 1 done: roads re-read on the print (11 October)
+
+Committed task I first (`fef5032`), then `scripts/prepare_task_i_road_retrace.py` (one-off, refuses to rerun; every
+changed road keeps its earlier controls, pixels and width in a `taskIRetrace` record). Each stretch was fitted laterally
+against the printed building tint and the moved outlines, checked with cross-sections for walls and dotted kerbs, and
+every candidate was looked at on the print with the street lettering before it was accepted. Comparison sheet:
+`TASK_I_roads_before_after.png`.
+
+- **Sugar House Lane**: controls 2, 4-8 and 11-13 moved 0.9-2.0 m east, centred between the moved Oil and Colour
+  Works frontage and the opposite works. The works passage's junction control follows the lane (1.3 m).
+- **Warton Road (task H)**: controls 0-10 moved 1.1-3.0 m east, between the Chemical Works and the Hudson Bay Works.
+- **Marshgate Lane**: centreline unchanged (it follows the lettering); carriageway 7 m to 4.8 m. The print shows walls
+  6.8-7.4 m apart with dotted kerbs 3.4-4.8 m apart, so the 7 m was the wall-to-wall width and its shoulders entered
+  the moved houses. The provisional deck keeps 7 m.
+- **Marshgate Lane, northern arm**: controls 7-9 had run diagonally through the Brush and Fibre Works ranges (on
+  `main` too); re-read 2.3-6.5 m north-east onto the printed lane. Controls 0-5 at the south gate 1.4-2.2 m south-east,
+  held 1.1 m clear of the Brush works where the lane narrows; control 10 1.2 m north-east, clear of site791-814.
+- **Marshgate Lane north of the sewer (task H)**: lane head re-centred 0.4 m; zero-shoulder clearance review for
+  b868-infill-10139 (the print shows the lane wall to wall, 6.0 m, no footway).
+- **Cook's Road**: controls 1-8 moved 1.0-1.8 m north into the printed road; the road end and the Hunts Lane deck
+  controls are kept.
+- **Abbey Mills front loop path**: controls 10-11 moved 1.4-2.0 m north-east along the dotted walk, off the support
+  building.
+
+Street intrusion (factory footprints inside a road's carriageway plus 1.1 m shoulders), task I to now: Sugar House Lane
+85.9 to 1.6 m², Warton Road 110.6 to 1.3, Cook's Road 25.3 to 2.7, Marshgate Lane 29.7 to 1.3. On the northern arm
+every b258 range now loses less than on `main`. The one building losing much more than on `main` is site940-24
+(Marshgate Mills warehouse): its supplied outline is about twice the width of the printed building and spans the lane,
+so the street trim now cuts it back to roughly the printed building (one 279 m² piece).
+
+Full rebuild in the task I order. Python checks: 40 pass, 35 fail; none newly failing, and six that failed after
+task I now pass (`check_abbey_station_plan`, `check_district_streets`, `check_alderson_rope_context`,
+`check_oil_wharf_alignment`, `check_refinery_printing_alignment`, `check_regional_landscape`). Two checks that pin
+earlier road controls compare against `taskIRetrace.priorPoints` (marked "Task I": `check_kendrick_usher_alignment`,
+`check_alderson_rope_context`, which also reads Marshgate Lane's prior width). Still failing, new against `main` and
+not road matters: `check_howards_alignment` and `check_williams_asphalte_alignment` (as above), and the two Node checks
+(`check_railway_embankments.mjs`, `check_road_bridges.mjs`, unchanged messages). `npm test` 22/24.
+
+Left for the author:
+- **"Biggerstaff Road"** in `district-road-traces.json` is not on Biggerstaff Road: it runs along the rear passage
+  behind the terrace, about 13 m north-west of the lettered street (the real street is in
+  `district-housing-review.json`). On `main` since 28 September; the moved jute store meets its shoulder (15.7 m²).
+  Not changed.
+- Small shoulder trims kept: Carpenters Road (b510, 7.5 m²), Three Mills Lane beside the distillery (house-tail,
+  5.3 m²).
+- Follow-ups 2-4 above are still open: the river banks (several of the remaining area losses are bank trims), the 27
+  held-back buildings, and Sol's Silvertown offset.

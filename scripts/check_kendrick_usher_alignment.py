@@ -77,7 +77,12 @@ lane = next(q for q in roads if q['name']=='Sugar House Lane')
 change = lane['kendrickUsherAlignment']
 prior = change['priorPoints']
 index = change['insertionIndex']
-assert lane['points']==prior[:index]+change['insertedPoints']+prior[index:]
+# Task I: the lane was re-read on the print afterwards; compare the controls it held before that and
+# require the re-read to leave the two Kendrick controls in place.
+retrace = lane.get('taskIRetrace',{})
+points = retrace.get('priorPoints',lane['points'])
+assert points==prior[:index]+change['insertedPoints']+prior[index:]
+assert all(lane['points'][i]==points[i] for i in range(index,index+2)) and not set(retrace.get('changedIndices',[]))&{index,index+1}
 assert len(lane['points'])==len(prior)+2 and lane['width']==5.2
 plan = load('docs/data/ground-plan.json')
 water = unary_union([Polygon(p[0],p[1:]) for q in plan['rivers']+s['westContext']['rivers'] for p in q['polygons']])
