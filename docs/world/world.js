@@ -646,6 +646,8 @@ try {
   const chosen = localStorage.getItem('tour-follow');
   if (chosen) follow.checked = chosen === 'yes';
 } catch {}
+// A link can ask for it either way: ?story=boulevard&motion=on
+if (params.has('motion')) follow.checked = params.get('motion') !== 'off';
 follow.addEventListener('change', () => {
   try {
     localStorage.setItem('tour-follow', follow.checked ? 'yes' : 'no');
