@@ -83,6 +83,16 @@
           <p id="tour-stop"></p>
           <h1 id="tour-title"></h1>
           <p id="tour-text"></p>
+          <details id="tour-read">
+            <summary>Read along</summary>
+            <div id="tour-words"></div>
+          </details>
+        </div>
+        <div id="tour-audio-row" hidden>
+          <button type="button" id="tour-listen">Listen</button>
+          <input type="range" id="tour-seek" min="0" max="100" step="0.5" value="0" aria-label="Place in the recording" />
+          <span id="tour-time"></span>
+          <audio id="tour-audio" preload="none"></audio>
         </div>
         <div class="tour-row">
           <button type="button" id="tour-back">Back</button>

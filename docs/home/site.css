@@ -76,6 +76,7 @@ section.wrap { padding-top: clamp(72px, 9vw, 112px); }
 .stop .picture:hover img { opacity: 1; }
 .stop h3 { font-size: clamp(25px, 2.6vw, 32px); line-height: 1.15; margin: 4px 0 12px; }
 .stop .visit { display: inline-block; margin-top: 14px; padding: 6px 0; font-weight: 700; }
+.stop audio { display: block; width: 100%; max-width: 420px; margin-top: 16px; }
 details { margin-top: 12px; font-size: 16px; }
 summary { cursor: pointer; padding: 6px 0; color: var(--title); font-weight: 700; }
 details p { padding: 4px 0 6px; }

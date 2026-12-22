@@ -324,6 +324,31 @@ button[aria-pressed='true'] {
   font-weight: 700;
   color: #f0a48e;
 }
+#tour-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 0;
+}
+#tour-listen {
+  background: var(--parchment);
+  color: var(--ink);
+}
+#tour-seek {
+  flex: 1;
+  min-width: 40px;
+  min-height: 32px;
+  accent-color: #dc7559;
+}
+#tour-time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#tour-read summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-weight: 700;
+}
 .tour-row {
   display: flex;
   flex-wrap: wrap;
@@ -389,6 +414,13 @@ button[aria-pressed='true'] {
   }
   .tour-text {
     font-size: 16px;
+  }
+  /* While the narration plays, the view matters more than the card. */
+  .is-playing :is(#tour-text, #tour-close) {
+    display: none;
+  }
+  #tour.is-playing h1 {
+    font-size: 19px;
   }
   .is-touring :is(.move, .tools) {
     display: none;

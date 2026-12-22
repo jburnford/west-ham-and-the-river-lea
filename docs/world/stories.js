@@ -1,13 +1,30 @@
 // The twelve stops of the guided tour, from the author's audio scripts (first draft, December 2026). `text` is a
 // passage from the script; the home page carries the same words (scripts/check_home.mjs compares them). A pose is
-// where the reader is taken: metres in the scene frame. `pan` then turns the view slowly towards a second
-// place (seconds to wait, seconds to turn), until the reader touches anything. When a recording arrives, add `audio` and the transcript.
+// where the reader is taken: metres in the scene frame. A stop with a recording has
+// `audio` (docs/audio/), its `transcript`, and `views`: [seconds into the recording, compass bearing, tilt], which
+// the view passes through as it plays.
 const at = (position, target, fov = 58) => ({ position, target, fov });
 export const STORIES = [
   { id: 'boulevard', name: 'The sewer bridge', title: 'Above the Channelsea: West Ham’s “Boulevard”',
     text: 'Looking around from this bridge, you can see the exact industrial landscape Terrett had in mind: the Abbey Mills Pumping Station, the West Ham and Bromley gasworks, chemical factories along the Channelsea, and soap works toward Bow Bridge.',
     pose: at([0, 15, 3], [-12, 4, 160], 62),
-    pan: { to: [-183, 16, -10], wait: 7, over: 14 },
+    audio: { file: 'boulevard.mp3', seconds: 124 },
+    views: [
+      [0, 184, -6], // south, down the Channelsea
+      [36, 184, -6], // "built in a vast marsh ... tidal backwaters": turning right, past Bromley
+      [60, 300, -3], // "this embankment": along the sewer, pumping station on the left, West Ham gasworks on the right
+      [94, 300, -3],
+      [101, 274, -1], // "the Abbey Mills Pumping Station"
+      [103, 274, -1],
+      [112, 201, -3], // Bromley gasworks
+      [122, 180, -6], // and back to the river and its factories
+    ],
+    transcript: [
+      "This reconstruction starts on top of the Northern Outfall Sewer, where it crosses the Channelsea River in West Ham around 1900. Built in the early 1860s as part of Joseph Bazalgette’s main drainage system for London, the sewer ran across these low marshes on a raised brick embankment higher than many of the neighbouring houses.",
+      "In 1902, J.J. Terrett, a local socialist politician, wrote a pamphlet responding to a series of articles in The Times that critiqued Britain’s first Labour municipal government in West Ham. To give readers geographical and social context for what the local council actually faced, Terrett explained that West Ham was “built in a vast marsh, a considerable portion of which is below high-water level, and is intersected by numerous tidal backwaters, on the banks of which factories of every description are erected.”",
+      "The Times had attacked the Labour council for extravagant spending, and Terrett turned that criticism right back on this embankment. He sarcastically characterized the walkway built on top of the Northern Outfall Sewer as “West Ham’s ‘boulevard’” and asked why The Times did not “severely censure the extravagance involved in this outlay.” He went on to say that the newspaper had missed an opportunity to draw a picture of a “working man, rolling in ill-gotten gains ... recreating himself by promenading along this embankment with a gasworks on his right, a sewage pumping station on his left, two chemical works behind him, and a soap factory in front.”",
+      "Looking around from this bridge, you can see the exact industrial landscape Terrett had in mind: the Abbey Mills Pumping Station, the West Ham and Bromley gasworks, chemical factories along the Channelsea, and soap works toward Bow Bridge. This was just one of the clusters of heavy industry that West Ham residents saw through their back windows or passed on their way to work. Smokestacks, gasometers, and polluted rivers were simply a fact of life.",
+    ],
     picture: at([34, 20, 14], [-150, 6, -62], 62), arrival: 'coal' }, // the home page's picture; the one to hold on arrival
   { id: 'pumping', name: 'Abbey Mills', title: 'Abbey Mills and London’s Sewage',
     text: 'Just west of the Channelsea sits the Abbey Mills Pumping Station, built to lift sewage from London’s low-level sewers up into the Northern Outfall Sewer.',

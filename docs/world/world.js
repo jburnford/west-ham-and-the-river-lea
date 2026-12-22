@@ -630,41 +630,80 @@ $('#destination').addEventListener('change', (e) => {
 
 /* ---------- The guided tour: one button ---------- */
 let stop = -1;
-let turning = 0;
+let turning = 0,
+  listening = false; // carries on to the next stop's recording
+const audio = $('#tour-audio');
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const stopTurning = () => {
   cancelAnimationFrame(turning);
   turning = 0;
 };
-// Turns the view slowly to a second place. Not for readers who ask their device for less motion.
-function turnTo({ to, wait, over }) {
+// The view follows the recording, until the reader looks or moves for themselves. Pressing play takes it up again.
+// Not for readers who ask their device for less motion.
+function followAudio() {
   stopTurning();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const from = { yaw: state.yaw, pitch: state.pitch },
-    goal = viewPose(walker.world(), to),
-    dyaw = ((goal.yaw - from.yaw + 540) % 360) - 180;
-  let start = 0;
+  const views = STORIES[stop]?.views;
+  if (!views?.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ease = (t) => t * t * (3 - 2 * t),
+    from = { yaw: state.yaw, pitch: state.pitch };
+  let begun = 0;
   const frame = (time) => {
-    if (!document.body.classList.contains('is-ready')) start = 0; // wait for the place to appear
-    else start ||= time;
-    const t = start ? Math.max(0, Math.min(1, (time - start - wait * 1000) / (over * 1000))) : 0;
-    if (t > 0) {
-      const k = t * t * (3 - 2 * t);
-      state.yaw = from.yaw + dyaw * k;
-      state.pitch = from.pitch + (goal.pitch - from.pitch) * k;
-      changed();
-    }
-    turning = t < 1 ? requestAnimationFrame(frame) : 0;
+    begun ||= time;
+    const now = audio.currentTime,
+      next = views.findIndex(([t]) => t > now),
+      [t1, yaw1, pitch1] = views[next < 0 ? views.length - 1 : next],
+      [t0, yaw0, pitch0] = views[next < 0 ? views.length - 1 : Math.max(0, next - 1)],
+      k = t1 > t0 ? ease((now - t0) / (t1 - t0)) : 1,
+      yaw = yaw0 + (yaw1 - yaw0) * k,
+      join = ease(Math.min(1, (time - begun) / 3000)), // from wherever the reader was looking
+      turn = ((yaw - from.yaw + 540) % 360) - 180;
+    const was = [state.yaw, state.pitch];
+    state.yaw = from.yaw + turn * join;
+    state.pitch = from.pitch + (pitch0 + (pitch1 - pitch0) * k - from.pitch) * join;
+    if (Math.abs(state.yaw - was[0]) + Math.abs(state.pitch - was[1]) > 0.002) changed();
+    turning = audio.paused ? 0 : requestAnimationFrame(frame);
   };
   turning = requestAnimationFrame(frame);
 }
+function showAudio() {
+  const { audio: sound } = STORIES[stop] || {};
+  if (!sound) return;
+  $('#tour').classList.toggle('is-playing', !audio.paused);
+  $('#tour-listen').textContent = audio.paused ? (audio.currentTime ? 'Resume' : 'Listen') : 'Pause';
+  $('#tour-time').textContent = `${clock(audio.currentTime)} / ${clock(sound.seconds)}`;
+  $('#tour-seek').value = (100 * audio.currentTime) / sound.seconds;
+}
+const play = () => audio.play().catch(() => showAudio()); // the browser may want a press first
+$('#tour-listen').addEventListener('click', () => {
+  listening = audio.paused;
+  if (audio.paused) play();
+  else audio.pause();
+});
+$('#tour-seek').addEventListener('input', (e) => {
+  const { audio: sound } = STORIES[stop];
+  audio.currentTime = (e.target.value / 100) * sound.seconds;
+});
+audio.addEventListener('play', followAudio);
+for (const type of ['play', 'pause', 'timeupdate', 'ended']) audio.addEventListener(type, showAudio);
+audio.addEventListener('error', () => {
+  if (audio.getAttribute('src')) say('The recording did not load. The words are under “Read along”.');
+});
 function visitStop(n) {
   stopTurning();
+  audio.pause();
   stop = n;
   const story = STORIES[n];
   document.body.classList.toggle('is-touring', Boolean(story));
   $('#tour').hidden = !story;
   if (!story) return;
   $('#explore').open = false;
+  $('#tour-audio-row').hidden = $('#tour-read').hidden = !story.audio;
+  if (story.audio) {
+    audio.src = `../audio/${story.audio.file}`;
+    $('#tour-seek').value = 0;
+    $('#tour-words').replaceChildren(...story.transcript.map((words) => Object.assign(document.createElement('p'), { textContent: words })));
+    $('#tour-read').open = false;
+  } else audio.removeAttribute('src');
   $('#tour-stop').textContent = `Stop ${n + 1} of ${STORIES.length} · ${story.name}`;
   $('#tour-title').textContent = story.title;
   $('#tour-text').textContent = story.text;
@@ -673,9 +712,11 @@ function visitStop(n) {
   $('.tour-text').scrollTop = 0;
   $('#destination').value = '';
   travel(story.pose);
-  if (story.pan) turnTo(story.pan);
+  showAudio();
+  if (story.audio && listening) play();
 }
 const stopTour = () => {
+  listening = false;
   visitStop(-1);
   welcome();
 };

@@ -13,6 +13,12 @@ STORIES.forEach((story, i) => {
   assert.ok(stops[i].startsWith(`id="stop-${story.id}"`), `${story.id} is out of order`);
   assert.equal(words(stops[i].match(/<h3>(.*?)<\/h3>/s)[1]), story.title);
   assert.equal(words(stops[i].match(/<p class="story">(.*?)<\/p>/s)[1]), story.text);
+  if (story.audio) {
+    assert.ok(stops[i].includes(`src="audio/${story.audio.file}"`), `${story.id}: the home page lacks its recording`);
+    const read = stops[i].match(/<details class="words">.*?<\/summary>(.*?)<\/details>/s)[1];
+    assert.equal(words(read), story.transcript.join(' '), `${story.id}: narration differs`);
+    assert.ok(story.views.every(([t], n, all) => t <= story.audio.seconds && (!n || t > all[n - 1][0])));
+  }
   assert.ok(existsSync(new URL(`home/${story.id}.webp`, docs)), `${story.id} has no picture`);
 });
 for (const page of ['home.html', 'about.html'])
