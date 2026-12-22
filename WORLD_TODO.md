@@ -15,7 +15,7 @@ The author's list, December 2026. The test page is `docs/world/`; see `docs/READ
 
 ## Page
 - **Home page built** 22 December, for the author's review at `docs/home.html` (`docs/home/`, `docs/about.html`, `docs/world/stories.js`, `scripts/render_home.py`, `scripts/check_home.mjs`). On approval: it becomes `index.html`, the old page moves to another name because `scripts/dump_scene.py` still bakes the world from it, and the `noindex` tags go.
-- **Audio tour**: the author is recording twelve narrations (first draft: `Documents/west_ham_3d_map_audio_scripts.md`, 2 to 3 minutes each). They extend the six stops in `stories.js` to twelve, with a play button and the transcript on each card.
+- **Audio tour**: the author is recording twelve narrations (first draft: `Documents/west_ham_3d_map_audio_scripts.md`, 2 to 3 minutes each). `stories.js` has the twelve stops with a passage from each; add a play button and the transcript on each card.
 - Bring across the story chapters, the 360-degree opening, the location map and the 1891-96 plan overlay, then replace the old page.
 - Handrail on the sewer bridge in the phone version.
 - Maps page and about page ("How do we know?") to match the jimclifford.ca design language (low priority). The 3D page needs little change.

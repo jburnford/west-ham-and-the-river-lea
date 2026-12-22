@@ -25,7 +25,7 @@ async def main():
         await page.goto(URL)
         await page.wait_for_function("document.body.classList.contains('is-ready')", polling=300)
         await page.add_style_tag(content='.stage>*:not(#view),#poster{display:none!important}')
-        stories = await page.evaluate("import('./stories.js').then(m=>m.STORIES.map(s=>[s.id,s.pose]))")
+        stories = await page.evaluate("import('./stories.js').then(m=>m.STORIES.map(s=>[s.id,s.picture||s.pose]))")
         jobs = [('opening', OPENING, (1920, 1200)), ('opening-tall', OPENING, (900, 1200))]
         jobs += [(name, pose, (1200, 750)) for name, pose in stories]
         for name, pose, (width, height) in jobs:

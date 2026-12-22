@@ -562,6 +562,7 @@ function readouts() {
   }
 }
 function travel(view) {
+  stopTurning();
   walker.flyTo(view.position);
   Object.assign(state, view.target ? viewPose(walker.world(), view.target) : { pitch: -35, fov: 62 });
   if (view.fov) state.fov = view.fov;
@@ -585,6 +586,7 @@ function say(text, time = 5000) {
 let landing = false;
 async function goWalking(x, z, height, pose) {
   if (landing || !engine) return;
+  stopTurning();
   landing = true;
   letGo();
   $('#walk').textContent = 'Landing…';
@@ -626,14 +628,43 @@ $('#destination').addEventListener('change', (e) => {
   foldExplore();
 });
 
-/* ---------- The guided tour: six stops, one button ---------- */
+/* ---------- The guided tour: one button ---------- */
 let stop = -1;
+let turning = 0;
+const stopTurning = () => {
+  cancelAnimationFrame(turning);
+  turning = 0;
+};
+// Turns the view slowly to a second place. Not for readers who ask their device for less motion.
+function turnTo({ to, wait, over }) {
+  stopTurning();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const from = { yaw: state.yaw, pitch: state.pitch },
+    goal = viewPose(walker.world(), to),
+    dyaw = ((goal.yaw - from.yaw + 540) % 360) - 180;
+  let start = 0;
+  const frame = (time) => {
+    if (!document.body.classList.contains('is-ready')) start = 0; // wait for the place to appear
+    else start ||= time;
+    const t = start ? Math.max(0, Math.min(1, (time - start - wait * 1000) / (over * 1000))) : 0;
+    if (t > 0) {
+      const k = t * t * (3 - 2 * t);
+      state.yaw = from.yaw + dyaw * k;
+      state.pitch = from.pitch + (goal.pitch - from.pitch) * k;
+      changed();
+    }
+    turning = t < 1 ? requestAnimationFrame(frame) : 0;
+  };
+  turning = requestAnimationFrame(frame);
+}
 function visitStop(n) {
+  stopTurning();
   stop = n;
   const story = STORIES[n];
   document.body.classList.toggle('is-touring', Boolean(story));
   $('#tour').hidden = !story;
   if (!story) return;
+  $('#explore').open = false;
   $('#tour-stop').textContent = `Stop ${n + 1} of ${STORIES.length} · ${story.name}`;
   $('#tour-title').textContent = story.title;
   $('#tour-text').textContent = story.text;
@@ -642,6 +673,7 @@ function visitStop(n) {
   $('.tour-text').scrollTop = 0;
   $('#destination').value = '';
   travel(story.pose);
+  if (story.pan) turnTo(story.pan);
 }
 const stopTour = () => {
   visitStop(-1);
@@ -705,6 +737,7 @@ function walk(time) {
   walking = requestAnimationFrame(walk);
 }
 function hold(direction) {
+  stopTurning();
   if (!engine || held.has(direction) || (walker.mode === 'walk' && ['up', 'down'].includes(direction))) return;
   held.add(direction);
   $(`[data-move="${direction}"]`).dataset.held = 'true';
@@ -757,6 +790,7 @@ addEventListener('keydown', (e) => {
     Home: goHome,
   }[e.key];
   if (!act) return;
+  stopTurning();
   e.preventDefault();
   act();
   changed();
@@ -775,6 +809,7 @@ document.addEventListener('visibilitychange', () => {
 const fingers = new Map();
 let spread = 0;
 host.addEventListener('pointerdown', (e) => {
+  stopTurning();
   if (e.button !== 0) return;
   host.setPointerCapture(e.pointerId);
   fingers.set(e.pointerId, [e.clientX, e.clientY]);
@@ -831,7 +866,7 @@ window.worldReview = {
 if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
 // Arriving at a story: hold its own picture until the place itself is ready.
 const arriving = STORIES.find((s) => s.id === params.get('story'));
-if (arriving) $('#poster').src = `../home/${arriving.id}.webp`;
+if (arriving) $('#poster').src = `../home/${arriving.arrival || arriving.id}.webp`;
 try {
   report('Opening the landscape', 0.03);
   world = await (await fetchRetry('./data/world.json')).json();
