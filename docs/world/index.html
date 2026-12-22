@@ -16,7 +16,7 @@
         id="view"
         tabindex="0"
         role="application"
-        aria-label="Landscape about 1900. Drag or use the arrow keys to look. W A S D moves, Q and E change height when flying, plus and minus zoom, Home returns to the opening view."
+        aria-label="Landscape about 1900. Drag or use the arrow keys to look. W A S D moves, Shift hurries on foot, Q and E change height when flying, plus and minus zoom, Home returns to the opening view."
       >
         <img id="poster" src="poster.jpg" alt="" aria-hidden="true" />
       </div>
@@ -37,14 +37,19 @@
         <div class="panel-body">
           <label for="destination">Go to</label>
           <select id="destination" disabled></select>
-          <button type="button" id="fly" disabled>Stand on the sewer bridge</button>
-          <label for="speed">Speed</label>
-          <select id="speed">
-            <option value="12">Slow</option>
-            <option value="40" selected>Cruise</option>
-            <option value="100">Fast</option>
-            <option value="300">Regional</option>
-          </select>
+          <div class="row" role="group" aria-label="How to move">
+            <button type="button" id="fly" aria-pressed="true" disabled>Fly</button>
+            <button type="button" id="walk" aria-pressed="false" disabled>Walk</button>
+          </div>
+          <div id="speed-row">
+            <label for="speed">Flying speed</label>
+            <select id="speed">
+              <option value="12">Slow</option>
+              <option value="40" selected>Cruise</option>
+              <option value="100">Fast</option>
+              <option value="300">Regional</option>
+            </select>
+          </div>
           <fieldset class="water">
             <legend>Water</legend>
             <label for="tide-level">Tide <output id="tide-state">Low water</output></label>
@@ -71,6 +76,7 @@
         <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
         <button type="button" id="home" aria-label="Return to the opening view">⟲</button>
       </div>
+      <p id="notice" role="status" hidden></p>
       <pre id="stats" hidden></pre>
     </main>
     <noscript>This landscape needs JavaScript. The <a href="../">main page</a> has the stories in text.</noscript>

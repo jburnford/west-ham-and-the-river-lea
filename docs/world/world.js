@@ -4,9 +4,10 @@ import * as THREE from '../vendor/three/three.module.js';
 import { lighting } from '../lighting.js';
 import { realism } from '../realism.js';
 import { tideControls } from '../tides.js';
-import { createDistrictNavigator, viewPose } from '../district-navigation.js';
+import { districtBounds, viewPose } from '../district-navigation.js';
 import { worldMaterials } from './materials.js';
 import { createStream, fetchRetry } from './stream.js';
+import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -84,6 +85,66 @@ const OPENING = { position: [70, 110, 130], target: [-185, 0, -13], fov: 62 };
 const BRIDGE = { yaw: 184, pitch: -8, fov: 62 };
 let world, walker, engine;
 const views = new Map();
+
+/* ---------- The reader: flying freely, or walking on the ground ---------- */
+function createTraveller() {
+  const solid = createSolidWorld({
+    world,
+    fetchTile: async (tile) => (await fetchRetry(`./data/${tile.file}`)).arrayBuffer(),
+  });
+  const clamp = (n, [low, high]) => Math.max(low, Math.min(high, n));
+  let mode = 'fly',
+    eye = [...OPENING.position],
+    feet = null, // where the walker stands; the eye follows it smoothly over kerbs and steps
+    visit = 0;
+  const lift = () => engine?.lift() ?? 0;
+  return {
+    solid,
+    get mode() {
+      return mode;
+    },
+    world: () => [...eye],
+    feet: () => feet && [...feet],
+    flyTo(point) {
+      visit++;
+      mode = 'fly';
+      feet = null;
+      eye = ['x', 'height', 'z'].map((k, i) => clamp(point[i], districtBounds[k]));
+    },
+    // Comes down at the nearest open ground, or at `height` on a deck there. False if there is none.
+    async land(x, z, height = null) {
+      const mine = ++visit,
+        w = await solid.enter(x, z);
+      if (mine !== visit) return null; // the reader went elsewhere meanwhile
+      const deck = height === null ? null : surfaceAt(w, x, z, height + BODY.step).floor,
+        spot = deck !== null && Math.abs(deck - height) < 1 ? [x, deck, z] : landingNear(w, x, z, lift());
+      if (!spot) return false;
+      mode = 'walk';
+      feet = spot;
+      eye = [spot[0], spot[1] + BODY.eye, spot[2]];
+      return true;
+    },
+    move(dx, dz, dy = 0) {
+      if (mode === 'fly') return this.flyTo([eye[0] + dx, eye[1] + dy, eye[2] + dz]);
+      feet = stride(solid.window, feet, dx, dz, lift());
+      const rise = feet[1] + BODY.eye - eye[1];
+      eye = [
+        feet[0],
+        eye[1] + Math.sign(rise) * Math.min(Math.abs(rise), Math.max(0.03, Math.abs(rise) * 0.35)),
+        feet[2],
+      ];
+      solid.follow(feet[0], feet[2]);
+    },
+    // True while the eye is still settling after the last step.
+    settle() {
+      if (mode !== 'walk') return false;
+      const rise = feet[1] + BODY.eye - eye[1];
+      if (Math.abs(rise) < 0.005) return false;
+      eye[1] += rise * 0.35;
+      return true;
+    },
+  };
+}
 
 /* ---------- Loading messages ---------- */
 function report(text, fraction) {
@@ -227,6 +288,7 @@ async function build() {
   function draw(now) {
     frame = 0;
     if (dead) return;
+    if (!held.size && walker.settle()) requestAnimationFrame(invalidate);
     const eye = walker.world();
     camera.position.fromArray(eye);
     camera.near = Math.max(0.15, eye[1] / 100);
@@ -327,6 +389,7 @@ async function build() {
     settings,
     renderer,
     invalidate,
+    lift: () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
     setWater,
     tide: tideControl,
     stats: () => ({
@@ -377,7 +440,7 @@ async function open() {
   engine.invalidate();
 }
 const enable = (on) =>
-  document.querySelectorAll('#destination,#fly,#flood,[data-move]').forEach((b) => (b.disabled = !on));
+  document.querySelectorAll('#destination,#fly,#walk,#flood,[data-move]').forEach((b) => (b.disabled = !on));
 
 async function recover() {
   if (recovering) return;
@@ -474,16 +537,21 @@ function changed() {
 }
 let remembered = 0;
 function readouts() {
-  const flying = walker.mode === 'district',
+  const flying = walker.mode === 'fly',
     compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(state.yaw / 45) % 8];
   $('#place').textContent =
-    `${flying ? `Flying · ${Math.round(walker.world()[1])} m up` : 'On the sewer bridge'} · facing ${compass}`;
-  $('#fly').textContent = flying ? 'Stand on the sewer bridge' : 'Fly over the district';
+    `${flying ? `Flying · ${Math.round(walker.world()[1])} m up` : 'Walking'} · facing ${compass}`;
+  for (const [id, on] of [
+    ['#fly', flying],
+    ['#walk', !flying],
+  ])
+    $(id).setAttribute('aria-pressed', String(on));
+  $('#speed-row').hidden = !flying;
   for (const b of document.querySelectorAll('[data-move=up],[data-move=down]')) b.hidden = !flying;
   const now = performance.now();
   if (now - remembered > 1000) {
     remembered = now;
-    memory.set('pose', { ...state, position: flying ? walker.world() : null });
+    memory.set('pose', { ...state, position: walker.world(), feet: walker.feet() });
   }
   if (params.has('stats')) {
     $('#stats').hidden = false;
@@ -502,23 +570,59 @@ function goHome() {
   $('#destination').value = '';
   travel(OPENING);
 }
-function standOnBridge() {
-  walker.reset();
-  Object.assign(state, BRIDGE);
-  $('#destination').value = '';
-  changed();
-}
 $('#home').addEventListener('click', goHome);
-$('#fly').addEventListener('click', () => {
-  if (walker.mode === 'district') standOnBridge();
-  else travel({ position: [walker.world()[0], 100, walker.world()[2]] });
+const foldExplore = () => {
   if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
+};
+let notice = 0;
+function say(text) {
+  $('#notice').textContent = text;
+  $('#notice').hidden = !text;
+  clearTimeout(notice);
+  if (text) notice = setTimeout(() => say(''), 5000);
+}
+let landing = false;
+async function goWalking(x, z, height, pose) {
+  if (landing || !engine) return;
+  landing = true;
+  letGo();
+  $('#walk').textContent = 'Landing…';
+  try {
+    const landed = await walker.land(x, z, height);
+    if (landed) {
+      Object.assign(state, { pitch: -2, fov: 62 }, pose);
+      foldExplore();
+      changed();
+    } else if (landed === false) say('No open ground near there to stand on. Fly on a little and try again.');
+  } catch (error) {
+    console.warn('Walking not available:', error);
+    say('The ground here did not load. Try again in a moment.');
+  } finally {
+    landing = false;
+    $('#walk').textContent = 'Walk';
+  }
+}
+// Come down where the reader is looking, if that is close; otherwise straight below.
+$('#walk').addEventListener('click', () => {
+  if (walker.mode === 'walk') return;
+  const [x, y, z] = walker.world(),
+    reach = state.pitch < -3 ? Math.min(300, y / Math.tan(-state.pitch * rad)) : 0;
+  goWalking(x + Math.sin(state.yaw * rad) * reach, z - Math.cos(state.yaw * rad) * reach, null);
+});
+$('#fly').addEventListener('click', () => {
+  if (walker.mode === 'fly') return;
+  const [x, y, z] = walker.world();
+  walker.flyTo([x, y + 45, z]);
+  state.pitch = Math.min(state.pitch, -18);
+  foldExplore();
+  changed();
 });
 $('#destination').addEventListener('change', (e) => {
+  if (e.target.value === 'sewer-bridge') return goWalking(0, 0, world.sewer.height, BRIDGE);
   const view = views.get(e.target.value);
   if (!view) return;
   travel(view);
-  if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
+  foldExplore();
 });
 const zoom = (by) => {
   state.fov += by;
@@ -528,6 +632,7 @@ $('#zoom-in').addEventListener('click', () => zoom(-8));
 $('#zoom-out').addEventListener('click', () => zoom(8));
 
 const held = new Set();
+let hurrying = false;
 let walking = 0,
   lastStep = 0;
 function step(distance) {
@@ -546,12 +651,15 @@ function step(distance) {
 function walk(time) {
   walking = 0;
   if (!held.size) return;
-  step(Math.min((time - lastStep) / 1000, 0.15) * (walker.mode === 'district' ? Number($('#speed').value) : 3));
+  step(
+    Math.min((time - lastStep) / 1000, 0.15) *
+      (walker.mode === 'fly' ? Number($('#speed').value) : hurrying ? 5.5 : 2.4)
+  );
   lastStep = time;
   walking = requestAnimationFrame(walk);
 }
 function hold(direction) {
-  if (!engine || held.has(direction) || (walker.mode === 'bridge' && ['up', 'down'].includes(direction))) return;
+  if (!engine || held.has(direction) || (walker.mode === 'walk' && ['up', 'down'].includes(direction))) return;
   held.add(direction);
   $(`[data-move="${direction}"]`).dataset.held = 'true';
   if (!walking) {
@@ -579,13 +687,14 @@ for (const b of document.querySelectorAll('[data-move]')) {
   b.addEventListener('click', (e) => {
     if (e.detail !== 0 || !engine) return;
     held.add(b.dataset.move);
-    step(walker.mode === 'district' ? 15 : 1.5);
+    step(walker.mode === 'fly' ? 15 : 1.5);
     held.delete(b.dataset.move);
   });
 }
 const keys = { KeyW: 'forward', KeyA: 'left', KeyS: 'back', KeyD: 'right', KeyE: 'up', KeyQ: 'down' };
 addEventListener('keydown', (e) => {
   if (e.target.closest?.('select, input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  hurrying = e.shiftKey;
   if (keys[e.code]) {
     e.preventDefault();
     return hold(keys[e.code]);
@@ -606,7 +715,10 @@ addEventListener('keydown', (e) => {
   act();
   changed();
 });
-addEventListener('keyup', (e) => keys[e.code] && letGo(keys[e.code]));
+addEventListener('keyup', (e) => {
+  hurrying = e.shiftKey;
+  if (keys[e.code]) letGo(keys[e.code]);
+});
 addEventListener('blur', () => letGo());
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) letGo();
@@ -658,6 +770,10 @@ host.addEventListener(
 window.worldReview = {
   state,
   travel: (v) => travel(v),
+  goWalking,
+  get walker() {
+    return walker;
+  },
   stats: () => engine?.stats(),
   get engine() {
     return engine;
@@ -670,9 +786,12 @@ if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
 try {
   report('Opening the landscape', 0.03);
   world = await (await fetchRetry('./data/world.json')).json();
-  walker = createDistrictNavigator(world.sewer);
+  walker = createTraveller();
   const list = $('#destination');
-  list.append(new Option('Choose a place…', ''));
+  list.append(
+    new Option('Choose a place…', ''),
+    new Option('Sewer bridge over the Channelsea (on foot)', 'sewer-bridge')
+  );
   for (const view of world.views) {
     views.set(view.id, view);
     list.append(new Option(view.name, view.id));
@@ -685,6 +804,8 @@ try {
     Object.assign(state, { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
   } else travel(OPENING);
   await open();
+  if (pose?.feet && !asked)
+    await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
 } catch (error) {
   fail(error);
 }

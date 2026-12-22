@@ -65,9 +65,10 @@ export function buildWindow(parts, cx, cz) {
   const lo = [cx - WINDOW, cz - WINDOW],
     side = Math.ceil((WINDOW * 2) / SQUARE),
     squares = Array.from({ length: side * side }, () => []),
-    corners = [],
     kinds = [],
     normals = [];
+  let corners = new Float32Array(9 * 32768);
+  const p = new Float64Array(9);
   for (const { kind, points, index, origin, step } of parts) {
     const x0 = (lo[0] - origin[0]) / step,
       x1 = (lo[0] + WINDOW * 2 - origin[0]) / step,
@@ -77,22 +78,40 @@ export function buildWindow(parts, cx, cz) {
       const a = index[t] * 4,
         b = index[t + 1] * 4,
         c = index[t + 2] * 4;
-      const [ax, bx, dx] = [points[a], points[b], points[c]],
-        [az, bz, dz] = [points[a + 2], points[b + 2], points[c + 2]];
+      const ax = points[a],
+        bx = points[b],
+        dx = points[c],
+        az = points[a + 2],
+        bz = points[b + 2],
+        dz = points[c + 2];
       const minX = Math.min(ax, bx, dx),
         maxX = Math.max(ax, bx, dx),
         minZ = Math.min(az, bz, dz),
         maxZ = Math.max(az, bz, dz);
       if (maxX < x0 || minX > x1 || maxZ < z0 || minZ > z1) continue;
-      const p = [a, b, c].flatMap((i) => [0, 1, 2].map((k) => points[i + k] * step + origin[k]));
-      const [ux, uy, uz, vx, vy, vz] = [p[3] - p[0], p[4] - p[1], p[5] - p[2], p[6] - p[0], p[7] - p[1], p[8] - p[2]],
+      for (let k = 0; k < 3; k++) {
+        p[k] = points[a + k] * step + origin[k];
+        p[3 + k] = points[b + k] * step + origin[k];
+        p[6 + k] = points[c + k] * step + origin[k];
+      }
+      const ux = p[3] - p[0],
+        uy = p[4] - p[1],
+        uz = p[5] - p[2],
+        vx = p[6] - p[0],
+        vy = p[7] - p[1],
+        vz = p[8] - p[2],
         nx = uy * vz - uz * vy,
         ny = uz * vx - ux * vz,
         nz = ux * vy - uy * vx,
         l = Math.hypot(nx, ny, nz);
       if (!l) continue;
       const id = kinds.push(kind) - 1;
-      corners.push(...p);
+      if (id * 9 + 9 > corners.length) {
+        const more = new Float32Array(corners.length * 2);
+        more.set(corners);
+        corners = more;
+      }
+      corners.set(p, id * 9);
       normals.push(Math.abs(ny / l));
       const i0 = Math.max(0, Math.floor((minX * step + origin[0] - lo[0]) / SQUARE)),
         i1 = Math.min(side - 1, Math.floor((maxX * step + origin[0] - lo[0]) / SQUARE)),
@@ -101,7 +120,7 @@ export function buildWindow(parts, cx, cz) {
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) squares[j * side + i].push(id);
     }
   }
-  return { centre: [cx, cz], lo, side, squares, corners: Float32Array.from(corners), kinds, normals, triangles: kinds.length };
+  return { centre: [cx, cz], lo, side, squares, corners, kinds, normals, triangles: kinds.length };
 }
 const squareAt = (w, x, z) => {
   const i = Math.floor((x - w.lo[0]) / SQUARE),
