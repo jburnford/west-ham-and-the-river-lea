@@ -5,7 +5,6 @@
 set -e
 cd "$(dirname "$0")/.."
 if [ "$1" != "--tiles" ]; then
-  rm -rf .world-bake
   python3 scripts/dump_scene.py lite .world-bake/lite
   python3 scripts/dump_scene.py full .world-bake/full
 fi

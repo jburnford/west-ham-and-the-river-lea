@@ -10,8 +10,8 @@
 //
 //   node --max-old-space-size=14000 scripts/bake_tiles.mjs .world-bake docs/world/data
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
@@ -524,7 +524,6 @@ function writeTile(level, name, pieces) {
 
 /* ---------- Bake ---------- */
 mkdirSync(target, { recursive: true });
-for (const f of readdirSync(target)) if (f.endsWith('.glb.bin')) unlinkSync(join(target, f));
 const log = (...a) => console.log(((performance.now() / 1000) | 0) + 's', ...a);
 
 const full = loadTier('full', () => true);
@@ -613,3 +612,16 @@ writeFileSync(
   })
 );
 log('groups', groups.length, 'colours', palette.length, 'tiles', tiles.length);
+
+// Superseded files are never deleted here: list them and let the author remove them.
+const current = new Set([
+  ...tiles.map((t) => t.file),
+  waterTile.file,
+  ...Object.values(JSON.parse(readFileSync(join(target, 'images.json')))),
+]);
+const stale = readdirSync(target).filter((f) => /\.(glb\.bin|webp)$/.test(f) && !current.has(f));
+writeFileSync(join(source, 'stale.txt'), stale.map((f) => resolve(target, f) + '\n').join(''));
+if (stale.length)
+  console.log(
+    `${stale.length} superseded files remain. To remove them:\n  xargs -d '\\n' rm -- < ${resolve(source, 'stale.txt')}`
+  );

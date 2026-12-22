@@ -15,8 +15,6 @@ from PIL import Image
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
 source, target = Path(sys.argv[1]) / 'full', Path(sys.argv[2])
 target.mkdir(parents=True, exist_ok=True)
-for old in target.glob('*.webp'):
-    old.unlink()
 names = {}
 
 
