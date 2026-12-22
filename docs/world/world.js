@@ -79,6 +79,9 @@ if (crashed && !params.get('quality')) tier = tier === 'full' ? 'phone' : 'light
 
 /* ---------- State that outlives a rebuild ---------- */
 const state = { yaw: 184, pitch: -8, fov: 62 };
+// The page opens in flight. world/poster.jpg is this view: render it again (scripts/review_world.py) if this moves.
+const OPENING = { position: [70, 110, 130], target: [-185, 0, -13], fov: 62 };
+const BRIDGE = { yaw: 184, pitch: -8, fov: 62 };
 let world, walker, engine;
 const views = new Map();
 
@@ -475,7 +478,7 @@ function readouts() {
     compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(state.yaw / 45) % 8];
   $('#place').textContent =
     `${flying ? `Flying · ${Math.round(walker.world()[1])} m up` : 'On the sewer bridge'} · facing ${compass}`;
-  $('#fly').textContent = flying ? 'Return to the bridge' : 'Fly over the district';
+  $('#fly').textContent = flying ? 'Stand on the sewer bridge' : 'Fly over the district';
   for (const b of document.querySelectorAll('[data-move=up],[data-move=down]')) b.hidden = !flying;
   const now = performance.now();
   if (now - remembered > 1000) {
@@ -496,15 +499,20 @@ function travel(view) {
   changed();
 }
 function goHome() {
+  $('#destination').value = '';
+  travel(OPENING);
+}
+function standOnBridge() {
   walker.reset();
-  Object.assign(state, { yaw: 184, pitch: -8, fov: 62 });
+  Object.assign(state, BRIDGE);
   $('#destination').value = '';
   changed();
 }
 $('#home').addEventListener('click', goHome);
 $('#fly').addEventListener('click', () => {
-  if (walker.mode === 'district') goHome();
+  if (walker.mode === 'district') standOnBridge();
   else travel({ position: [walker.world()[0], 100, walker.world()[2]] });
+  if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
 });
 $('#destination').addEventListener('change', (e) => {
   const view = views.get(e.target.value);
@@ -675,7 +683,7 @@ try {
   else if (pose) {
     if (pose.position) walker.flyTo(pose.position);
     Object.assign(state, { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
-  }
+  } else travel(OPENING);
   await open();
 } catch (error) {
   fail(error);

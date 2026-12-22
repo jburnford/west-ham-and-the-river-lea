@@ -1,5 +1,5 @@
 {
-  "revision": "c3419d676cc3",
+  "revision": "73abd7664166",
   "modules": {
     "./app.js": "./app.js?v=886aecefc73b6b93",
     "./bootstrap.js": "./bootstrap.js?v=79a928eb0d2bc1fc",
@@ -58,7 +58,8 @@
     "./wharf-cranes.js": "./wharf-cranes.js?v=5e03ed2c9a8cb328",
     "./world/materials.js": "./world/materials.js?v=b2931819ffd46cd6",
     "./world/stream.js": "./world/stream.js?v=00c782f3d74185e2",
-    "./world/world.js": "./world/world.js?v=e6d77da4b5265c0c"
+    "./world/walk.js": "./world/walk.js?v=6755cce384c74bd4",
+    "./world/world.js": "./world/world.js?v=cde4beda03bf62ea"
   },
   "assets": {
     "./data/abbey-station-plan.json": "./data/abbey-station-plan.json?v=9b27d7cfc4eb9d39",

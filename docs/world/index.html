@@ -16,9 +16,9 @@
         id="view"
         tabindex="0"
         role="application"
-        aria-label="Landscape about 1900. Drag or use the arrow keys to look. W A S D moves, Q and E change height when flying, plus and minus zoom, Home returns to the bridge."
+        aria-label="Landscape about 1900. Drag or use the arrow keys to look. W A S D moves, Q and E change height when flying, plus and minus zoom, Home returns to the opening view."
       >
-        <img id="poster" src="../poster.jpg" alt="" aria-hidden="true" />
+        <img id="poster" src="poster.jpg" alt="" aria-hidden="true" />
       </div>
 
       <header>
@@ -37,7 +37,7 @@
         <div class="panel-body">
           <label for="destination">Go to</label>
           <select id="destination" disabled></select>
-          <button type="button" id="fly" disabled>Fly over the district</button>
+          <button type="button" id="fly" disabled>Stand on the sewer bridge</button>
           <label for="speed">Speed</label>
           <select id="speed">
             <option value="12">Slow</option>
@@ -58,9 +58,9 @@
       </details>
 
       <div class="move" role="group" aria-label="Move relative to your view">
-        <button type="button" data-move="up" aria-label="Higher" hidden>⤒</button>
+        <button type="button" data-move="up" aria-label="Higher" disabled>⤒</button>
         <button type="button" data-move="forward" aria-label="Forward" disabled>↑</button>
-        <button type="button" data-move="down" aria-label="Lower" hidden>⤓</button>
+        <button type="button" data-move="down" aria-label="Lower" disabled>⤓</button>
         <button type="button" data-move="left" aria-label="Left" disabled>←</button>
         <button type="button" data-move="back" aria-label="Back" disabled>↓</button>
         <button type="button" data-move="right" aria-label="Right" disabled>→</button>
@@ -69,7 +69,7 @@
         <output id="place">On the sewer bridge</output>
         <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
         <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-        <button type="button" id="home" aria-label="Return to the bridge">⟲</button>
+        <button type="button" id="home" aria-label="Return to the opening view">⟲</button>
       </div>
       <pre id="stats" hidden></pre>
     </main>

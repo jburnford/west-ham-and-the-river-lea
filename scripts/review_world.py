@@ -43,7 +43,7 @@ async def main():
             await page.screenshot(path=out / f'{name}.png')
             print(name, await page.evaluate('JSON.stringify(worldReview.stats())'))
 
-        await settle('bridge')
+        await settle('opening')
         for view in filter(None, arg('views', '').split(',')):
             await page.evaluate("(v)=>{const s=document.querySelector('#destination');s.value=v;s.dispatchEvent(new Event('change'))}", view)
             await settle(view)
