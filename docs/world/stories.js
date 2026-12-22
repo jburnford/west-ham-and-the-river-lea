@@ -9,6 +9,7 @@ export const STORIES = [
     text: 'Looking around from this bridge, you can see the exact industrial landscape Terrett had in mind: the Abbey Mills Pumping Station, the West Ham and Bromley gasworks, chemical factories along the Channelsea, and soap works toward Bow Bridge.',
     pose: at([0, 15, 3], [-12, 4, 160], 62),
     audio: { file: 'boulevard.mp3', seconds: 124 },
+    tide: [0, 1], // comes in while the recording plays: low water to high
     views: [
       [0, 184, -6], // south, down the Channelsea
       [36, 184, -6], // "built in a vast marsh ... tidal backwaters": turning right, past Bromley

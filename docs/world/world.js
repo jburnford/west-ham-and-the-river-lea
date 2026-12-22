@@ -688,6 +688,22 @@ function showAudio() {
   $('#tour-time').textContent = `${clock(audio.currentTime)} / ${clock(sound.seconds)}`;
   $('#tour-seek').value = (100 * audio.currentTime) / sound.seconds;
 }
+// The tide comes in with the recording, so winding forward moves the water too. A reader who takes hold of the tide
+// or opens the flood keeps it.
+let ownTide = false;
+function tideWithAudio() {
+  const story = STORIES[stop];
+  if (!story?.tide || ownTide || !engine || document.body.classList.contains('is-flood-view')) return;
+  const t = Math.min(1, audio.currentTime / story.audio.seconds),
+    [from, to] = story.tide;
+  engine.tide.set(from + (to - from) * t * t * (3 - 2 * t));
+}
+audio.addEventListener('timeupdate', tideWithAudio);
+for (const [id, type] of [
+  ['#tide-level', 'input'],
+  ['#tide-play', 'click'],
+])
+  $(id).addEventListener(type, () => (ownTide = true));
 const play = () => audio.play().catch(() => showAudio()); // the browser may want a press first
 $('#tour-listen').addEventListener('click', () => {
   listening = audio.paused;
@@ -706,6 +722,7 @@ audio.addEventListener('error', () => {
 function visitStop(n) {
   stopTurning();
   audio.pause();
+  ownTide = false;
   stop = n;
   const story = STORIES[n];
   document.body.classList.toggle('is-touring', Boolean(story));
@@ -728,6 +745,7 @@ function visitStop(n) {
   $('#destination').value = '';
   travel(story.pose);
   showAudio();
+  if (story.tide) engine?.tide.set(story.tide[0]);
   if (story.audio && listening) play();
 }
 const stopTour = () => {

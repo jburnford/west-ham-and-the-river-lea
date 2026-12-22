@@ -82,5 +82,12 @@ export function tideControls({ config, apply, render }) {
   });
   slider.disabled = button.disabled = false;
   paint();
-  return { snapshot, pause };
+  // Follows something else, such as a recording: 0 is low water, 1 high.
+  const set = (fraction) => {
+    if (playing) pause();
+    phase = Math.acos(1 - 2 * Math.max(0, Math.min(1, fraction))) / (2 * Math.PI);
+    paint();
+    render();
+  };
+  return { snapshot, pause, set };
 }
