@@ -639,11 +639,24 @@ const stopTurning = () => {
   turning = 0;
 };
 // The view follows the recording, until the reader looks or moves for themselves. Pressing play takes it up again.
-// Not for readers who ask their device for less motion.
+// Readers whose device asks for less motion start with this switched off, and can switch it on.
+const follow = $('#tour-follow');
+follow.checked = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+try {
+  const chosen = localStorage.getItem('tour-follow');
+  if (chosen) follow.checked = chosen === 'yes';
+} catch {}
+follow.addEventListener('change', () => {
+  try {
+    localStorage.setItem('tour-follow', follow.checked ? 'yes' : 'no');
+  } catch {}
+  if (!follow.checked) stopTurning();
+  else if (!audio.paused) followAudio();
+});
 function followAudio() {
   stopTurning();
   const views = STORIES[stop]?.views;
-  if (!views?.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!views?.length || !follow.checked) return;
   const ease = (t) => t * t * (3 - 2 * t),
     from = { yaw: state.yaw, pitch: state.pitch };
   let begun = 0;
