@@ -1286,6 +1286,62 @@ for row in os_register.get('stratfordAtGradeRailways',[]):
     cut['surfaces']['groundMeshCorridor']={'triangles':int(len(hit)),'loweredVertexCopies':lowered,'maxExcessMetres':round(excess,3)}
     rail_cuts.append(cut)
 print('RAIL CUTS:',json.dumps(rail_cuts),flush=True)
+# Formed footpaths (data/maps/paths.json, author, 22 December 2026). The ground is levelled across each path at its OS
+# crest levels: PATH_EDGE_M past either side of the worn surface, then falling (or, where the ground stands higher, cut
+# back) at 1 in PATH_BATTER. The worn surface itself is drawn by docs/paths.js at the same level. Never inside water.
+PATH_EDGE_M=.5;PATH_BATTER=1.5;PATH_REACH_M=6.;PATH_UNDER_M=.04
+def form_paths():
+    path_register=read('data/maps/paths.json');path_forms=[];path_stats={}
+    def ground_at(x,z):
+        """The drawn ground at a point, from the surface whose triangle covers it (the core grid first)."""
+        if cb[0]<=x<=cb[2] and cb[1]<=z<=cb[3]:return float(core_level(np.array([[x,z]]))[0])
+        found=[]
+        for key in mesh_keys:
+            m=surfaces[key];top=Locator(m['points'],mesh_tri[key],np.array([[x,z]])).top(m['new'])
+            if np.isfinite(top[0]):found.append(float(top[0]))
+        return max(found) if found else float(base(np.array([[x,z]]))[0])
+    for p in path_register['paths']:
+        line=LineString(p['route']);levels=[]
+        for s_,y in p['levels']:
+            s_=line.length if s_=='end' else s_
+            levels.append([s_,ground_at(*line.interpolate(s_).coords[0])+.06 if y=='ground' else y])
+        path_forms.append((p,line,np.array(levels,float)))
+    # Ground under and beside a road bridge belongs to its span.
+    spans=shapely.union_all([*span_footprints.values(),*[LineString(b['route']).buffer(b['width']/2+1.5,cap_style=2) for b in infra['roadBridges']]]);shapely.prepare(spans)
+    for key,surf in surfaces.items():
+        q=surf['points'];new=surf['new']
+        for p,line,levels in path_forms:
+            near=np.flatnonzero(shapely.dwithin(line,shapely.points(q),p['width']/2+PATH_EDGE_M+PATH_REACH_M))
+            near=near[~shapely.contains_xy(flood_bank_water,q[near,0],q[near,1])&~shapely.contains_xy(spans,q[near,0],q[near,1])]
+            if not len(near):continue
+            pts=shapely.points(q[near]);level=np.interp(shapely.line_locate_point(line,pts),levels[:,0],levels[:,1])-PATH_UNDER_M
+            out=np.maximum(0,shapely.distance(line,pts)-p['width']/2-PATH_EDGE_M)/PATH_BATTER
+            formed=np.clip(new[near],level-out,level+out);change=formed-new[near];new[near]=formed
+            path_stats.setdefault(p['id'],{})[key]={'vertices':int((np.abs(change)>1e-6).sum()),'maxRaise':round(float(change.max()),2),'maxCut':round(float(-change.min()),2)}
+    print('PATHS:',json.dumps(path_stats),flush=True)
+    drawn_paths=[]
+    for p,line,levels in path_forms:
+        s_=np.unique(np.concatenate([np.arange(0,line.length,1.5),[line.length]]));rows=[]
+        for d in s_:
+            a,b=line.interpolate(max(0,d-.75)),line.interpolate(min(line.length,d+.75));l=np.hypot(b.x-a.x,b.y-a.y);c=line.interpolate(d)
+            rows.append([round(v,3) for v in (c.x,c.y,float(np.interp(d,levels[:,0],levels[:,1])),-(b.y-a.y)/l,(b.x-a.x)/l)])
+        drawn_paths.append({'id':p['id'],'name':p['name'],'width':p['width'],'formed':True,'stations':rows})
+    # The worn track over the sewer bank lies on the bank as it is drawn: slope faces, then the crest.
+    over=path_register['overSewer'];line=LineString(over['route']);sewer=plan['neighbourhood']['sewer'];sewer_line=LineString(sewer['route'])
+    bank_tri=np.array(infra['sewerBanks'],float);bank_poly=shapely.polygons(bank_tri[:,:,[0,2]]);bank_tree=shapely.STRtree(bank_poly)
+    def on_sewer(x,z):
+        low=ground_at(x,z);pt=shapely.Point(x,z)
+        if sewer_line.distance(pt)<=sewer['crestWidth']/2:return sewer['height']
+        for k in bank_tree.query(pt,predicate='intersects'):
+            t=bank_tri[k];y=float(np.linalg.solve(np.c_[t[:,[0,2]],np.ones(3)].T,[x,z,1])@t[:,1]);return max(low,y+(1-y/sewer['height'])*low)
+        return low
+    rows=[];half=over['width']/2
+    for d in np.append(np.arange(0,line.length,.6),line.length):
+        a,b=line.interpolate(max(0,d-.6)),line.interpolate(min(line.length,d+.6));l=np.hypot(b.x-a.x,b.y-a.y);c=line.interpolate(d);nx,nz=-(b.y-a.y)/l,(b.x-a.x)/l
+        rows.append([round(v,3) for v in (c.x,c.y,on_sewer(c.x,c.y),nx,nz,on_sewer(c.x+nx*half,c.y+nz*half),on_sewer(c.x-nx*half,c.y-nz*half))])
+    drawn_paths.append({'id':'over-sewer','name':'Track over the Northern Outfall Sewer (interpreted)','width':over['width'],'formed':False,'stations':rows})
+    (OUT/'paths.json').write_text(json.dumps({'source':'data/maps/paths.json','builtBy':'scripts/build_main_landscape.py','replacesConnections':path_register['replacesConnections'],'paths':drawn_paths},separators=(',',':'))+'\n')
+form_paths()
 for key in ['core','network','system','extension']:write_heights(key)
 heights=surfaces['groundMesh']['new']
 # The join between the 20 m and the terrace and network-join meshes: fine vertices on it (and not on a coarse vertex)

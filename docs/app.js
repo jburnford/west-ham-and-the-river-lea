@@ -7,6 +7,7 @@ import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
 import { regionalFootprints } from './regional-footprints.js';
 import { wallRiverVista } from './wall-river-vista.js';
+import { footpaths, nearSewerTrack } from './paths.js';
 import { sewerSurfaceHeight } from './sewer-levels.js';
 import { sewerCrossing } from './sewer-crossing.js';
 import { realism } from './realism.js';
@@ -984,7 +985,10 @@ function buildScene() {
     data: data.highStreetFrontages.vista,
     box,
     beam,
+    replaced: data.paths.replacesConnections,
   });
+  mark('paths');
+  scene.userData.footpaths = footpaths({ THREE, scene, materials, data: data.paths });
   mark('study-buildings');
   for (const b of data.factoryStudies) if (!surveyedFactories.has(b.siteId)) detail.factory(b);
   for (const b of data.neighbourhood.mappedFactories) {
@@ -1181,6 +1185,7 @@ function buildScene() {
   });
   for (const edge of data.infrastructure.sewerRailEdges) {
     for (let i = 1; i < edge.length; i++) {
+      if (nearSewerTrack(data.paths, edge[i - 1], edge[i])) continue;
       const { group, length } = routeSegment(edge[i - 1], edge[i]);
       const ha = cover(...edge[i - 1]),
         hb = cover(...edge[i]);
@@ -1364,6 +1369,7 @@ try {
     cranesData,
     coalTrafficData,
     yardAtlas,
+    pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
     loadTerrain(load),
@@ -1384,6 +1390,7 @@ try {
     load('./data/wharf-cranes.json'),
     load('./data/coal-traffic.json'),
     loadYardAtlas(load, { lite }),
+    load('./data/paths.json'),
   ]);
   data = groundPlan;
   data.terrain = terrain;
@@ -1401,6 +1408,7 @@ try {
   data.wharfCranes = cranesData;
   data.coalTraffic = coalTrafficData;
   data.yardAtlas = yardAtlas;
+  data.paths = pathsData;
   data.elevation = elevation;
   applyHistoricElevation(data);
   data.riverSystem = system;

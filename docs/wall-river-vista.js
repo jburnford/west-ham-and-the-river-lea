@@ -1,5 +1,5 @@
 // Photo-informed timber/path study on the existing GIS east bank. Dimensions are estimates.
-export function wallRiverVista({ THREE, scene, materials: m, data, box, beam }) {
+export function wallRiverVista({ THREE, scene, materials: m, data, box, beam, replaced = [] }) {
   const bank = data.bank,
     samples = bank.samples,
     y = bank.crestHeight;
@@ -62,7 +62,7 @@ export function wallRiverVista({ THREE, scene, materials: m, data, box, beam }) 
       beam(scene, [bx + bank.railOffset, y + 0.72, bz], [bx + bank.railOffset - 1, y - 0.2, bz + 0.2], 0.06, wood);
     }
   }
-  for (const connection of data.connections)
+  for (const connection of data.connections.filter((c) => !replaced.includes(c.id)))
     for (let i = 1; i < connection.sections.length; i++) {
       const [a, d] = connection.sections[i - 1],
         [b, c] = connection.sections[i];

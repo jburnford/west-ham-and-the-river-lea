@@ -75,10 +75,14 @@ for r in traces['roads']:
                         'height':span['height'],'surface':r['surface'],'evidence':span['evidence']})
         # Keep surface triangles off the deck, including the dry gap in the river GIS.
         (local_decks if span['id'] in LOCAL_CUT_DECKS else explicit_decks).append(line.buffer(max(width/2,r['width']/2+1.1),cap_style=2))
+# Traces that a formed path takes the place of keep their record but are not drawn (data/maps/paths.json).
+formed_paths=set(read('data/maps/paths.json')['replaces'])
 deck_exclusion=unary_union(explicit_decks);local_deck_cut=unary_union(local_decks)
 for r in traces['roads']:
     points=[point(r['sheet'],p,r['pixelWidth']) for p in r['points']];line=LineString(points)
     w=r['width'];route={**r,'route':[[round(x,2),round(z,2)] for x,z in points]};routes.append(route)
+    if r['name'] in formed_paths:
+        route['replacedBy']='data/maps/paths.json';continue
     corridor=line.buffer(w/2,join_style=2,cap_style=2).difference(buildings)
     ground=corridor.difference(water.buffer(.6)).difference(deck_exclusion)
     (paths if r['kind']=='path' else road_shapes).append(ground)

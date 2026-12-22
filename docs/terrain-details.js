@@ -177,6 +177,8 @@ export function terrainDetails({ THREE, scene, materials: m, data, box, cylinder
       return Math.hypot(x - a[0] - u * dx, z - a[1] - u * dz) < width;
     });
   }
+  const onPath = (x, z) =>
+    data.paths?.paths.some((p) => p.stations.some(([px, pz]) => Math.hypot(x - px, z - pz) < p.width / 2 + 0.55));
   for (let attempt = 0; attempt < 36000 * density; attempt++) {
     const x = x0 + plantRandom() * (x1 - x0),
       z = z0 + plantRandom() * (z1 - z0);
@@ -191,15 +193,16 @@ export function terrainDetails({ THREE, scene, materials: m, data, box, cylinder
     )
       continue;
     const y = level(x, z),
-      height = 0.18 + plantRandom() * 0.48;
+      height = 0.18 + plantRandom() * 0.48,
+      trodden = onPath(x, z); // nothing grows on a worn path; the draws of the generator stay the same
     for (let blade = 0; blade < 3; blade++) {
       const angle = plantRandom() * Math.PI * 2,
         dx = Math.cos(angle) * 0.065,
         dz = Math.sin(angle) * 0.065;
       const lean = (plantRandom() - 0.5) * 0.22;
-      vegetation.push(x - dx, y, z - dz, x + dx, y, z + dz, x + lean, y + height, z + 0.1);
+      if (!trodden) vegetation.push(x - dx, y, z - dz, x + dx, y, z + dz, x + lean, y + height, z + 0.1);
     }
-    vegetationCount++;
+    if (!trodden) vegetationCount++;
   }
   const grass = new THREE.MeshStandardMaterial({ color: '#838961', roughness: 1, side: THREE.DoubleSide });
   const grassGeometry = new THREE.BufferGeometry();

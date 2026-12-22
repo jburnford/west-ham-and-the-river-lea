@@ -42,7 +42,8 @@ export async function audit(route, width) {
         at = null;
         continue;
       }
-      if (ground.water !== null && ground.water > ground.floor + 0.1) note('under water', (ground.water - ground.floor).toFixed(2) + ' m');
+      if (ground.water !== null && ground.water > ground.floor + 0.1)
+        note('under water', (ground.water - ground.floor).toFixed(2) + ' m');
       // Cross fall: what the path is like half its width to either side.
       const ux = (bx - ax) / l,
         uz = (bz - az) / l,
@@ -50,10 +51,15 @@ export async function audit(route, width) {
       const [left, right] = [side(-width / 2), side(width / 2)];
       if (left !== null && right !== null && Math.abs(left - right) / width > 0.2)
         note('tilts sideways', `${Math.round((Math.abs(left - right) / width) * 100)}%`);
-      if (!pushOut(w, x, z, ground.floor) || Math.hypot(...pushOut(w, x, z, ground.floor).map((v, q) => v - [x, z][q])) > 0.3) note('wall or object in the way', '');
+      if (
+        !pushOut(w, x, z, ground.floor) ||
+        Math.hypot(...pushOut(w, x, z, ground.floor).map((v, q) => v - [x, z][q])) > 0.3
+      )
+        note('wall or object in the way', '');
       if (at) {
         const next = tryStep(w, at, x - at[0], z - at[2]);
-        if (!next || Math.hypot(next[0] - x, next[2] - z) > 0.4) note('cannot step', `${(ground.floor - at[1]).toFixed(2)} m`);
+        if (!next || Math.hypot(next[0] - x, next[2] - z) > 0.4)
+          note('cannot step', `${(ground.floor - at[1]).toFixed(2)} m`);
         else walked += l / n;
       }
       profile.push(ground.floor);
@@ -63,9 +69,18 @@ export async function audit(route, width) {
   }
   return { length, walked, faults, low: Math.min(...profile), high: Math.max(...profile) };
 }
-for (const r of roads) {
+const formed = JSON.parse(readFileSync(new URL('../docs/data/paths.json', import.meta.url))).paths.map((p) => ({
+  name: p.name,
+  kind: 'path',
+  width: p.width,
+  route: p.stations.map(([x, z]) => [x, z]),
+}));
+for (const r of [...formed, ...roads.filter((r) => !r.replacedBy)]) {
   if (want ? !r.name.includes(want) : !['path', 'lane'].includes(r.kind)) continue;
   const a = await audit(r.route, r.width);
-  console.log(`\n${r.name} (${r.kind}, ${r.width} m wide): ${a.length.toFixed(0)} m, height ${a.low.toFixed(1)} to ${a.high.toFixed(1)}, ${a.faults.length} faults`);
-  for (const f of a.faults) console.log(`  ${f.from.toFixed(0)}-${f.to.toFixed(0)} m at (${f.x}, ${f.z}): ${f.kind} ${f.detail}`);
+  console.log(
+    `\n${r.name} (${r.kind}, ${r.width} m wide): ${a.length.toFixed(0)} m, height ${a.low.toFixed(1)} to ${a.high.toFixed(1)}, ${a.faults.length} faults`
+  );
+  for (const f of a.faults)
+    console.log(`  ${f.from.toFixed(0)}-${f.to.toFixed(0)} m at (${f.x}, ${f.z}): ${f.kind} ${f.detail}`);
 }
