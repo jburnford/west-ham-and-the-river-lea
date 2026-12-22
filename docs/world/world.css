@@ -1,15 +1,14 @@
 @font-face {
-  font-family: 'Archivo';
-  font-weight: 100 900;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url(../fonts/archivo-100-900-normal.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Libre Caslon Text';
+  font-family: 'Atkinson Next';
   font-weight: 400;
   font-display: swap;
-  src: url(../fonts/caslon-400-normal.woff2) format('woff2');
+  src: url(../fonts/atkinson-next-regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson Next';
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/atkinson-next-bold.woff2) format('woff2');
 }
 :root {
   --ink: #0f1716;
@@ -34,7 +33,7 @@ body {
   background: var(--ink);
   color: var(--parchment);
   font:
-    15px/1.4 Archivo,
+    15px/1.4 'Atkinson Next',
     system-ui,
     sans-serif;
 }
@@ -82,19 +81,16 @@ header {
 }
 .brand {
   font:
-    400 20px/1.2 'Libre Caslon Text',
-    Georgia,
-    serif;
+    700 19px/1.2 'Atkinson Next',
+    system-ui,
+    sans-serif;
   color: inherit;
   text-decoration: none;
-}
-.tag {
-  font-size: 12px;
 }
 button,
 select {
   font:
-    600 14px/1.2 Archivo,
+    600 14px/1.2 'Atkinson Next',
     system-ui,
     sans-serif;
   color: var(--parchment);
@@ -295,6 +291,113 @@ button[aria-pressed='true'] {
   background: var(--glass);
   pointer-events: none;
 }
+/* The guided tour: a card with everything on it, so no other control is needed. */
+#tour {
+  position: absolute;
+  z-index: 3;
+  left: var(--edge);
+  top: 64px;
+  width: min(370px, calc(100vw - 28px));
+  max-height: calc(100dvh - 230px);
+  display: flex;
+  flex-direction: column;
+  background: var(--glass);
+  border-radius: 8px;
+  border-left: 7px solid #dc7559;
+}
+.tour-text {
+  padding: 14px 18px 4px;
+  overflow: auto;
+  font-size: 17px;
+  outline: 0;
+}
+.tour-text > * {
+  margin: 0 0 8px;
+}
+#tour h1,
+#help h1 {
+  font-size: 23px;
+  line-height: 1.2;
+}
+#tour-stop {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f0a48e;
+}
+.tour-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 18px 16px;
+}
+#tour-next {
+  background: #dc7559;
+  color: #17110f;
+  border-color: transparent;
+  flex: 1 0 auto;
+}
+#tour-close {
+  flex: 1 0 100%;
+}
+.is-flood-view #tour {
+  display: none;
+}
+#help {
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  color: var(--parchment);
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 22px;
+  font-size: 16px;
+}
+#help::backdrop {
+  background: rgba(15, 23, 22, 0.55);
+}
+#help h1 {
+  margin: 0;
+}
+#help dt {
+  font-weight: 700;
+  margin-top: 12px;
+}
+#help dd {
+  margin: 0;
+}
+#help-close {
+  margin-top: 18px;
+  width: 100%;
+}
+.touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch {
+    display: inline;
+  }
+  .mouse {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  #tour {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-height: 50dvh;
+  }
+  .tour-text {
+    font-size: 16px;
+  }
+  .is-touring :is(.move, .tools) {
+    display: none;
+  }
+  .tools {
+    flex-wrap: wrap;
+    width: 94px;
+  }
+}
 /* The flood panel takes the place of the explore panel while it is open. */
 .is-flood-view #explore {
   display: none;
@@ -308,9 +411,6 @@ button[aria-pressed='true'] {
   min-height: 40px;
 }
 @media (max-width: 700px) {
-  .tag {
-    display: none;
-  }
   .brand {
     font-size: 17px;
     max-width: 48vw;

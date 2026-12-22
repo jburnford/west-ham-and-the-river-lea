@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0f1716" />
     <meta name="robots" content="noindex" />
-    <title>West Ham &amp; the River Lea · streamed landscape</title>
-    <link rel="preload" href="../fonts/archivo-100-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <title>The landscape · West Ham and the River Lea</title>
+    <link rel="preload" href="../fonts/atkinson-next-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../landscape-flood.css" />
     <link rel="stylesheet" href="world.css" />
   </head>
@@ -22,8 +22,7 @@
       </div>
 
       <header>
-        <a class="brand" href="../">West Ham <em>&amp;</em> the River Lea</a>
-        <span class="tag">New foundation · test page</span>
+        <a class="brand" href="../home.html">West Ham and the River Lea</a>
       </header>
 
       <div id="loading" role="status">
@@ -35,6 +34,7 @@
       <details class="panel" id="explore" open>
         <summary>Explore</summary>
         <div class="panel-body">
+          <button type="button" id="tour-start" disabled>Take the guided tour</button>
           <label for="destination">Go to</label>
           <select id="destination" disabled></select>
           <div class="row" role="group" aria-label="How to move">
@@ -74,12 +74,45 @@
         <output id="place">On the sewer bridge</output>
         <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
         <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="help-open" aria-label="How to get around">?</button>
         <button type="button" id="home" aria-label="Return to the opening view">⟲</button>
       </div>
       <p id="notice" role="status" hidden></p>
+      <section id="tour" aria-label="Guided tour" hidden>
+        <div class="tour-text" tabindex="-1">
+          <p id="tour-stop"></p>
+          <h1 id="tour-title"></h1>
+          <p id="tour-text"></p>
+        </div>
+        <div class="tour-row">
+          <button type="button" id="tour-back">Back</button>
+          <button type="button" id="tour-next">Next stop</button>
+          <button type="button" id="tour-close">Explore by myself</button>
+        </div>
+      </section>
+      <dialog id="help" aria-labelledby="help-title">
+        <h1 id="help-title">Getting around</h1>
+        <dl>
+          <dt>Look around</dt>
+          <dd>Drag across the picture.</dd>
+          <dt>Move</dt>
+          <dd>Press and hold the arrow buttons at the bottom left<span class="mouse">, or the W, A, S and D keys</span>.</dd>
+          <dt>Go up or down</dt>
+          <dd>Hold ⤒ or ⤓, beside the forward arrow<span class="mouse"> (or the E and Q keys)</span>.</dd>
+          <dt>See closer</dt>
+          <dd><span class="touch">Spread two fingers, or press +.</span><span class="mouse">Roll the mouse wheel, or press +.</span></dd>
+          <dt>Jump to a place</dt>
+          <dd>Pick from the “Go to” list under Explore.</dd>
+          <dt>Come down and walk</dt>
+          <dd>Press Walk under Explore. Press Fly to lift off again.</dd>
+          <dt>Lost?</dt>
+          <dd>Press ⟲ to go back to the start. You can’t break anything.</dd>
+        </dl>
+        <button type="button" id="help-close">Close</button>
+      </dialog>
       <pre id="stats" hidden></pre>
     </main>
-    <noscript>This landscape needs JavaScript. The <a href="../">main page</a> has the stories in text.</noscript>
+    <noscript>This landscape needs JavaScript. The <a href="../home.html">home page</a> has the stories in text.</noscript>
     <script type="module" src="world.js"></script>
   </body>
 </html>

@@ -7,6 +7,7 @@ import { tideControls } from '../tides.js';
 import { districtBounds, viewPose } from '../district-navigation.js';
 import { worldMaterials } from './materials.js';
 import { createStream, fetchRetry } from './stream.js';
+import { STORIES } from './stories.js';
 import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
 
 const $ = (s) => document.querySelector(s);
@@ -440,7 +441,7 @@ async function open() {
   engine.invalidate();
 }
 const enable = (on) =>
-  document.querySelectorAll('#destination,#fly,#walk,#flood,[data-move]').forEach((b) => (b.disabled = !on));
+  document.querySelectorAll('#destination,#tour-start,#fly,#walk,#flood,[data-move]').forEach((b) => (b.disabled = !on));
 
 async function recover() {
   if (recovering) return;
@@ -473,7 +474,7 @@ function fail(error) {
   stall(
     navigator.onLine === false
       ? 'You seem to be offline. The landscape will open when you reconnect and try again.'
-      : 'The 3D view could not open on this device. You can try again, or read the stories on the main page.'
+      : 'The 3D view could not open on this device. You can try again, or read the stories on the home page.'
   );
 }
 
@@ -575,11 +576,11 @@ const foldExplore = () => {
   if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
 };
 let notice = 0;
-function say(text) {
+function say(text, time = 5000) {
   $('#notice').textContent = text;
   $('#notice').hidden = !text;
   clearTimeout(notice);
-  if (text) notice = setTimeout(() => say(''), 5000);
+  if (text) notice = setTimeout(() => say(''), time);
 }
 let landing = false;
 async function goWalking(x, z, height, pose) {
@@ -624,6 +625,51 @@ $('#destination').addEventListener('change', (e) => {
   travel(view);
   foldExplore();
 });
+
+/* ---------- The guided tour: six stops, one button ---------- */
+let stop = -1;
+function visitStop(n) {
+  stop = n;
+  const story = STORIES[n];
+  document.body.classList.toggle('is-touring', Boolean(story));
+  $('#tour').hidden = !story;
+  if (!story) return;
+  $('#tour-stop').textContent = `Stop ${n + 1} of ${STORIES.length} · ${story.name}`;
+  $('#tour-title').textContent = story.title;
+  $('#tour-text').textContent = story.text;
+  $('#tour-back').disabled = n === 0;
+  $('#tour-next').textContent = n + 1 < STORIES.length ? 'Next stop' : 'Finish the tour';
+  $('.tour-text').scrollTop = 0;
+  $('#destination').value = '';
+  travel(story.pose);
+}
+const stopTour = () => {
+  visitStop(-1);
+  welcome();
+};
+$('#tour-start').addEventListener('click', () => {
+  foldExplore();
+  visitStop(0);
+  $('.tour-text').focus();
+});
+$('#tour-back').addEventListener('click', () => visitStop(Math.max(0, stop - 1)));
+$('#tour-next').addEventListener('click', () => {
+  if (stop + 1 < STORIES.length) visitStop(stop + 1);
+  else {
+    stopTour();
+    goHome();
+  }
+});
+$('#tour-close').addEventListener('click', stopTour);
+$('#help-open').addEventListener('click', () => $('#help').showModal());
+$('#help-close').addEventListener('click', () => $('#help').close());
+// One line of help, the first time a reader has the controls to themselves.
+function welcome() {
+  if (memory.get('welcomed')) return;
+  memory.set('welcomed', true);
+  say('Drag to look around. Press and hold the arrows to move. Press ? for more help.', 9000);
+}
+
 const zoom = (by) => {
   state.fov += by;
   changed();
@@ -693,7 +739,7 @@ for (const b of document.querySelectorAll('[data-move]')) {
 }
 const keys = { KeyW: 'forward', KeyA: 'left', KeyS: 'back', KeyD: 'right', KeyE: 'up', KeyQ: 'down' };
 addEventListener('keydown', (e) => {
-  if (e.target.closest?.('select, input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if ($('#help').open || e.target.closest?.('select, input') || e.altKey || e.ctrlKey || e.metaKey) return;
   hurrying = e.shiftKey;
   if (keys[e.code]) {
     e.preventDefault();
@@ -783,6 +829,9 @@ window.worldReview = {
   },
 };
 if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
+// Arriving at a story: hold its own picture until the place itself is ready.
+const arriving = STORIES.find((s) => s.id === params.get('story'));
+if (arriving) $('#poster').src = `../home/${arriving.id}.webp`;
 try {
   report('Opening the landscape', 0.03);
   world = await (await fetchRetry('./data/world.json')).json();
@@ -797,14 +846,17 @@ try {
     list.append(new Option(view.name, view.id));
   }
   const asked = views.get(params.get('view')),
+    story = STORIES.findIndex((s) => s.id === params.get('story')),
     pose = crashed && memory.get('pose');
   if (asked) travel(asked);
+  else if (story >= 0) visitStop(story);
   else if (pose) {
     if (pose.position) walker.flyTo(pose.position);
     Object.assign(state, { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
   } else travel(OPENING);
   await open();
-  if (pose?.feet && !asked)
+  if (story < 0) welcome();
+  if (pose?.feet && !asked && story < 0)
     await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
 } catch (error) {
   fail(error);
