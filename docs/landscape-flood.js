@@ -90,7 +90,9 @@ export function volumeMetrics(data, model, levels) {
   };
 }
 
-export async function installLandscapeFlood({ THREE, scene, load, render, travel, setWater }) {
+// `embedded` runs it inside the streamed world: { base, close }. Links then resolve from `base`, the camera stays where the
+// reader left it, and leaving the flood view closes the panel instead of reloading the page.
+export async function installLandscapeFlood({ THREE, scene, load, render, travel, setWater, embedded = null }) {
   const meta = await load('./data/landscape-flood-1900.json');
   if (meta.epoch !== '1900' || meta.schemaVersion !== 3) throw Error('Flood surface requires the 1900 landscape');
   const f = meta.files;
@@ -283,6 +285,18 @@ export async function installLandscapeFlood({ THREE, scene, load, render, travel
     </details><a class="flood-exit" href="./">Return to normal landscape</a>`;
   document.querySelector('.stage').append(panel);
   document.body.classList.add('is-flood-view');
+  if (embedded) {
+    for (const link of panel.querySelectorAll('a[href^="./"]'))
+      link.setAttribute('href', embedded.base + link.getAttribute('href').slice(2));
+    const exit = document.createElement('button');
+    exit.type = 'button';
+    exit.className = 'flood-close';
+    exit.textContent = 'Close';
+    exit.setAttribute('aria-label', 'Close the flood view');
+    exit.addEventListener('click', embedded.close);
+    panel.querySelector('.flood-exit').remove();
+    panel.prepend(exit);
+  }
   const $ = (id) => panel.querySelector('#' + id);
   let enabled = true,
     mode = 'volume',
@@ -479,7 +493,17 @@ export async function installLandscapeFlood({ THREE, scene, load, render, travel
   $('landscape-sewer').addEventListener('click', () =>
     travel({ position: [100, 90, 160], target: [-30, 3, 0], fov: 65 })
   );
-  overview();
+  if (!embedded) overview();
   apply();
-  return { pause, meta };
+  return {
+    pause,
+    meta,
+    show(open) {
+      pause();
+      enabled = open;
+      panel.hidden = !open;
+      document.body.classList.toggle('is-flood-view', open);
+      apply();
+    },
+  };
 }

@@ -1428,7 +1428,15 @@ try {
     paint(1);
     if (exportMode) {
       const { installSceneExport } = await import('./scene-export.js');
-      installSceneExport({ THREE, scene, origin: data.origin, revision: window.sceneRevision });
+      installSceneExport({
+        THREE,
+        scene,
+        origin: data.origin,
+        revision: window.sceneRevision,
+        surfaces,
+        data,
+        views: [...destinations.values()],
+      });
     }
     $$('[data-walk],[data-side],#travel-toggle,#destination').forEach((b) => (b.disabled = false));
     // First frame is drawn by resize(); reveal it over the poster, then ease into the hero view.

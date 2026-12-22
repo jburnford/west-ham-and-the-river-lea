@@ -134,49 +134,55 @@ export function realism(THREE, renderer, scene, data, options = {}) {
     contactWidth = contactBounds[2] - contactBounds[0],
     contactDepth = contactBounds[3] - contactBounds[1];
   const contactUniform = new THREE.Vector4(contactBounds[0], contactBounds[1], contactWidth, contactDepth);
-  const contactCanvas = document.createElement('canvas');
-  contactCanvas.width = contactCanvas.height = 2048;
-  const contactContext = contactCanvas.getContext('2d');
-  contactContext.fillStyle = 'white';
-  contactContext.fillRect(0, 0, 2048, 2048);
-  contactContext.scale(2048 / contactWidth, 2048 / contactDepth);
-  contactContext.translate(-contactBounds[0], -contactBounds[1]);
-  const registered = new Set(data.factoryBuildings.sites.map((s) => s.id));
-  const footprints = [
-    ...data.factoryStudies.filter((b) => !registered.has(b.siteId)),
-    ...data.neighbourhood.mappedFactories.filter((b) => !registered.has(b.siteId)),
-    ...data.neighbourhood.houses,
-    ...data.neighbourhood.terraces,
-    ...data.southwest.rows,
-    data.neighbourhood.mill,
-    { x: -185, z: -13, width: 54, depth: 20 },
-    { x: -185, z: -13, width: 20, depth: 48 },
-  ];
-  for (const b of footprints) {
-    contactContext.save();
-    contactContext.translate(b.x, b.z);
-    contactContext.rotate((-(b.rotation || 0) * Math.PI) / 180);
-    contactContext.shadowBlur = 6;
-    contactContext.shadowColor = 'rgba(0,0,0,.7)';
-    contactContext.fillStyle = '#666666';
-    contactContext.fillRect(-b.width / 2, -b.depth / 2, b.width, b.depth);
-    contactContext.restore();
-  }
-  for (const b of [...data.factoryBuildings.buildings, ...data.highStreetFrontages.buildings])
-    for (const p of b.renderPolygons) {
+  // The streamed world supplies this map as a baked image, so it needs none of the building data.
+  const contactMap = options.contactImage
+    ? Object.assign(new THREE.Texture(options.contactImage), { needsUpdate: true })
+    : new THREE.CanvasTexture(paintContactMap());
+  function paintContactMap() {
+    const contactCanvas = document.createElement('canvas');
+    contactCanvas.width = contactCanvas.height = 2048;
+    const contactContext = contactCanvas.getContext('2d');
+    contactContext.fillStyle = 'white';
+    contactContext.fillRect(0, 0, 2048, 2048);
+    contactContext.scale(2048 / contactWidth, 2048 / contactDepth);
+    contactContext.translate(-contactBounds[0], -contactBounds[1]);
+    const registered = new Set(data.factoryBuildings.sites.map((s) => s.id));
+    const footprints = [
+      ...data.factoryStudies.filter((b) => !registered.has(b.siteId)),
+      ...data.neighbourhood.mappedFactories.filter((b) => !registered.has(b.siteId)),
+      ...data.neighbourhood.houses,
+      ...data.neighbourhood.terraces,
+      ...data.southwest.rows,
+      data.neighbourhood.mill,
+      { x: -185, z: -13, width: 54, depth: 20 },
+      { x: -185, z: -13, width: 20, depth: 48 },
+    ];
+    for (const b of footprints) {
       contactContext.save();
-      contactContext.shadowBlur = 5;
-      contactContext.shadowColor = 'rgba(0,0,0,.65)';
-      contactContext.fillStyle = '#777777';
-      contactContext.beginPath();
-      for (const ring of [p.outer, ...p.holes]) {
-        ring.forEach(([x, z], i) => (i ? contactContext.lineTo(x, z) : contactContext.moveTo(x, z)));
-        contactContext.closePath();
-      }
-      contactContext.fill('evenodd');
+      contactContext.translate(b.x, b.z);
+      contactContext.rotate((-(b.rotation || 0) * Math.PI) / 180);
+      contactContext.shadowBlur = 6;
+      contactContext.shadowColor = 'rgba(0,0,0,.7)';
+      contactContext.fillStyle = '#666666';
+      contactContext.fillRect(-b.width / 2, -b.depth / 2, b.width, b.depth);
       contactContext.restore();
     }
-  const contactMap = new THREE.CanvasTexture(contactCanvas);
+    for (const b of [...data.factoryBuildings.buildings, ...data.highStreetFrontages.buildings])
+      for (const p of b.renderPolygons) {
+        contactContext.save();
+        contactContext.shadowBlur = 5;
+        contactContext.shadowColor = 'rgba(0,0,0,.65)';
+        contactContext.fillStyle = '#777777';
+        contactContext.beginPath();
+        for (const ring of [p.outer, ...p.holes]) {
+          ring.forEach(([x, z], i) => (i ? contactContext.lineTo(x, z) : contactContext.moveTo(x, z)));
+          contactContext.closePath();
+        }
+        contactContext.fill('evenodd');
+        contactContext.restore();
+      }
+    return contactCanvas;
+  }
 
   const noise = `
     // Finite district atlases must not stretch their edge pixels across the
@@ -350,12 +356,11 @@ export function realism(THREE, renderer, scene, data, options = {}) {
     bargeHolds[i + 4].set(...h.centre, Math.cos(a), Math.sin(a));
     holdDimensions[i + 4].set(h.halfWidth, h.minZ, h.maxZ, h.endCurve);
   });
-  const riverBed = new THREE.DataTexture(
-    data.terrain.properties,
-    data.terrain.width,
-    data.terrain.height,
-    THREE.RGBAFormat
-  );
+  const riverBed = options.bedImage
+    ? new THREE.Texture(options.bedImage)
+    : new THREE.DataTexture(data.terrain.properties, data.terrain.width, data.terrain.height, THREE.RGBAFormat);
+  riverBed.flipY = false;
+  riverBed.generateMipmaps = false;
   riverBed.minFilter = riverBed.magFilter = THREE.LinearFilter;
   riverBed.needsUpdate = true;
   const [bx0, bz0, bx1, bz1] = data.terrain.bounds;
@@ -464,6 +469,9 @@ export function realism(THREE, renderer, scene, data, options = {}) {
   }
   return {
     materials,
+    textures,
+    contactMap,
+    contactBounds,
     weather,
     metricUV,
     reflect,

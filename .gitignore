@@ -16,3 +16,6 @@ __pycache__/
 
 # Tooling
 node_modules/
+
+# Intermediate buffers of the streamed-world bake
+/.world-bake/

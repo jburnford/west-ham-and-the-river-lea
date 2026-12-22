@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1716" />
+    <meta name="robots" content="noindex" />
+    <title>West Ham &amp; the River Lea · streamed landscape</title>
+    <link rel="preload" href="../fonts/archivo-100-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../landscape-flood.css" />
+    <link rel="stylesheet" href="world.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <div
+        id="view"
+        tabindex="0"
+        role="application"
+        aria-label="Landscape about 1900. Drag or use the arrow keys to look. W A S D moves, Q and E change height when flying, plus and minus zoom, Home returns to the bridge."
+      >
+        <img id="poster" src="../poster.jpg" alt="" aria-hidden="true" />
+      </div>
+
+      <header>
+        <a class="brand" href="../">West Ham <em>&amp;</em> the River Lea</a>
+        <span class="tag">New foundation · test page</span>
+      </header>
+
+      <div id="loading" role="status">
+        <span id="loading-text">Opening the landscape</span>
+        <span class="bar" aria-hidden="true"><span id="loading-fill"></span></span>
+        <button type="button" id="retry" hidden>Try again</button>
+      </div>
+
+      <details class="panel" id="explore" open>
+        <summary>Explore</summary>
+        <div class="panel-body">
+          <label for="destination">Go to</label>
+          <select id="destination" disabled></select>
+          <button type="button" id="fly" disabled>Fly over the district</button>
+          <label for="speed">Speed</label>
+          <select id="speed">
+            <option value="12">Slow</option>
+            <option value="40" selected>Cruise</option>
+            <option value="100">Fast</option>
+            <option value="300">Regional</option>
+          </select>
+          <fieldset class="water">
+            <legend>Water</legend>
+            <label for="tide-level">Tide <output id="tide-state">Low water</output></label>
+            <input id="tide-level" type="range" min="0" max="100" step="1" value="0" disabled />
+            <div class="row">
+              <button type="button" id="tide-play" aria-pressed="false" disabled>Play tide</button>
+              <button type="button" id="flood" aria-pressed="false" disabled>Flood</button>
+            </div>
+          </fieldset>
+        </div>
+      </details>
+
+      <div class="move" role="group" aria-label="Move relative to your view">
+        <button type="button" data-move="up" aria-label="Higher" hidden>⤒</button>
+        <button type="button" data-move="forward" aria-label="Forward" disabled>↑</button>
+        <button type="button" data-move="down" aria-label="Lower" hidden>⤓</button>
+        <button type="button" data-move="left" aria-label="Left" disabled>←</button>
+        <button type="button" data-move="back" aria-label="Back" disabled>↓</button>
+        <button type="button" data-move="right" aria-label="Right" disabled>→</button>
+      </div>
+      <div class="tools">
+        <output id="place">On the sewer bridge</output>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="home" aria-label="Return to the bridge">⟲</button>
+      </div>
+      <pre id="stats" hidden></pre>
+    </main>
+    <noscript>This landscape needs JavaScript. The <a href="../">main page</a> has the stories in text.</noscript>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
