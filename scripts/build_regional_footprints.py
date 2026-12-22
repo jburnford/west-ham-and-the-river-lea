@@ -80,6 +80,11 @@ del features
 def save_alpha(mask,path):
     image=Image.new('RGBA',mask.size,(104,91,72,0));image.putalpha(mask);image.save(path,optimize=True)
 save_alpha(overview,OUT/'overview.png')
+def save_lite(path,colour):
+    # Half-size copy for the phone tier (the full overlay costs ~44 MB of GPU memory there): one colour, averaged mask.
+    mask=Image.open(path).getchannel('A');mask=mask.resize((mask.width//2,mask.height//2),Image.BOX)
+    image=Image.new('RGBA',mask.size,(*colour,0));image.putalpha(mask);image.save(path.with_name(path.stem+'-lite.png'),optimize=True)
+save_lite(OUT/'overview.png',(104,91,72))
 records=[]
 for (ix,iy),(image,_) in sorted(tiles.items()):
     if image.getbbox() is None:continue
@@ -97,9 +102,10 @@ for f in water_features:
         wd.polygon([((x-west)*scale,(north-y)*scale) for x,y in p.exterior.coords],fill=(112,139,139,255))
         for ring in p.interiors:wd.polygon([((x-west)*scale,(north-y)*scale) for x,y in ring.coords],fill=(0,0,0,0))
 water.save(OUT/'water-context.png',optimize=True)
+save_lite(OUT/'water-context.png',(112,139,139))
 meta={'bounds':bounds,'sourceDate':'1891–96','sourceFootprints':source_count,'drawnFootprints':used,
       'maskedAgainstModelsOrRoads':masked,'resolutionMetres':tile_size/1024,
-      'overview':'overview.png','waterContext':'water-context.png','tiles':records,
+      'overview':'overview.png','waterContext':'water-context.png','overviewLite':'overview-lite.png','waterContextLite':'water-context-lite.png','tiles':records,
       'method':'Flat plan tiles from author-supplied GeoPackage, reprojected to BNG. Existing model footprints and roads masked. Source vectors and IDs retained in research extract.',
       'heightStatus':'No elevations or invented building heights. Regional ground is provisional flat context pending terrain integration.',
       'source':'london_buildings_1891-96_corr_v1.gpkg; author supplied',

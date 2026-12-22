@@ -3,7 +3,7 @@
 import * as THREE from './vendor/three/three.module.js';
 import { photoDetails } from './photo-details.js';
 import { factoryBuildings } from './factory-buildings.js';
-import { factoryYards } from './factory-yards.js';
+import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
 import { regionalFootprints } from './regional-footprints.js';
 import { wallRiverVista } from './wall-river-vista.js';
@@ -281,7 +281,8 @@ function walkTick(time) {
   walkFrame = 0;
   if (!held.size || !renderer) return;
   moveStep(
-    Math.min((time - lastWalkTime) / 1000, 0.05) * (walker.mode === 'district' ? Number($('#travel-speed').value) : 3)
+    // Keep pace when frames are slow (down to about 7 a second); the cap only stops a leap after a long stall.
+    Math.min((time - lastWalkTime) / 1000, 0.15) * (walker.mode === 'district' ? Number($('#travel-speed').value) : 3)
   );
   lastWalkTime = time;
   walkFrame = requestAnimationFrame(walkTick);
@@ -406,7 +407,12 @@ function update() {
   document.body.classList.toggle('is-roaming', Boolean(flying));
   $('#flight-controls').hidden = !flying;
   $('#bridge-sides').hidden = Boolean(flying);
-  $('#travel-toggle').textContent = flying ? 'Return to the bridge' : 'Fly over the district';
+  // The controls stay disabled until the scene is built; say so rather than leave a button that does nothing.
+  $('#travel-toggle').textContent = flying
+    ? 'Return to the bridge'
+    : $('#travel-toggle').disabled && renderer !== null
+      ? 'Fly over the district (loading…)'
+      : 'Fly over the district';
   state.fov = Math.max(30, Math.min(90, state.fov));
   const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   bearing.textContent = `${directions[Math.round(state.yaw / 45) % 8]} · ${Math.round(state.yaw)}°`;
@@ -539,7 +545,11 @@ function buildPlan(container, { viewBox, labels = true, markerRadius = 8, stroke
   }
   const region = data.regionalFootprints,
     [rx, rz, rx1, rz1] = region.bounds;
-  for (const file of [region.waterContext, region.overview])
+  // Phones use the half-size plans here too; the 2710 px originals are ~33 MB each once decoded.
+  const [waterFile, overviewFile] = lite
+    ? [region.waterContextLite || region.waterContext, region.overviewLite || region.overview]
+    : [region.waterContext, region.overview];
+  for (const file of [waterFile, overviewFile])
     element('image', {
       href: window.sceneAssetUrl?.(`./data/regional-footprints/${file}`) || `./data/regional-footprints/${file}`,
       x: rx,
@@ -547,7 +557,7 @@ function buildPlan(container, { viewBox, labels = true, markerRadius = 8, stroke
       width: rx1 - rx,
       height: rz1 - rz,
       preserveAspectRatio: 'none',
-      class: file === region.overview ? 'regional-building-plan' : 'regional-water-plan',
+      class: file === overviewFile ? 'regional-building-plan' : 'regional-water-plan',
     });
   [...data.rivers, ...data.factoryBuildings.westContext.rivers].forEach((r) =>
     element('path', { d: planPath(r.polygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' })
@@ -728,7 +738,12 @@ function buildPlan(container, { viewBox, labels = true, markerRadius = 8, stroke
 /* ---------- Scene (unchanged construction from docs/app.js) ---------- */
 function buildScene() {
   if (lite) data.terrain = downsampleTerrain(data.terrain, 2);
-  renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: false, powerPreference: 'low-power' });
+  // Laptops with two GPUs: the full scene needs the stronger one (phones and the lite tier keep the saving).
+  renderer = new THREE.WebGLRenderer({
+    antialias: !lite,
+    alpha: false,
+    powerPreference: lite ? 'low-power' : 'high-performance',
+  });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
@@ -921,6 +936,7 @@ function buildScene() {
     box,
     cylinder,
     lite,
+    atlas: data.yardAtlas,
   });
   mark('infrastructure');
   scene.userData.infrastructure = infrastructure({ THREE, scene, materials, data, box, level: terrain.level });
@@ -1041,11 +1057,24 @@ function buildScene() {
   ].forEach((h) => detail.holder(h));
   mark('housing');
   data.neighbourhood.houses.forEach((h) => detail.houses(h));
-  data.neighbourhood.terraces.forEach((h) => detail.terrace(h));
   // Author-supplied southwest context: distant terraces and works around
   // Three Mills/Bromley. Row axes and industrial ranges remain approximate.
-  data.southwest.rows.forEach((h) => detail.terrace(h));
-  scene.userData.housingDetails = housingDetails({ THREE, scene, materials, data, level: terrain.level, box });
+  // Batch every few dozen rows: built whole, the housing's separate meshes took about 500 MB at once,
+  // which pushed iPhone Safari past its memory limit and reloaded the page.
+  [...data.neighbourhood.terraces, ...data.southwest.rows].forEach((h, i) => {
+    detail.terrace(h);
+    if (i % 24 === 23) mark('housing');
+  });
+  mark('housing');
+  scene.userData.housingDetails = housingDetails({
+    THREE,
+    scene,
+    materials,
+    data,
+    level: terrain.level,
+    box,
+    flush: () => mark('housing'),
+  });
   mark('study-buildings');
   for (const b of data.southwest.industrialRanges) {
     if (surveyedFactories.has(b.siteId)) continue;
@@ -1282,8 +1311,11 @@ function stall(message) {
   loadingText.textContent = message;
   loadingBox.classList.add('is-stalled');
 }
+// Published data URLs carry a content hash from scene-manifest.json, so a returning reader's browser can keep them
+// rather than downloading every file again. Local review always refetches: data may be newer than the manifest.
+const assetCache = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? 'no-store' : 'default';
 async function load(url, type = 'json') {
-  const response = await fetch(window.sceneAssetUrl?.(url) || url, { cache: 'no-store' });
+  const response = await fetch(window.sceneAssetUrl?.(url) || url, { cache: assetCache });
   if (!response.ok) throw new Error(`${url} unavailable`);
   const declared = Number(response.headers.get('content-length')) || 0;
   progress.total += declared;
@@ -1331,6 +1363,7 @@ try {
     tramRailsData,
     cranesData,
     coalTrafficData,
+    yardAtlas,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
     loadTerrain(load),
@@ -1350,6 +1383,7 @@ try {
     load('./data/tram-rails.json'),
     load('./data/wharf-cranes.json'),
     load('./data/coal-traffic.json'),
+    loadYardAtlas(load, { lite }),
   ]);
   data = groundPlan;
   data.terrain = terrain;
@@ -1366,6 +1400,7 @@ try {
   data.tramRails = tramRailsData;
   data.wharfCranes = cranesData;
   data.coalTraffic = coalTrafficData;
+  data.yardAtlas = yardAtlas;
   data.elevation = elevation;
   applyHistoricElevation(data);
   data.riverSystem = system;
@@ -1393,7 +1428,15 @@ try {
     paint(1);
     if (exportMode) {
       const { installSceneExport } = await import('./scene-export.js');
-      installSceneExport({ THREE, scene, origin: data.origin, revision: window.sceneRevision });
+      installSceneExport({
+        THREE,
+        scene,
+        origin: data.origin,
+        revision: window.sceneRevision,
+        surfaces,
+        data,
+        views: [...destinations.values()],
+      });
     }
     $$('[data-walk],[data-side],#travel-toggle,#destination').forEach((b) => (b.disabled = false));
     // First frame is drawn by resize(); reveal it over the poster, then ease into the hero view.

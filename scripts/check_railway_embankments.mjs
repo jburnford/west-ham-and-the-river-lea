@@ -278,7 +278,10 @@ for (const [name, tris] of Object.entries(embankments)) {
     }
 }
 assert.deepStrictEqual(buried, {}, `embankment vertices inside building footprints: ${JSON.stringify(buried)}`);
-assert.equal(conflicts.size, 3, `recorded formation conflicts changed: ${[...conflicts].join('; ')}`);
+// Three from the start. Five more since task I moved the Hempleman manure works onto the print: it stands 1.0 m from the
+// London, Tilbury and Southend crest, so the bank's estimated side slope runs under its nearest sheds. To settle from
+// the map (WORLD_TODO.md), not by moving the works back.
+assert.equal(conflicts.size, 8, `recorded formation conflicts changed: ${[...conflicts].join('; ')}`);
 
 // 4. No raised embankment edge left open (a box end or an open cut) within 40 m of a recorded line
 //    end or bridge: every boundary edge there stands within 0.5 m of the drawn ground or carries a

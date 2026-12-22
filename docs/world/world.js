@@ -1,0 +1,811 @@
+// The streamed landscape: opens on a still, brings in the light tiles around the reader, then sharpens.
+// Everything here can be torn down and built again, which is how it recovers from a lost graphics context.
+import * as THREE from '../vendor/three/three.module.js';
+import { lighting } from '../lighting.js';
+import { realism } from '../realism.js';
+import { tideControls } from '../tides.js';
+import { districtBounds, viewPose } from '../district-navigation.js';
+import { worldMaterials } from './materials.js';
+import { createStream, fetchRetry } from './stream.js';
+import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
+
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const host = $('#view'),
+  rad = Math.PI / 180;
+
+/* ---------- What this device is asked to do ---------- */
+// near0 / near1: how far full-detail and light tiles reach (m). loads: downloads at once.
+const LEVELS = {
+  full: {
+    near0: 550,
+    near1: 1500,
+    loads: 6,
+    dpr: 1.75,
+    antialias: true,
+    shadow: 2048,
+    reflection: [512, 384],
+    reach: 900,
+    contact: 2048,
+    yards: 4096,
+  },
+  phone: {
+    near0: 0,
+    near1: 450,
+    loads: 4,
+    dpr: 1.5,
+    antialias: false,
+    shadow: 1024,
+    reflection: [256, 192],
+    reach: 350,
+    contact: 1024,
+    yards: 2048,
+  },
+  light: {
+    near0: 0,
+    near1: 250,
+    loads: 2,
+    dpr: 1,
+    antialias: false,
+    shadow: 0,
+    reflection: [128, 96],
+    reach: 0,
+    contact: 1024,
+    yards: 2048,
+  },
+};
+// A page the phone kills for memory never says goodbye. If the last visit in this tab ended that way, start lighter.
+const memory = {
+  get(key) {
+    try {
+      return JSON.parse(sessionStorage.getItem(`world-${key}`));
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      sessionStorage.setItem(`world-${key}`, JSON.stringify(value));
+    } catch {}
+  },
+};
+const crashed = memory.get('open') === true;
+memory.set('open', true);
+addEventListener('pagehide', () => memory.set('open', false));
+addEventListener('pageshow', () => memory.set('open', true));
+const small = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 900;
+let tier = params.get('quality');
+if (!LEVELS[tier]) tier = small || navigator.deviceMemory <= 4 ? 'phone' : 'full';
+if (crashed && !params.get('quality')) tier = tier === 'full' ? 'phone' : 'light';
+
+/* ---------- State that outlives a rebuild ---------- */
+const state = { yaw: 184, pitch: -8, fov: 62 };
+// The page opens in flight. world/poster.jpg is this view: render it again (scripts/review_world.py) if this moves.
+const OPENING = { position: [70, 110, 130], target: [-185, 0, -13], fov: 62 };
+const BRIDGE = { yaw: 184, pitch: -8, fov: 62 };
+let world, walker, engine;
+const views = new Map();
+
+/* ---------- The reader: flying freely, or walking on the ground ---------- */
+function createTraveller() {
+  const solid = createSolidWorld({
+    world,
+    fetchTile: async (tile) => (await fetchRetry(`./data/${tile.file}`)).arrayBuffer(),
+  });
+  const clamp = (n, [low, high]) => Math.max(low, Math.min(high, n));
+  let mode = 'fly',
+    eye = [...OPENING.position],
+    feet = null, // where the walker stands; the eye follows it smoothly over kerbs and steps
+    visit = 0;
+  const lift = () => engine?.lift() ?? 0;
+  return {
+    solid,
+    get mode() {
+      return mode;
+    },
+    world: () => [...eye],
+    feet: () => feet && [...feet],
+    flyTo(point) {
+      visit++;
+      mode = 'fly';
+      feet = null;
+      eye = ['x', 'height', 'z'].map((k, i) => clamp(point[i], districtBounds[k]));
+    },
+    // Comes down at the nearest open ground, or at `height` on a deck there. False if there is none.
+    async land(x, z, height = null) {
+      const mine = ++visit,
+        w = await solid.enter(x, z);
+      if (mine !== visit) return null; // the reader went elsewhere meanwhile
+      const deck = height === null ? null : surfaceAt(w, x, z, height + BODY.step).floor,
+        spot = deck !== null && Math.abs(deck - height) < 1 ? [x, deck, z] : landingNear(w, x, z, lift());
+      if (!spot) return false;
+      mode = 'walk';
+      feet = spot;
+      eye = [spot[0], spot[1] + BODY.eye, spot[2]];
+      return true;
+    },
+    move(dx, dz, dy = 0) {
+      if (mode === 'fly') return this.flyTo([eye[0] + dx, eye[1] + dy, eye[2] + dz]);
+      feet = stride(solid.window, feet, dx, dz, lift());
+      const rise = feet[1] + BODY.eye - eye[1];
+      eye = [
+        feet[0],
+        eye[1] + Math.sign(rise) * Math.min(Math.abs(rise), Math.max(0.03, Math.abs(rise) * 0.35)),
+        feet[2],
+      ];
+      solid.follow(feet[0], feet[2]);
+    },
+    // True while the eye is still settling after the last step.
+    settle() {
+      if (mode !== 'walk') return false;
+      const rise = feet[1] + BODY.eye - eye[1];
+      if (Math.abs(rise) < 0.005) return false;
+      eye[1] += rise * 0.35;
+      return true;
+    },
+  };
+}
+
+/* ---------- Loading messages ---------- */
+function report(text, fraction) {
+  $('#loading-text').textContent = text;
+  if (fraction !== undefined) $('#loading-fill').style.width = `${Math.max(3, Math.round(fraction * 100))}%`;
+}
+function stall(text) {
+  $('#loading').classList.add('is-stalled');
+  $('#loading-text').textContent = text;
+  $('#retry').hidden = false;
+}
+$('#retry').addEventListener('click', () => location.reload());
+
+async function loadImage(url) {
+  for (let attempt = 1; ; attempt++) {
+    const image = new Image();
+    image.src = attempt > 1 ? `${url}#${attempt}` : url;
+    try {
+      await image.decode();
+      return image;
+    } catch (error) {
+      if (attempt >= 4) throw Error(`${url}: ${error.message}`);
+      await new Promise((resolve) => setTimeout(resolve, 600 * attempt));
+    }
+  }
+}
+
+/* ---------- Engine ---------- */
+async function build() {
+  const settings = { ...LEVELS[tier] };
+  const names = Object.entries(world.images).filter(
+    ([n]) => !n.startsWith('contact') || n === `contact-${settings.contact}`
+  );
+  const [yardAtlas, ...loadedImages] = await Promise.all([
+    loadImage(`../data/factory-yards-atlas-${settings.yards}.webp`),
+    ...names.map(([, file]) => loadImage(`./data/${file}`)),
+  ]);
+  const images = Object.fromEntries(names.map(([n], i) => [n, loadedImages[i]]));
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: settings.antialias,
+    alpha: false,
+    powerPreference: tier === 'full' ? 'high-performance' : 'default',
+  });
+  let ratio = Math.min(devicePixelRatio, settings.dpr);
+  renderer.setPixelRatio(ratio);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(),
+    camera = new THREE.PerspectiveCamera(state.fov, 1, 0.15, 9000);
+  lighting(THREE, renderer, scene, { shadowMapSize: settings.shadow || 256, softShadows: tier === 'full' });
+  renderer.shadowMap.enabled = settings.shadow > 0;
+  const key = scene.children.find((o) => o.isDirectionalLight),
+    keyOffset = key.position.clone().sub(key.target.position);
+  const tide = { low: world.tide.low, high: world.tide.high, cycleSeconds: world.tide.cycleSeconds, polygons: [1] };
+  const [rw, rh] = settings.reflection;
+  const surfaces = realism(
+    THREE,
+    renderer,
+    scene,
+    {
+      terrain: { mudImage: images.mud, bounds: world.bed.bounds },
+      riverNetwork: { waterLevel: world.waterLevel, tide },
+      coalTraffic: world.coalTraffic,
+    },
+    {
+      reflectionWidth: rw,
+      reflectionHeight: rh,
+      contactImage: images[`contact-${settings.contact}`],
+      bedImage: images.bed,
+    }
+  );
+  surfaces.excludeBargeHolds(world.barges);
+  const yards = Object.assign(new THREE.Texture(yardAtlas), {
+    colorSpace: THREE.SRGBColorSpace,
+    anisotropy: 4,
+    needsUpdate: true,
+  });
+  const materials = worldMaterials({
+    world,
+    surfaces,
+    images,
+    yardAtlas: yards,
+    anisotropy: Math.min(tier === 'full' ? 8 : 4, renderer.capabilities.getMaxAnisotropy()),
+  });
+
+  let dead = false,
+    frame = 0,
+    shadowTimer = 0,
+    lastFrame = 0,
+    slow = 0,
+    reflectAge = 99,
+    settle = 0,
+    streamedFrom = null,
+    shadowFrom = null,
+    flooded = false;
+  const invalidate = () => {
+    if (!dead && !frame) frame = requestAnimationFrame(draw);
+  };
+  // Shadows are drawn once and kept; new tiles or a move to a new place ask for them again, in one go.
+  const reshade = () => {
+    if (!settings.shadow || shadowTimer) return;
+    shadowTimer = setTimeout(() => {
+      shadowTimer = 0;
+      renderer.shadowMap.needsUpdate = true;
+      invalidate();
+    }, 350);
+  };
+  const stream = createStream({
+    scene,
+    world,
+    materials,
+    settings,
+    onChange() {
+      reflectAge = 99;
+      reshade();
+      invalidate();
+    },
+  });
+
+  const smoke = world.smoke.map((s) => {
+    const map = new THREE.Texture(images[s.map.file.replace('.png', '')]);
+    map.needsUpdate = true;
+    const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(s.positions, 3));
+    const points = new THREE.Points(
+      g,
+      new THREE.PointsMaterial({
+        map,
+        size: s.size,
+        opacity: s.opacity,
+        color: new THREE.Color(...s.color),
+        transparent: true,
+        depthWrite: false,
+      })
+    );
+    points.userData.tidal = s.tidalFloat;
+    scene.add(points);
+    return points;
+  });
+
+  const forward = new THREE.Vector3();
+  function draw(now) {
+    frame = 0;
+    if (dead) return;
+    if (!held.size && walker.settle()) requestAnimationFrame(invalidate);
+    const eye = walker.world();
+    camera.position.fromArray(eye);
+    camera.near = Math.max(0.15, eye[1] / 100);
+    camera.fov = state.fov;
+    camera.updateProjectionMatrix();
+    forward.set(
+      Math.sin(state.yaw * rad) * Math.cos(state.pitch * rad),
+      Math.sin(state.pitch * rad),
+      -Math.cos(state.yaw * rad) * Math.cos(state.pitch * rad)
+    );
+    camera.lookAt(forward.add(camera.position));
+    camera.updateMatrixWorld();
+    scene.fog.density = 0.00065 / (1 + Math.max(0, eye[1] - 400) / 260);
+    if (!streamedFrom || Math.hypot(...eye.map((v, i) => v - streamedFrom[i])) > 12) {
+      streamedFrom = eye;
+      stream.look(eye);
+    }
+    // The shadowed square follows the reader in steps, so shadows do not swim.
+    const spot = [Math.round(eye[0] / 60) * 60, Math.round(eye[2] / 60) * 60];
+    if (settings.shadow && (!shadowFrom || Math.hypot(spot[0] - shadowFrom[0], spot[1] - shadowFrom[1]) > 110)) {
+      shadowFrom = spot;
+      key.target.position.set(spot[0], 0, spot[1] + 40);
+      key.position.copy(key.target.position).add(keyOffset);
+      reshade();
+    }
+    const moving = now - lastFrame < 120;
+    // Each reflection is another drawing of the scene: while moving, refresh it every third frame.
+    if (!flooded && (!moving || ++reflectAge >= 3)) {
+      stream.whileReflecting(eye, settings.reach, () => surfaces.reflect(camera));
+      reflectAge = 0;
+    }
+    clearTimeout(settle);
+    if (moving && reflectAge) settle = setTimeout(invalidate, 160);
+    renderer.render(scene, camera);
+    // If the device cannot keep up, spend fewer pixels rather than drop frames.
+    if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow > 24 && ratio > 0.8) {
+      ratio = Math.max(0.8, ratio * 0.8);
+      slow = 0;
+      renderer.setPixelRatio(ratio);
+      resize();
+    }
+    lastFrame = now;
+    readouts();
+  }
+  function resize() {
+    if (dead) return;
+    const { width, height } = host.getBoundingClientRect();
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    invalidate();
+  }
+  const observer = new ResizeObserver(resize);
+
+  /* Tide and flood share one water level. */
+  const water = await stream.loadWater();
+  const plain = new THREE.MeshStandardMaterial({ color: 0x477987, roughness: 0.9 });
+  let floodLevel = null;
+  function applyLevel(level) {
+    stream.setLift(level - world.tide.low);
+    for (const p of smoke) if (p.userData.tidal) p.position.y = level - world.tide.low;
+    surfaces.setTideLevel(level);
+    reflectAge = 99;
+  }
+  const tideControl = tideControls({
+    config: tide,
+    render: invalidate,
+    apply: (s) => {
+      if (floodLevel === null) applyLevel(s.level);
+    },
+  });
+  function setWater(levelODN) {
+    if (tideControl.snapshot().playing) tideControl.pause();
+    flooded = levelODN !== null;
+    floodLevel = flooded ? levelODN - world.odnMinusSceneY : null;
+    // The flood's colours show depth; reflections would hide them.
+    water.traverse((o) => {
+      if (o.isMesh) o.material = flooded ? plain : surfaces.materials[o.userData.group.shared];
+    });
+    applyLevel(floodLevel ?? tideControl.snapshot().level);
+    invalidate();
+  }
+
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (!dead) recover();
+  });
+  host.prepend(renderer.domElement);
+  observer.observe(host);
+  resize();
+
+  return {
+    THREE,
+    scene,
+    stream,
+    settings,
+    renderer,
+    invalidate,
+    lift: () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
+    setWater,
+    tide: tideControl,
+    stats: () => ({
+      tier,
+      pixelRatio: Math.round(ratio * 100) / 100,
+      canvas: `${renderer.domElement.width}x${renderer.domElement.height}`,
+      ...stream.stats(),
+      drawnTriangles: renderer.info.render.triangles,
+      drawCalls: renderer.info.render.calls,
+      programs: renderer.info.programs.length,
+      textures: renderer.info.memory.textures,
+      geometries: renderer.info.memory.geometries,
+    }),
+    dispose() {
+      dead = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      clearTimeout(shadowTimer);
+      observer.disconnect();
+      tideControl.pause();
+      stream.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    },
+  };
+}
+
+/* ---------- Opening and recovering ---------- */
+let recovering = false,
+  losses = 0;
+async function open() {
+  engine = await build();
+  engine.stream.look(walker.world());
+  // Reveal once the light tiles around the reader are up; the rest arrives while they look.
+  await new Promise((resolve) => {
+    const started = performance.now(),
+      timer = setInterval(() => {
+        const part = engine.stream.progress(260);
+        report('Bringing in the landscape', 0.15 + 0.85 * part);
+        if (part >= 1 || performance.now() - started > 45000) {
+          clearInterval(timer);
+          resolve();
+        }
+      }, 120);
+  });
+  document.body.classList.add('is-ready');
+  enable(true);
+  engine.invalidate();
+}
+const enable = (on) =>
+  document.querySelectorAll('#destination,#fly,#walk,#flood,[data-move]').forEach((b) => (b.disabled = !on));
+
+async function recover() {
+  if (recovering) return;
+  recovering = true;
+  losses++;
+  enable(false);
+  document.body.classList.remove('is-ready');
+  $('#loading').classList.remove('is-stalled');
+  report('Restoring the landscape', 0.05);
+  closeFlood();
+  flood = null;
+  document.querySelector('.landscape-flood-panel')?.remove();
+  engine?.dispose();
+  engine = null;
+  // The device took the graphics memory back: ask for less of it this time.
+  if (tier === 'full') tier = 'phone';
+  else tier = 'light';
+  try {
+    if (losses > 3) throw Error('graphics context lost repeatedly');
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await open();
+  } catch (error) {
+    fail(error);
+  }
+  recovering = false;
+}
+function fail(error) {
+  console.warn('3D view unavailable:', error.stack || error.message);
+  document.body.classList.remove('is-ready');
+  stall(
+    navigator.onLine === false
+      ? 'You seem to be offline. The landscape will open when you reconnect and try again.'
+      : 'The 3D view could not open on this device. You can try again, or read the stories on the main page.'
+  );
+}
+
+/* ---------- Flood: a layer of this world, fetched when first asked for ---------- */
+let flood = null,
+  floodLoading = false;
+async function toggleFlood() {
+  if (floodLoading || !engine) return;
+  if (flood) return flood.open ? closeFlood() : openFlood();
+  floodLoading = true;
+  const button = $('#flood');
+  button.textContent = 'Loading…';
+  try {
+    const { installLandscapeFlood } = await import('../landscape-flood.js');
+    const on = engine;
+    const api = await installLandscapeFlood({
+      THREE,
+      scene: on.scene,
+      load: async (url, type = 'json') => {
+        const response = await fetchRetry(url.replace('./data/', '../data/'));
+        return type === 'json' ? response.json() : response.arrayBuffer();
+      },
+      render: on.invalidate,
+      travel,
+      setWater: on.setWater,
+      embedded: { base: '../', close: closeFlood },
+    });
+    if (on !== engine) return;
+    flood = { api, open: true };
+    button.setAttribute('aria-pressed', 'true');
+  } catch (error) {
+    console.warn('Flood layer not loaded:', error);
+    document.querySelector('.landscape-flood-panel')?.remove();
+    document.body.classList.remove('is-flood-view');
+    button.title = 'The flood data did not load. Try again.';
+  } finally {
+    floodLoading = false;
+    button.textContent = 'Flood';
+  }
+}
+function openFlood() {
+  flood.open = true;
+  flood.api.show(true);
+  $('#flood').setAttribute('aria-pressed', 'true');
+}
+function closeFlood() {
+  if (!flood?.open) return;
+  flood.open = false;
+  flood.api.show(false);
+  $('#flood').setAttribute('aria-pressed', 'false');
+  $('#flood').focus({ preventScroll: true });
+}
+$('#flood').addEventListener('click', toggleFlood);
+
+/* ---------- Moving and looking ---------- */
+function changed() {
+  state.yaw = ((state.yaw % 360) + 360) % 360;
+  state.pitch = Math.max(-85, Math.min(75, state.pitch));
+  state.fov = Math.max(30, Math.min(90, state.fov));
+  engine?.invalidate();
+}
+let remembered = 0;
+function readouts() {
+  const flying = walker.mode === 'fly',
+    compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(state.yaw / 45) % 8];
+  $('#place').textContent =
+    `${flying ? `Flying · ${Math.round(walker.world()[1])} m up` : 'Walking'} · facing ${compass}`;
+  for (const [id, on] of [
+    ['#fly', flying],
+    ['#walk', !flying],
+  ])
+    $(id).setAttribute('aria-pressed', String(on));
+  $('#speed-row').hidden = !flying;
+  for (const b of document.querySelectorAll('[data-move=up],[data-move=down]')) b.hidden = !flying;
+  const now = performance.now();
+  if (now - remembered > 1000) {
+    remembered = now;
+    memory.set('pose', { ...state, position: walker.world(), feet: walker.feet() });
+  }
+  if (params.has('stats')) {
+    $('#stats').hidden = false;
+    $('#stats').textContent = Object.entries(engine?.stats() || {})
+      .map(([k, v]) => `${k}: ${v.toLocaleString()}`)
+      .join('\n');
+  }
+}
+function travel(view) {
+  walker.flyTo(view.position);
+  Object.assign(state, view.target ? viewPose(walker.world(), view.target) : { pitch: -35, fov: 62 });
+  if (view.fov) state.fov = view.fov;
+  changed();
+}
+function goHome() {
+  $('#destination').value = '';
+  travel(OPENING);
+}
+$('#home').addEventListener('click', goHome);
+const foldExplore = () => {
+  if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
+};
+let notice = 0;
+function say(text) {
+  $('#notice').textContent = text;
+  $('#notice').hidden = !text;
+  clearTimeout(notice);
+  if (text) notice = setTimeout(() => say(''), 5000);
+}
+let landing = false;
+async function goWalking(x, z, height, pose) {
+  if (landing || !engine) return;
+  landing = true;
+  letGo();
+  $('#walk').textContent = 'Landing…';
+  try {
+    const landed = await walker.land(x, z, height);
+    if (landed) {
+      Object.assign(state, { pitch: -2, fov: 62 }, pose);
+      foldExplore();
+      changed();
+    } else if (landed === false) say('No open ground near there to stand on. Fly on a little and try again.');
+  } catch (error) {
+    console.warn('Walking not available:', error);
+    say('The ground here did not load. Try again in a moment.');
+  } finally {
+    landing = false;
+    $('#walk').textContent = 'Walk';
+  }
+}
+// Come down where the reader is looking, if that is close; otherwise straight below.
+$('#walk').addEventListener('click', () => {
+  if (walker.mode === 'walk') return;
+  const [x, y, z] = walker.world(),
+    reach = state.pitch < -3 ? Math.min(300, y / Math.tan(-state.pitch * rad)) : 0;
+  goWalking(x + Math.sin(state.yaw * rad) * reach, z - Math.cos(state.yaw * rad) * reach, null);
+});
+$('#fly').addEventListener('click', () => {
+  if (walker.mode === 'fly') return;
+  const [x, y, z] = walker.world();
+  walker.flyTo([x, y + 45, z]);
+  state.pitch = Math.min(state.pitch, -18);
+  foldExplore();
+  changed();
+});
+$('#destination').addEventListener('change', (e) => {
+  if (e.target.value === 'sewer-bridge') return goWalking(0, 0, world.sewer.height, BRIDGE);
+  const view = views.get(e.target.value);
+  if (!view) return;
+  travel(view);
+  foldExplore();
+});
+const zoom = (by) => {
+  state.fov += by;
+  changed();
+};
+$('#zoom-in').addEventListener('click', () => zoom(-8));
+$('#zoom-out').addEventListener('click', () => zoom(8));
+
+const held = new Set();
+let hurrying = false;
+let walking = 0,
+  lastStep = 0;
+function step(distance) {
+  const f = Number(held.has('forward')) - Number(held.has('back')),
+    r = Number(held.has('right')) - Number(held.has('left')),
+    v = Number(held.has('up')) - Number(held.has('down')),
+    n = Math.max(1, Math.hypot(f, r)),
+    a = state.yaw * rad;
+  walker.move(
+    ((Math.sin(a) * f + Math.cos(a) * r) * distance) / n,
+    ((-Math.cos(a) * f + Math.sin(a) * r) * distance) / n,
+    v * distance
+  );
+  changed();
+}
+function walk(time) {
+  walking = 0;
+  if (!held.size) return;
+  step(
+    Math.min((time - lastStep) / 1000, 0.15) *
+      (walker.mode === 'fly' ? Number($('#speed').value) : hurrying ? 5.5 : 2.4)
+  );
+  lastStep = time;
+  walking = requestAnimationFrame(walk);
+}
+function hold(direction) {
+  if (!engine || held.has(direction) || (walker.mode === 'walk' && ['up', 'down'].includes(direction))) return;
+  held.add(direction);
+  $(`[data-move="${direction}"]`).dataset.held = 'true';
+  if (!walking) {
+    lastStep = performance.now();
+    walking = requestAnimationFrame(walk);
+  }
+}
+function letGo(direction) {
+  for (const d of direction ? [direction] : [...held]) {
+    held.delete(d);
+    $(`[data-move="${d}"]`).dataset.held = 'false';
+  }
+}
+for (const b of document.querySelectorAll('[data-move]')) {
+  b.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    hold(b.dataset.move);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    b.addEventListener(type, () => letGo(b.dataset.move));
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Keyboard and screen-reader activation takes one step.
+  b.addEventListener('click', (e) => {
+    if (e.detail !== 0 || !engine) return;
+    held.add(b.dataset.move);
+    step(walker.mode === 'fly' ? 15 : 1.5);
+    held.delete(b.dataset.move);
+  });
+}
+const keys = { KeyW: 'forward', KeyA: 'left', KeyS: 'back', KeyD: 'right', KeyE: 'up', KeyQ: 'down' };
+addEventListener('keydown', (e) => {
+  if (e.target.closest?.('select, input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  hurrying = e.shiftKey;
+  if (keys[e.code]) {
+    e.preventDefault();
+    return hold(keys[e.code]);
+  }
+  if (e.target !== host) return;
+  const act = {
+    ArrowLeft: () => (state.yaw -= 5),
+    ArrowRight: () => (state.yaw += 5),
+    ArrowUp: () => (state.pitch += 4),
+    ArrowDown: () => (state.pitch -= 4),
+    '+': () => (state.fov -= 5),
+    '=': () => (state.fov -= 5),
+    '-': () => (state.fov += 5),
+    Home: goHome,
+  }[e.key];
+  if (!act) return;
+  e.preventDefault();
+  act();
+  changed();
+});
+addEventListener('keyup', (e) => {
+  hurrying = e.shiftKey;
+  if (keys[e.code]) letGo(keys[e.code]);
+});
+addEventListener('blur', () => letGo());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) letGo();
+  else engine?.invalidate();
+});
+
+// One finger or the mouse looks; two fingers zoom.
+const fingers = new Map();
+let spread = 0;
+host.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  host.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  spread = 0;
+});
+host.addEventListener('pointermove', (e) => {
+  const from = fingers.get(e.pointerId);
+  if (!from) return;
+  const dx = e.clientX - from[0],
+    dy = e.clientY - from[1];
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (fingers.size === 1) {
+    const scale = state.fov / 62;
+    state.yaw -= dx * 0.14 * scale;
+    state.pitch += dy * 0.12 * scale;
+  } else {
+    const [a, b] = [...fingers.values()],
+      now = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (spread) state.fov *= spread / now;
+    spread = now;
+  }
+  changed();
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  host.addEventListener(type, (e) => {
+    fingers.delete(e.pointerId);
+    spread = 0;
+  });
+host.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault();
+    zoom(Math.sign(e.deltaY) * 3);
+  },
+  { passive: false }
+);
+
+/* ---------- Start ---------- */
+window.worldReview = {
+  state,
+  travel: (v) => travel(v),
+  goWalking,
+  get walker() {
+    return walker;
+  },
+  stats: () => engine?.stats(),
+  get engine() {
+    return engine;
+  },
+  get crashed() {
+    return crashed;
+  },
+};
+if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
+try {
+  report('Opening the landscape', 0.03);
+  world = await (await fetchRetry('./data/world.json')).json();
+  walker = createTraveller();
+  const list = $('#destination');
+  list.append(
+    new Option('Choose a place…', ''),
+    new Option('Sewer bridge over the Channelsea (on foot)', 'sewer-bridge')
+  );
+  for (const view of world.views) {
+    views.set(view.id, view);
+    list.append(new Option(view.name, view.id));
+  }
+  const asked = views.get(params.get('view')),
+    pose = crashed && memory.get('pose');
+  if (asked) travel(asked);
+  else if (pose) {
+    if (pose.position) walker.flyTo(pose.position);
+    Object.assign(state, { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
+  } else travel(OPENING);
+  await open();
+  if (pose?.feet && !asked)
+    await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
+} catch (error) {
+  fail(error);
+}

@@ -1,0 +1,279 @@
+// Which tiles are in memory, and which are drawn.
+//
+// Level 2 (500 m tiles, large objects only) covers everything and stays loaded, so there is never a hole. Where the reader is
+// close, a level-2 tile gives way to its 250 m tiles, at level 1 or, closer still, level 0. A replacement is only shown
+// once every piece of it has arrived; a tile that fails to load leaves the coarser one in place.
+import { GLTFLoader } from '../vendor/three/addons/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/three/addons/meshopt_decoder.module.js';
+
+const RELEASE = 1.25; // keep a tile until the reader is this much further than the distance that called for it
+
+export function distanceToBox([x0, y0, z0, x1, y1, z1], [x, y, z]) {
+  return Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1), Math.max(z0 - z, 0, z - z1));
+}
+
+// Pure choice of level for every tile, given what is already loaded. Kept apart from loading so it can be checked in Node.
+//   parents: [{ far: tile|null, cells: [{ 0: tile, 1: tile }] }], loaded(tile) -> boolean
+export function plan(parents, eye, { near0, near1 }, loaded) {
+  const wanted = new Map(), // tile -> priority, lower first
+    shown = new Set();
+  for (const p of parents) {
+    const d = distanceToBox(p.box, eye);
+    if (p.far) wanted.set(p.far, 1e6 + d);
+    p.close = d < near1 * (p.close ? RELEASE : 1);
+    let ready = p.close;
+    const pick = [];
+    if (p.close)
+      for (const cell of p.cells) {
+        const c = distanceToBox(cell.box, eye);
+        cell.close = c < near0 * (cell.close ? RELEASE : 1);
+        const best = cell.close ? (cell[0] ?? cell[1]) : (cell[1] ?? cell[0]),
+          other = best === cell[0] ? cell[1] : cell[0];
+        // The lighter version first: it is on screen sooner, and the full one replaces it.
+        if (cell[1]) wanted.set(cell[1], c);
+        if (best !== cell[1]) wanted.set(best, 3000 + c);
+        const drawn = loaded(best) ? best : other && loaded(other) ? other : null;
+        if (drawn) pick.push(drawn);
+        else ready = false;
+      }
+    if (ready) {
+      for (const t of pick) shown.add(t);
+      // Once the full version of a cell is up, the lighter one is dead weight.
+      for (const cell of p.cells) if (cell[0] && shown.has(cell[0]) && cell.close && cell[1]) wanted.delete(cell[1]);
+    } else if (p.far) shown.add(p.far);
+    else for (const t of pick) shown.add(t);
+  }
+  return { wanted, shown };
+}
+
+// Nearness is measured to a tile's own square, not to everything that overhangs it.
+export function buildParents(world) {
+  const parents = new Map(),
+    n = world.parentTiles;
+  const parentOf = (x, z) => {
+    const key = `${x},${z}`;
+    if (!parents.has(key)) parents.set(key, { far: null, cells: new Map(), box: null });
+    return parents.get(key);
+  };
+  const m = world.tileMetres,
+    square = (x, z, size) => [x * size, -5, z * size, (x + 1) * size, 15, (z + 1) * size];
+  for (const t of world.tiles) {
+    const p = t.level === 2 ? parentOf(t.x, t.z) : parentOf(Math.floor(t.x / n), Math.floor(t.z / n));
+    p.box ??= t.level === 2 ? square(t.x, t.z, m * n) : square(Math.floor(t.x / n), Math.floor(t.z / n), m * n);
+    if (t.level === 2) p.far = t;
+    else {
+      const key = `${t.x},${t.z}`;
+      if (!p.cells.has(key)) p.cells.set(key, { box: square(t.x, t.z, m) });
+      const cell = p.cells.get(key);
+      cell[t.level] = t;
+    }
+  }
+  return [...parents.values()].map((p) => ({ ...p, cells: [...p.cells.values()] }));
+}
+
+export async function fetchRetry(url, { tries = 4, signal } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, { signal });
+      if (response.ok) return response;
+      if (response.status === 404 || attempt >= tries)
+        throw Object.assign(Error(`${url}: ${response.status}`), { final: true });
+    } catch (error) {
+      if (error.final || signal?.aborted || attempt >= tries) throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400 * 2 ** attempt * (0.7 + Math.random() * 0.6)));
+  }
+}
+
+export function createStream({ scene, world, materials, settings, onChange, base = './data/' }) {
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  const parents = buildParents(world),
+    loaded = new Map(), // tile -> Object3D
+    pending = new Map(), // tile -> AbortController
+    failed = new Map(), // tile -> time to try again
+    floating = new Set(),
+    abortAll = new AbortController();
+  let wanted = new Map(),
+    shown = new Set(),
+    eye = [0, 0, 0],
+    disposed = false,
+    lift = 0,
+    received = 0;
+
+  const release = function () {
+    this.array = null;
+  };
+  // Swap in the shared materials and drop each buffer's copy in ordinary memory once the graphics card has it.
+  function prepare(root) {
+    root.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      const index = Number(mesh.material.name.slice(1)),
+        group = world.groups[index],
+        g = mesh.geometry;
+      mesh.material.dispose();
+      mesh.material = materials[index];
+      for (const [from, to] of [
+        ['_paint', 'paint'],
+        ['_sediment', 'sediment'],
+        ['_landcover', 'landCover'],
+      ]) {
+        const a = g.getAttribute(from);
+        if (a) {
+          g.setAttribute(to, a);
+          g.deleteAttribute(from);
+        }
+      }
+      for (const a of [...Object.values(g.attributes), g.index])
+        if (a.isInterleavedBufferAttribute) a.data.onUpload(release);
+        else a.onUpload(release);
+      mesh.castShadow = group.cast && !group.shared;
+      mesh.receiveShadow = true;
+      mesh.userData.group = group;
+      if (group.tidalFloat || (group.shared === 'tidalWater' && !group.fixedLevel)) {
+        mesh.userData.still = mesh.position.y;
+        mesh.position.y += lift;
+        floating.add(mesh);
+      }
+    });
+    root.updateMatrixWorld(true);
+    return root;
+  }
+  function drop(root) {
+    scene.remove(root);
+    root.traverse((o) => {
+      if (o.isMesh) {
+        o.geometry.dispose();
+        floating.delete(o);
+      }
+    });
+  }
+  async function fetchTile(tile, signal) {
+    const response = await fetchRetry(base + tile.file, { signal }),
+      buffer = await response.arrayBuffer();
+    received += tile.bytes;
+    return prepare((await loader.parseAsync(buffer, base)).scene);
+  }
+  async function start(tile) {
+    const control = new AbortController();
+    pending.set(tile, control);
+    try {
+      const root = await fetchTile(tile, control.signal);
+      if (disposed || !wanted.has(tile)) return drop(root);
+      root.visible = false;
+      scene.add(root);
+      loaded.set(tile, root);
+      failed.delete(tile);
+    } catch (error) {
+      if (!control.signal.aborted) {
+        failed.set(tile, performance.now() + 15000);
+        console.warn('Tile not loaded:', error.message);
+      }
+    } finally {
+      pending.delete(tile);
+      if (!disposed) refresh();
+    }
+  }
+  function refresh() {
+    if (disposed) return;
+    const next = plan(parents, eye, settings, (t) => loaded.has(t));
+    wanted = next.wanted;
+    let changed = false;
+    for (const [tile, root] of loaded) {
+      const visible = next.shown.has(tile);
+      if (!visible && !wanted.has(tile)) {
+        drop(root);
+        loaded.delete(tile);
+        changed ||= root.visible;
+      } else if (root.visible !== visible) {
+        root.visible = visible;
+        changed = true;
+      }
+    }
+    shown = next.shown;
+    for (const [tile, control] of pending) if (!wanted.has(tile)) control.abort();
+    const now = performance.now();
+    const queue = [...wanted]
+      .filter(([t]) => !loaded.has(t) && !pending.has(t) && !(failed.get(t) > now))
+      .sort((a, b) => a[1] - b[1]);
+    for (const [tile] of queue.slice(0, Math.max(0, settings.loads - pending.size))) start(tile);
+    if (changed) onChange();
+  }
+  const timer = setInterval(() => failed.size && refresh(), 5000);
+
+  return {
+    async loadWater() {
+      const root = prepare(
+        (
+          await loader.parseAsync(
+            await (await fetchRetry(base + world.water.file, { signal: abortAll.signal })).arrayBuffer(),
+            base
+          )
+        ).scene
+      );
+      if (disposed) return null;
+      scene.add(root);
+      return root;
+    },
+    look(position) {
+      eye = position;
+      refresh();
+    },
+    // Moves everything that rides on the tide, including tiles still to come.
+    setLift(value) {
+      lift = value;
+      for (const mesh of floating) {
+        mesh.position.y = mesh.userData.still + value;
+        mesh.updateMatrixWorld(true);
+      }
+    },
+    // Reflections only need what stands near the water's edge or on the skyline.
+    whileReflecting(position, reach, draw) {
+      const hidden = [];
+      for (const [tile, root] of loaded)
+        if (root.visible && tile.level !== 2 && distanceToBox(tile.box, position) > reach) {
+          root.visible = false;
+          hidden.push(root);
+        }
+      draw();
+      for (const root of hidden) root.visible = true;
+    },
+    // How much of the first view has arrived: the light tiles within `reach`, by download size.
+    progress(reach) {
+      let total = 0,
+        done = 0;
+      for (const p of parents)
+        for (const cell of p.cells) {
+          if (distanceToBox(cell.box, eye) > reach) continue;
+          const t = cell[1] ?? cell[0];
+          total += t.bytes;
+          if (loaded.has(t) || (cell[0] && loaded.has(cell[0])) || failed.has(t)) done += t.bytes;
+        }
+      return total ? done / total : 1;
+    },
+    stats() {
+      let gpu = world.water.gpu,
+        triangles = 0;
+      for (const tile of loaded.keys()) gpu += tile.gpu;
+      for (const tile of shown) if (loaded.has(tile)) triangles += tile.triangles;
+      return {
+        loaded: loaded.size,
+        shown: shown.size,
+        pending: pending.size,
+        waiting: [...wanted.keys()].filter((t) => !loaded.has(t)).length,
+        failed: failed.size,
+        geometryMB: Math.round(gpu / 1e6),
+        downloadedMB: Math.round(received / 1e5) / 10,
+        triangles,
+      };
+    },
+    dispose() {
+      disposed = true;
+      clearInterval(timer);
+      abortAll.abort();
+      for (const control of pending.values()) control.abort();
+      for (const root of loaded.values()) drop(root);
+      loaded.clear();
+    },
+  };
+}

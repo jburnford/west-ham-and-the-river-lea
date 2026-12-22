@@ -36,3 +36,11 @@ Open http://localhost:4173/.
 ## Regenerating the poster
 
 `poster.jpg` is a 1920 × 1080 render of the scene at the arrival pose (yaw 194°, pitch −3°, field of view 71°), which is where `app.js` starts before easing to the opening view. Re-render it whenever the scene changes materially.
+
+## Streamed world (`world/`, test page)
+
+`world/` shows the same landscape from pre-built tiles instead of assembling it in the visitor's browser. `scripts/bake_world.sh` opens the scene once with `?export=1`, then `scripts/bake_tiles.mjs` cuts it into 250 m tiles at two levels of detail and 500 m tiles for the distance. `world/stream.js` keeps only the tiles near the reader in memory. Tide and flood drive one water level, and the flood data loads when it is first switched on.
+
+- Rebuild after any change to the scene, its data or its materials: `scripts/bake_world.sh` (about three minutes; run nothing heavy beside it).
+- Checks: `scripts/check_world.mjs` (in `npm test`), and `scripts/check_world_recovery.py`, which drops downloads, takes the graphics context away and imitates a crash.
+- `?stats` shows memory and drawing cost; `?quality=full|phone|light` forces a tier; `?view=three-mills` opens at a place.

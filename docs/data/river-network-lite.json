@@ -1,7 +1,7 @@
 {
  "description": "Lite (phone) tier copy of the drawn river network: final positions composed by the page code (scripts/bake_network_heights.mjs), simplified by quadric edge collapse with the open borders kept (fast-simplification), surface attributes from the nearest original vertex. Drawn only; height lookups use the full network.",
  "positionFile": "river-network.lite.f32",
- "indexFile": "river-network.lite.u32",
+ "indexFile": "river-network.lite.u32.bin",
  "sedimentFile": "river-network.lite.silt",
  "landcoverFile": "river-network.lite.cover",
  "vertices": 240570,
@@ -12,12 +12,12 @@
  "aggression": 7.0,
  "preserveBorder": true,
  "inputHashes": {
-  "river-network.json": "22fbff742e93197beb771341b8feb28e8cee76ba8b59c04839fac69e88aa7c4d",
+  "river-network.json": "954a6ff022e277c335a6d79c7293172244df80d6044c3d225f21b1e6a1496c3a",
   "river-network.f32": "ac73e03168055156f6827bd96a96e7f63125ac97d593bf312b17b5f33b12fd31",
-  "river-network.u32": "7d22cc01e4d73b5fbe6a60a8f4d2ecbd25602fe602e49479595d599a7107eeaa",
-  "main-landscape-1900.json": "161f850ba9b29a81b8c26e8423fefa9b339161246a21d028d9b5999b8ad6518e",
+  "river-network.u32.bin": "7d22cc01e4d73b5fbe6a60a8f4d2ecbd25602fe602e49479595d599a7107eeaa",
+  "main-landscape-1900.json": "6125b886fdfdac2759f9546993db7c9a6f364ae9c6410194fab599cfa2d7be7f",
   "main-landscape-1900.network.f32": "a37eaf02a7e0789fcaa7998c858b0733165f986177eea26e67c20634acbd25c2",
-  "river-system-1900.json": "989440cef13970a3a42f9230a39506ac16a8367d1821b32260dae0c24b4658dd",
-  "terrain-1900.json": "eae1b694e4088d597006825d7db3875a3f58a2a84b3a3f0f2604c7de4cef7d50"
+  "river-system-1900.json": "2eb87499231b427ce1a8beb7fee3842767208a0a37ac88f6d6e26aa8935fcf2f",
+  "terrain-1900.json": "3642f2c1423f24feb160aa206398585a3a977dfecddcabe00ae9e66c2ab78e1c"
  }
 }
