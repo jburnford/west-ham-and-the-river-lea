@@ -291,6 +291,72 @@ button[aria-pressed='true'] {
   background: var(--glass);
   pointer-events: none;
 }
+/* Names over the landscape: under every control, and never in the way of a drag. */
+#labels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+body:not(.is-ready) #labels {
+  visibility: hidden;
+}
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--glass);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+.label.is-shown {
+  opacity: 1;
+}
+.label::after {
+  content: '';
+  position: absolute;
+  left: var(--pin, 50%);
+  top: 100%;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  background: var(--parchment);
+}
+.label.is-water {
+  color: #a9d8ea;
+  font-style: italic;
+  font-weight: 400;
+}
+.label.is-water::after {
+  background: #a9d8ea;
+}
+.label.is-street {
+  color: var(--amber);
+  font-weight: 400;
+}
+.label.is-street::after {
+  background: var(--amber);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--amber);
+}
 /* The guided tour: a card with everything on it, so no other control is needed. */
 #tour {
   position: absolute;

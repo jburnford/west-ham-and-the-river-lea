@@ -8,6 +8,7 @@ import { districtBounds, viewPose } from '../district-navigation.js';
 import { worldMaterials } from './materials.js';
 import { createStream, fetchRetry } from './stream.js';
 import { STORIES } from './stories.js';
+import { createLabels } from './labels.js';
 import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
 
 const $ = (s) => document.querySelector(s);
@@ -84,7 +85,7 @@ const state = { yaw: 184, pitch: -8, fov: 62 };
 // The page opens in flight. world/poster.jpg is this view: render it again (scripts/review_world.py) if this moves.
 const OPENING = { position: [70, 110, 130], target: [-185, 0, -13], fov: 62 };
 const BRIDGE = { yaw: 184, pitch: -8, fov: 62 };
-let world, walker, engine;
+let world, walker, engine, labels;
 const views = new Map();
 
 /* ---------- The reader: flying freely, or walking on the ground ---------- */
@@ -324,6 +325,7 @@ async function build() {
     clearTimeout(settle);
     if (moving && reflectAge) settle = setTimeout(invalidate, 160);
     renderer.render(scene, camera);
+    labels?.place(camera, walker.mode === 'walk');
     // If the device cannot keep up, spend fewer pixels rather than drop frames.
     if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
     if (slow > 24 && ratio > 0.8) {
@@ -627,6 +629,35 @@ $('#destination').addEventListener('change', (e) => {
   travel(view);
   foldExplore();
 });
+
+/* ---------- Names over the landscape ---------- */
+const named = $('#show-names');
+try {
+  named.checked = localStorage.getItem('world-names') !== 'no';
+} catch {}
+if (params.has('names')) named.checked = params.get('names') !== 'off';
+named.addEventListener('change', () => {
+  try {
+    localStorage.setItem('world-names', named.checked ? 'yes' : 'no');
+  } catch {}
+  labels?.show(named.checked);
+  engine?.invalidate();
+});
+// The landscape works without its names, so a failed download is not worth stopping for.
+async function loadNames() {
+  try {
+    const list = await (await fetchRetry('./labels.json')).json();
+    labels = createLabels({
+      host,
+      list,
+      avoid: () => [...document.querySelectorAll('header, #explore, #tour, #notice, .move, .tools, .landscape-flood-panel')],
+    });
+    labels.show(named.checked);
+    engine?.invalidate();
+  } catch (error) {
+    console.warn('Names not loaded:', error);
+  }
+}
 
 /* ---------- The guided tour: one button ---------- */
 let stop = -1;
@@ -933,6 +964,9 @@ window.worldReview = {
   get engine() {
     return engine;
   },
+  get labels() {
+    return labels;
+  },
   get crashed() {
     return crashed;
   },
@@ -964,6 +998,7 @@ try {
     Object.assign(state, { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
   } else travel(OPENING);
   await open();
+  loadNames();
   if (story < 0) welcome();
   if (pose?.feet && !asked && story < 0)
     await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
