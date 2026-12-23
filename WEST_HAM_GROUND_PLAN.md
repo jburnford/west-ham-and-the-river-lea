@@ -36,3 +36,11 @@ Sample evidence for the wall (five-foot sheet mosaic m18_131093_87176): ground b
 
 - Decided 23 December 2026: judge the model against **1904** first. Its absolute level is not in our register (only two feet in Stratford High Street, and its mark below 1928's at Three Mills). Find it from the flood-mark photograph (offset below the 1928 mark) or the archives; 1928 at the Albert Dock (Gallions Pier) is 5.02 m ODN.
 - The author knows of no source on the wall's condition in the 1890s: treat it as the OS drew it, and label any breach as a scenario.
+
+## A first estimate of the 1904 level (23 December 2026)
+
+Measured on the 1985 photograph of the Three Mills marks (`Figure7_1Flood level marks`): the 1904 line is 3.7 brick courses below the 1928 line, and the 1897 line 3.1 courses below 1904. With courses of 2.5 to 3 inches, an assumption, 1904 stood about 0.24 to 0.28 m below 1928, and 1897 about 0.20 to 0.24 m below 1904. The photograph is close to square-on; no perspective correction was made.
+
+If the same difference held on the Thames, which is not established, 1904 reached about 4.75 m ODN at the Albert Dock (1928: 5.02 m). The wall marks run from 4.57 to 5.36 m ODN (provisional datum shift): 6 of 33 are below 4.75 m and 19 of 33 below the 1928 level. Streets behind the wall are typically about 1.75 m ODN. So on these figures 1904 only just reaches the lowest quays and 1928 passes over much of the frontage. This is a comparison of still levels with the wall as drawn in the 1890s, not evidence that Silvertown flooded in either year.
+
+To improve it: measure the marks and a brick course on the wall itself.
