@@ -200,11 +200,12 @@ export function silvertownFactories({
       keepBox(group, length / 2, y, depth / 2, length + 1, h, depth, stone);
     keepBox(group, length / 2, 12.5, 0.15, length - 1, 1.2, 0.4, stone);
     const canvas = document.createElement('canvas');
-    canvas.width = 2048;
-    canvas.height = 128;
+    canvas.width = 1024;
+    canvas.height = 64;
     const ctx = canvas.getContext('2d');
+    ctx.scale(0.5, 0.5);
     ctx.fillStyle = '#b6b19e';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, 2048, 128);
     ctx.fillStyle = '#32352f';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

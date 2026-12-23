@@ -20,13 +20,13 @@
     "comparison": "reference/topography-research-2026-09-28/channelsea-height-anchor/comparison.json"
   },
   "inputHashes": {
-    "data/maps/silvertown-knight-traces.json": "79bd1568ebc8dc7cffd1dcd4736d2981ca7c86996825648daaf60965d9244897",
+    "data/maps/silvertown-knight-traces.json": "6e3316f3dc4f985cffb1ff1640da9fbbc1faabbe2ff6a2a17da5eda74c16628c",
     "data/maps/silvertown-knight-registration.json": "02d413e6c347a5b1533da4b10e0cbf0618435c635519ea7e9964cd03e972c5e1",
     "docs/data/terrain-1900.json": "6d16096dfac1d8f60b04928dfd774334b85de3e55a06ee58a60915a21dd97804"
   },
   "interpretation": "Manual compartment tracing. Unexplained 1=2 labels retained without claiming two separate floors. Eaves, openings, roof subdivisions, stock quantities and minor chimney heights estimated.",
   "provenance": {
-    "traceSha256": "79bd1568ebc8dc7cffd1dcd4736d2981ca7c86996825648daaf60965d9244897",
+    "traceSha256": "6e3316f3dc4f985cffb1ff1640da9fbbc1faabbe2ff6a2a17da5eda74c16628c",
     "registrationSha256": "02d413e6c347a5b1533da4b10e0cbf0618435c635519ea7e9964cd03e972c5e1",
     "planSourceUrl": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_36-1_%28BL_152189%29.tiff",
     "facadeSourceUrl": "https://commons.wikimedia.org/wiki/File:John_Knight_%26_Sons_Silvertown_factory.png",
@@ -3511,6 +3511,15 @@
   "views": [
     {
       "id": "knight-overview",
+      "portrait": {
+        "eyeFromTarget": [
+          -145,
+          186,
+          110
+        ],
+        "fov": 68,
+        "evidence": "Viewing choice for a narrow screen, looking along the mapped ranges to keep the chimney tops in frame."
+      },
       "name": "John Knight — complete works",
       "position": [
         1444.263036,

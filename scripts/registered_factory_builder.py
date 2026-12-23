@@ -175,4 +175,3 @@ def build_registered_factory(root, trace, registration_path, controls_path, neig
         if view.get('priorTarget'):
             output['views'][-1]['priorTarget'] = [local(view['priorTarget'])[0], view['targetY'], local(view['priorTarget'])[1]]
     return json.dumps(output, indent=2, ensure_ascii=False)+'\n'
-

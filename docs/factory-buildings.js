@@ -1,22 +1,10 @@
 // Individually registered period-map envelopes. Elevations remain reconstructions.
 // Batched surfaces keep the several hundred ranges inexpensive to draw.
 import { createRandom } from './lib/prng.js';
-export function factoryBuildings({ THREE, scene, materials: m, data, box, cylinder, beam }) {
-  const batches = new Map();
-  const pale = m.wood.clone();
-  pale.color.set('#bcb9aa');
-  const stock = m.brick.clone();
-  stock.color.set('#918575');
-  const redbrick = m.brick.clone();
-  redbrick.color.set('#946653');
-  const sootInterior = m.dark.clone();
-  sootInterior.side = THREE.BackSide;
-  const frame = m.wood.clone();
-  frame.color.set('#827d6e');
-  const ironRoof = m.iron.clone();
-  ironRoof.color.set('#787d7b');
-  ironRoof.roughness = 0.78;
-  ironRoof.metalness = 0.28;
+// Every works uses the same corrugated sheet, including in the scene dump.
+const sheets = new WeakMap();
+function corrugatedSheet(THREE) {
+  if (sheets.has(THREE)) return sheets.get(THREE);
   const sheet = document.createElement('canvas');
   sheet.width = sheet.height = 128;
   const sheetContext = sheet.getContext('2d');
@@ -34,6 +22,27 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
   sheetMap.colorSpace = THREE.SRGBColorSpace;
   sheetMap.wrapS = sheetMap.wrapT = THREE.RepeatWrapping;
   sheetMap.repeat.set(0.5, 0.5);
+  sheets.set(THREE, sheetMap);
+  return sheetMap;
+}
+
+export function factoryBuildings({ THREE, scene, materials: m, data, box, cylinder, beam }) {
+  const batches = new Map();
+  const pale = m.wood.clone();
+  pale.color.set('#bcb9aa');
+  const stock = m.brick.clone();
+  stock.color.set('#918575');
+  const redbrick = m.brick.clone();
+  redbrick.color.set('#946653');
+  const sootInterior = m.dark.clone();
+  sootInterior.side = THREE.BackSide;
+  const frame = m.wood.clone();
+  frame.color.set('#827d6e');
+  const ironRoof = m.iron.clone();
+  ironRoof.color.set('#787d7b');
+  ironRoof.roughness = 0.78;
+  ironRoof.metalness = 0.28;
+  const sheetMap = corrugatedSheet(THREE);
   ironRoof.map = sheetMap;
   ironRoof.bumpMap = sheetMap.clone();
   ironRoof.bumpMap.colorSpace = THREE.NoColorSpace;

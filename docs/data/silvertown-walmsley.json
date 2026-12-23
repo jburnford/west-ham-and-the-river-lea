@@ -34,13 +34,13 @@
     "registrationCaution": "Control residuals describe these selected envelopes only. Earlier OS and May 1900 Goad differ; elevations and internal continuity are not measured. Admission refused is recorded on Goad."
   },
   "inputHashes": {
-    "data/maps/silvertown-walmsley-traces.geojson": "4709c643051ccc34f466e82b2fe0e06527dc32f230d0988c3e3386f90899c5ba",
+    "data/maps/silvertown-walmsley-traces.geojson": "38c50697ebd5b193188d9bb6d9ecddd5a328e2d701952230ef09fda921a71641",
     "data/maps/silvertown-walmsley-registration.json": "51da8a7b25967d227cbfa61e9982f36b7e7741a57ab5aac703e0e5ea62a59f6c",
     "data/maps/silvertown-walmsley-os-controls.geojson": "10218c7f1345d32a181a29b39e66730461dab730c3164fbea0e4222a20317432",
-    "docs/data/silvertown-factories.json": "155979a87eed79f559e10ba873e753e03e53ce713b421d66402b795fc3e19898",
-    "docs/data/silvertown-lyle.json": "7b744bbdb631f7e6c2dfdb4b2863be79dd397ed3b6ac9d9f0026d6391400e998",
-    "docs/data/silvertown-anglo.json": "ec3cb0ab8e88ae7ee24bc475fe548059908d1209716ba49d1f0d122396257e80",
-    "docs/data/thames-barking.json": "d6f687ae9ee040e49e6c8a10b45bb3571a010f610152b69049fff26f9df52906"
+    "docs/data/silvertown-factories.json": "71dcccb54ed724b7843b155ac22a62783a7ac8fb00088a603eb2c32d4f2c36bb",
+    "docs/data/silvertown-lyle.json": "da9d43e8e55e4aa3a56728402d557fd09e9ad673b928b1acc9d2707d15050257",
+    "docs/data/silvertown-anglo.json": "8fa004108d0d09cdc6003068d1a976ba120e7945af2f365d67527f3a73101fb8",
+    "docs/data/thames-barking.json": "bc78ea900521f6f46b125d34d15b0c360c7058dd3c2ac06b0c54605320a169d0"
   },
   "sites": [
     {
@@ -1642,6 +1642,15 @@
   "views": [
     {
       "id": "walmsley-overview",
+      "portrait": {
+        "eyeFromTarget": [
+          122,
+          135,
+          -56
+        ],
+        "fov": 68,
+        "evidence": "Viewing choice for a narrow screen, looking along the mapped ranges to keep the chimney tops in frame."
+      },
       "label": "Walmsley — complete malt works",
       "position": [
         1214.108308,

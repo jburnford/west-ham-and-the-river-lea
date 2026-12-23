@@ -34,11 +34,11 @@
     "registrationCaution": "Residuals and independent envelope intersections describe these controls only. OS outlines are earlier than May 1900; compartment continuity, shoreline and elevations are not independently established."
   },
   "inputHashes": {
-    "data/maps/silvertown-lyle-traces.geojson": "7947c58782ce246733f113c7aafb4585fdd666232b0a2db3ffb854dc1145b993",
+    "data/maps/silvertown-lyle-traces.geojson": "bb6cfd844d65bdffce908220a56e2934a8543098c74559b30d02a6274f3c347b",
     "data/maps/silvertown-lyle-registration.json": "0faaa2523cdf2c3286eac2be4628b379b3f3212a9043e0d485eacedb53042043",
     "data/maps/silvertown-lyle-os-controls.geojson": "c153833ec4ae4e4861ea8c337fdec611c298e09e9bd60b9786df7030a97c6a76",
-    "docs/data/silvertown-factories.json": "155979a87eed79f559e10ba873e753e03e53ce713b421d66402b795fc3e19898",
-    "docs/data/thames-barking.json": "d6f687ae9ee040e49e6c8a10b45bb3571a010f610152b69049fff26f9df52906"
+    "docs/data/silvertown-factories.json": "71dcccb54ed724b7843b155ac22a62783a7ac8fb00088a603eb2c32d4f2c36bb",
+    "docs/data/thames-barking.json": "bc78ea900521f6f46b125d34d15b0c360c7058dd3c2ac06b0c54605320a169d0"
   },
   "sites": [
     {
@@ -4674,6 +4674,15 @@
   "views": [
     {
       "id": "lyle-overview",
+      "portrait": {
+        "eyeFromTarget": [
+          -200,
+          265,
+          149
+        ],
+        "fov": 73,
+        "evidence": "Viewing choice for a narrow screen, looking along the mapped ranges to keep the chimney tops in frame."
+      },
       "name": "Abram Lyle — complete refinery",
       "position": [
         1276.719958,

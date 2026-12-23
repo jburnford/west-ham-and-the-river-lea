@@ -83,13 +83,19 @@ def build():
     # source registration review. Do not carry the old Thames outline eastward.
     neck=old_mouth.intersection(box(500,0,800,2900))
     high=high.union(neck)
-    low=low.union(neck.buffer(-5)).intersection(high)
+    # Apply the estimated bank width to the sides, never across the open join.
+    old_water=geometry(system['tidalWaterPolygons'])
+    upstream=old_water.difference(old_mouth)
+    creek=neck.union(upstream).buffer(-config['creekInsetMetres']).intersection(neck)
+    low=low.union(creek).intersection(high)
     cuts.append(LineString([[566.5856673099333,2375.8046223900747],
                            [652.8237880164525,2368.978674021142]]))
     open_zones=shapely.union_all(cuts).buffer(config['bankBeltMetres']+2)
-    envelope=high.buffer(config['bankBeltMetres'],join_style='mitre').union(old_mouth)
+    # Include the retired crop's outer bank as well as its bed. Clipping at
+    # the old waterline alone left a dark ridge across the replacement land.
+    belt=config['bankBeltMetres']
+    envelope=high.buffer(belt,join_style='mitre').union(old_mouth.buffer(belt))
     envelope=envelope.difference(open_zones.difference(high))
-    old_water=geometry(system['tidalWaterPolygons'])
     background=binary('docs/data/'+main['files']['groundMesh']).reshape(-1,3)
     points=np.unique(background,axis=0)
     tree=cKDTree(points[:,[0,2]])
@@ -112,6 +118,12 @@ def build():
     xx,zz=np.meshgrid(np.arange(x0,x1+20,20),np.arange(z0,z1+20,20))
     grid=np.column_stack([xx.ravel(),zz.ravel()])
     nodes.extend(grid[shapely.contains_xy(foreshore,grid[:,0],grid[:,1])])
+    # The narrow creek needs interior samples in the display mesh. Otherwise
+    # triangles from one bank reach into open water and expose long mud spikes.
+    cx,cz,ex,ez=neck.bounds
+    xx,zz=np.meshgrid(np.arange(cx,ex,5),np.arange(cz,ez,5))
+    grid=np.column_stack([xx.ravel(),zz.ravel()])
+    nodes.extend(grid[shapely.contains_xy(neck,grid[:,0],grid[:,1])])
     nodes=np.unique(np.round(nodes,6),axis=0)
     triangles=nodes[Delaunay(nodes).simplices]
     polys=shapely.polygons(triangles)
@@ -136,7 +148,7 @@ def build():
     inside_low=shapely.covers(low,point)|(dl<.002)
     inside_high=shapely.covers(high,point)|(dh<.002)
     y=original_level(vertex)
-    retired=shapely.covers(old_mouth.difference(high),point)
+    retired=shapely.covers(old_mouth.buffer(belt).difference(high),point)
     y=np.where(retired,-.1,y)
     y=np.where(inside_high,config['lowWaterBankSceneY']+(config['highWaterBankSceneY']-config['lowWaterBankSceneY'])*dl/np.maximum(dh+dl,1e-8),y)
     y=np.where(inside_low,config['lowWaterBankSceneY']+(config['channelBedSceneY']-config['lowWaterBankSceneY'])*np.minimum(dl/8,1),y)
@@ -219,7 +231,7 @@ def build():
             'lowWaterReconciliationM2':reconciliation,'oldMouthOverlapM2':high.intersection(old_mouth).area,
             'heightAssumptions':config,'tideLow':-2,'quays':quays,
             'groundCuts':clipped,'replacementBaseGround':rings(base),'replacementRegionalGround':rings(regional),
-            'regionalWaterGround':rings(map_ground),'remainingSystemTidalPolygons':rings(old_water.difference(old_mouth).difference(high.buffer(.01))),
+            'regionalWaterGround':rings(map_ground),'remainingSystemTidalPolygons':rings(upstream.difference(high)),
             'openCuts':[list(c.coords) for c in cuts],'views':source['views'],
             'floodDomainChanged':False,'navigationBounds':{'x':[-4500,9500],'z':[-5891,6809],'height':[2,2400]},
             'limitations':['Native shoreline tracing is approximate; the selected mosaic has varying sheet dates.',

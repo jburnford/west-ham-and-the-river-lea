@@ -37,12 +37,12 @@
     "registrationCaution": "Residuals and independent envelope intersections describe these controls only. OS outlines are earlier than May 1900; compartment continuity, shoreline and elevations are not independently established."
   },
   "inputHashes": {
-    "data/maps/silvertown-anglo-traces.geojson": "9d4bdc4798775da5f719963eda91542f28b32c3db27a232f3ec43846685e9602",
+    "data/maps/silvertown-anglo-traces.geojson": "a2361bdc036da5b7747c02be1c7e4c58f4bef1cc25f1c2b25e15f678be24643b",
     "data/maps/silvertown-lyle-registration.json": "0faaa2523cdf2c3286eac2be4628b379b3f3212a9043e0d485eacedb53042043",
     "data/maps/silvertown-lyle-os-controls.geojson": "c153833ec4ae4e4861ea8c337fdec611c298e09e9bd60b9786df7030a97c6a76",
-    "docs/data/silvertown-factories.json": "155979a87eed79f559e10ba873e753e03e53ce713b421d66402b795fc3e19898",
-    "docs/data/silvertown-lyle.json": "7b744bbdb631f7e6c2dfdb4b2863be79dd397ed3b6ac9d9f0026d6391400e998",
-    "docs/data/thames-barking.json": "d6f687ae9ee040e49e6c8a10b45bb3571a010f610152b69049fff26f9df52906",
+    "docs/data/silvertown-factories.json": "71dcccb54ed724b7843b155ac22a62783a7ac8fb00088a603eb2c32d4f2c36bb",
+    "docs/data/silvertown-lyle.json": "da9d43e8e55e4aa3a56728402d557fd09e9ad673b928b1acc9d2707d15050257",
+    "docs/data/thames-barking.json": "bc78ea900521f6f46b125d34d15b0c360c7058dd3c2ac06b0c54605320a169d0",
     "data/maps/silvertown-anglo-os-checks.geojson": "800e8cf54754eb5d40fc7dbf1baa6ec590d338039aedcc432823f468199316e0"
   },
   "sites": [
@@ -3385,6 +3385,15 @@
   "views": [
     {
       "id": "anglo-overview",
+      "portrait": {
+        "eyeFromTarget": [
+          -203,
+          267,
+          123
+        ],
+        "fov": 73,
+        "evidence": "Viewing choice for a narrow screen, looking along the mapped ranges to keep the chimney tops in frame."
+      },
       "label": "Guano Works — overview",
       "position": [
         1287.277626,

@@ -441,7 +441,9 @@ async function open() {
   engine.invalidate();
 }
 const enable = (on) =>
-  document.querySelectorAll('#destination,#tour-start,#fly,#walk,#flood,[data-move]').forEach((b) => (b.disabled = !on));
+  document
+    .querySelectorAll('#destination,#tour-start,#fly,#walk,#flood,[data-move]')
+    .forEach((b) => (b.disabled = !on));
 
 async function recover() {
   if (recovering) return;
@@ -563,6 +565,10 @@ function readouts() {
 }
 function travel(view) {
   stopTurning();
+  if (view.portrait && host.clientWidth < host.clientHeight) {
+    const { eyeFromTarget, fov } = view.portrait;
+    view = { ...view, position: view.target.map((v, i) => v + eyeFromTarget[i]), fov };
+  }
   walker.flyTo(view.position);
   Object.assign(state, view.target ? viewPose(walker.world(), view.target) : { pitch: -35, fov: 62 });
   if (view.fov) state.fov = view.fov;
@@ -628,7 +634,8 @@ $('#destination').addEventListener('change', (e) => {
   foldExplore();
   // The list reaches the same cards as the names do, for readers using a keyboard or a screen reader.
   const name = labels?.find(view.id.replace('factory-', ''));
-  if (name && named.checked) openCard(name, false); // the list keeps the keyboard
+  if (name && named.checked)
+    openCard(name, false); // the list keeps the keyboard
   else closeCard();
 });
 
@@ -652,7 +659,9 @@ let cards = null,
 const KINDS = { works: 'Works', place: 'Landmark', street: 'Street', water: 'River' };
 function openCard(item, focus = true) {
   const card = cards?.cards[item.id] || {
-      text: ['The Ordnance Survey named this works on its plan of the 1890s. We have not yet found out who ran it, or who worked here.'],
+      text: [
+        'The Ordnance Survey named this works on its plan of the 1890s. We have not yet found out who ran it, or who worked here.',
+      ],
       sources: ['os'],
     },
     make = (tag, props) => Object.assign(document.createElement(tag), props),
@@ -661,7 +670,11 @@ function openCard(item, focus = true) {
   reading = item;
   labels.choose(item);
   if (document.body.clientWidth < 700) $('#explore').open = false;
-  $('#card-kind').textContent = item.text.includes('Railway') ? 'Railway' : item.text.endsWith('Cut') ? 'Canal' : KINDS[item.kind];
+  $('#card-kind').textContent = item.text.includes('Railway')
+    ? 'Railway'
+    : item.text.endsWith('Cut')
+      ? 'Canal'
+      : KINDS[item.kind];
   $('#card-title').textContent = item.text;
   $('#card-words').replaceChildren(...card.text.map((textContent) => make('p', { textContent })));
   $('#card-sources').replaceChildren(
@@ -707,12 +720,16 @@ $('#card-stop').addEventListener('click', () => {
 // The landscape works without its names, so a failed download is not worth stopping for.
 async function loadNames() {
   try {
-    const [list, words] = await Promise.all(['./labels.json', './cards.json'].map(async (f) => (await fetchRetry(f)).json()));
+    const [list, words] = await Promise.all(
+      ['./labels.json', './cards.json'].map(async (f) => (await fetchRetry(f)).json())
+    );
     cards = words;
     labels = createLabels({
       host,
       list,
-      avoid: () => [...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .landscape-flood-panel')],
+      avoid: () => [
+        ...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .landscape-flood-panel'),
+      ],
     });
     labels.show(named.checked);
     engine?.invalidate();
@@ -827,7 +844,9 @@ function visitStop(n) {
   if (story.audio) {
     audio.src = `../audio/${story.audio.file}`;
     $('#tour-seek').value = 0;
-    $('#tour-words').replaceChildren(...story.transcript.map((words) => Object.assign(document.createElement('p'), { textContent: words })));
+    $('#tour-words').replaceChildren(
+      ...story.transcript.map((words) => Object.assign(document.createElement('p'), { textContent: words }))
+    );
     $('#tour-read').open = false;
   } else audio.removeAttribute('src');
   $('#tour-stop').textContent = `Stop ${n + 1} of ${STORIES.length} · ${story.name}`;
