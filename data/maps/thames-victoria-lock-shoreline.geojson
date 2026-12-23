@@ -1,0 +1,523 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:27700"
+  }
+ },
+ "sourceLayer": "os-london-five-foot-1893",
+ "sourceDateCaution": "OS five-foot plan 1893-96; sheet dates vary.",
+ "sourceMosaicBoundsScene": [
+  -11.0,
+  2449.0,
+  1146.0,
+  3173.0
+ ],
+ "sourceMosaicPixels": [
+  [
+   292.136,
+   282.507
+  ],
+  [
+   432.134,
+   250.496
+  ],
+  [
+   532.136,
+   144.507
+  ],
+  [
+   576.112,
+   144.501
+  ],
+  [
+   632.123,
+   204.51
+  ],
+  [
+   672.136,
+   238.493
+  ],
+  [
+   792.135,
+   174.505
+  ],
+  [
+   856.129,
+   164.491
+  ],
+  [
+   882.135,
+   220.5
+  ],
+  [
+   942.114,
+   114.492
+  ],
+  [
+   1032.12,
+   144.516
+  ],
+  [
+   1232.133,
+   174.492
+  ],
+  [
+   1302.128,
+   198.501
+  ],
+  [
+   1352.132,
+   174.504
+  ],
+  [
+   1492.127,
+   264.512
+  ],
+  [
+   1572.117,
+   284.514
+  ],
+  [
+   1752.119,
+   354.509
+  ],
+  [
+   1876.116,
+   414.507
+  ],
+  [
+   1902.129,
+   394.511
+  ],
+  [
+   1972.137,
+   234.515
+  ],
+  [
+   2002.125,
+   114.516
+  ],
+  [
+   2055.499,
+   526.638
+  ],
+  [
+   2083.487,
+   582.648
+  ],
+  [
+   2127.488,
+   634.628
+  ],
+  [
+   2213.508,
+   722.643
+  ],
+  [
+   2303.5,
+   814.646
+  ],
+  [
+   2393.489,
+   912.627
+  ],
+  [
+   2443.501,
+   970.644
+  ],
+  [
+   2499.504,
+   1024.651
+  ],
+  [
+   2563.507,
+   1042.628
+  ],
+  [
+   2633.493,
+   1070.628
+  ],
+  [
+   2693.488,
+   1094.636
+  ],
+  [
+   2739.497,
+   1104.631
+  ],
+  [
+   2773.494,
+   1166.65
+  ],
+  [
+   2723.49,
+   1238.632
+  ],
+  [
+   2701.512,
+   1294.636
+  ],
+  [
+   2707.504,
+   1338.646
+  ],
+  [
+   2753.498,
+   1418.635
+  ],
+  [
+   2813.486,
+   1498.632
+  ],
+  [
+   2843.493,
+   1538.645
+  ],
+  [
+   2919.503,
+   1594.631
+  ],
+  [
+   2963.511,
+   1668.639
+  ],
+  [
+   3023.502,
+   1738.645
+  ],
+  [
+   3113.499,
+   1848.636
+  ],
+  [
+   3183.502,
+   1928.64
+  ],
+  [
+   3243.498,
+   1988.627
+  ]
+ ],
+ "alignmentEvidence": "Quay and bank edge traced on the five-foot OS at zoom 17, 23 December 2026, about 1 m. Replaces a six-inch shortcut that put up to 200 m of the Thames on dry land.",
+ "insertAfterNorthIndex": 4,
+ "endNorthIndex": 19,
+ "expectedStartNativePixel": [
+  258,
+  791
+ ],
+ "expectedEndNativePixel": [
+  589,
+  1008
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-victoria-lock-shoreline",
+    "footprintEvidence": "Quay and bank edge traced on the five-foot OS at zoom 17, 23 December 2026, about 1 m. Replaces a six-inch shortcut that put up to 200 m of the Thames on dry land."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      538909.620965,
+      180659.469636
+     ],
+     [
+      538961.411018,
+      180672.779487
+     ],
+     [
+      538997.560982,
+      180713.149428
+     ],
+     [
+      539013.931057,
+      180713.599387
+     ],
+     [
+      539035.390745,
+      180691.889401
+     ],
+     [
+      539050.630911,
+      180679.679537
+     ],
+     [
+      539094.650833,
+      180704.659577
+     ],
+     [
+      539118.370977,
+      180709.029616
+     ],
+     [
+      539128.621022,
+      180688.499397
+     ],
+     [
+      539149.870813,
+      180728.469592
+     ],
+     [
+      539183.680882,
+      180718.239667
+     ],
+     [
+      539258.440961,
+      180709.149645
+     ],
+     [
+      539284.741049,
+      180700.949507
+     ],
+     [
+      539303.110975,
+      180710.36935
+     ],
+     [
+      539356.140728,
+      180678.379461
+     ],
+     [
+      539386.121043,
+      180671.769546
+     ],
+     [
+      539453.840775,
+      180647.619436
+     ],
+     [
+      539500.61095,
+      180626.609595
+     ],
+     [
+      539510.090723,
+      180634.299683
+     ],
+     [
+      539534.520857,
+      180694.419452
+     ],
+     [
+      539544.460706,
+      180739.279492
+     ],
+     [
+      539568.531064,
+      180586.809674
+     ],
+     [
+      539579.521028,
+      180566.299671
+     ],
+     [
+      539596.431054,
+      180547.449645
+     ],
+     [
+      539629.351007,
+      180515.649606
+     ],
+     [
+      539663.790713,
+      180482.409451
+     ],
+     [
+      539698.290759,
+      180446.949615
+     ],
+     [
+      539717.500972,
+      180425.919454
+     ],
+     [
+      539738.90071,
+      180406.439523
+     ],
+     [
+      539762.910968,
+      180400.419662
+     ],
+     [
+      539789.250966,
+      180390.739554
+     ],
+     [
+      539811.830879,
+      180382.43951
+     ],
+     [
+      539829.06106,
+      180379.19945
+     ],
+     [
+      539842.350918,
+      180356.519458
+     ],
+     [
+      539824.47072,
+      180329.279689
+     ],
+     [
+      539816.860732,
+      180308.259666
+     ],
+     [
+      539819.540953,
+      180291.979525
+     ],
+     [
+      539837.480847,
+      180262.749434
+     ],
+     [
+      539860.63082,
+      180233.659602
+     ],
+     [
+      539872.210893,
+      180219.109408
+     ],
+     [
+      539901.080726,
+      180199.099421
+     ],
+     [
+      539918.220902,
+      180172.069581
+     ],
+     [
+      539941.270728,
+      180146.689498
+     ],
+     [
+      539975.900746,
+      180106.769467
+     ],
+     [
+      540002.780861,
+      180077.779398
+     ],
+     [
+      540025.730915,
+      180056.119614
+     ]
+    ]
+   }
+  }
+ ],
+ "zoom": 18,
+ "sourceTileHashes": {
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87168.png": "76dabfdf0926a8e5797fd59768474017afdad96c6f57802893d3e3b39b72d02f",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87169.png": "243975c3ae88d35e4771be639223fd7842e432e94e913b70295bc00b99b3f673",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87170.png": "2cede839dc101ec16ce64227fe7aa96c84aec5770824f9e8f03a20507052476b",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87171.png": "1fcb86c4232159cef90b88fbeee42cedf3685e53fdec71790b7edc64069c1b10",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87172.png": "e123bcaff04a3dd8f6aadf020c469bb45879cabcc82d8de5a4c427d3a8e58a75",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87173.png": "e9ff5ea3c8d5348a7d9eaed12c27d26badb5452ab16d0676c25ef5db5c47c3c4",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87174.png": "d82f0e1e3666697f73f50e54a949df8db721c1b12830cbec1c8430c6f02f6b24",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131071/87175.png": "385896e6e971f4265fa6b6de6c76cfe2bcdad8101e1fb06afac402e25cb0b3ae",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87168.png": "e71bd6b33c15918fa7dedac3549175cfbd6c9bd8a39c18f2da6d769bd97f2db9",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87169.png": "1ed4b834c161c8d08f443e6bfafaa455bcabe6afc766827d14e3d6e75810365d",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87170.png": "273c195ffcfe026fd63925a8a658fdcabf4c590d4a85707d53aed00af4bd4909",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87171.png": "14fe43d48a76166c166c45a77a5d21ca99487adf79b31d60e46b5a1e54bb95b9",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87172.png": "69bc531a1dcbe636aa6c5e56b95aafbd3f8558a3aa1fe94ca633142cce418643",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87173.png": "0f71a7253d596f3cbda56dba6bc9de0d4615991949ea55cd33697586fbbca86f",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87174.png": "64a5ae99394c5bab139a00a48b7bc0d070a181e19f2aa1a9bea3e09018e0253e",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131072/87175.png": "39d20ede7a51ae3b00bbd67d75f0ab7e4e4f952b2e6aa3cfd27fe0906686abca",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87168.png": "0fbb6ca45d8e5494adb2d6839b674f5e1d11b269a62fa57851c3c970db6e4992",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87169.png": "c4a94622febb12bf196a28390ab3ac7231a7f7310a70b2892cc79a49584e55f1",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87170.png": "916607b793ca394e4814ea67248047d7317ac6ed25ddf349d7bacc41a913b8a7",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87171.png": "ad16200ca51bc6930e895f057aa40e80709345fd2b4841d6f7eb136fdb2696c8",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87172.png": "4ae5a5d6e5a3c7b5ed2c69402effeae1cdbfb30c81024aea857ccbbc62bdf814",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87173.png": "4da8017553f357c2312eb1983deeb387b3ffa7aad3e08be7a208c593c4311c28",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87174.png": "961692824cdb40baf4cb9e67666246d87c95cff4294651607beb083bdd77bf6e",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131073/87175.png": "47a5dd1bf12a025cfe3a351ca5f39bbf4e2e5994e9f57042ba18f2e0d3af1e04",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87168.png": "4da65cb5f1d10b05e63342ca0335c75db77d26e25a69724350283b18a56ba709",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87169.png": "2606b618f51e923833119ac88f428302db8b619f40c052506adbd51a55e58a87",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87170.png": "75c097b2235c03d2a744444dcb31544516fef8c5eda71c30fa038c35a9b3d8c0",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87171.png": "b307f1f5ccc60dc368031a5457365ec2ebfb9ecbad49f6f469e83afb350c0705",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87172.png": "442b017bed5a43451bf18f3c3b1b3fd00d7b40d813968393d52f65ccf6e5ccfb",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87173.png": "23c802da9d3290c3eef20cf6e33cec075f9224e30d6083cbca2f0a20f96a0752",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87174.png": "12f8a6486fcbf1b5c6e6ec570cee93c922fd1b62d345a63dac610b03dce6536a",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131074/87175.png": "bfd6215b2084c15cc7740991688ac41d784c4d89f28d509450379ef1f3080747",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87168.png": "344e113fb2b1401e47182c09b4157e49e24db86999010c5a9e44f89c573d0421",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87169.png": "46ae8486634de8a99d473db99d8cfd573e8160f37f35fc4119823f3cbe719d48",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87170.png": "04471cbd083f788ccd0868289cf1bec6fa4cf212d8952162e599d78b93eaf341",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87171.png": "e517d664382f8260728be41d77ef1959f05b7d489a220725ea0d31025441436f",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87172.png": "47aad83e4a01f6cab7646e564ec885f4181aa6fb4efcef820dbd925070b94ad0",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87173.png": "ff20f9ff591db72ea1bc21d511843f510f472dc5846abe49bbb17731df37cdd3",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87174.png": "f3056bb4ec393a33e17924505cfc4a249284bc7f3be7c3bff1a1a2f91f1fc06f",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131075/87175.png": "a8a1a96444b99d423df3a9e9e4045991106a055a68e4892d5b500b82206029e0",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87168.png": "786871f154e023bd41cc23a92a90a61e0f16bb48d8a636d9afe835da9737b709",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87169.png": "7ee27dc39d7fba3ae215a10ed4936cafe9bb00ce6eae88c32037d26c0880fc8c",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87170.png": "129d62dbc002150f66d4e07b597cbd54e237f42f8914863c427ab0263083f27d",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87171.png": "4fae7eb9100c4b099a7e8d61b1a3348faccdc37bf7b61e696fd9e891b57c6440",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87172.png": "6a8201592066290a77d0807bbea21a8867f64a0b390b9934feb01adeddb834c6",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87173.png": "8662359b72bad85676153fc76f16c2dc9b06d472e0e3581b7b308847629ccb7b",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87174.png": "5826f383d77bf423bbf444632e69ee85ddd44b140adb29c98ad9b8a28d98ae5c",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131076/87175.png": "e249bc5dcde3f5d735b4f9c0e01921158aa51a62531c9da589b21d52deb7f957",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87168.png": "00235bd6c4ec2a7d5fc6d47a61cf60881123ee7ecabe60ee49b09977a42aa65c",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87169.png": "cb1a9b2b231e661ddd04b46d828aea0e298b4b99dcd0c75eda487ec2f4b9ee70",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87170.png": "b96b9f5cc52386fc2819955361641f3988969f67423a75ad056c0c1e703452d3",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87171.png": "556cacdb8eeb65f93400518bc31b585f6c2e862b8df652143a64caed7cba3556",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87172.png": "a282e0851ffd3082074b824b89a88a2472eeb88ae65be5bb66a7962abebdc727",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87173.png": "6a28f0373c0666de1fd4d667853547c8ac829bd38a7b08a506052bf073a7cf79",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87174.png": "838bd5e268e5f48f6c0ed85cf38e2292172d53cfc722e8fa208a36be83635f2a",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131077/87175.png": "e7184f5e82ea0983f70b6c0d57d70523768bee24de7be7c4cc8fc0d4d944ec36",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87168.png": "1b5b7749ad8003ef00a0f221dfc5c78971b8df702b452ebcda88453d95e6e604",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87169.png": "292f117931acf97b5ed2948967488f6a4511f523baaead1ff2dddf673ec4fcc1",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87170.png": "a62d409a873858c3860f0c9480f6b4ed70bc5337c63c4c237ab876099d5c8bd0",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87171.png": "d56c8bee31e4ab1a2c46912783eda4fa91c194f66523eb2517e05c0b0b778386",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87172.png": "98f31cfc03b16970af809bb2b5872f71050e27e5be645b4bff69e23031b2f239",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87173.png": "7bf13cfb0c4f757759c9975730b96b9249439a1af86fe9546317bab86a92d497",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87174.png": "3b6fa1ad3acc2bdabb2ef9331bf643631f31b751665cc968d2d13e5ac505130c",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131078/87175.png": "8526db1cb9dcfd5898534fa1aa1f5fcaa9fede6a13c7b12b6360dc727b07f5b3",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87168.png": "a976bf69e0b6a6a47e6351565b750ed890ccc1d04093b334aca571359749c112",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87169.png": "2d0f9097f1f988a84fe8a6ddebe560dc7c9bc66c5e25ce1e0a76dca6d2a4bad0",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87170.png": "de325549c5f7fa6c0d4710b0a65553ca23e777d52a1682381079f745a784cb65",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87171.png": "48a64efc5858a717d01ec6d3801840ec5a1503e731d674d84ace39f42e065157",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87172.png": "090941dd5732c20942ead0cd54015ada40c113c2fbbee205ff0becdf9cf31e31",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87173.png": "d704e6621e6f07b3de85348897b4654a838a1b0a2a9507e1b15fa2d408993577",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87174.png": "044a6def57cd6190a0b2003c4e556941266992a056bb2aba90406d3f35248cc7",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131079/87175.png": "fad0a7ae9fb09db34a760d52299997d0151914053160eae554963da4fe84f025",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87168.png": "d13a106e1b2ea9c1bd37ba256f5fdbd0d10ec4f6a1212bd87f4e4fecdfc97e41",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87169.png": "3506a686b6a9718ef21c0415a56f4756990f65e99c692bf1eba717ae77928610",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87170.png": "9131abc95f8d91b25caf69fbe26f64ab9c29e90c3664abcc586d521d21c2cbb8",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87171.png": "b537e44ffb82aa81337fa27c9ed0e3f21569728c7aaa096fb0787f2057e28b52",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87172.png": "34777b0f9b98572f705fa7893e3e32a9874e9c356965b193c0a08c3266d297f4",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87173.png": "887a42af90aba83fd0d1aeb69c5c7fc9e22dc1c2d735be4ac04c2a08df829590",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87174.png": "987addc4dbc1ef61220a27e8e0ba91243eed1d646a798dad06abb08fae618857",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131080/87175.png": "5110d49cfc685772503f834cffea1f15d047bea8091db57228cdfd703991a8b1",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87168.png": "dea1b0dc5a496ff633b05077f170fea32b9db6b0839eacd9edf0193e4fd7b3fd",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87169.png": "cc0f78ff0aaa037b2d172404728f9d5b414f8d5474377d2afb8b366c7703642c",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87170.png": "64db76534840c992ac88e4eb51b88c0146efd58416876f4f3373f372c4cb2e63",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87171.png": "59b33861df64e67eafbd0aaf1ae977823f1a29d3257af3b13c278a8c65ee75f6",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87172.png": "07cf2e3d1cfc44ea15a739fe72da509f73070adb43b1484e25f665729cdccdf8",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87173.png": "ea5de163b0c6e2ff19e59017047d2417bf68ee60ba32538fc3b439b9686a0ac3",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87174.png": "4e2aa84f47298639c02eacee40a8a95686f0d10cba06e78f767a69f6cf6ae1b1",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131081/87175.png": "37591b74bf3fa90ae9ec63c2c6f726f9759495faf5732bc6889b2e91408fe966",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87168.png": "d5cb63e311e8a7d413f1492b129225551690c623ca06aa88b2d1f86838c52c57",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87169.png": "0f488b55ec12973e2dbe46595c1f7b0d4141dd8c18583d233629e754e470ef66",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87170.png": "d66c6a888c27ef5df6eb39f0f82466d13606ce38cde2051d4dfe42f20a6dfe44",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87171.png": "d2face1ac852aabead89347fb527bd4918c53193a6db594b296e8b3b370f4dbb",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87172.png": "5698d17c6877b2b1067fb2ea0d68004343eb25d8e77c694c8dd7589bca3302db",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87173.png": "678b05984e5e8343d40867e2b068ca4d9a67371d560034b72c48e3c42a9ec601",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87174.png": "7c51da74b33280d0677a62bf4d821978fe10f00769d96305ebbc842b6c3dcbe5",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131082/87175.png": "43c092b2c0c1a89b9993cc8f71ae7c14a9a5eb0c157058dd391dfa1af1946643",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87168.png": "a914470ad929cc0e8b1eebbf9df71f2b20f577274f947f101471230ef1c64d66",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87169.png": "961749ed48f7464398c464a4a2bda43e3b42e4ddc276f8dc4bff3df6fe5eec45",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87170.png": "8862881e9405ac5403601b5ef30f8cb81dc6ceaa4fed9857419f8c21ab498973",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87171.png": "9522c7d7227e04f0fb2987597a13ce4d168fd6b9acebadced7c0fc34c70f0736",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87172.png": "4f1d6aa463ab24de5694fb82279703f7fd593f3c9d5efdc80470668d3b6d5458",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87173.png": "43ecc4d56366e1f4b7e1dd51fc30c6dd7d4e472c0ad8ae7b9828998ffcfaa549",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87174.png": "33a74204ea8f285677d1d351b36c8e2267237a385d8e22f6bbb999573f915bd4",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131083/87175.png": "07708c0bf611ea59d1fb78b87d93d767228c9345d0fb3a153b25f3c0c1936311"
+ },
+ "movedEndBNG": [
+  540037.21,
+  180045.28
+ ]
+}

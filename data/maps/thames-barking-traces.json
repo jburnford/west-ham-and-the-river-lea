@@ -3,7 +3,7 @@
   "epoch": "circa 1900",
   "sourceRegistration": "reference/thames-barking-2026-10-10/registration.json",
   "sourceLayer": "os-six-inch-2nd",
-  "sourceDates": "1888\u20131913, sheet dates vary",
+  "sourceDates": "1888–1913, sheet dates vary",
   "sourceViewer": "http://localhost:4173/maps/#14.0/51.50353/0.02292/on:six-inch-2nd/v:industry-1893,westham-1911",
   "method": "Manual native-pixel traces from the repo map layer; H.W.M.O.T. bank limits and blue low-water margin. River-side boundaries close across gated dock entrances, without adding the dock basins. The Barking Creek branch stops at an explicit upstream source cut. Western trace extends around Blackwall Point so the former Thames crop cap is wholly inside the replacement water.",
   "highWaterNorthNativePixels": [
@@ -1530,6 +1530,92 @@
         ]
       ],
       "basis": "Mapped Royal Dockyard / War Department wharf frontage; face treatment interpreted."
+    },
+    {
+      "id": "thames-ironworks-to-halls-wharf",
+      "nativePixels": [],
+      "routeBNG": [
+        [
+          539596.43,
+          180547.45
+        ],
+        [
+          539629.35,
+          180515.65
+        ],
+        [
+          539663.79,
+          180482.41
+        ],
+        [
+          539698.29,
+          180446.95
+        ],
+        [
+          539738.9,
+          180406.44
+        ]
+      ],
+      "basis": "Works frontage on the five-foot OS; face interpreted."
+    },
+    {
+      "id": "odams-clyde-halls-wharves",
+      "nativePixels": [],
+      "routeBNG": [
+        [
+          539842.35,
+          180356.52
+        ],
+        [
+          539824.47,
+          180329.28
+        ],
+        [
+          539816.86,
+          180308.26
+        ],
+        [
+          539819.54,
+          180291.98
+        ],
+        [
+          539837.48,
+          180262.75
+        ],
+        [
+          539860.63,
+          180233.66
+        ],
+        [
+          539872.21,
+          180219.11
+        ],
+        [
+          539901.08,
+          180199.1
+        ],
+        [
+          539918.22,
+          180172.07
+        ],
+        [
+          539941.27,
+          180146.69
+        ],
+        [
+          539975.9,
+          180106.77
+        ],
+        [
+          540002.78,
+          180077.78
+        ],
+        [
+          540037.21,
+          180045.28
+        ]
+      ],
+      "basis": "Wharf frontage on the five-foot OS; face interpreted."
     }
   ],
   "heightAssumptions": {
@@ -1545,7 +1631,7 @@
   "views": [
     {
       "id": "thames-silvertown-rivers",
-      "name": "Thames \u2014 Silvertown wharves",
+      "name": "Thames — Silvertown wharves",
       "position": [
         2300,
         380,
@@ -1560,7 +1646,7 @@
     },
     {
       "id": "thames-woolwich-rivers",
-      "name": "Thames \u2014 Woolwich and Gallions Reach",
+      "name": "Thames — Woolwich and Gallions Reach",
       "position": [
         5550,
         300,
@@ -1575,7 +1661,7 @@
     },
     {
       "id": "thames-barking-rivers",
-      "name": "Thames \u2014 Barking Creek and Barking Reach",
+      "name": "Thames — Barking Creek and Barking Reach",
       "position": [
         7850,
         240,
@@ -1590,7 +1676,7 @@
     },
     {
       "id": "thames-knight-quay",
-      "name": "John Knight \u2014 from the Thames",
+      "name": "John Knight — from the Thames",
       "position": [
         1310,
         10,
@@ -1605,7 +1691,123 @@
     }
   ],
   "localShorelineRefinements": [
+    "data/maps/thames-manhattan-east-shoreline.geojson",
+    "data/maps/thames-manhattan-shoreline.geojson",
     "data/maps/silvertown-lyle-shoreline.geojson",
-    "data/maps/silvertown-anglo-shoreline.geojson"
+    "data/maps/silvertown-anglo-shoreline.geojson",
+    "data/maps/thames-victoria-lock-shoreline.geojson"
+  ],
+  "lowWaterNorthRefinements": [
+    {
+      "from": 4,
+      "to": 15,
+      "evidence": "Outer edge of the stippled foreshore on the five-foot OS, 23 December 2026, about 3 m.",
+      "coordinatesBNG": [
+        [
+          538924.87,
+          180646.51
+        ],
+        [
+          538984.29,
+          180653.34
+        ],
+        [
+          539058.6,
+          180660.57
+        ],
+        [
+          539125.4,
+          180669.83
+        ],
+        [
+          539154.78,
+          180685.5
+        ],
+        [
+          539214.21,
+          180691.59
+        ],
+        [
+          539274.04,
+          180683.56
+        ],
+        [
+          539318.71,
+          180684.79
+        ],
+        [
+          539372.05,
+          180641.66
+        ],
+        [
+          539424.47,
+          180631.95
+        ],
+        [
+          539473.23,
+          180619.91
+        ],
+        [
+          539511.01,
+          180600.89
+        ],
+        [
+          539576.58,
+          180537.98
+        ],
+        [
+          539649.35,
+          180465.67
+        ],
+        [
+          539706.72,
+          180411.51
+        ],
+        [
+          539734.98,
+          180386.27
+        ],
+        [
+          539763.52,
+          180378.14
+        ],
+        [
+          539810.01,
+          180367.53
+        ],
+        [
+          539805.86,
+          180328.77
+        ],
+        [
+          539804.54,
+          180295.29
+        ],
+        [
+          539830.34,
+          180251.4
+        ],
+        [
+          539865.07,
+          180207.77
+        ],
+        [
+          539895.57,
+          180182.6
+        ],
+        [
+          539934.33,
+          180127.92
+        ],
+        [
+          539988.19,
+          180066.23
+        ],
+        [
+          540034.51,
+          180008.05
+        ]
+      ]
+    }
   ]
 }

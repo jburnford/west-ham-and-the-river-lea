@@ -43,7 +43,7 @@ def build():
     e0,n0,e1,n1=registration['boundsBNG']
     _,world,_=mosaic((e0-538900,183209-n1,e1-538900,183209-n0),zoom=registration['zoom'],layer=registration['sourceLayer'])
     north=list(world(source['highWaterNorthNativePixels']))
-    refinements=[]
+    refinements=[];moved={}
     for path in source.get('localShorelineRefinements',[]):
         refinement=read(path)
         assert refinement['crs']['properties']['name']=='EPSG:27700'
@@ -61,8 +61,20 @@ def build():
         assert not refinements or at < refinements[-1][0]['insertAfterNorthIndex']
         north[at+1:end]=local.tolist()
         refinements.append((refinement,local.tolist(),path))
+        # Where the coarse join itself was off the bank, it moves to the finer line too.
+        for key,at_native in [('movedStartBNG','expectedStartNativePixel'),('movedEndBNG','expectedEndNativePixel')]:
+            if key in refinement:
+                e,n=refinement[key];moved[tuple(refinement[at_native])]=[e-538900,183209-n]
+    index={tuple(p):i for i,p in enumerate(source['highWaterNorthNativePixels'])}
+    original=list(world(source['highWaterNorthNativePixels']))
+    for native,point in moved.items():
+        at=next(i for i,p in enumerate(north) if np.allclose(p,original[index[native]]))
+        north[at]=point
     high=Polygon(north+list(world(source['highWaterSouthNativePixels'][::-1])))
-    raw_low=Polygon(world(source['lowWaterNorthNativePixels']+source['lowWaterSouthNativePixels'][::-1]))
+    low_north=world(source['lowWaterNorthNativePixels']).tolist()
+    for row in sorted(source.get('lowWaterNorthRefinements',[]),key=lambda r:-r['from']):
+        low_north[row['from']:row['to']+1]=[[e-538900,183209-n] for e,n in row['coordinatesBNG']]
+    raw_low=Polygon(low_north+world(source['lowWaterSouthNativePixels'][::-1]).tolist())
     assert high.is_valid and raw_low.is_valid
     # Coincident quay lines and manually traced corners can cross by a few pixels.
     # Report the reconciliation, retain the high-water bank, and never add water inland.
@@ -196,7 +208,8 @@ def build():
     map_ground=box(*region['bounds']).difference(box(*old_base.bounds)).difference(envelope)
     quays=[]
     for row in source['quays']:
-        route=world(row['nativePixels']).tolist()
+        route=world(row['nativePixels']).tolist() if row['nativePixels'] else [[e-538900,183209-n] for e,n in row['routeBNG']]
+        route=[moved.get(tuple(p),q) for p,q in zip(row['nativePixels'],route)] or route
         prior=list(route)
         for refinement,points,path in refinements:
             for i in range(len(row['nativePixels'])-1):

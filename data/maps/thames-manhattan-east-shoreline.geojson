@@ -1,0 +1,77 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:27700"
+  }
+ },
+ "sourceLayer": "os-london-five-foot-1893",
+ "sourceDateCaution": "OS five-foot plan 1893-96; sheet dates vary.",
+ "sourceMosaicBoundsScene": [
+  1447.0,
+  3398.0,
+  1573.0,
+  3505.0
+ ],
+ "sourceMosaicPixels": [
+  [
+   347.495,
+   170.649
+  ],
+  [
+   299.509,
+   274.638
+  ],
+  [
+   523.507,
+   352.632
+  ]
+ ],
+ "alignmentEvidence": "Quay and bank edge traced on the five-foot OS at zoom 17, 23 December 2026, about 1 m. Replaces a six-inch shortcut that put up to 200 m of the Thames on dry land.",
+ "insertAfterNorthIndex": 23,
+ "endNorthIndex": 24,
+ "expectedStartNativePixel": [
+  731,
+  1104
+ ],
+ "expectedEndNativePixel": [
+  777,
+  1125
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-manhattan-east-shoreline",
+    "footprintEvidence": "Quay and bank edge traced on the five-foot OS at zoom 17, 23 December 2026, about 1 m. Replaces a six-inch shortcut that put up to 200 m of the Thames on dry land."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      540384.790809,
+      179790.269375
+     ],
+     [
+      540367.990822,
+      179751.159472
+     ],
+     [
+      540452.190777,
+      179724.499375
+     ]
+    ]
+   }
+  }
+ ],
+ "zoom": 18,
+ "sourceTileHashes": {
+  "reference/nls-tiles/os-london-five-foot-1893/18/131086/87178.png": "a27e5f86e8b091db69369f2c7c489bde7e2881b0b3c6da27922ace1aa252b4d5",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131086/87179.png": "445c600c2c4241589e1d48df42f549300138531ce8b5ed89ad4c236c7b3dd7b3",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131087/87178.png": "290e84ed9ff71f2f97cc2640f0f288aa5f6ac0428857549290bb7b81c1ae2e85",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131087/87179.png": "581dd982aa5eac5a95e1aa0035cb3028a7a02e66a481e09b71f0007ac44326a1",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131088/87178.png": "4f09288937c47186478d9d463471a8b02535cf86d707c42610a24aea38f5280e",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131088/87179.png": "7cc560ca50e8a70d8b17b669cbc61e7ff3356923295361d5ecd7bfee5208744f"
+ }
+}

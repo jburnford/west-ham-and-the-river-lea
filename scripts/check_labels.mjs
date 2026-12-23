@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const labels = JSON.parse(readFileSync(new URL('../docs/world/labels.json', import.meta.url)));
+const docks = ['royal-victoria-dock', 'royal-albert-dock', 'tidal-basin', 'albert-dock-basin', 'victoria-graving-dock'];
+const royal = JSON.parse(readFileSync(new URL('../docs/data/royal-docks.json', import.meta.url)));
 const works = ['john-knight', 'abram-lyle', 'anglo-continental', 'walmsley'];
 const { lowWaterPolygons } = JSON.parse(readFileSync(new URL('../docs/data/thames-barking.json', import.meta.url)));
 const inRing = (x, z, ring) => {
@@ -26,6 +28,13 @@ for (const { id, text, kind, at, rank } of labels) {
       lowWaterPolygons.some(([outer, ...holes]) => inRing(x, z, outer) && !holes.some((h) => inRing(x, z, h))),
       text
     );
+  } else if (docks.includes(id)) {
+    assert.ok(
+      royal.waterPolygons.some(([outer, ...holes]) => inRing(x, z, outer) && !holes.some((h) => inRing(x, z, h))),
+      `${text} is not over its water`
+    );
+  } else if (id === 'millennium-mills') {
+    assert.ok(Math.hypot(x - royal.mill.front[0][0], z - royal.mill.front[0][1]) < 130, text);
   } else if (works.includes(id)) {
     assert.equal(kind, 'works');
     assert.ok(x > 1100 && x < 1500 && z > 2950 && z < 3450, text);

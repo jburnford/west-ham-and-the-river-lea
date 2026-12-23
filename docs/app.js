@@ -8,6 +8,7 @@ import { lyleFactories } from './silvertown-lyle.js';
 import { angloFactories } from './silvertown-anglo.js';
 import { walmsleyFactories } from './silvertown-walmsley.js';
 import { loadThamesBarking, applyThamesBarking, thamesBarking } from './thames-barking.js';
+import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
 import { regionalFootprints } from './regional-footprints.js';
@@ -223,6 +224,7 @@ function populateDestinations() {
       })),
     ],
     ['Thames', data.thamesBarking?.views ?? []],
+    ['Royal Docks', data.royalDocks?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
   ]) {
@@ -596,6 +598,8 @@ function buildPlan(container, { viewBox, labels = true, markerRadius = 8, stroke
   element('path', { d: planPath(data.riverSystem.tidalWaterPolygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
   if (data.thamesBarking)
     element('path', { d: planPath(data.thamesBarking.waterPolygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
+  if (data.royalDocks)
+    element('path', { d: planPath(data.royalDocks.waterPolygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
   for (const r of data.infrastructure.railways)
     if (r.northernWater) element('path', { d: planPath(r.northernWater), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
   for (const ditch of data.riverNetwork.marshDitches.features)
@@ -1226,6 +1230,8 @@ function buildScene() {
   }
   mark('thames-barking');
   scene.userData.thamesBarking = thamesBarking({ THREE, scene, data: data.thamesBarking, materials });
+  mark('royal-docks');
+  scene.userData.royalDocks = royalDocks({ THREE, scene, data: data.royalDocks, materials, box, cylinder, beam });
   const works = {
     THREE,
     scene,
@@ -1422,6 +1428,7 @@ try {
     yardAtlas,
     silvertown,
     thamesBarkingData,
+    royalDocksData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1445,6 +1452,7 @@ try {
     loadYardAtlas(load, { lite }),
     Promise.all(['factories', 'lyle', 'anglo', 'walmsley'].map((file) => load(`./data/silvertown-${file}.json`))),
     loadThamesBarking(load),
+    loadRoyalDocks(load),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1471,6 +1479,7 @@ try {
   applyRiverSystem(data);
   applyMainLandscape(data, mainLandscape);
   applyThamesBarking(data, thamesBarkingData);
+  applyRoyalDocks(data, royalDocksData);
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([
@@ -1480,6 +1489,8 @@ try {
     { positions: data.riverSystem.positions, indices: data.riverSystem.indices },
     data.thamesBarking && { positions: data.thamesBarking.positions, indices: data.thamesBarking.indices },
     data.thamesBarking && { positions: data.thamesBarking.systemEdges },
+    data.royalDocks && { positions: data.royalDocks.positions, indices: data.royalDocks.indices },
+    data.royalDocks && { positions: data.royalDocks.thamesEdges },
   ]);
   data.neighbourhood.terraces = housing.rows.filter((r) => r.group === 'district');
   data.southwest.rows = housing.rows.filter((r) => r.group === 'southwest');

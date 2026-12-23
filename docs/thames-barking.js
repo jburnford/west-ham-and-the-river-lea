@@ -26,8 +26,8 @@ export async function loadThamesBarking(load) {
   return data;
 }
 
-function retainTriangles(source, cut, stride, edges = new source.constructor()) {
-  if (source.length !== cut.sourceTriangles * stride) throw Error('Thames ground cut topology differs');
+export function retainTriangles(source, cut, stride, edges = new source.constructor()) {
+  if (source.length !== cut.sourceTriangles * stride) throw Error('Ground cut topology differs');
   const kept = new source.constructor(source.length - cut.removedTriangles * stride + edges.length);
   let read = 0,
     write = 0;

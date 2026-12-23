@@ -139,7 +139,9 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
           const divisions = [0, 1];
           for (let k = 0; k <= b.roofBays * 2; k++) {
             const t = (lo + (k * bay) / 2 - a[axis]) / (z[axis] - a[axis]);
-            if (t > 1e-6 && t < 1 - 1e-6) divisions.push(t);
+            // A works can ask for slivers of wall (metres) to be left out: they have no normal and shade black.
+            const least = Math.max(1e-6, (data.leastWall ?? 0) / length);
+            if (t > least && t < 1 - least) divisions.push(t);
           }
           divisions.sort((a, b) => a - b);
           const at = (t) => a.map((v, j) => v + (z[j] - v) * t);

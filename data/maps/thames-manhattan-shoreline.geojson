@@ -1,0 +1,87 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:27700"
+  }
+ },
+ "sourceLayer": "os-london-five-foot-1893",
+ "sourceDateCaution": "OS five-foot plan 1893-96; sheet dates vary.",
+ "sourceMosaicBoundsScene": [
+  1275.0,
+  3328.0,
+  1420.0,
+  3443.0
+ ],
+ "sourceMosaicPixels": [
+  [
+   99.491,
+   224.633
+  ],
+  [
+   189.493,
+   310.628
+  ],
+  [
+   299.512,
+   384.629
+  ],
+  [
+   375.491,
+   430.625
+  ]
+ ],
+ "alignmentEvidence": "Quay and bank edge traced on the five-foot OS at zoom 17, 23 December 2026, about 1 m. Replaces a six-inch shortcut that put up to 200 m of the Thames on dry land.",
+ "insertAfterNorthIndex": 22,
+ "endNorthIndex": 23,
+ "expectedStartNativePixel": [
+  688,
+  1082
+ ],
+ "expectedEndNativePixel": [
+  731,
+  1104
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-manhattan-shoreline",
+    "footprintEvidence": "Quay and bank edge traced on the five-foot OS at zoom 17, 23 December 2026, about 1 m. Replaces a six-inch shortcut that put up to 200 m of the Thames on dry land."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      540195.070713,
+      179860.109437
+     ],
+     [
+      540229.46072,
+      179829.099648
+     ],
+     [
+      540271.180992,
+      179802.749487
+     ],
+     [
+      540299.940865,
+      179786.449442
+     ]
+    ]
+   }
+  }
+ ],
+ "zoom": 18,
+ "sourceTileHashes": {
+  "reference/nls-tiles/os-london-five-foot-1893/18/131085/87177.png": "698f378498bfdf82dc9138e8fd16ffed7da6c49a3e8f76ea31682b10ce8d770a",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131085/87178.png": "65ef5af17b713d121bf172ce5e2e4e0228c587aa17165a9f0aa364b60e5d7b88",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131086/87177.png": "987cbebff2bea47c25cd32b7c7ea191696dba206ff94153c19f81a16c3f8fd1c",
+  "reference/nls-tiles/os-london-five-foot-1893/18/131086/87178.png": "a27e5f86e8b091db69369f2c7c489bde7e2881b0b3c6da27922ace1aa252b4d5"
+ },
+ "movedStartBNG": [
+  540174.5,
+  179876.64
+ ]
+}

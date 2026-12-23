@@ -156,6 +156,14 @@ for name, parts in water.items():
     for i, p in enumerate(chosen):
         add(name, "water", p.x, 2, p.y, 1 if i == 0 else 2)
 
+# The Royal Docks, over their own water, and the mill on the quay.
+for name, x, z, rank in [("Royal Victoria Dock", 1900, 2590, 1), ("Royal Victoria Dock", 1640, 2660, 2), ("Tidal Basin", 1290, 2650, 2),
+                         ("Victoria Graving Dock", 2230, 2955, 2), ("Royal Albert Dock", 3300, 2570, 1), ("Royal Albert Dock", 4200, 2590, 2),
+                         ("Albert Dock Basin", 5050, 2690, 2)]:
+    add(name, "water", x, 3, z, rank)
+mill = next(v for v in world["views"] if v["id"] == "millennium-mills")["target"]
+add("Millennium Mills", "works", mill[0], 38, mill[2], 1)
+
 # Follow the main Thames channel only. Keep the core search and its existing
 # river names unchanged. The widest low-water crossing avoids the creek arms.
 thames = load("data/thames-barking.json")

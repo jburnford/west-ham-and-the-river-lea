@@ -1,0 +1,322 @@
+{
+ "name": "Millennium Mills as built in 1905",
+ "crs": "EPSG:27700",
+ "dateNote": "Built in 1905 by William Vernon and Sons: included by the author's decision (23 December 2026), although the scene otherwise shows about 1900. The building standing today is the 1933 rebuilding and is not shown.",
+ "planEvidence": "OS 25-inch, Essex New Series n LXXXVI.14, revised 1914, published 1916 (https://maps.nls.uk/view/104194833)",
+ "photographEvidence": "Photograph of the mill from the dock, before the 1930s rebuilding, published by Henry Simon Milling, who fitted out the mill (https://www.henrysimonmilling.com/assets/site/images/our-foundation02.jpg); undated. Heights scaled from its window rows at an assumed 3.6 m a floor: estimates, about 2 m.",
+ "registration": {
+  "method": "Similarity fit of nine dock features shared with the OS five-foot plan 1893-96",
+  "residualMetres": [
+   3.0,
+   1.7,
+   2.4,
+   0.0,
+   2.7,
+   1.4,
+   1.5,
+   3.9,
+   2.8
+  ],
+  "metresPerPixel": 0.6368
+ },
+ "quayBNG": [
+  [
+   540948.09,
+   180485.34
+  ],
+  [
+   541051.85,
+   180488.54
+  ],
+  [
+   541052.2,
+   180477.08
+  ],
+  [
+   541095.05,
+   180472.03
+  ],
+  [
+   541095.79,
+   180447.84
+  ],
+  [
+   540949.39,
+   180443.33
+  ]
+ ],
+ "quayEvidence": "Quay edge in front of the mills on the 1914 revision, north of the 1893 line.",
+ "frontBNG": [
+  [
+   541068.86,
+   180453.38
+  ],
+  [
+   540951.74,
+   180449.77
+  ]
+ ],
+ "buildings": [
+  {
+   "id": "millennium-mills-east",
+   "name": "Millennium Mills, tall east block",
+   "footprintBNG": [
+    [
+     541044.67,
+     180452.64
+    ],
+    [
+     541068.86,
+     180453.38
+    ],
+    [
+     541070.16,
+     180411.37
+    ],
+    [
+     541045.97,
+     180410.63
+    ]
+   ],
+   "height": 30,
+   "storeys": 8,
+   "finish": "pale",
+   "flat": true
+  },
+  {
+   "id": "millennium-mills-main",
+   "name": "Millennium Mills, main range",
+   "footprintBNG": [
+    [
+     540969.56,
+     180450.32
+    ],
+    [
+     541044.67,
+     180452.64
+    ],
+    [
+     541045.3,
+     180432.27
+    ],
+    [
+     540970.19,
+     180429.95
+    ]
+   ],
+   "height": 23,
+   "storeys": 6,
+   "finish": "pale",
+   "rise": 4.6
+  },
+  {
+   "id": "millennium-mills-west",
+   "name": "Millennium Mills, west block",
+   "footprintBNG": [
+    [
+     540951.74,
+     180449.77
+    ],
+    [
+     540969.56,
+     180450.32
+    ],
+    [
+     540970.7,
+     180413.4
+    ],
+    [
+     540952.87,
+     180412.85
+    ]
+   ],
+   "height": 24.5,
+   "storeys": 7,
+   "finish": "pale",
+   "flat": true
+  },
+  {
+   "id": "millennium-mills-rear",
+   "name": "Millennium Mills, rear wing",
+   "footprintBNG": [
+    [
+     541023.02,
+     180431.58
+    ],
+    [
+     541039.57,
+     180432.09
+    ],
+    [
+     541040.12,
+     180414.27
+    ],
+    [
+     541023.57,
+     180413.76
+    ]
+   ],
+   "height": 18,
+   "storeys": 5,
+   "rise": 2
+  },
+  {
+   "id": "millennium-mills-south-west",
+   "name": "Millennium Mills, south-west stores",
+   "footprintBNG": [
+    [
+     540953.03,
+     180407.76
+    ],
+    [
+     541013.5,
+     180409.62
+    ],
+    [
+     541014.45,
+     180379.07
+    ],
+    [
+     540953.97,
+     180377.2
+    ]
+   ],
+   "height": 8,
+   "storeys": 2,
+   "rise": 2.6,
+   "bays": 4
+  },
+  {
+   "id": "millennium-mills-south-east",
+   "name": "Millennium Mills, south-east stores",
+   "footprintBNG": [
+    [
+     541023.23,
+     180404.19
+    ],
+    [
+     541053.15,
+     180405.11
+    ],
+    [
+     541053.91,
+     180380.29
+    ],
+    [
+     541023.99,
+     180379.36
+    ]
+   ],
+   "height": 8,
+   "storeys": 2,
+   "rise": 2.6,
+   "bays": 2
+  },
+  {
+   "id": "millennium-mills-quay-shed",
+   "name": "Millennium Mills, quay shed",
+   "footprintBNG": [
+    [
+     540950.74,
+     180482.23
+    ],
+    [
+     540974.92,
+     180482.98
+    ],
+    [
+     540975.59,
+     180461.34
+    ],
+    [
+     540951.4,
+     180460.59
+    ]
+   ],
+   "height": 7.5,
+   "storeys": 1,
+   "rise": 2.2,
+   "bays": 2
+  },
+  {
+   "id": "millennium-mills-elevator",
+   "name": "Millennium Mills, grain elevator on the quay",
+   "footprintBNG": [
+    [
+     541039.85,
+     180484.98
+    ],
+    [
+     541050.67,
+     180485.32
+    ],
+    [
+     541050.95,
+     180476.41
+    ],
+    [
+     541040.13,
+     180476.07
+    ]
+   ],
+   "height": 17,
+   "storeys": 1,
+   "rise": 2.4
+  }
+ ],
+ "chimneyBNG": [
+  540979.26,
+  180425.13
+ ],
+ "details": {
+  "evidence": "Photograph of the mill from the dock, before the 1930s rebuilding, published by Henry Simon Milling, who fitted out the mill (https://www.henrysimonmilling.com/assets/site/images/our-foundation02.jpg); undated. Heights scaled from its window rows at an assumed 3.6 m a floor: estimates, about 2 m.",
+  "centreTower": {
+   "along": [
+    0.42,
+    0.51
+   ],
+   "height": 36
+  },
+  "eastTurret": {
+   "along": [
+    0.06,
+    0.12
+   ],
+   "height": 34.5
+  },
+  "westTower": {
+   "along": [
+    0.86,
+    0.92
+   ],
+   "height": 30
+  },
+  "chimney2": {
+   "height": 46,
+   "radius": 1.9
+  },
+  "sign": {
+   "text": "MILLENNIUM MILLS",
+   "along": [
+    0.53,
+    0.82
+   ],
+   "letterHeight": 2.8
+  },
+  "vents": {
+   "count": 10,
+   "along": [
+    0.23,
+    0.41
+   ],
+   "height": 3.2
+  },
+  "shields": [
+   0.235,
+   0.4
+  ],
+  "gantry": {
+   "deck": 11.5
+  }
+ }
+}
