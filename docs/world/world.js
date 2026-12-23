@@ -628,6 +628,10 @@ $('#destination').addEventListener('change', (e) => {
   if (!view) return;
   travel(view);
   foldExplore();
+  // The list reaches the same cards as the names do, for readers using a keyboard or a screen reader.
+  const name = labels?.find(view.id.replace('factory-', ''));
+  if (name && named.checked) openCard(name, false); // the list keeps the keyboard
+  else closeCard();
 });
 
 /* ---------- Names over the landscape ---------- */
@@ -641,16 +645,76 @@ named.addEventListener('change', () => {
     localStorage.setItem('world-names', named.checked ? 'yes' : 'no');
   } catch {}
   labels?.show(named.checked);
+  if (!named.checked) closeCard();
   engine?.invalidate();
+});
+// Press a name to read about it.
+let cards = null,
+  reading = null;
+const KINDS = { works: 'Works', place: 'Landmark', street: 'Street', water: 'River' };
+function openCard(item, focus = true) {
+  const card = cards?.cards[item.id] || {
+      text: ['The Ordnance Survey named this works on its plan of the 1890s. We have not yet found out who ran it, or who worked here.'],
+      sources: ['os'],
+    },
+    make = (tag, props) => Object.assign(document.createElement(tag), props),
+    n = STORIES.findIndex((s) => s.id === card.stop);
+  if (!cards) return;
+  reading = item;
+  labels.choose(item);
+  if (document.body.clientWidth < 700) $('#explore').open = false;
+  $('#card-kind').textContent = item.text.includes('Railway') ? 'Railway' : item.text.endsWith('Cut') ? 'Canal' : KINDS[item.kind];
+  $('#card-title').textContent = item.text;
+  $('#card-words').replaceChildren(...card.text.map((textContent) => make('p', { textContent })));
+  $('#card-sources').replaceChildren(
+    ...card.sources.map((s) => {
+      const li = make('li', {}),
+        [textContent, href] = cards.sources[s];
+      li.append(make('a', { textContent, href, target: '_blank', rel: 'noopener' }));
+      return li;
+    })
+  );
+  $('#card details').open = false;
+  $('#card-go').hidden = !views.has(`factory-${item.id}`);
+  $('#card-stop').hidden = n < 0 || n === stop;
+  if (n >= 0) $('#card-stop').textContent = `Tour stop ${n + 1}: ${STORIES[n].name}`;
+  $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden;
+  $('#card').hidden = false;
+  document.body.classList.add('is-reading');
+  $('.card-text').scrollTop = 0;
+  if (focus) $('.card-text').focus({ preventScroll: true });
+  engine?.invalidate();
+}
+function closeCard() {
+  if (!reading) return;
+  const inside = $('#card').contains(document.activeElement);
+  reading = null;
+  labels.choose(null);
+  $('#card').hidden = true;
+  document.body.classList.remove('is-reading');
+  if (inside) host.focus({ preventScroll: true });
+  engine?.invalidate();
+}
+$('#card-close').addEventListener('click', closeCard);
+$('#card-go').addEventListener('click', () => {
+  travel(views.get(`factory-${reading.id}`));
+  if (document.body.clientWidth < 700) closeCard();
+});
+$('#card-stop').addEventListener('click', () => {
+  const n = STORIES.findIndex((s) => s.id === cards.cards[reading.id].stop);
+  closeCard();
+  visitStop(n);
+  $('.tour-text').focus();
 });
 // The landscape works without its names, so a failed download is not worth stopping for.
 async function loadNames() {
   try {
-    const list = await (await fetchRetry('./labels.json')).json();
+    const [list, words] = await Promise.all(['./labels.json', './cards.json'].map(async (f) => (await fetchRetry(f)).json()));
+    cards = words;
     labels = createLabels({
       host,
       list,
-      avoid: () => [...document.querySelectorAll('header, #explore, #tour, #notice, .move, .tools, .landscape-flood-panel')],
+      avoid: () => [...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .landscape-flood-panel')],
     });
     labels.show(named.checked);
     engine?.invalidate();
@@ -752,6 +816,7 @@ audio.addEventListener('error', () => {
 });
 function visitStop(n) {
   stopTurning();
+  closeCard();
   audio.pause();
   ownTide = false;
   stop = n;
@@ -878,6 +943,7 @@ for (const b of document.querySelectorAll('[data-move]')) {
 const keys = { KeyW: 'forward', KeyA: 'left', KeyS: 'back', KeyD: 'right', KeyE: 'up', KeyQ: 'down' };
 addEventListener('keydown', (e) => {
   if ($('#help').open || e.target.closest?.('select, input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape') return closeCard();
   hurrying = e.shiftKey;
   if (keys[e.code]) {
     e.preventDefault();
@@ -910,10 +976,16 @@ document.addEventListener('visibilitychange', () => {
   else engine?.invalidate();
 });
 
+function nameAt(e) {
+  const r = host.getBoundingClientRect();
+  return labels?.at(e.clientX - r.left, e.clientY - r.top, e.pointerType === 'mouse' ? 0 : 12) || null;
+}
 // One finger or the mouse looks; two fingers zoom.
 const fingers = new Map();
-let spread = 0;
+let spread = 0,
+  tap = null; // a press that has not become a drag
 host.addEventListener('pointerdown', (e) => {
+  tap = e.button === 0 && !fingers.size ? { x: e.clientX, y: e.clientY, time: e.timeStamp, turning } : null;
   stopTurning();
   if (e.button !== 0) return;
   host.setPointerCapture(e.pointerId);
@@ -922,7 +994,16 @@ host.addEventListener('pointerdown', (e) => {
 });
 host.addEventListener('pointermove', (e) => {
   const from = fingers.get(e.pointerId);
-  if (!from) return;
+  if (!from) {
+    if (e.pointerType !== 'mouse') return;
+    const over = nameAt(e);
+    labels?.hover(over);
+    host.classList.toggle('is-over-name', Boolean(over));
+    return;
+  }
+  // A press that hardly moves is a tap, and does not nudge the view.
+  if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < (e.pointerType === 'mouse' ? 4 : 9)) return;
+  tap = null;
   const dx = e.clientX - from[0],
     dy = e.clientY - from[1];
   fingers.set(e.pointerId, [e.clientX, e.clientY]);
@@ -940,8 +1021,15 @@ host.addEventListener('pointermove', (e) => {
 });
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
   host.addEventListener(type, (e) => {
+    const tapped = type === 'pointerup' && tap && e.timeStamp - tap.time < 600 && tap;
     fingers.delete(e.pointerId);
     spread = 0;
+    tap = null;
+    if (!tapped) return;
+    const name = nameAt(e);
+    if (name && name !== reading) openCard(name);
+    else closeCard();
+    if (tapped.turning && !audio.paused) followAudio(); // a tap is not a turn of the head
   });
 host.addEventListener(
   'wheel',

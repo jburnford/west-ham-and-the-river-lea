@@ -79,6 +79,22 @@
         <button type="button" id="home" aria-label="Return to the opening view">⟲</button>
       </div>
       <p id="notice" role="status" hidden></p>
+      <section id="card" aria-labelledby="card-title" hidden>
+        <button type="button" id="card-close" aria-label="Close">×</button>
+        <div class="card-text" tabindex="-1">
+          <p id="card-kind"></p>
+          <h1 id="card-title"></h1>
+          <div id="card-words"></div>
+          <details>
+            <summary>Where this comes from</summary>
+            <ul id="card-sources"></ul>
+          </details>
+        </div>
+        <div class="card-row">
+          <button type="button" id="card-go">Go there</button>
+          <button type="button" id="card-stop"></button>
+        </div>
+      </section>
       <section id="tour" aria-label="Guided tour" hidden>
         <div class="tour-text" tabindex="-1">
           <p id="tour-stop"></p>
@@ -116,7 +132,7 @@
           <dt>Jump to a place</dt>
           <dd>Pick from the “Go to” list under Explore.</dd>
           <dt>See what things are called</dt>
-          <dd>Names float over the works, rivers and streets. Turn them off with “Show names” under Explore.</dd>
+          <dd>Names float over the works, rivers and streets. <span class="touch">Tap</span><span class="mouse">Click</span> one to read about it. Turn them off with “Show names” under Explore.</dd>
           <dt>Come down and walk</dt>
           <dd>Press Walk under Explore. Press Fly to lift off again.</dd>
           <dt>Lost?</dt>

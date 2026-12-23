@@ -9,15 +9,17 @@ export function createLabels({ host, list, avoid }) {
   layer.id = 'labels';
   layer.setAttribute('aria-hidden', 'true'); // the "Go to" list offers the same places to a screen reader
   host.append(layer);
-  const items = list.map(({ text, kind, at, rank }) => {
+  const items = list.map(({ id, text, kind, at, rank }) => {
     const el = document.createElement('span');
     el.className = `label is-${kind}`;
     el.textContent = text;
     layer.append(el);
-    return { el, text, rank, flat: kind === 'water' || kind === 'street', at: new THREE.Vector3(...at), shown: false, width: 0, height: 0 };
+    return { el, id, text, kind, rank, flat: kind === 'water' || kind === 'street', at: new THREE.Vector3(...at), shown: false, width: 0, height: 0 };
   });
   const point = new THREE.Vector3();
   let on = true,
+    chosen = null, // the name whose card is open keeps its place
+    hovered = null,
     measured = false,
     blocked = [],
     checked = 0;
@@ -58,7 +60,7 @@ export function createLabels({ host, list, avoid }) {
         if (point.z > 1 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1) continue;
         item.x = ((point.x + 1) / 2) * w;
         item.y = ((1 - point.y) / 2) * h;
-        item.order = metres * item.rank ** 1.6 * (item.shown ? 0.8 : 1);
+        item.order = item === chosen ? 0 : metres * item.rank ** 1.6 * (item.shown ? 0.8 : 1);
         ready.push(item);
       }
       ready.sort((a, b) => a.order - b.order);
@@ -76,6 +78,7 @@ export function createLabels({ host, list, avoid }) {
         taken.push(box);
         names.add(item.text);
         item.want = true;
+        item.box = box;
         left--;
         item.el.style.setProperty('--pin', `${Math.max(5, Math.min(item.width - 5, item.x - x)).toFixed(1)}px`);
         item.el.style.transform = `translate(${x.toFixed(1)}px, ${(item.y - item.height - 10).toFixed(1)}px)`;
@@ -83,6 +86,29 @@ export function createLabels({ host, list, avoid }) {
       for (const item of items)
         if (item.want !== item.shown) item.el.classList.toggle('is-shown', (item.shown = item.want));
     },
+    // The name under a tap or the mouse, with a little room for a fingertip. The nearest one wins.
+    at(x, y, room = 0) {
+      if (!on) return null;
+      let best = null,
+        least = room + 1;
+      for (const item of items) {
+        if (!item.shown) continue;
+        const [l, t, r, b] = item.box,
+          away = Math.max(l + 5 - x, x - (r - 5), t + 4 - y, y - (b - 13), 0);
+        if (away < least) [best, least] = [item, away];
+      }
+      return best;
+    },
+    hover(item) {
+      if (item === hovered) return;
+      hovered?.el.classList.remove('is-hovered');
+      (hovered = item)?.el.classList.add('is-hovered');
+    },
+    choose(item) {
+      chosen?.el.classList.remove('is-chosen');
+      (chosen = item)?.el.classList.add('is-chosen');
+    },
+    find: (id) => items.find((i) => i.id === id),
     shown: () => items.filter((i) => i.shown).map((i) => i.text),
   };
 }

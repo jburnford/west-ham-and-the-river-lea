@@ -291,7 +291,8 @@ button[aria-pressed='true'] {
   background: var(--glass);
   pointer-events: none;
 }
-/* Names over the landscape: under every control, and never in the way of a drag. */
+/* Names over the landscape: under every control, and never in the way of a drag. The view itself finds the name
+   under a tap (labels.js), so a drag can begin on one. */
 #labels {
   position: absolute;
   inset: 0;
@@ -329,6 +330,17 @@ body:not(.is-ready) #labels {
   height: 10px;
   margin-left: -1px;
   background: var(--parchment);
+}
+#view.is-over-name {
+  cursor: pointer;
+}
+.label.is-hovered {
+  background: #20302e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.label.is-chosen {
+  outline: 2px solid currentColor;
 }
 .label.is-water {
   color: #a9d8ea;
@@ -448,6 +460,90 @@ body:not(.is-ready) #labels {
 .is-flood-view #tour {
   display: none;
 }
+/* What a name tells you when you press it. */
+#card {
+  position: absolute;
+  z-index: 4;
+  left: var(--edge);
+  top: 64px;
+  width: min(370px, calc(100vw - 28px));
+  max-height: calc(100dvh - 230px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 23, 22, 0.92);
+  border-radius: 8px;
+  border-left: 7px solid var(--amber);
+}
+#card-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  padding: 0;
+  font-size: 24px;
+  background: none;
+  border-color: transparent;
+}
+.card-text {
+  overflow: auto;
+  padding: 14px 18px 6px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.card-text:focus {
+  outline: none;
+}
+.card-text p {
+  margin: 0 0 10px;
+}
+#card h1 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+#card :is(h1, #card-kind) {
+  padding-right: 34px;
+}
+#card #card-kind {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber);
+}
+#card summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+#card-sources {
+  margin: 0;
+  padding: 0 0 6px 18px;
+  font-size: 15px;
+}
+#card-sources li {
+  margin-bottom: 6px;
+}
+#card-sources a {
+  color: inherit;
+}
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 18px 16px;
+}
+.card-row button {
+  flex: 1 0 auto;
+}
+.is-touring #card {
+  left: auto;
+  right: var(--edge);
+  top: 70px;
+}
+.is-flood-view #card {
+  display: none;
+}
 #help {
   width: min(440px, calc(100vw - 28px));
   max-height: calc(100dvh - 32px);
@@ -493,7 +589,19 @@ body:not(.is-ready) #labels {
     bottom: max(14px, env(safe-area-inset-bottom));
     max-height: 50dvh;
   }
-  .tour-text {
+  #card,
+  .is-touring #card {
+    left: var(--edge);
+    right: auto;
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-height: 52dvh;
+  }
+  /* One thing at a time at the foot of a small screen. */
+  .is-reading :is(#tour, .move, .tools) {
+    display: none;
+  }
+  :is(.tour-text, .card-text) {
     font-size: 16px;
   }
   /* While the narration plays, the view matters more than the card. */

@@ -2,7 +2,8 @@
 
 Works take their position from the world's own list of places; rivers are pinned inside their mapped water;
 streets and railways along their traced lines. Names follow the 1890s maps and plans used for the model.
-Rank 1 is readable from far off, rank 3 only close by.
+Rank 1 is readable from far off, rank 3 only close by. `id` finds the card in docs/world/cards.json: a works' number, or
+the name of a place, street or river.
 """
 import json
 import re
@@ -95,8 +96,9 @@ CORE = (-1500, -1500, 700, 1500)  # x and z: where the landscape is modelled in 
 labels = []
 
 
-def add(text, kind, x, y, z, rank):
-    labels.append({"text": text, "kind": kind, "at": [round(x), round(y), round(z)], "rank": rank})
+def add(text, kind, x, y, z, rank, key=None):
+    key = key or re.sub(r"[^a-z]+", "-", text.lower()).strip("-")
+    labels.append({"id": key, "text": text, "kind": kind, "at": [round(x), round(y), round(z)], "rank": rank})
 
 
 for view in world["views"]:
@@ -105,7 +107,7 @@ for view in world["views"]:
         continue
     name, rank = WORKS.get(key, (re.sub(r"\s*\(([^)]*)\)", lambda m: f", {m[1].lower()}", view["name"]), 3))
     x, _, z = view["target"]
-    add(name, "works", x, 34 if "Gasworks" in name else 17, z, rank)
+    add(name, "works", x, 34 if "Gasworks" in name else 17, z, rank, key)
 for text, x, y, z, rank in PLACES:
     add(text, "place", x, y, z, rank)
 for road in lines["roads"]:
