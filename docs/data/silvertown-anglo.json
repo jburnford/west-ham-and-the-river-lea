@@ -1,0 +1,3793 @@
+{
+  "schemaVersion": 1,
+  "epoch": "May 1900",
+  "origin": {
+    "easting": 538900,
+    "northing": 183209
+  },
+  "crs": "EPSG:27700",
+  "axes": "x east; z south; metres relative to origin",
+  "verticalReference": {
+    "id": "channelsea-crest-v1",
+    "datum": "ODN",
+    "status": "provisional",
+    "historicCrestFeet": 31.6,
+    "liverpoolToNewlynFeet": -1.3,
+    "sceneCrestY": 7.4,
+    "odnMinusSceneYMetres": 1.83544,
+    "estimatedUncertaintyMetres": 0.3,
+    "evidence": "OS local correction TQ3883/TQ3983 and 2003 crest comparison. Historic Liverpool attribution and benchmark identity remain conditional; this is not a survey calibration.",
+    "comparison": "reference/topography-research-2026-09-28/channelsea-height-anchor/comparison.json"
+  },
+  "interpretation": [
+    "Goad May 1900 G151/G152, original G34 TIFF and largest archived G35 preview; 1920 is pixel width, not map date.",
+    "Reuse the independently fitted G34/G35 British National Grid registrations; RMS describes control fit, not local survey accuracy. Earlier five-foot OS envelopes are an independent exterior check; internal process detail may have changed.",
+    "Main hall 30 feet to eaves and pyrites chimney 150 feet are explicit heights. Acid tower bare numbers 80,70,50,80 are provisionally interpreted as feet, not certified dimensions.",
+    "Wooden pier explicitly under construction in May 1900; partial deck and framing are estimates.",
+    "Acid chambers: open first storey, iron stanchions/stone bases, iron and glass roof. Wooden bag drying frame is open and unroofed.",
+    "N office/laboratory and O offices: functions mapped, ownership inferred from adjacency; neighbouring domestic terraces and Walmsley maltings excluded.",
+    "All unmeasured heights, roofs, window layouts, surface finishes and process equipment forms are explicit reconstructions. No photographic textures.",
+    "Native G35 label inspection confirms bag drying frame 6 feet; imperial height replaces initial 6 m estimate."
+  ],
+  "provenance": {
+    "planSourceUrls": [
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_34_%28BL_152184%29.tiff",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_35_%28BL_152185%29.tiff"
+    ],
+    "registrationCaution": "Residuals and independent envelope intersections describe these controls only. OS outlines are earlier than May 1900; compartment continuity, shoreline and elevations are not independently established."
+  },
+  "inputHashes": {
+    "data/maps/silvertown-anglo-traces.geojson": "a2361bdc036da5b7747c02be1c7e4c58f4bef1cc25f1c2b25e15f678be24643b",
+    "data/maps/silvertown-lyle-registration.json": "0faaa2523cdf2c3286eac2be4628b379b3f3212a9043e0d485eacedb53042043",
+    "data/maps/silvertown-lyle-os-controls.geojson": "c153833ec4ae4e4861ea8c337fdec611c298e09e9bd60b9786df7030a97c6a76",
+    "docs/data/silvertown-factories.json": "71dcccb54ed724b7843b155ac22a62783a7ac8fb00088a603eb2c32d4f2c36bb",
+    "docs/data/silvertown-lyle.json": "da9d43e8e55e4aa3a56728402d557fd09e9ad673b928b1acc9d2707d15050257",
+    "docs/data/thames-barking.json": "bc78ea900521f6f46b125d34d15b0c360c7058dd3c2ac06b0c54605320a169d0",
+    "data/maps/silvertown-anglo-os-checks.geojson": "800e8cf54754eb5d40fc7dbf1baa6ec590d338039aedcc432823f468199316e0"
+  },
+  "sites": [
+    {
+      "id": "anglo-continental",
+      "name": "Anglo-Continental Guano Works"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "anglo-maturing-hall",
+      "name": "Manure storage and maturing hall",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 9.144,
+      "storeys": 1,
+      "goadStoreyLabel": "1=3",
+      "roofBays": 4,
+      "roofRise": 3.4,
+      "roofMaterial": "slate",
+      "heightEvidence": "Mapped G34: 30 feet to eaves; converted exactly at 0.3048 m/ft. The 1=3 notation is retained without interpreting it as three storeys.",
+      "roofEvidence": "G34: wooden trusses, slated roof on wood posts, trolleyways in roof. Four pitched roof bays and 3.4 m rise are explicit estimates.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "roofAxis": "y",
+      "mappedEavesFeet": 30,
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1154.759448,
+          3160.421683
+        ],
+        [
+          1234.915398,
+          3107.041131
+        ],
+        [
+          1281.392001,
+          3173.25371
+        ],
+        [
+          1200.886788,
+          3226.866856
+        ],
+        [
+          1172.0928,
+          3185.845696
+        ],
+        [
+          1163.361215,
+          3191.66057
+        ],
+        [
+          1158.223698,
+          3184.341442
+        ],
+        [
+          1167.304547,
+          3178.293972
+        ]
+      ],
+      "x": 1217.341604,
+      "z": 3167.166225,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -58.72523185990785,
+          -40.302431898252884
+        ],
+        [
+          49.93631977677758,
+          40.569382683796825
+        ]
+      ],
+      "width": 108.66155163668543,
+      "depth": 80.87181458204971,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1154.759448,
+              3160.421683
+            ],
+            [
+              1234.915398,
+              3107.041131
+            ],
+            [
+              1281.392001,
+              3173.25371
+            ],
+            [
+              1200.886788,
+              3226.866856
+            ],
+            [
+              1172.0928,
+              3185.845696
+            ],
+            [
+              1163.361215,
+              3191.66057
+            ],
+            [
+              1158.223698,
+              3184.341442
+            ],
+            [
+              1167.304547,
+              3178.293972
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "material": "brick"
+    },
+    {
+      "id": "anglo-preparing-mill",
+      "name": "Preparing mill",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 11,
+      "storeys": 3,
+      "goadStoreyLabel": "2-3",
+      "roofBays": 2,
+      "roofRise": 2.4,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1257.746604,
+          3078.598198
+        ],
+        [
+          1278.702408,
+          3064.642499
+        ],
+        [
+          1288.380055,
+          3078.429694
+        ],
+        [
+          1267.424252,
+          3092.385393
+        ]
+      ],
+      "x": 1273.06333,
+      "z": 3078.513946,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -12.795150762737194,
+          -8.419816548916394
+        ],
+        [
+          12.795149930415125,
+          8.419815994624283
+        ]
+      ],
+      "width": 25.59030069315232,
+      "depth": 16.839632543540677,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1257.746604,
+              3078.598198
+            ],
+            [
+              1278.702408,
+              3064.642499
+            ],
+            [
+              1288.380055,
+              3078.429694
+            ],
+            [
+              1267.424252,
+              3092.385393
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-mixing-bins",
+      "name": "Mixing bins",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 7,
+      "storeys": 2,
+      "goadStoreyLabel": "1-2",
+      "roofBays": 2,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1261.780883,
+          3096.393423
+        ],
+        [
+          1288.848796,
+          3078.367311
+        ],
+        [
+          1293.508404,
+          3085.00559
+        ],
+        [
+          1266.440491,
+          3103.031702
+        ]
+      ],
+      "x": 1277.644643,
+      "z": 3090.699507,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -16.359852140715596,
+          -4.053985742383159
+        ],
+        [
+          16.35985352732933,
+          4.053985464353578
+        ]
+      ],
+      "width": 32.719705668044924,
+      "depth": 8.107971206736737,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1261.780883,
+              3096.393423
+            ],
+            [
+              1288.848796,
+              3078.367311
+            ],
+            [
+              1293.508404,
+              3085.00559
+            ],
+            [
+              1266.440491,
+              3103.031702
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-maturing-east",
+      "name": "Storage and maturing range",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 7.5,
+      "storeys": 1,
+      "goadStoreyLabel": "1-2",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1238.674344,
+          3112.031203
+        ],
+        [
+          1261.90036,
+          3096.563635
+        ],
+        [
+          1270.62219,
+          3108.989132
+        ],
+        [
+          1247.396174,
+          3124.456699
+        ]
+      ],
+      "x": 1254.648267,
+      "z": 3110.510167,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -14.138548519520764,
+          -7.588229306156827
+        ],
+        [
+          14.138547965228401,
+          7.588229366333723
+        ]
+      ],
+      "width": 28.277096484749165,
+      "depth": 15.17645867249055,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1238.674344,
+              3112.031203
+            ],
+            [
+              1261.90036,
+              3096.563635
+            ],
+            [
+              1270.62219,
+              3108.989132
+            ],
+            [
+              1247.396174,
+              3124.456699
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-east-range-north",
+      "name": "Covered storage range north of superphosphates",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 7.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1249.068854,
+          3126.839671
+        ],
+        [
+          1272.29487,
+          3111.372104
+        ],
+        [
+          1276.118138,
+          3116.818897
+        ],
+        [
+          1252.892122,
+          3132.286464
+        ]
+      ],
+      "x": 1262.593496,
+      "z": 3121.829284,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -14.034077608237759,
+          -3.3263470660608077
+        ],
+        [
+          14.034077608237697,
+          3.326347066061313
+        ]
+      ],
+      "width": 28.068155216475454,
+      "depth": 6.652694132122121,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1249.068854,
+              3126.839671
+            ],
+            [
+              1272.29487,
+              3111.372104
+            ],
+            [
+              1276.118138,
+              3116.818897
+            ],
+            [
+              1252.892122,
+              3132.286464
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-superphosphates",
+      "name": "Superphosphates range",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 8,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 3,
+      "roofRise": 2,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "roofAxis": "x",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1257.55173,
+          3138.924743
+        ],
+        [
+          1280.777746,
+          3123.457176
+        ],
+        [
+          1294.75657,
+          3143.372014
+        ],
+        [
+          1271.530554,
+          3158.839581
+        ]
+      ],
+      "x": 1276.15415,
+      "z": 3141.148378,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -14.250663001937106,
+          -12.161956523308712
+        ],
+        [
+          14.250662447644554,
+          12.161957355631031
+        ]
+      ],
+      "width": 28.50132544958166,
+      "depth": 24.32391387893974,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1257.55173,
+              3138.924743
+            ],
+            [
+              1280.777746,
+              3123.457176
+            ],
+            [
+              1294.75657,
+              3143.372014
+            ],
+            [
+              1271.530554,
+              3158.839581
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "material": "brick"
+    },
+    {
+      "id": "anglo-store",
+      "name": "Store south of superphosphates",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 8.5,
+      "storeys": 1,
+      "goadStoreyLabel": "1=3",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1271.769508,
+          3159.180005
+        ],
+        [
+          1301.107634,
+          3139.642026
+        ],
+        [
+          1310.785281,
+          3153.429221
+        ],
+        [
+          1281.447156,
+          3172.9672
+        ]
+      ],
+      "x": 1291.277395,
+      "z": 3156.304613,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -17.830654017380386,
+          -8.419816605539049
+        ],
+        [
+          17.830653185057876,
+          8.419816051247192
+        ]
+      ],
+      "width": 35.661307202438266,
+      "depth": 16.839632656786243,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1271.769508,
+              3159.180005
+            ],
+            [
+              1301.107634,
+              3139.642026
+            ],
+            [
+              1310.785281,
+              3153.429221
+            ],
+            [
+              1281.447156,
+              3172.9672
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-raw-mill",
+      "name": "Raw mill",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 11,
+      "storeys": 3,
+      "goadStoreyLabel": "2-3",
+      "roofBays": 2,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1304.802257,
+          3144.175375
+        ],
+        [
+          1324.884902,
+          3130.801163
+        ],
+        [
+          1331.097713,
+          3139.652201
+        ],
+        [
+          1311.015067,
+          3153.026413
+        ]
+      ],
+      "x": 1317.949985,
+      "z": 3141.913788,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -12.196725403502164,
+          -5.405313872359759
+        ],
+        [
+          12.196725403502354,
+          5.40531375149648
+        ]
+      ],
+      "width": 24.39345080700452,
+      "depth": 10.810627623856238,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1304.802257,
+              3144.175375
+            ],
+            [
+              1324.884902,
+              3130.801163
+            ],
+            [
+              1331.097713,
+              3139.652201
+            ],
+            [
+              1311.015067,
+              3153.026413
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-mixers",
+      "name": "Mixers",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1301.456897,
+          3139.409431
+        ],
+        [
+          1321.539542,
+          3126.035219
+        ],
+        [
+          1324.645948,
+          3130.460738
+        ],
+        [
+          1304.563302,
+          3143.83495
+        ]
+      ],
+      "x": 1313.051422,
+      "z": 3134.935084,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -12.130475671870443,
+          -2.7026564116620486
+        ],
+        [
+          12.13047594990059,
+          2.7026576774125677
+        ]
+      ],
+      "width": 24.260951621771035,
+      "depth": 5.405314089074617,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1301.456897,
+              3139.409431
+            ],
+            [
+              1321.539542,
+              3126.035219
+            ],
+            [
+              1324.645948,
+              3130.460738
+            ],
+            [
+              1304.563302,
+              3143.83495
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-engine-north",
+      "name": "Engine room north of dynamo",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 5.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1281.919123,
+          3068.494999
+        ],
+        [
+          1289.952181,
+          3063.145314
+        ],
+        [
+          1294.731266,
+          3069.953805
+        ],
+        [
+          1286.698208,
+          3075.30349
+        ]
+      ],
+      "x": 1288.325194,
+      "z": 3069.224402,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -4.927612506396151,
+          -4.1579335211845
+        ],
+        [
+          4.927613338717967,
+          4.157934075476736
+        ]
+      ],
+      "width": 9.855225845114116,
+      "depth": 8.315867596661235,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1281.919123,
+              3068.494999
+            ],
+            [
+              1289.952181,
+              3063.145314
+            ],
+            [
+              1294.731266,
+              3069.953805
+            ],
+            [
+              1286.698208,
+              3075.30349
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-dynamo",
+      "name": "Dynamo house",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 4,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1286.937162,
+          3075.643915
+        ],
+        [
+          1294.97022,
+          3070.29423
+        ],
+        [
+          1298.554534,
+          3075.400598
+        ],
+        [
+          1290.521476,
+          3080.750283
+        ]
+      ],
+      "x": 1292.745848,
+      "z": 3075.522256,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -4.902132736458754,
+          -3.1184499246846564
+        ],
+        [
+          4.902132182166644,
+          3.118450757006219
+        ]
+      ],
+      "width": 9.8042649186254,
+      "depth": 6.236900681690876,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1286.937162,
+              3075.643915
+            ],
+            [
+              1294.97022,
+              3070.29423
+            ],
+            [
+              1298.554534,
+              3075.400598
+            ],
+            [
+              1290.521476,
+              3080.750283
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-fitters",
+      "name": "Fitters workshop",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 7,
+      "storeys": 2,
+      "goadStoreyLabel": "2",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1293.959689,
+          3054.981339
+        ],
+        [
+          1299.722535,
+          3051.143521
+        ],
+        [
+          1311.789725,
+          3068.334962
+        ],
+        [
+          1306.026878,
+          3072.172779
+        ]
+      ],
+      "x": 1302.874707,
+      "z": 3061.65815,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -3.7192629931510015,
+          -10.498783040235708
+        ],
+        [
+          3.719262438859333,
+          10.498783326393431
+        ]
+      ],
+      "width": 7.4385254320103344,
+      "depth": 20.997566366629137,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1293.959689,
+              3054.981339
+            ],
+            [
+              1299.722535,
+              3051.143521
+            ],
+            [
+              1311.789725,
+              3068.334962
+            ],
+            [
+              1306.026878,
+              3072.172779
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-phosphate-bone",
+      "name": "Phosphate and bone store",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 7.5,
+      "storeys": 1,
+      "goadStoreyLabel": "1-2",
+      "roofBays": 3,
+      "roofRise": 2,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "roofAxis": "y",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1300.016643,
+          3051.197436
+        ],
+        [
+          1306.652648,
+          3046.778131
+        ],
+        [
+          1317.516339,
+          3047.286515
+        ],
+        [
+          1343.442875,
+          3084.22258
+        ],
+        [
+          1329.646971,
+          3093.410083
+        ]
+      ],
+      "x": 1322.033798,
+      "z": 3068.459333,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -8.757231688643127,
+          -26.57139618996439
+        ],
+        [
+          9.081804858295602,
+          24.98698446230923
+        ]
+      ],
+      "width": 17.83903654693873,
+      "depth": 51.55838065227362,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1300.016643,
+              3051.197436
+            ],
+            [
+              1306.652648,
+              3046.778131
+            ],
+            [
+              1317.516339,
+              3047.286515
+            ],
+            [
+              1343.442875,
+              3084.22258
+            ],
+            [
+              1329.646971,
+              3093.410083
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "material": "brick"
+    },
+    {
+      "id": "anglo-guano-bone-mill",
+      "name": "Guano and bone mill",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 8.5,
+      "storeys": 2,
+      "goadStoreyLabel": "1-2",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1290.834507,
+          3063.307058
+        ],
+        [
+          1296.597353,
+          3059.469241
+        ],
+        [
+          1305.438661,
+          3072.06495
+        ],
+        [
+          1299.675815,
+          3075.902767
+        ]
+      ],
+      "x": 1298.136584,
+      "z": 3067.686004,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -3.6504650355361576,
+          -7.69217794965614
+        ],
+        [
+          3.6504650355362203,
+          7.692177949655636
+        ]
+      ],
+      "width": 7.3009300710723775,
+      "depth": 15.384355899311776,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1290.834507,
+              3063.307058
+            ],
+            [
+              1296.597353,
+              3059.469241
+            ],
+            [
+              1305.438661,
+              3072.06495
+            ],
+            [
+              1299.675815,
+              3075.902767
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-north-store",
+      "name": "Store north of guano mill",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 4,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1279.171149,
+          3064.580116
+        ],
+        [
+          1293.316316,
+          3055.160019
+        ],
+        [
+          1295.944813,
+          3058.904689
+        ],
+        [
+          1281.799645,
+          3068.324786
+        ]
+      ],
+      "x": 1287.557981,
+      "z": 3061.742403,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -8.553468272623613,
+          -2.2868640720931297
+        ],
+        [
+          8.553468826916163,
+          2.2868630848822376
+        ]
+      ],
+      "width": 17.106937099539778,
+      "depth": 4.573727156975368,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1279.171149,
+              3064.580116
+            ],
+            [
+              1293.316316,
+              3055.160019
+            ],
+            [
+              1295.944813,
+              3058.904689
+            ],
+            [
+              1281.799645,
+              3068.324786
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-trolley-shed",
+      "name": "Trolley shed on upper floor",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 8.5,
+      "storeys": 3,
+      "goadStoreyLabel": "3rd",
+      "roofBays": 1,
+      "roofRise": 1.3,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1298.710243,
+          3092.781441
+        ],
+        [
+          1307.267196,
+          3087.082863
+        ],
+        [
+          1309.298308,
+          3089.976472
+        ],
+        [
+          1319.950841,
+          3082.882325
+        ],
+        [
+          1324.371495,
+          3089.180179
+        ],
+        [
+          1305.162008,
+          3101.972904
+        ]
+      ],
+      "x": 1311.103449,
+      "z": 3092.249452,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -10.610017383360084,
+          -6.426671556025549
+        ],
+        [
+          12.744562770697657,
+          4.7997503660750285
+        ]
+      ],
+      "width": 23.354580154057743,
+      "depth": 11.226421922100577,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1298.710243,
+              3092.781441
+            ],
+            [
+              1307.267196,
+              3087.082863
+            ],
+            [
+              1309.298308,
+              3089.976472
+            ],
+            [
+              1319.950841,
+              3082.882325
+            ],
+            [
+              1324.371495,
+              3089.180179
+            ],
+            [
+              1305.162008,
+              3101.972904
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-bag-room",
+      "name": "Bag room",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 2,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1310.290356,
+          3108.5488
+        ],
+        [
+          1316.227834,
+          3104.594685
+        ],
+        [
+          1322.440645,
+          3113.445724
+        ],
+        [
+          1316.503167,
+          3117.399839
+        ]
+      ],
+      "x": 1316.365501,
+      "z": 3110.997262,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -3.699314511101701,
+          -5.405314522247602
+        ],
+        [
+          3.699313678779192,
+          5.405313967955745
+        ]
+      ],
+      "width": 7.398628189880894,
+      "depth": 10.810628490203348,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1310.290356,
+              3108.5488
+            ],
+            [
+              1316.227834,
+              3104.594685
+            ],
+            [
+              1322.440645,
+              3113.445724
+            ],
+            [
+              1316.503167,
+              3117.399839
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-acid-tank-housing",
+      "name": "Acid tank over bag-room range",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 9.5,
+      "storeys": 2,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "G34 labels acid tank OVER. Upper process housing is an explicit reconstruction; tank volume, material and contents are not rendered as measured equipment.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1316.577098,
+          3104.36209
+        ],
+        [
+          1320.244363,
+          3101.919843
+        ],
+        [
+          1326.457174,
+          3110.770882
+        ],
+        [
+          1322.789908,
+          3113.213129
+        ]
+      ],
+      "x": 1321.517136,
+      "z": 3107.566486,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -2.3355314954406947,
+          -5.405314237739015
+        ],
+        [
+          2.3355314954409465,
+          5.405314218439166
+        ]
+      ],
+      "width": 4.671062990881641,
+      "depth": 10.810628456178181,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1316.577098,
+              3104.36209
+            ],
+            [
+              1320.244363,
+              3101.919843
+            ],
+            [
+              1326.457174,
+              3110.770882
+            ],
+            [
+              1322.789908,
+              3113.213129
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-bag-printing",
+      "name": "Bag printing room",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 4,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1319.434941,
+          3121.941656
+        ],
+        [
+          1323.975365,
+          3118.917921
+        ],
+        [
+          1328.157064,
+          3124.875351
+        ],
+        [
+          1323.61664,
+          3127.899086
+        ]
+      ],
+      "x": 1323.796003,
+      "z": 3123.408503,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -2.816746750847207,
+          -3.6381919774823235
+        ],
+        [
+          2.8167453642330287,
+          3.6381922555122816
+        ]
+      ],
+      "width": 5.6334921150802355,
+      "depth": 7.276384232994605,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1319.434941,
+              3121.941656
+            ],
+            [
+              1323.975365,
+              3118.917921
+            ],
+            [
+              1328.157064,
+              3124.875351
+            ],
+            [
+              1323.61664,
+              3127.899086
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-engine-boiler-south",
+      "name": "Engine and boiler house south of bag room",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "G34 explicitly labels roof slated; gable pitch and 1.6 m rise are estimates.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1324.444105,
+          3118.855538
+        ],
+        [
+          1331.604005,
+          3114.087341
+        ],
+        [
+          1342.117992,
+          3129.066022
+        ],
+        [
+          1334.958093,
+          3133.834219
+        ]
+      ],
+      "x": 1333.281049,
+      "z": 3123.96078,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -4.525388670365016,
+          -9.14745497500978
+        ],
+        [
+          4.525387838042949,
+          9.147454485213382
+        ]
+      ],
+      "width": 9.050776508407965,
+      "depth": 18.29490946022316,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1324.444105,
+              3118.855538
+            ],
+            [
+              1331.604005,
+              3114.087341
+            ],
+            [
+              1342.117992,
+              3129.066022
+            ],
+            [
+              1334.958093,
+              3133.834219
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-river-mess",
+      "name": "River-side mess room and office",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.5,
+      "storeys": 1,
+      "goadStoreyLabel": "1",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G34; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1143.233756,
+          3168.097317
+        ],
+        [
+          1149.695129,
+          3163.79431
+        ],
+        [
+          1153.876828,
+          3169.75174
+        ],
+        [
+          1147.415456,
+          3174.054747
+        ]
+      ],
+      "x": 1148.555292,
+      "z": 3168.924529,
+      "rotation": -33.66197532786985,
+      "localBounds": [
+        [
+          -3.9707152243770687,
+          -3.6381926418400172
+        ],
+        [
+          3.9707157786689264,
+          3.638191975833314
+        ]
+      ],
+      "width": 7.941431003045995,
+      "depth": 7.276384617673331,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1143.233756,
+              3168.097317
+            ],
+            [
+              1149.695129,
+              3163.79431
+            ],
+            [
+              1153.876828,
+              3169.75174
+            ],
+            [
+              1147.415456,
+              3174.054747
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-pyrites",
+      "name": "Pyrites house",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.8,
+      "storeys": 1,
+      "goadStoreyLabel": "1=2",
+      "roofBays": 2,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "roofAxis": "x",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1375.974617,
+          3036.35386
+        ],
+        [
+          1422.884625,
+          3005.25426
+        ],
+        [
+          1427.9404,
+          3012.826214
+        ],
+        [
+          1381.030392,
+          3043.925815
+        ]
+      ],
+      "x": 1401.957508,
+      "z": 3024.590037,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -28.156252284202765,
+          -4.5523195847321585
+        ],
+        [
+          28.15625311767487,
+          4.552320474988141
+        ]
+      ],
+      "width": 56.31250540187763,
+      "depth": 9.1046400597203,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1375.974617,
+              3036.35386
+            ],
+            [
+              1422.884625,
+              3005.25426
+            ],
+            [
+              1427.9404,
+              3012.826214
+            ],
+            [
+              1381.030392,
+              3043.925815
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "material": "brick"
+    },
+    {
+      "id": "anglo-acid-engine",
+      "name": "Engine and former first-floor chambers",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 5.6,
+      "storeys": 1,
+      "goadStoreyLabel": "1=2",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1387.577072,
+          3040.093689
+        ],
+        [
+          1428.346134,
+          3013.065308
+        ],
+        [
+          1427.523101,
+          3011.832665
+        ],
+        [
+          1432.128811,
+          3008.779249
+        ],
+        [
+          1437.184585,
+          3016.351204
+        ],
+        [
+          1391.809814,
+          3046.432999
+        ]
+      ],
+      "x": 1412.726441,
+      "z": 3027.887604,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -27.705911675417923,
+          -5.205285330487953
+        ],
+        [
+          26.759752799486208,
+          3.8993541766711175
+        ]
+      ],
+      "width": 54.46566447490413,
+      "depth": 9.10463950715907,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1387.577072,
+              3040.093689
+            ],
+            [
+              1428.346134,
+              3013.065308
+            ],
+            [
+              1427.523101,
+              3011.832665
+            ],
+            [
+              1432.128811,
+              3008.779249
+            ],
+            [
+              1437.184585,
+              3016.351204
+            ],
+            [
+              1391.809814,
+              3046.432999
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-pyrites-west",
+      "name": "Pyrites west service room",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1377.425043,
+          3044.791784
+        ],
+        [
+          1380.154353,
+          3042.982352
+        ],
+        [
+          1383.093757,
+          3047.384651
+        ],
+        [
+          1380.364447,
+          3049.194083
+        ]
+      ],
+      "x": 1380.2594,
+      "z": 3046.088217,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -1.6459992605861604,
+          -2.6466972474100583
+        ],
+        [
+          1.6459987080251228,
+          2.6466980808822282
+        ]
+      ],
+      "width": 3.291997968611283,
+      "depth": 5.293395328292286,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1377.425043,
+              3044.791784
+            ],
+            [
+              1380.154353,
+              3042.982352
+            ],
+            [
+              1383.093757,
+              3047.384651
+            ],
+            [
+              1380.364447,
+              3049.194083
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-acid-chambers",
+      "name": "Acid chambers over general storage",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 9,
+      "storeys": 2,
+      "goadStoreyLabel": "General storage 1st; OPEN 1st",
+      "roofBays": 4,
+      "roofRise": 2,
+      "roofMaterial": "iron",
+      "heightEvidence": "Explicit estimate: 9 m eaves and 3.6 m open first storey; G35 establishes openness, iron stanchions and stone bases but no reliable elevation.",
+      "roofEvidence": "G35 explicitly labels iron and glass roof. Four gabled bays, rise and alternating glazed slopes are explicit estimates.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "material": "metal",
+      "openGroundStoreyHeight": 3.6,
+      "openGroundPostSpacing": 6,
+      "roofAxis": "y",
+      "roofGlazing": true,
+      "openGroundEvidence": "G35 labels OPEN 1st; iron stanchions, stone bases 1st. Post spacing, sections and floor slab thickness are explicit estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1387.215669,
+          3050.240869
+        ],
+        [
+          1438.731387,
+          3016.087853
+        ],
+        [
+          1461.776312,
+          3050.601878
+        ],
+        [
+          1410.260595,
+          3084.754894
+        ]
+      ],
+      "x": 1424.495991,
+      "z": 3050.421374,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -30.972374402578627,
+          -20.750108779117436
+        ],
+        [
+          30.972374121667492,
+          20.75010793903609
+        ]
+      ],
+      "width": 61.94474852424612,
+      "depth": 41.500216718153524,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1387.215669,
+              3050.240869
+            ],
+            [
+              1438.731387,
+              3016.087853
+            ],
+            [
+              1461.776312,
+              3050.601878
+            ],
+            [
+              1410.260595,
+              3084.754894
+            ]
+          ],
+          "holes": []
+        }
+      ]
+    },
+    {
+      "id": "anglo-wash-house",
+      "name": "Wash house",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.3,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1422.114598,
+          3003.732435
+        ],
+        [
+          1424.332162,
+          3002.262272
+        ],
+        [
+          1430.217716,
+          3007.759869
+        ],
+        [
+          1426.806079,
+          3010.021658
+        ]
+      ],
+      "x": 1426.054607,
+      "z": 3006.152411,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -1.9467031681350468,
+          -4.1940794034245705
+        ],
+        [
+          2.5816168261777372,
+          3.640144548014745
+        ]
+      ],
+      "width": 4.528319994312784,
+      "depth": 7.8342239514393155,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1422.114598,
+              3003.732435
+            ],
+            [
+              1424.332162,
+              3002.262272
+            ],
+            [
+              1430.217716,
+              3007.759869
+            ],
+            [
+              1426.806079,
+              3010.021658
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-eastern-service",
+      "name": "Acid-house east service room",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1431.646941,
+          3007.320427
+        ],
+        [
+          1433.35276,
+          3006.189532
+        ],
+        [
+          1436.527316,
+          3010.944015
+        ],
+        [
+          1434.821497,
+          3012.07491
+        ]
+      ],
+      "x": 1434.087129,
+      "z": 3009.132221,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -1.0327017910261105,
+          -2.858433553846464
+        ],
+        [
+          1.0327009575534996,
+          2.8584330012851114
+        ]
+      ],
+      "width": 2.06540274857961,
+      "depth": 5.716866555131576,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1431.646941,
+              3007.320427
+            ],
+            [
+              1433.35276,
+              3006.189532
+            ],
+            [
+              1436.527316,
+              3010.944015
+            ],
+            [
+              1434.821497,
+              3012.07491
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-water-room",
+      "name": "Small room north of water tanks",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1437.057373,
+          3008.052201
+        ],
+        [
+          1439.687418,
+          3003.514132
+        ],
+        [
+          1445.644289,
+          3006.170002
+        ],
+        [
+          1442.278911,
+          3011.44961
+        ]
+      ],
+      "x": 1441.257753,
+      "z": 3007.324957,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -3.902747123150559,
+          -4.04392328603527
+        ],
+        [
+          4.294239528919679,
+          4.002036268211343
+        ]
+      ],
+      "width": 8.196986652070237,
+      "depth": 8.045959554246613,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1437.057373,
+              3008.052201
+            ],
+            [
+              1439.687418,
+              3003.514132
+            ],
+            [
+              1445.644289,
+              3006.170002
+            ],
+            [
+              1442.278911,
+              3011.44961
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-mess-1",
+      "name": "Mess room 1",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.2,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1360.357223,
+          3047.977818
+        ],
+        [
+          1366.498169,
+          3043.906598
+        ],
+        [
+          1368.144235,
+          3046.371885
+        ],
+        [
+          1362.003289,
+          3050.443106
+        ]
+      ],
+      "x": 1364.250729,
+      "z": 3047.174852,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -3.6888172009033364,
+          -1.4821508113252722
+        ],
+        [
+          3.6888177534646256,
+          1.482150720627643
+        ]
+      ],
+      "width": 7.377634954367962,
+      "depth": 2.9643015319529153,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1360.357223,
+              3047.977818
+            ],
+            [
+              1366.498169,
+              3043.906598
+            ],
+            [
+              1368.144235,
+              3046.371885
+            ],
+            [
+              1362.003289,
+              3050.443106
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-mess-2",
+      "name": "Mess room 2",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.2,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1366.839333,
+          3043.680419
+        ],
+        [
+          1372.980279,
+          3039.609199
+        ],
+        [
+          1374.626345,
+          3042.074486
+        ],
+        [
+          1368.485399,
+          3046.145707
+        ]
+      ],
+      "x": 1370.732839,
+      "z": 3042.877453,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -3.6888172009033364,
+          -1.4821508113252722
+        ],
+        [
+          3.6888177534646256,
+          1.482150720627643
+        ]
+      ],
+      "width": 7.377634954367962,
+      "depth": 2.9643015319529153,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1366.839333,
+              3043.680419
+            ],
+            [
+              1372.980279,
+              3039.609199
+            ],
+            [
+              1374.626345,
+              3042.074486
+            ],
+            [
+              1368.485399,
+              3046.145707
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-mess-3",
+      "name": "Mess room 3",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.2,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1364.119659,
+          3053.612761
+        ],
+        [
+          1370.260606,
+          3049.541541
+        ],
+        [
+          1371.906672,
+          3052.006828
+        ],
+        [
+          1365.765726,
+          3056.078049
+        ]
+      ],
+      "x": 1368.013166,
+      "z": 3052.809795,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -3.6888180343755064,
+          -1.4821513638864996
+        ],
+        [
+          3.6888177534648148,
+          1.4821507206277686
+        ]
+      ],
+      "width": 7.377635787840321,
+      "depth": 2.9643020845142685,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1364.119659,
+              3053.612761
+            ],
+            [
+              1370.260606,
+              3049.541541
+            ],
+            [
+              1371.906672,
+              3052.006828
+            ],
+            [
+              1365.765726,
+              3056.078049
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-mess-4",
+      "name": "Mess room 4",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.2,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1370.60177,
+          3049.315362
+        ],
+        [
+          1376.742716,
+          3045.244141
+        ],
+        [
+          1378.388782,
+          3047.709429
+        ],
+        [
+          1372.247836,
+          3051.780649
+        ]
+      ],
+      "x": 1374.495276,
+      "z": 3048.512395,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -3.6888177534645634,
+          -1.4821507206277686
+        ],
+        [
+          3.688817200903398,
+          1.4821508113247672
+        ]
+      ],
+      "width": 7.377634954367961,
+      "depth": 2.964301531952536,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1370.60177,
+              3049.315362
+            ],
+            [
+              1376.742716,
+              3045.244141
+            ],
+            [
+              1378.388782,
+              3047.709429
+            ],
+            [
+              1372.247836,
+              3051.780649
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-north-office-lab",
+      "name": "Office, laboratory and dwelling",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.5,
+      "storeys": 2,
+      "goadStoreyLabel": "2",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1403.607915,
+          2999.235001
+        ],
+        [
+          1408.503712,
+          2988.876132
+        ],
+        [
+          1421.411069,
+          2995.307427
+        ],
+        [
+          1415.991963,
+          3005.251109
+        ],
+        [
+          1405.348428,
+          3000.367471
+        ]
+      ],
+      "x": 1412.340973,
+      "z": 2997.170919,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -8.419293461422988,
+          -9.03379681574947
+        ],
+        [
+          8.589367017788165,
+          8.752010023436409
+        ]
+      ],
+      "width": 17.00866047921115,
+      "depth": 17.78580683918588,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1403.607915,
+              2999.235001
+            ],
+            [
+              1408.503712,
+              2988.876132
+            ],
+            [
+              1421.411069,
+              2995.307427
+            ],
+            [
+              1415.991963,
+              3005.251109
+            ],
+            [
+              1405.348428,
+              3000.367471
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-yard-lavatory",
+      "name": "Yard lavatory",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 2.8,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1382.359391,
+          3021.959367
+        ],
+        [
+          1388.159174,
+          3018.114326
+        ],
+        [
+          1389.687664,
+          3020.403521
+        ],
+        [
+          1383.887881,
+          3024.248563
+        ]
+      ],
+      "x": 1386.023528,
+      "z": 3021.181444,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -3.4838067081558415,
+          -1.3762830264543653
+        ],
+        [
+          3.4838058746834206,
+          1.376282760724918
+        ]
+      ],
+      "width": 6.967612582839262,
+      "depth": 2.7525657871792832,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1382.359391,
+              3021.959367
+            ],
+            [
+              1388.159174,
+              3018.114326
+            ],
+            [
+              1389.687664,
+              3020.403521
+            ],
+            [
+              1383.887881,
+              3024.248563
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-yard-machine",
+      "name": "Machine room in general storage yard",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1388.67092,
+          3017.775057
+        ],
+        [
+          1394.641284,
+          3013.816926
+        ],
+        [
+          1396.169774,
+          3016.106122
+        ],
+        [
+          1390.19941,
+          3020.064253
+        ]
+      ],
+      "x": 1392.420347,
+      "z": 3016.940589,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -3.5861381359991253,
+          -1.376282664027085
+        ],
+        [
+          3.5861375834376465,
+          1.3762834974996339
+        ]
+      ],
+      "width": 7.172275719436772,
+      "depth": 2.752566161526719,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1388.67092,
+              3017.775057
+            ],
+            [
+              1394.641284,
+              3013.816926
+            ],
+            [
+              1396.169774,
+              3016.106122
+            ],
+            [
+              1390.19941,
+              3020.064253
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-fire-engine",
+      "name": "Manual fire engine house",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.5,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1328.232908,
+          3031.931083
+        ],
+        [
+          1332.326872,
+          3029.216936
+        ],
+        [
+          1334.20809,
+          3032.034407
+        ],
+        [
+          1330.114126,
+          3034.748554
+        ]
+      ],
+      "x": 1331.220499,
+      "z": 3031.982745,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -2.461527821133489,
+          -1.6938862026932995
+        ],
+        [
+          2.4615278211332376,
+          1.6938862026932995
+        ]
+      ],
+      "width": 4.923055642266727,
+      "depth": 3.387772405386599,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1328.232908,
+              3031.931083
+            ],
+            [
+              1332.326872,
+              3029.216936
+            ],
+            [
+              1334.20809,
+              3032.034407
+            ],
+            [
+              1330.114126,
+              3034.748554
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-yard-carpenter",
+      "name": "Carpenter shop in north yard",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 3.2,
+      "storeys": 1,
+      "goadStoreyLabel": null,
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "Function named on May 1900 Goad G35; plain facades and openings are estimates.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1318.574313,
+          3038.842455
+        ],
+        [
+          1321.474204,
+          3036.919934
+        ],
+        [
+          1323.355423,
+          3039.737406
+        ],
+        [
+          1320.455531,
+          3041.659927
+        ]
+      ],
+      "x": 1320.964868,
+      "z": 3039.289931,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -1.7452033779577028,
+          -1.6938874136146287
+        ],
+        [
+          1.7452039305186786,
+          1.6938861604465238
+        ]
+      ],
+      "width": 3.4904073084763816,
+      "depth": 3.3877735740611525,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1318.574313,
+              3038.842455
+            ],
+            [
+              1321.474204,
+              3036.919934
+            ],
+            [
+              1323.355423,
+              3039.737406
+            ],
+            [
+              1320.455531,
+              3041.659927
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-office-n",
+      "name": "Offices and laboratory N",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.5,
+      "storeys": 2,
+      "goadStoreyLabel": "2",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "G35 labels N OFF & LABORATORY. Attribution to Anglo is inferred from adjacency; ownership not independently confirmed.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1475.063385,
+          3044.333446
+        ],
+        [
+          1480.597178,
+          3023.135944
+        ],
+        [
+          1493.91027,
+          3029.806333
+        ],
+        [
+          1490.238423,
+          3037.575485
+        ],
+        [
+          1483.981829,
+          3034.102157
+        ],
+        [
+          1482.331905,
+          3046.373782
+        ]
+      ],
+      "x": 1483.325541,
+      "z": 3034.144083,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -12.516525466355613,
+          -10.682566346490534
+        ],
+        [
+          11.218950813132661,
+          9.644070154550114
+        ]
+      ],
+      "width": 23.735476279488275,
+      "depth": 20.326636501040646,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1475.063385,
+              3044.333446
+            ],
+            [
+              1480.597178,
+              3023.135944
+            ],
+            [
+              1493.91027,
+              3029.806333
+            ],
+            [
+              1490.238423,
+              3037.575485
+            ],
+            [
+              1483.981829,
+              3034.102157
+            ],
+            [
+              1482.331905,
+              3046.373782
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    },
+    {
+      "id": "anglo-office-o",
+      "name": "Offices O",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.5,
+      "storeys": 2,
+      "goadStoreyLabel": "2",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "heightEvidence": "Explicit estimate: eaves and floor spacing are not measured; the mapped storey notation is retained separately.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and slate finish; no elevation survey.",
+      "functionEvidence": "G35 labels O OFF; split from adjoining N office/laboratory. Attribution to Anglo is inferred from adjacency; ownership not independently confirmed.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1490.473575,
+          3037.927669
+        ],
+        [
+          1494.145422,
+          3030.158517
+        ],
+        [
+          1508.55814,
+          3037.370098
+        ],
+        [
+          1506.269259,
+          3041.681988
+        ],
+        [
+          1503.293233,
+          3042.384781
+        ]
+      ],
+      "x": 1499.245739,
+      "z": 3036.91015,
+      "rotation": -33.54290632200105,
+      "localBounds": [
+        [
+          -7.8735970250849,
+          -8.445536608045417
+        ],
+        [
+          7.5074785084979725,
+          7.858119915187127
+        ]
+      ],
+      "width": 15.381075533582873,
+      "depth": 16.303656523232544,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1490.473575,
+              3037.927669
+            ],
+            [
+              1494.145422,
+              3030.158517
+            ],
+            [
+              1508.55814,
+              3037.370098
+            ],
+            [
+              1506.269259,
+              3041.681988
+            ],
+            [
+              1503.293233,
+              3042.384781
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x",
+      "material": "brick"
+    }
+  ],
+  "structures": [
+    {
+      "id": "anglo-pyrites-stack",
+      "name": "Pyrites chimney",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 45.72,
+      "mappedHeightFeet": 150,
+      "radius": 1.4,
+      "section": "square",
+      "material": "brick",
+      "rotation": 0,
+      "heightEvidence": "Mapped G35: 150 feet, converted exactly.",
+      "siteId": "anglo-continental",
+      "kind": "chimney",
+      "x": 1383.888842,
+      "z": 3043.04693
+    },
+    {
+      "id": "anglo-mill-stack",
+      "name": "Guano mill chimney",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 27,
+      "mappedHeightFeet": null,
+      "radius": 1,
+      "section": "square",
+      "material": "brick",
+      "rotation": 0,
+      "heightEvidence": "Explicit estimate: shaft height and taper; base position is mapped, no reliable height annotation.",
+      "siteId": "anglo-continental",
+      "kind": "chimney",
+      "x": 1304.923787,
+      "z": 3077.902975
+    },
+    {
+      "id": "anglo-boiler-stack",
+      "name": "Boiler-house flue",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 24,
+      "mappedHeightFeet": null,
+      "radius": 1,
+      "section": "square",
+      "material": "brick",
+      "rotation": 0,
+      "heightEvidence": "Explicit estimate: shaft height and taper; base position is mapped, no reliable height annotation.",
+      "siteId": "anglo-continental",
+      "kind": "chimney",
+      "x": 1325.841306,
+      "z": 3113.179257
+    }
+  ],
+  "holders": [],
+  "canopies": [
+    {
+      "id": "anglo-covered-trolley-north",
+      "name": "Covered trolleyway north",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.1,
+      "heightEvidence": "Explicit estimate: 6.1 m clearance; coverage and route are mapped G34.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1247.690283,
+          3124.510614
+        ],
+        [
+          1306.191902,
+          3085.550953
+        ],
+        [
+          1307.506151,
+          3087.423288
+        ],
+        [
+          1249.004531,
+          3126.382949
+        ]
+      ]
+    },
+    {
+      "id": "anglo-covered-trolley-south",
+      "name": "Covered trolleyway south",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.1,
+      "heightEvidence": "Explicit estimate: 6.1 m clearance; coverage and route are mapped G34.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1253.186231,
+          3132.340379
+        ],
+        [
+          1302.956265,
+          3099.195593
+        ],
+        [
+          1304.270514,
+          3101.067928
+        ],
+        [
+          1254.500479,
+          3134.212714
+        ]
+      ]
+    }
+  ],
+  "unfinished": [],
+  "tramways": [],
+  "barrelGroups": [],
+  "outdoorTanks": [
+    {
+      "id": "anglo-water-tank-1",
+      "name": "Water tank 1",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 1.25,
+      "contents": "water",
+      "heightEvidence": "Explicit estimate: 1.25 m tank walls; G35 gives footprint and water label, no capacity or elevation.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1440.490211,
+          3014.667777
+        ],
+        [
+          1447.142903,
+          3010.257289
+        ],
+        [
+          1447.965936,
+          3011.489932
+        ],
+        [
+          1441.313244,
+          3015.900421
+        ]
+      ]
+    },
+    {
+      "id": "anglo-water-tank-2",
+      "name": "Water tank 2",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 1.25,
+      "contents": "water",
+      "heightEvidence": "Explicit estimate: 1.25 m tank walls; G35 gives footprint and water label, no capacity or elevation.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1442.018701,
+          3016.956973
+        ],
+        [
+          1448.671393,
+          3012.546484
+        ],
+        [
+          1449.494426,
+          3013.779128
+        ],
+        [
+          1442.841734,
+          3018.189617
+        ]
+      ]
+    },
+    {
+      "id": "anglo-water-tank-3",
+      "name": "Water tank 3",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 1.25,
+      "contents": "water",
+      "heightEvidence": "Explicit estimate: 1.25 m tank walls; G35 gives footprint and water label, no capacity or elevation.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1443.547191,
+          3019.246168
+        ],
+        [
+          1450.199883,
+          3014.83568
+        ],
+        [
+          1451.022916,
+          3016.068323
+        ],
+        [
+          1444.370224,
+          3020.478812
+        ]
+      ]
+    },
+    {
+      "id": "anglo-water-tank-4",
+      "name": "Water tank 4",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 1.25,
+      "contents": "water",
+      "heightEvidence": "Explicit estimate: 1.25 m tank walls; G35 gives footprint and water label, no capacity or elevation.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1444.958105,
+          3021.359272
+        ],
+        [
+          1451.610797,
+          3016.948783
+        ],
+        [
+          1452.43383,
+          3018.181427
+        ],
+        [
+          1445.781138,
+          3022.591916
+        ]
+      ]
+    }
+  ],
+  "yards": [
+    {
+      "id": "anglo-drying-floor",
+      "name": "Open drying floor",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "surface": "cinder",
+      "surfaceClearance": 0.12,
+      "evidence": "G34 names drying floor; no continuous roof is established. Surface composition is an explicit estimate.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1278.976421,
+          3120.16076
+        ],
+        [
+          1304.821913,
+          3102.948731
+        ],
+        [
+          1321.070802,
+          3126.097601
+        ],
+        [
+          1295.22531,
+          3143.309631
+        ]
+      ]
+    },
+    {
+      "id": "anglo-general-yard",
+      "name": "General storage yard",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "surface": "cinder",
+      "surfaceClearance": 0.12,
+      "evidence": "G35 general storage yard. Extent and bare cinder finish are explicit estimates within the mapped open land.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1320.748507,
+          3045.784385
+        ],
+        [
+          1358.881738,
+          3045.399441
+        ],
+        [
+          1374.234104,
+          3035.22139
+        ],
+        [
+          1378.584422,
+          3041.736793
+        ],
+        [
+          1376.025694,
+          3043.433135
+        ],
+        [
+          1380.376012,
+          3049.948537
+        ],
+        [
+          1383.446485,
+          3047.912927
+        ],
+        [
+          1405.785954,
+          3081.3704
+        ],
+        [
+          1382.756444,
+          3077.839109
+        ],
+        [
+          1348.038707,
+          3061.225351
+        ]
+      ]
+    }
+  ],
+  "railways": [],
+  "galleries": [
+    {
+      "id": "anglo-pier-bridge",
+      "name": "Bridge to unfinished pier",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 1.5,
+      "width": 2,
+      "deckSceneY": 3.8,
+      "evidence": "G34 bridge connecting shore with unfinished wooden pier; railing and height are explicit estimates.",
+      "siteId": "anglo-continental",
+      "route": [
+        [
+          1156.356878,
+          3218.555511
+        ],
+        [
+          1164.913831,
+          3212.856934
+        ]
+      ]
+    }
+  ],
+  "loadingPlatforms": [],
+  "views": [
+    {
+      "id": "anglo-overview",
+      "portrait": {
+        "eyeFromTarget": [
+          -203,
+          267,
+          123
+        ],
+        "fov": 73,
+        "evidence": "Viewing choice for a narrow screen, looking along the mapped ranges to keep the chimney tops in frame."
+      },
+      "label": "Guano Works — overview",
+      "position": [
+        1287.277626,
+        240,
+        3360.165371
+      ],
+      "target": [
+        1306.402766,
+        12,
+        3102.645285
+      ],
+      "fov": 48,
+      "priorPosition": [
+        1278.870587,
+        190,
+        3273.345839
+      ],
+      "priorTarget": [
+        1275.833197,
+        12,
+        3117.508214
+      ],
+      "cameraEvidence": "Review camera widened after first render to include complete wharf and both plant groups."
+    },
+    {
+      "id": "anglo-wharf",
+      "label": "Guano Works — unfinished pier",
+      "position": [
+        1096.244408,
+        85,
+        3336.269237
+      ],
+      "target": [
+        1199.969109,
+        10,
+        3181.019077
+      ],
+      "fov": 48,
+      "priorPosition": [
+        1126.429215,
+        65,
+        3280.698768
+      ],
+      "priorTarget": [
+        1216.109009,
+        10,
+        3162.027859
+      ],
+      "cameraEvidence": "Review camera widened after first render to include complete wharf and both plant groups."
+    },
+    {
+      "id": "anglo-process",
+      "label": "Guano Works — mills and trolleyways",
+      "position": [
+        1366.417836,
+        85,
+        3162.589374
+      ],
+      "target": [
+        1285.851527,
+        10,
+        3111.335979
+      ],
+      "fov": 48
+    },
+    {
+      "id": "anglo-acid",
+      "label": "Guano Works — acid chambers",
+      "position": [
+        1526.92026,
+        80,
+        3054.919442
+      ],
+      "target": [
+        1419.887391,
+        14,
+        3042.044877
+      ],
+      "fov": 48
+    }
+  ],
+  "independentEnvelopeChecks": [
+    {
+      "building": "anglo-maturing-hall",
+      "osSourceFid": 5,
+      "tracedAreaCoveredByOSEnvelope": 0.9458455130719768,
+      "minimumCoverage": 0.85,
+      "evidence": "Earlier five-foot OS exterior/composite envelope; chronology and compartment divisions differ. This tests gross placement, not identical internal layouts."
+    },
+    {
+      "building": "anglo-preparing-mill",
+      "osSourceFid": 2588,
+      "tracedAreaCoveredByOSEnvelope": 0.8781537501843809,
+      "minimumCoverage": 0.85,
+      "evidence": "Earlier five-foot OS exterior/composite envelope; chronology and compartment divisions differ. This tests gross placement, not identical internal layouts."
+    },
+    {
+      "building": "anglo-acid-chambers",
+      "osSourceFid": 1298889,
+      "tracedAreaCoveredByOSEnvelope": 0.9955492757283951,
+      "minimumCoverage": 0.85,
+      "evidence": "Earlier five-foot OS exterior/composite envelope; chronology and compartment divisions differ. This tests gross placement, not identical internal layouts."
+    },
+    {
+      "building": "anglo-pyrites",
+      "osSourceFid": 1298889,
+      "tracedAreaCoveredByOSEnvelope": 0.9129256806212614,
+      "minimumCoverage": 0.85,
+      "evidence": "Earlier five-foot OS exterior/composite envelope; chronology and compartment divisions differ. This tests gross placement, not identical internal layouts."
+    }
+  ],
+  "processTowers": [
+    {
+      "id": "anglo-acid-tower-1",
+      "name": "Acid tower 1",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 24.384,
+      "planHeightNumber": 80,
+      "heightUnitStatus": "provisional-feet",
+      "heightEvidence": "Explicit estimate: bare plan number provisionally interpreted as feet. Unit and tower construction are unverified; not a measured height.",
+      "materialEvidence": "Explicit estimate: dark enclosed acid tower with iron bands; cladding and cap are not documented.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1400.469976,
+          3034.340617
+        ],
+        [
+          1403.540449,
+          3032.305007
+        ],
+        [
+          1405.774396,
+          3035.650754
+        ],
+        [
+          1402.703923,
+          3037.686364
+        ]
+      ]
+    },
+    {
+      "id": "anglo-acid-tower-2",
+      "name": "Acid tower 2",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 21.336000000000002,
+      "planHeightNumber": 70,
+      "heightUnitStatus": "provisional-feet",
+      "heightEvidence": "Explicit estimate: bare plan number provisionally interpreted as feet. Unit and tower construction are unverified; not a measured height.",
+      "materialEvidence": "Explicit estimate: dark enclosed acid tower with iron bands; cladding and cap are not documented.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1404.393358,
+          3031.73956
+        ],
+        [
+          1407.463831,
+          3029.703949
+        ],
+        [
+          1409.697778,
+          3033.049697
+        ],
+        [
+          1406.627305,
+          3035.085307
+        ]
+      ]
+    },
+    {
+      "id": "anglo-acid-tower-3",
+      "name": "Acid tower 3",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 15.24,
+      "planHeightNumber": 50,
+      "heightUnitStatus": "provisional-feet",
+      "heightEvidence": "Explicit estimate: bare plan number provisionally interpreted as feet. Unit and tower construction are unverified; not a measured height.",
+      "materialEvidence": "Explicit estimate: dark enclosed acid tower with iron bands; cladding and cap are not documented.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1408.316741,
+          3029.138502
+        ],
+        [
+          1411.387214,
+          3027.102892
+        ],
+        [
+          1413.621161,
+          3030.448639
+        ],
+        [
+          1410.550688,
+          3032.484249
+        ]
+      ]
+    },
+    {
+      "id": "anglo-acid-tower-4",
+      "name": "Acid tower 4",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 24.384,
+      "planHeightNumber": 80,
+      "heightUnitStatus": "provisional-feet",
+      "heightEvidence": "Explicit estimate: bare plan number provisionally interpreted as feet. Unit and tower construction are unverified; not a measured height.",
+      "materialEvidence": "Explicit estimate: dark enclosed acid tower with iron bands; cladding and cap are not documented.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1413.945942,
+          3025.40655
+        ],
+        [
+          1417.357579,
+          3023.144761
+        ],
+        [
+          1419.591525,
+          3026.490508
+        ],
+        [
+          1416.179889,
+          3028.752297
+        ]
+      ]
+    }
+  ],
+  "dryingFrames": [
+    {
+      "id": "anglo-bag-drying-frame",
+      "name": "Wooden bag drying frame",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 1.8288000000000002,
+      "postSpacing": 5,
+      "rackLevels": 3,
+      "heightEvidence": "Mapped G35: wooden bag drying FRAME 6 feet; converted at 0.3048 m/ft after native-preview label inspection. Rack levels and member sizes are explicit estimates.",
+      "functionEvidence": "G35: wooden bag drying frame; no roof is drawn or described.",
+      "priorHeight": 6,
+      "mappedHeightFeet": 6,
+      "priorHeightEvidence": "Initial 6 m estimate before reading the small imperial annotation; retained for review.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1444.416483,
+          3023.496631
+        ],
+        [
+          1453.116157,
+          3017.729069
+        ],
+        [
+          1468.753785,
+          3041.1493
+        ],
+        [
+          1462.170482,
+          3050.086518
+        ]
+      ]
+    }
+  ],
+  "unfinishedPiers": [
+    {
+      "id": "anglo-unfinished-pier",
+      "name": "Wooden pier under construction, May 1900",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "deckSceneY": 3.8,
+      "pileBottomSceneY": -1,
+      "transverseSpacing": 6,
+      "partialDeckFraction": 0.2,
+      "evidence": "G34 explicitly labels WOODEN PIER Under Constr. May, 1900. Piles, bracing and a short partial deck are reconstruction estimates; completion is not asserted.",
+      "siteId": "anglo-continental",
+      "footprint": [
+        [
+          1113.123907,
+          3177.408731
+        ],
+        [
+          1118.362858,
+          3173.919806
+        ],
+        [
+          1184.875826,
+          3237.279716
+        ],
+        [
+          1178.763716,
+          3241.350128
+        ]
+      ]
+    }
+  ],
+  "overheadRoutes": [
+    {
+      "id": "anglo-south-trolley-g34",
+      "name": "Aerial trolley on wooden trestles",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.1,
+      "supportSpacing": 7,
+      "material": "wood",
+      "clearanceFeet": null,
+      "evidence": "G34 explicitly labels AERIAL TROLLEY ON WOODEN TRESTLES. Height, trestle spacing and rail section are estimates.",
+      "siteId": "anglo-continental",
+      "route": [
+        [
+          1203.074195,
+          3228.157704
+        ],
+        [
+          1364.95778,
+          3120.349924
+        ]
+      ]
+    },
+    {
+      "id": "anglo-south-trolley-g35",
+      "name": "Aerial trolley west of acid chambers",
+      "sourceId": "goad-g35",
+      "footprintEvidence": "Mapped May 1900 Goad G35 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.1,
+      "supportSpacing": 7,
+      "material": "wood",
+      "evidence": "G35 labels AERIAL TROLLEY; clearance and support sections are explicit estimates.",
+      "siteId": "anglo-continental",
+      "route": [
+        [
+          1368.484425,
+          3117.277721
+        ],
+        [
+          1408.571159,
+          3090.701698
+        ]
+      ]
+    },
+    {
+      "id": "anglo-west-trolley",
+      "name": "Trolleyway over at west hall frontage",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.1,
+      "supportSpacing": 7,
+      "material": "wood",
+      "evidence": "G34 labels TROLLEYWAY OVER; height and support spacing are estimates.",
+      "siteId": "anglo-continental",
+      "route": [
+        [
+          1156.680104,
+          3168.634212
+        ],
+        [
+          1197.541281,
+          3226.846813
+        ]
+      ]
+    },
+    {
+      "id": "anglo-east-trolley",
+      "name": "Wooden trolleyway 20 feet over",
+      "sourceId": "goad-g34",
+      "footprintEvidence": "Mapped May 1900 Goad G34 outline; native scan pixels retained. Reuses independent OS registration in data/maps/silvertown-lyle-registration.json.",
+      "height": 6.096,
+      "clearanceFeet": 20,
+      "supportSpacing": 7,
+      "material": "wood",
+      "evidence": "G34: WOOD 20 feet OVER. Clearance converted exactly; rail and support sections are estimates.",
+      "siteId": "anglo-continental",
+      "route": [
+        [
+          1239.060279,
+          3114.771535
+        ],
+        [
+          1279.324071,
+          3172.133075
+        ]
+      ]
+    }
+  ],
+  "sheetJoinTrims": [],
+  "railBuildingIntersections": [],
+  "pierWaterCoverage": [
+    {
+      "id": "anglo-unfinished-pier",
+      "coverage": 0.969230315628511
+    }
+  ]
+}

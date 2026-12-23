@@ -78,7 +78,10 @@ function loadTier(tier, want) {
   const meshes = [];
   for (const r of scene.records) {
     const m = scene.materials[r.material],
-      water = m.shared === 'water' || m.shared === 'tidalWater',
+      // The extension's tidal sheets are already cut on the tile grid. They
+      // travel with the land at every level, including the solid walking tiles.
+      tidalSheet = m.shared === 'tidalWater' && r.layer === 'thames-barking',
+      water = !tidalSheet && (m.shared === 'water' || m.shared === 'tidalWater'),
       ground = m.shared === 'land' || Boolean(r.attributes.sediment);
     if (!want({ ground, water })) continue;
     const get = (name) => (r.attributes[name] ? read(join(dir, `m${r.i}.${name}`), r.attributes[name].type) : null);
@@ -135,6 +138,7 @@ function loadTier(tier, want) {
       index: I,
       group: groupOf(m, r),
       ground,
+      tidalSheet,
       water,
     });
   }
@@ -212,7 +216,7 @@ function place(tiles, mesh, size, keep = null) {
   const lists = new Map(),
     I = mesh.index,
     P = mesh.position,
-    parts = mesh.ground ? null : (mesh.parts ??= components(mesh));
+    parts = mesh.ground || mesh.tidalSheet ? null : (mesh.parts ??= components(mesh));
   for (let t = 0; t < I.length; t += 3) {
     const box = parts?.boxes[parts.of[t / 3]];
     if (box && keep && !keep(box)) continue;

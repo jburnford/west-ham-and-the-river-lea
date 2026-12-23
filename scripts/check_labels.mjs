@@ -2,25 +2,64 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const labels = JSON.parse(readFileSync(new URL('../docs/world/labels.json', import.meta.url)));
+const works = ['john-knight', 'abram-lyle', 'anglo-continental', 'walmsley'];
+const { lowWaterPolygons } = JSON.parse(readFileSync(new URL('../docs/data/thames-barking.json', import.meta.url)));
+const inRing = (x, z, ring) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i],
+      [xj, zj] = ring[j];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+  }
+  return inside;
+};
 assert.ok(labels.length > 100);
 for (const { id, text, kind, at, rank } of labels) {
   assert.ok(id, `${text} has no id`);
   assert.ok(text && !/undefined|provisional|interpret/i.test(text), `odd name: ${text}`);
   assert.ok(['works', 'place', 'street', 'water'].includes(kind) && [1, 2, 3].includes(rank), text);
-  assert.ok(at.length === 3 && at.every(Number.isFinite) && Math.abs(at[0]) < 1600 && Math.abs(at[2]) < 1600, text);
+  assert.ok(at.length === 3 && at.every(Number.isFinite), text);
+  const [x, , z] = at;
+  if (id === 'river-thames') {
+    assert.equal(kind, 'water');
+    assert.ok(
+      lowWaterPolygons.some(([outer, ...holes]) => inRing(x, z, outer) && !holes.some((h) => inRing(x, z, h))),
+      text
+    );
+  } else if (works.includes(id)) {
+    assert.equal(kind, 'works');
+    assert.ok(x > 1100 && x < 1500 && z > 2950 && z < 3450, text);
+  } else assert.ok(Math.abs(x) < 1600 && Math.abs(z) < 1600, text);
 }
 assert.equal(new Set(labels.map((l) => l.text + l.at)).size, labels.length);
 for (const name of ['Abbey Mill', 'Abbey Mills Pumping Station', 'Howards and Sons', 'River Lea', 'Channelsea River'])
-  assert.ok(labels.some((l) => l.text === name), `${name} is missing`);
+  assert.ok(
+    labels.some((l) => l.text === name),
+    `${name} is missing`
+  );
 // The cards that open from the names: every one belongs to a name, and says where its facts come from.
 const { cards, sources } = JSON.parse(readFileSync(new URL('../docs/world/cards.json', import.meta.url)));
+for (const id of [...works, 'river-thames']) {
+  assert.ok(cards[id], id);
+  assert.ok(
+    labels.some((l) => l.id === id),
+    id
+  );
+}
 const { STORIES } = await import('../docs/world/stories.js');
 for (const [id, card] of Object.entries(cards)) {
-  assert.ok(labels.some((l) => l.id === id), `card ${id} belongs to no name`);
+  assert.ok(
+    labels.some((l) => l.id === id),
+    `card ${id} belongs to no name`
+  );
   assert.ok(card.text.length && card.text.every((t) => t.trim() && !/—/.test(t)), `card ${id}: text`);
   assert.ok(card.sources.length && card.sources.every((s) => sources[s]), `card ${id}: sources`);
   assert.ok(!card.stop || STORIES.some((s) => s.id === card.stop), `card ${id}: stop`);
 }
-for (const s of Object.keys(sources)) assert.ok(Object.values(cards).some((c) => c.sources.includes(s)), `${s} is not used`);
+for (const s of Object.keys(sources))
+  assert.ok(
+    Object.values(cards).some((c) => c.sources.includes(s)),
+    `${s} is not used`
+  );
 for (const l of labels) assert.ok(l.kind === 'works' || cards[l.id], `${l.text} has no card`);
 console.log(`labels: ${labels.length} names ok, ${Object.keys(cards).length} cards`);

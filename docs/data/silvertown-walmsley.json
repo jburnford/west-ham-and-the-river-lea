@@ -1,0 +1,1726 @@
+{
+  "schemaVersion": 1,
+  "epoch": "May 1900",
+  "origin": {
+    "easting": 538900,
+    "northing": 183209
+  },
+  "crs": "EPSG:27700",
+  "axes": "x east; z south; metres relative to origin",
+  "verticalReference": {
+    "id": "channelsea-crest-v1",
+    "datum": "ODN",
+    "status": "provisional",
+    "historicCrestFeet": 31.6,
+    "liverpoolToNewlynFeet": -1.3,
+    "sceneCrestY": 7.4,
+    "odnMinusSceneYMetres": 1.83544,
+    "estimatedUncertaintyMetres": 0.3,
+    "evidence": "OS local correction TQ3883/TQ3983 and 2003 crest comparison. Historic Liverpool attribution and benchmark identity remain conditional; this is not a survey calibration.",
+    "comparison": "reference/topography-research-2026-09-28/channelsea-height-anchor/comparison.json"
+  },
+  "interpretation": [
+    "Original May 1900 Goad G33, G150, BL 152183. Plan records admission refused; internal process divisions are source labels, not a verified eyewitness survey.",
+    "Independent six-corner fit to two earlier OS envelopes; two other malt-house outlines check placement. RMS is control fit, not survey accuracy.",
+    "180-foot chimney height converted exactly to metres. All building eaves, roof pitches, hood/vent dimensions and gangway sections are explicit estimates. Raw 1=2 notation remains unexplained.",
+    "Crossed kiln outlines interpreted as two hipped roof hoods. These represent exterior architecture, not exposed rooftop process vessels.",
+    "Tank over brick piers and cast-iron columns is labelled; its contents are unspecified. The tank-support range keeps the first-storey support space open.",
+    "Farmer and Martineau works, north-road terraces and unrelated storage excluded. No photographic textures."
+  ],
+  "provenance": {
+    "planSourceUrls": [
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_33_%28BL_152183%29.tiff"
+    ],
+    "registrationCaution": "Control residuals describe these selected envelopes only. Earlier OS and May 1900 Goad differ; elevations and internal continuity are not measured. Admission refused is recorded on Goad."
+  },
+  "inputHashes": {
+    "data/maps/silvertown-walmsley-traces.geojson": "38c50697ebd5b193188d9bb6d9ecddd5a328e2d701952230ef09fda921a71641",
+    "data/maps/silvertown-walmsley-registration.json": "51da8a7b25967d227cbfa61e9982f36b7e7741a57ab5aac703e0e5ea62a59f6c",
+    "data/maps/silvertown-walmsley-os-controls.geojson": "10218c7f1345d32a181a29b39e66730461dab730c3164fbea0e4222a20317432",
+    "docs/data/silvertown-factories.json": "71dcccb54ed724b7843b155ac22a62783a7ac8fb00088a603eb2c32d4f2c36bb",
+    "docs/data/silvertown-lyle.json": "da9d43e8e55e4aa3a56728402d557fd09e9ad673b928b1acc9d2707d15050257",
+    "docs/data/silvertown-anglo.json": "8fa004108d0d09cdc6003068d1a976ba120e7945af2f365d67527f3a73101fb8",
+    "docs/data/thames-barking.json": "bc78ea900521f6f46b125d34d15b0c360c7058dd3c2ac06b0c54605320a169d0"
+  },
+  "sites": [
+    {
+      "id": "walmsley",
+      "name": "H B Walmsley and Sons Limited — Plaistow Malt Factory"
+    }
+  ],
+  "buildings": [
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-north-malthouse",
+      "name": "Four-storey northern malt house",
+      "sourceId": "goad-g33",
+      "height": 13.2,
+      "storeys": 4,
+      "goadStoreyLabel": "4",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1260.335941,
+          3051.179886
+        ],
+        [
+          1268.400757,
+          3061.035146
+        ],
+        [
+          1240.401797,
+          3079.612486
+        ],
+        [
+          1232.976795,
+          3069.021239
+        ]
+      ],
+      "x": 1250.500014,
+      "z": 3065.267996,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -11.0919882167276,
+          -17.12297703465844
+        ],
+        [
+          11.076404445012864,
+          17.48775892172003
+        ]
+      ],
+      "width": 22.168392661740462,
+      "depth": 34.61073595637847,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1260.335941,
+              3051.179886
+            ],
+            [
+              1268.400757,
+              3061.035146
+            ],
+            [
+              1240.401797,
+              3079.612486
+            ],
+            [
+              1232.976795,
+              3069.021239
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 0.8,
+      "roofMaterial": "iron",
+      "material": "wood",
+      "id": "walmsley-north-timber-store",
+      "name": "Timber store beside northern malt house",
+      "sourceId": "goad-g33",
+      "height": 3.8,
+      "storeys": 1,
+      "goadStoreyLabel": "1",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1264.964053,
+          3049.107354
+        ],
+        [
+          1269.738484,
+          3055.494812
+        ],
+        [
+          1274.894006,
+          3052.065306
+        ],
+        [
+          1277.704531,
+          3056.0851
+        ],
+        [
+          1269.425335,
+          3061.357135
+        ],
+        [
+          1261.70997,
+          3051.475041
+        ]
+      ],
+      "x": 1269.618523,
+      "z": 3055.434336,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -8.614915151529111,
+          -5.960978897368474
+        ],
+        [
+          6.639403670541353,
+          4.682229040109183
+        ]
+      ],
+      "width": 15.254318822070463,
+      "depth": 10.643207937477657,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1264.964053,
+              3049.107354
+            ],
+            [
+              1269.738484,
+              3055.494812
+            ],
+            [
+              1274.894006,
+              3052.065306
+            ],
+            [
+              1277.704531,
+              3056.0851
+            ],
+            [
+              1269.425335,
+              3061.357135
+            ],
+            [
+              1261.70997,
+              3051.475041
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 0,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-kiln-west",
+      "name": "Western kiln compartment",
+      "sourceId": "goad-g33",
+      "height": 9.6,
+      "storeys": 1,
+      "goadStoreyLabel": "1=2",
+      "roof": "kiln-hood",
+      "hoodRise": 4.2,
+      "hoodWidth": 1.2,
+      "hoodHeight": 1.1,
+      "hoodEvidence": "Explicit estimate: hipped hood and louvred vent interpreted from crossed kiln plan outline; elevations unmeasured.",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1226.358614,
+          3071.132111
+        ],
+        [
+          1230.763898,
+          3077.318964
+        ],
+        [
+          1223.090895,
+          3082.143784
+        ],
+        [
+          1218.738929,
+          3075.895599
+        ]
+      ],
+      "x": 1224.739295,
+      "z": 3076.628395,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -5.086409297403567,
+          -5.2643460594269165
+        ],
+        [
+          5.078108119135562,
+          5.29761632389402
+        ]
+      ],
+      "width": 10.16451741653913,
+      "depth": 10.561962383320935,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1226.358614,
+              3071.132111
+            ],
+            [
+              1230.763898,
+              3077.318964
+            ],
+            [
+              1223.090895,
+              3082.143784
+            ],
+            [
+              1218.738929,
+              3075.895599
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 0,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-kiln-east",
+      "name": "Eastern kiln compartment",
+      "sourceId": "goad-g33",
+      "height": 9.6,
+      "storeys": 1,
+      "goadStoreyLabel": "1=2",
+      "roof": "kiln-hood",
+      "hoodRise": 4.2,
+      "hoodWidth": 1.2,
+      "hoodHeight": 1.1,
+      "hoodEvidence": "Explicit estimate: hipped hood and louvred vent interpreted from crossed kiln plan outline; elevations unmeasured.",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1230.763898,
+          3077.318964
+        ],
+        [
+          1235.169181,
+          3083.505816
+        ],
+        [
+          1227.442861,
+          3088.391968
+        ],
+        [
+          1223.090895,
+          3082.143784
+        ]
+      ],
+      "x": 1229.117896,
+      "z": 3082.845879,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -5.0873118853711485,
+          -5.304957288890967
+        ],
+        [
+          5.0790909322480005,
+          5.338250021820449
+        ]
+      ],
+      "width": 10.166402817619149,
+      "depth": 10.643207310711416,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1230.763898,
+              3077.318964
+            ],
+            [
+              1235.169181,
+              3083.505816
+            ],
+            [
+              1227.442861,
+              3088.391968
+            ],
+            [
+              1223.090895,
+              3082.143784
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-kiln-link",
+      "name": "Malt-process link to northern kiln range",
+      "sourceId": "goad-g33",
+      "height": 9.6,
+      "storeys": 1,
+      "goadStoreyLabel": "1=2",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1231.752872,
+          3068.428368
+        ],
+        [
+          1240.401797,
+          3079.612486
+        ],
+        [
+          1235.169181,
+          3083.505816
+        ],
+        [
+          1230.763898,
+          3077.318964
+        ],
+        [
+          1226.358614,
+          3071.132111
+        ]
+      ],
+      "x": 1233.45492,
+      "z": 3075.781408,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -8.430195694384652,
+          -4.573233224033065
+        ],
+        [
+          7.7928418804506565,
+          4.851286352774766
+        ]
+      ],
+      "width": 16.22303757483531,
+      "depth": 9.424519576807832,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1231.752872,
+              3068.428368
+            ],
+            [
+              1240.401797,
+              3079.612486
+            ],
+            [
+              1235.169181,
+              3083.505816
+            ],
+            [
+              1230.763898,
+              3077.318964
+            ],
+            [
+              1226.358614,
+              3071.132111
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-south-malthouse",
+      "name": "Three-storey southern malt house",
+      "sourceId": "goad-g33",
+      "height": 10.2,
+      "storeys": 3,
+      "goadStoreyLabel": "3",
+      "priorNativePixels": [
+        [
+          2338,
+          2155
+        ],
+        [
+          2518,
+          2205
+        ],
+        [
+          2463,
+          2400
+        ],
+        [
+          2283,
+          2350
+        ]
+      ],
+      "priorGeometryBNG": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540118.7389287924,
+              180133.1044006473
+            ],
+            [
+              540127.4428608131,
+              180120.60803162327
+            ],
+            [
+              540113.5717514793,
+              180111.5295520914
+            ],
+            [
+              540104.8678194586,
+              180124.02592111548
+            ],
+            [
+              540118.7389287924,
+              180133.1044006473
+            ]
+          ]
+        ]
+      },
+      "alignmentEvidence": "Native G33 detail review corrected the western warehouse face and shared malt-house seam; earlier draft extended into the open west passage. Gangway follows the labelled north-edge strip; exact linkage and clearance remain estimates.",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1218.738929,
+          3075.895599
+        ],
+        [
+          1227.442861,
+          3088.391968
+        ],
+        [
+          1213.571751,
+          3097.470448
+        ],
+        [
+          1204.867819,
+          3084.974079
+        ],
+        [
+          1216.211601,
+          3077.177194
+        ]
+      ],
+      "x": 1216.126128,
+      "z": 3086.6087,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -9.709265022058194,
+          -9.914058305086211
+        ],
+        [
+          9.849128563374675,
+          9.9911782389247
+        ]
+      ],
+      "width": 19.558393585432867,
+      "depth": 19.90523654401091,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1218.738929,
+              3075.895599
+            ],
+            [
+              1227.442861,
+              3088.391968
+            ],
+            [
+              1213.571751,
+              3097.470448
+            ],
+            [
+              1204.867819,
+              3084.974079
+            ],
+            [
+              1216.211601,
+              3077.177194
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-west-warehouse",
+      "name": "Warehouse adjoining malt house",
+      "sourceId": "goad-g33",
+      "height": 10.2,
+      "storeys": 3,
+      "goadStoreyLabel": "3",
+      "priorNativePixels": [
+        [
+          2182,
+          2176
+        ],
+        [
+          2275,
+          2201
+        ],
+        [
+          2231,
+          2336
+        ],
+        [
+          2139,
+          2311
+        ]
+      ],
+      "priorGeometryBNG": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540107.7654012713,
+              180139.98887743754
+            ],
+            [
+              540112.3068644186,
+              180133.5835303377
+            ],
+            [
+              540102.3296533531,
+              180127.60872448905
+            ],
+            [
+              540097.8513559181,
+              180133.9616840596
+            ],
+            [
+              540107.7654012713,
+              180139.98887743754
+            ]
+          ]
+        ]
+      },
+      "alignmentEvidence": "Native G33 detail review corrected the western warehouse face and shared malt-house seam; earlier draft extended into the open west passage. Gangway follows the labelled north-edge strip; exact linkage and clearance remain estimates.",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1211.646363,
+          3071.174339
+        ],
+        [
+          1216.211601,
+          3077.177194
+        ],
+        [
+          1204.867819,
+          3084.974079
+        ],
+        [
+          1200.326356,
+          3078.568732
+        ]
+      ],
+      "x": 1208.230762,
+      "z": 3078.009781,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -5.727362145009641,
+          -7.441835552037286
+        ],
+        [
+          5.611510277507934,
+          7.507402844657182
+        ]
+      ],
+      "width": 11.338872422517575,
+      "depth": 14.949238396694469,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1211.646363,
+              3071.174339
+            ],
+            [
+              1216.211601,
+              3077.177194
+            ],
+            [
+              1204.867819,
+              3084.974079
+            ],
+            [
+              1200.326356,
+              3078.568732
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 0.8,
+      "roofMaterial": "slate",
+      "material": "wood",
+      "id": "walmsley-timber-room",
+      "name": "Timber room south of malt house",
+      "sourceId": "goad-g33",
+      "height": 3.8,
+      "storeys": 1,
+      "goadStoreyLabel": "1",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1204.867819,
+          3084.974079
+        ],
+        [
+          1210.83424,
+          3093.616762
+        ],
+        [
+          1207.846747,
+          3095.677787
+        ],
+        [
+          1205.979629,
+          3093.073738
+        ],
+        [
+          1204.757396,
+          3093.854449
+        ],
+        [
+          1200.677788,
+          3088.043255
+        ]
+      ],
+      "x": 1205.695226,
+      "z": 3090.385811,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -5.357468866967003,
+          -3.6373220080499995
+        ],
+        [
+          6.018182650527638,
+          3.268575354853234
+        ]
+      ],
+      "width": 11.375651517494642,
+      "depth": 6.905897362903234,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1204.867819,
+              3084.974079
+            ],
+            [
+              1210.83424,
+              3093.616762
+            ],
+            [
+              1207.846747,
+              3095.677787
+            ],
+            [
+              1205.979629,
+              3093.073738
+            ],
+            [
+              1204.757396,
+              3093.854449
+            ],
+            [
+              1200.677788,
+              3088.043255
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-west-long-malt",
+      "name": "Western long malt range",
+      "sourceId": "goad-g33",
+      "height": 10.2,
+      "storeys": 3,
+      "goadStoreyLabel": "3",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1192.573872,
+          3085.86089
+        ],
+        [
+          1198.248239,
+          3093.839144
+        ],
+        [
+          1175.681239,
+          3108.794037
+        ],
+        [
+          1169.943706,
+          3100.763395
+        ]
+      ],
+      "x": 1184.096341,
+      "z": 3097.323793,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -8.697801978323888,
+          -14.235126848326619
+        ],
+        [
+          8.66847755940204,
+          14.200923900924664
+        ]
+      ],
+      "width": 17.36627953772593,
+      "depth": 28.436050749251283,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1192.573872,
+              3085.86089
+            ],
+            [
+              1198.248239,
+              3093.839144
+            ],
+            [
+              1175.681239,
+              3108.794037
+            ],
+            [
+              1169.943706,
+              3100.763395
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.6,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-east-long-malt",
+      "name": "Eastern long malt range",
+      "sourceId": "goad-g33",
+      "height": 10.2,
+      "storeys": 3,
+      "goadStoreyLabel": "3",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1201.637103,
+          3098.444144
+        ],
+        [
+          1205.171993,
+          3103.38136
+        ],
+        [
+          1177.182881,
+          3122.07242
+        ],
+        [
+          1171.508514,
+          3114.094166
+        ],
+        [
+          1173.856192,
+          3112.769128
+        ],
+        [
+          1175.460799,
+          3115.049907
+        ]
+      ],
+      "x": 1188.485356,
+      "z": 3110.428697,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -10.727463704351198,
+          -17.62058091057137
+        ],
+        [
+          8.345167672307745,
+          16.17769744690019
+        ]
+      ],
+      "width": 19.072631376658943,
+      "depth": 33.79827835747156,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1201.637103,
+              3098.444144
+            ],
+            [
+              1205.171993,
+              3103.38136
+            ],
+            [
+              1177.182881,
+              3122.07242
+            ],
+            [
+              1171.508514,
+              3114.094166
+            ],
+            [
+              1173.856192,
+              3112.769128
+            ],
+            [
+              1175.460799,
+              3115.049907
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 0.8,
+      "roofMaterial": "slate",
+      "material": "wood",
+      "id": "walmsley-east-timber-room",
+      "name": "Timber room at eastern range head",
+      "sourceId": "goad-g33",
+      "height": 3.8,
+      "storeys": 1,
+      "goadStoreyLabel": "1",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1204.804246,
+          3096.426562
+        ],
+        [
+          1208.275971,
+          3101.31139
+        ],
+        [
+          1205.171993,
+          3103.38136
+        ],
+        [
+          1201.637103,
+          3098.444144
+        ]
+      ],
+      "x": 1204.967291,
+      "z": 3099.890781,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -3.486820071800476,
+          -2.562396622572858
+        ],
+        [
+          3.4536491444935082,
+          2.5560934385421645
+        ]
+      ],
+      "width": 6.940469216293984,
+      "depth": 5.118490061115022,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1204.804246,
+              3096.426562
+            ],
+            [
+              1208.275971,
+              3101.31139
+            ],
+            [
+              1205.171993,
+              3103.38136
+            ],
+            [
+              1201.637103,
+              3098.444144
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.4,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-offices",
+      "name": "Office and ancillary rooms",
+      "sourceId": "goad-g33",
+      "height": 6.8,
+      "storeys": 2,
+      "goadStoreyLabel": "2",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1162.776728,
+          3102.63022
+        ],
+        [
+          1166.384632,
+          3107.733542
+        ],
+        [
+          1155.317288,
+          3115.337485
+        ],
+        [
+          1151.573205,
+          3110.015668
+        ]
+      ],
+      "x": 1158.975856,
+      "z": 3108.954903,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -5.020802522894597,
+          -7.294643293429624
+        ],
+        [
+          4.922995678347669,
+          7.24836523278309
+        ]
+      ],
+      "width": 9.943798201242267,
+      "depth": 14.543008526212715,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1162.776728,
+              3102.63022
+            ],
+            [
+              1166.384632,
+              3107.733542
+            ],
+            [
+              1155.317288,
+              3115.337485
+            ],
+            [
+              1151.573205,
+              3110.015668
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.4,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-domestic",
+      "name": "Domestic room within works",
+      "sourceId": "goad-g33",
+      "height": 6.8,
+      "storeys": 2,
+      "goadStoreyLabel": "2 D",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1151.573205,
+          3110.015668
+        ],
+        [
+          1155.317288,
+          3115.337485
+        ],
+        [
+          1149.182347,
+          3119.643532
+        ],
+        [
+          1145.36525,
+          3114.155607
+        ]
+      ],
+      "x": 1150.347109,
+      "z": 3114.799719,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -4.245829127449472,
+          -4.465099540824306
+        ],
+        [
+          4.1689495562909675,
+          4.471945154044749
+        ]
+      ],
+      "width": 8.41477868374044,
+      "depth": 8.937044694869055,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1151.573205,
+              3110.015668
+            ],
+            [
+              1155.317288,
+              3115.337485
+            ],
+            [
+              1149.182347,
+              3119.643532
+            ],
+            [
+              1145.36525,
+              3114.155607
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-engine-range",
+      "name": "Engine and chimney range",
+      "sourceId": "goad-g33",
+      "height": 6.8,
+      "storeys": 2,
+      "goadStoreyLabel": "2",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1145.36525,
+          3114.155607
+        ],
+        [
+          1149.182347,
+          3119.643532
+        ],
+        [
+          1143.100724,
+          3123.888247
+        ],
+        [
+          1138.977647,
+          3118.252104
+        ]
+      ],
+      "x": 1144.126991,
+      "z": 3118.989725,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -4.434440154160236,
+          -4.5114017761124305
+        ],
+        [
+          4.308590397425402,
+          4.425643276090654
+        ]
+      ],
+      "width": 8.743030551585637,
+      "depth": 8.937045052203086,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1145.36525,
+              3114.155607
+            ],
+            [
+              1149.182347,
+              3119.643532
+            ],
+            [
+              1143.100724,
+              3123.888247
+            ],
+            [
+              1138.977647,
+              3118.252104
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 2,
+      "roofRise": 2,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-south-kilns",
+      "name": "Southern kiln range",
+      "sourceId": "goad-g33",
+      "height": 10.2,
+      "storeys": 3,
+      "goadStoreyLabel": "3",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1166.384632,
+          3107.733542
+        ],
+        [
+          1176.736642,
+          3122.335638
+        ],
+        [
+          1159.441648,
+          3133.852081
+        ],
+        [
+          1149.182347,
+          3119.643532
+        ]
+      ],
+      "x": 1162.960646,
+      "z": 3120.861535,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -11.38299284316441,
+          -12.290695729739525
+        ],
+        [
+          11.54470946948435,
+          12.245553741285862
+        ]
+      ],
+      "width": 22.92770231264876,
+      "depth": 24.536249471025386,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1166.384632,
+              3107.733542
+            ],
+            [
+              1176.736642,
+              3122.335638
+            ],
+            [
+              1159.441648,
+              3133.852081
+            ],
+            [
+              1149.182347,
+              3119.643532
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 1.5,
+      "roofMaterial": "slate",
+      "material": "brick",
+      "id": "walmsley-south-warehouse",
+      "name": "Southern warehouse with iron shutters",
+      "sourceId": "goad-g33",
+      "height": 6.8,
+      "storeys": 2,
+      "goadStoreyLabel": "2",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1149.182347,
+          3119.643532
+        ],
+        [
+          1159.441648,
+          3133.852081
+        ],
+        [
+          1145.454055,
+          3142.939505
+        ],
+        [
+          1135.184907,
+          3128.617237
+        ],
+        [
+          1143.100724,
+          3123.888247
+        ]
+      ],
+      "x": 1147.352306,
+      "z": 3131.331887,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -11.09848015154304,
+          -10.165032724256422
+        ],
+        [
+          10.914261101088403,
+          10.146431722956823
+        ]
+      ],
+      "width": 22.012741252631443,
+      "depth": 20.311464447213247,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1149.182347,
+              3119.643532
+            ],
+            [
+              1159.441648,
+              3133.852081
+            ],
+            [
+              1145.454055,
+              3142.939505
+            ],
+            [
+              1135.184907,
+              3128.617237
+            ],
+            [
+              1143.100724,
+              3123.888247
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    },
+    {
+      "footprintEvidence": "Mapped May 1900 Goad G33 outline, original scan pixels retained; independent OS registration.",
+      "heightEvidence": "Explicit estimate: eaves from mapped storey notation and assumed floor spacing; no measured elevation.",
+      "roofEvidence": "Explicit estimate: roof bays, pitch and finish; kiln crossing symbols inform the interpreted hoods.",
+      "functionEvidence": "Function labelled or compartment of the named malt factory on May 1900 Goad G33; admission refused.",
+      "roofBays": 1,
+      "roofRise": 0,
+      "roofMaterial": "iron",
+      "material": "metal",
+      "id": "walmsley-tank-support",
+      "name": "Metal-clad tank support range",
+      "sourceId": "goad-g33",
+      "height": 6.6,
+      "storeys": 2,
+      "goadStoreyLabel": "1 wood; 2nd metal clad; tank over",
+      "openGroundStoreyHeight": 2.8,
+      "openGroundStoreyEvidence": "Mapped tank over brick piers and cast-iron columns; support spacing and first-storey clearance explicitly estimated.",
+      "roofTank": {
+        "height": 1.2,
+        "wallThickness": 0.12,
+        "contents": null,
+        "evidence": "G33 labels tank over brick piers and cast-iron columns. Explicit estimate: exterior roof-level tank, height and wall section interpreted from that note; contents unspecified."
+      },
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1138.977647,
+          3118.252104
+        ],
+        [
+          1143.100724,
+          3123.888247
+        ],
+        [
+          1135.184907,
+          3128.617237
+        ],
+        [
+          1131.294796,
+          3122.963204
+        ]
+      ],
+      "x": 1137.15679,
+      "z": 3123.434563,
+      "rotation": 39.67117693187831,
+      "localBounds": [
+        [
+          -4.813005160592324,
+          -5.151446397467139
+        ],
+        [
+          4.864792703901226,
+          5.248023968701161
+        ]
+      ],
+      "width": 9.677797864493549,
+      "depth": 10.3994703661683,
+      "renderPolygons": [
+        {
+          "outer": [
+            [
+              1138.977647,
+              3118.252104
+            ],
+            [
+              1143.100724,
+              3123.888247
+            ],
+            [
+              1135.184907,
+              3128.617237
+            ],
+            [
+              1131.294796,
+              3122.963204
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "roofAxis": "x"
+    }
+  ],
+  "structures": [
+    {
+      "id": "walmsley-main-chimney",
+      "name": "Reported 180-foot chimney",
+      "sourceId": "goad-g33",
+      "height": 54.864000000000004,
+      "mappedHeightFeet": 180,
+      "radius": 2.2,
+      "topRadius": 0.8,
+      "baseRadius": 2.2,
+      "section": "octagonal",
+      "material": "brick",
+      "heightEvidence": "Goad G33 octagonal shaft symbol labelled 180 feet; exact imperial conversion.",
+      "footprintEvidence": "Mapped octagonal chimney symbol centre; shaft width and taper explicitly estimated.",
+      "siteId": "walmsley",
+      "kind": "chimney",
+      "x": 1144.321967,
+      "z": 3118.356857,
+      "rotation": 0
+    }
+  ],
+  "holders": [],
+  "canopies": [],
+  "unfinished": [],
+  "tramways": [],
+  "barrelGroups": [],
+  "outdoorTanks": [],
+  "yards": [
+    {
+      "id": "walmsley-west-yard",
+      "name": "Western working passage",
+      "sourceId": "goad-g33",
+      "surface": "cinder",
+      "surfaceClearance": 0.12,
+      "evidence": "Open passage between mapped ranges; compacted cinder finish explicitly estimated.",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1198.073776,
+          3078.283803
+        ],
+        [
+          1200.62179,
+          3081.980326
+        ],
+        [
+          1168.257228,
+          3102.953468
+        ],
+        [
+          1165.509869,
+          3098.986062
+        ]
+      ]
+    },
+    {
+      "id": "walmsley-central-yard",
+      "name": "Open malt-house yard",
+      "sourceId": "goad-g33",
+      "surface": "cinder",
+      "surfaceClearance": 0.12,
+      "evidence": "Open yard between long malt ranges; compacted working surface explicitly estimated.",
+      "siteId": "walmsley",
+      "footprint": [
+        [
+          1197.057239,
+          3096.334596
+        ],
+        [
+          1198.73486,
+          3098.781483
+        ],
+        [
+          1176.167859,
+          3113.736376
+        ],
+        [
+          1174.490238,
+          3111.28949
+        ]
+      ]
+    }
+  ],
+  "railways": [],
+  "galleries": [
+    {
+      "id": "walmsley-north-gangway",
+      "name": "Iron gangway at northern warehouse edge",
+      "sourceId": "goad-g33",
+      "height": 6.8,
+      "width": 1.2,
+      "evidence": "G33 iron gangs label at northern warehouse edge; exact linkage, deck height, width, railings and supports explicitly estimated.",
+      "priorNativePixels": [
+        [
+          2274,
+          2200
+        ],
+        [
+          2338,
+          2217
+        ]
+      ],
+      "priorGeometryBNG": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540112.2970166302,
+            180133.69725014205
+          ],
+          [
+            540115.4332175116,
+            180129.3017995919
+          ]
+        ]
+      },
+      "alignmentEvidence": "Native G33 detail review corrected the western warehouse face and shared malt-house seam; earlier draft extended into the open west passage. Gangway follows the labelled north-edge strip; exact linkage and clearance remain estimates.",
+      "siteId": "walmsley",
+      "route": [
+        [
+          1215.053233,
+          3074.633197
+        ],
+        [
+          1216.574979,
+          3076.634149
+        ]
+      ]
+    },
+    {
+      "id": "walmsley-south-gangway",
+      "name": "Iron gangway across southern yard",
+      "sourceId": "goad-g33",
+      "height": 6.8,
+      "width": 1.2,
+      "evidence": "Mapped iron gangs; deck clearance, width, railings and supports explicitly estimated.",
+      "siteId": "walmsley",
+      "route": [
+        [
+          1172.866635,
+          3105.404175
+        ],
+        [
+          1167.318191,
+          3109.035567
+        ]
+      ]
+    }
+  ],
+  "loadingPlatforms": [],
+  "views": [
+    {
+      "id": "walmsley-overview",
+      "portrait": {
+        "eyeFromTarget": [
+          122,
+          135,
+          -56
+        ],
+        "fov": 68,
+        "evidence": "Viewing choice for a narrow screen, looking along the mapped ranges to keep the chimney tops in frame."
+      },
+      "label": "Walmsley — complete malt works",
+      "position": [
+        1214.108308,
+        155,
+        3214.023065
+      ],
+      "target": [
+        1200.8068,
+        10,
+        3094.27229
+      ],
+      "fov": 48,
+      "priorPosition": [
+        1201.162833,
+        105,
+        3186.398141
+      ],
+      "priorTarget": [
+        1196.779112,
+        10,
+        3095.153956
+      ],
+      "cameraEvidence": "Explicit estimate: widened after initial overview clipped the reported chimney and far malt-house end."
+    },
+    {
+      "id": "walmsley-malthouses",
+      "label": "Walmsley — malt houses and kiln hoods",
+      "position": [
+        1258.532337,
+        52,
+        3104.149064
+      ],
+      "target": [
+        1231.707304,
+        10,
+        3078.734708
+      ],
+      "fov": 48
+    },
+    {
+      "id": "walmsley-yard",
+      "label": "Walmsley — long malt ranges and gangways",
+      "position": [
+        1191.841231,
+        44,
+        3105.835975
+      ],
+      "target": [
+        1174.368685,
+        8,
+        3107.177687
+      ],
+      "fov": 52
+    },
+    {
+      "id": "walmsley-chimney",
+      "label": "Walmsley — warehouse and chimney",
+      "position": [
+        1131.534289,
+        55,
+        3167.704935
+      ],
+      "target": [
+        1153.221573,
+        12,
+        3120.249169
+      ],
+      "fov": 48
+    }
+  ],
+  "sheetJoinTrims": [],
+  "railBuildingIntersections": []
+}

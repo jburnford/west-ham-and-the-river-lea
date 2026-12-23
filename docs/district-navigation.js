@@ -1,7 +1,7 @@
 import { createBridgeWalker } from './bridge-movement.js';
 
 // A viewing envelope, not a historical pedestrian route. Flight has no collision detection.
-export const districtBounds = { x: [-4500, 6700], z: [-5891, 6809], height: [2, 2400] };
+export const districtBounds = { x: [-4500, 9500], z: [-5891, 6809], height: [2, 2400] };
 export const districtViews = [
   {
     id: 'lower-lea-rivers',

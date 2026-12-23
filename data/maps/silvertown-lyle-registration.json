@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "siteId": "abram-lyle",
+  "epoch": "May 1900",
+  "crs": "EPSG:27700",
+  "origin": {
+    "easting": 538900,
+    "northing": 183209
+  },
+  "method": "Independent least-squares affine registrations; eight mapped corners across two OS ranges on each sheet.",
+  "accuracyCaution": "Residuals and independent envelope intersections describe these controls only. OS outlines are earlier than May 1900; compartment continuity, shoreline and elevations are not independently established.",
+  "sheets": {
+    "g34": {
+      "sourceId": "goad-g34",
+      "sourceArchive": "reference/silvertown-factories-2026-10-10/goad-g34.tiff",
+      "pixelDimensions": [
+        3120,
+        3712
+      ],
+      "workingPreviewWidth": 1200,
+      "archiveKind": "original_scan",
+      "sha256": "786e3fff023845725cce1769dd72b73fecd030ffc13b9dad8a2f35e3f993febe",
+      "nativePixelToBNGMatrix": [
+        [
+          0.06716603816831963,
+          0.044729806452777875
+        ],
+        [
+          0.04595274150017303,
+          -0.06546626312314174
+        ],
+        [
+          539975.5251366362,
+          180077.48931013962
+        ]
+      ],
+      "controls": [
+        {
+          "osSourceFid": 2343,
+          "workingPixel": [
+            437,
+            819
+          ],
+          "nativePixel": [
+            1136.2,
+            2129.4
+          ],
+          "bng": [
+            540149.275396267,
+            179988.86664837674
+          ],
+          "residualMetres": 0.417559
+        },
+        {
+          "osSourceFid": 2343,
+          "workingPixel": [
+            651,
+            819
+          ],
+          "nativePixel": [
+            1692.6,
+            2129.4
+          ],
+          "bng": [
+            540187.8536635342,
+            180014.16148279555
+          ],
+          "residualMetres": 0.872199
+        },
+        {
+          "osSourceFid": 2343,
+          "workingPixel": [
+            651,
+            912
+          ],
+          "nativePixel": [
+            1692.6,
+            2371.2
+          ],
+          "bng": [
+            540198.7973259395,
+            179998.31502381712
+          ],
+          "residualMetres": 0.715119
+        },
+        {
+          "osSourceFid": 2343,
+          "workingPixel": [
+            437,
+            912
+          ],
+          "nativePixel": [
+            1136.2,
+            2371.2
+          ],
+          "bng": [
+            540160.0200320113,
+            179972.6701111946
+          ],
+          "residualMetres": 0.882116
+        },
+        {
+          "osSourceFid": 7560,
+          "workingPixel": [
+            688,
+            737
+          ],
+          "nativePixel": [
+            1788.8,
+            1916.2
+          ],
+          "bng": [
+            540183.9783432989,
+            180032.23275514564
+          ],
+          "residualMetres": 0.308039
+        },
+        {
+          "osSourceFid": 7560,
+          "workingPixel": [
+            913,
+            737
+          ],
+          "nativePixel": [
+            2373.8,
+            1916.2
+          ],
+          "bng": [
+            540222.616350172,
+            180058.13750601892
+          ],
+          "residualMetres": 0.411048
+        },
+        {
+          "osSourceFid": 7560,
+          "workingPixel": [
+            913,
+            783
+          ],
+          "nativePixel": [
+            2373.8,
+            2035.8
+          ],
+          "bng": [
+            540227.81310663,
+            180050.0951900321
+          ],
+          "residualMetres": 0.761856
+        },
+        {
+          "osSourceFid": 7560,
+          "workingPixel": [
+            688,
+            783
+          ],
+          "nativePixel": [
+            1788.8,
+            2035.8
+          ],
+          "bng": [
+            540189.8564393462,
+            180024.1634300545
+          ],
+          "residualMetres": 0.637159
+        }
+      ],
+      "rmsMetres": 0.6590577019268831,
+      "independentChecks": [
+        {
+          "osSourceFid": 3407,
+          "workingPixelEnvelope": [
+            [
+              218,
+              819
+            ],
+            [
+              402,
+              819
+            ],
+            [
+              402,
+              912
+            ],
+            [
+              218,
+              912
+            ]
+          ],
+          "tracedAreaCoveredByOSEnvelope": 0.9576967239132194
+        },
+        {
+          "osSourceFid": 7617,
+          "workingPixelEnvelope": [
+            [
+              944,
+              736
+            ],
+            [
+              1161,
+              736
+            ],
+            [
+              1161,
+              783
+            ],
+            [
+              944,
+              783
+            ]
+          ],
+          "tracedAreaCoveredByOSEnvelope": 0.9879647853120829
+        }
+      ]
+    },
+    "g35": {
+      "sourceId": "goad-g35",
+      "sourceArchive": "reference/silvertown-factories-2026-10-10/goad-g35-1920.jpg",
+      "pixelDimensions": [
+        1920,
+        2276
+      ],
+      "workingPreviewWidth": 1200,
+      "archiveKind": "catalogue_preview",
+      "sha256": "f16afa3fde1e0b55b7c066e96e7acc56404d900185dc8418641dca7dc17e3067",
+      "nativePixelToBNGMatrix": [
+        [
+          0.10661365442707228,
+          0.07068091036432217
+        ],
+        [
+          0.07348509495761846,
+          -0.11005747577547709
+        ],
+        [
+          540171.1650979,
+          180209.09623530388
+        ]
+      ],
+      "controls": [
+        {
+          "osSourceFid": 7331,
+          "workingPixel": [
+            87,
+            728
+          ],
+          "nativePixel": [
+            139.2,
+            1164.8
+          ],
+          "bng": [
+            540271.3358350857,
+            180090.8735955212
+          ],
+          "residualMetres": 0.297027
+        },
+        {
+          "osSourceFid": 7331,
+          "workingPixel": [
+            312,
+            728
+          ],
+          "nativePixel": [
+            499.2,
+            1164.8
+          ],
+          "bng": [
+            540310.4896878265,
+            180116.56045242125
+          ],
+          "residualMetres": 0.63126
+        },
+        {
+          "osSourceFid": 7331,
+          "workingPixel": [
+            312,
+            774
+          ],
+          "nativePixel": [
+            499.2,
+            1238.4
+          ],
+          "bng": [
+            540315.397577333,
+            180108.22057136905
+          ],
+          "residualMetres": 0.135784
+        },
+        {
+          "osSourceFid": 7331,
+          "workingPixel": [
+            87,
+            774
+          ],
+          "nativePixel": [
+            139.2,
+            1238.4
+          ],
+          "bng": [
+            540276.4841601353,
+            180082.56208083068
+          ],
+          "residualMetres": 0.531222
+        },
+        {
+          "osSourceFid": 2297,
+          "workingPixel": [
+            88,
+            805
+          ],
+          "nativePixel": [
+            140.8,
+            1288.0
+          ],
+          "bng": [
+            540280.951777999,
+            180076.93706201477
+          ],
+          "residualMetres": 0.378824
+        },
+        {
+          "osSourceFid": 2297,
+          "workingPixel": [
+            314,
+            805
+          ],
+          "nativePixel": [
+            502.4,
+            1288.0
+          ],
+          "bng": [
+            540319.4992232356,
+            180102.21592573676
+          ],
+          "residualMetres": 0.648077
+        },
+        {
+          "osSourceFid": 2297,
+          "workingPixel": [
+            314,
+            901
+          ],
+          "nativePixel": [
+            502.4,
+            1441.6
+          ],
+          "bng": [
+            540330.0277260654,
+            180086.0777472898
+          ],
+          "residualMetres": 0.649387
+        },
+        {
+          "osSourceFid": 2297,
+          "workingPixel": [
+            88,
+            901
+          ],
+          "nativePixel": [
+            140.8,
+            1441.6
+          ],
+          "bng": [
+            540292.7755053409,
+            180060.685733372
+          ],
+          "residualMetres": 0.726356
+        }
+      ],
+      "rmsMetres": 0.5362084170549403,
+      "independentChecks": [
+        {
+          "osSourceFid": 2313,
+          "workingPixelEnvelope": [
+            [
+              342,
+              804
+            ],
+            [
+              571,
+              804
+            ],
+            [
+              571,
+              901
+            ],
+            [
+              342,
+              901
+            ]
+          ],
+          "tracedAreaCoveredByOSEnvelope": 0.9283116059450607
+        }
+      ]
+    }
+  },
+  "osArchive": {
+    "path": "reference/historic-building-footprints-2026-09-28/west-ham-buffer-buildings-bng.geojson.gz",
+    "sha256": "8459a3399830d182f9526428a3145870b8d5fe0bfe7cd8783044213dfb9ac432",
+    "retainedControls": "data/maps/silvertown-lyle-os-controls.geojson"
+  }
+}

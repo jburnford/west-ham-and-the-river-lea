@@ -1,6 +1,6 @@
 // Which tiles are in memory, and which are drawn.
 //
-// Level 2 (500 m tiles, large objects only) covers everything and stays loaded, so there is never a hole. Where the reader is
+// Level 2 (500 m tiles, large objects only) covers the visible distance. Where the reader is
 // close, a level-2 tile gives way to its 250 m tiles, at level 1 or, closer still, level 0. A replacement is only shown
 // once every piece of it has arrived; a tile that fails to load leaves the coarser one in place.
 import { GLTFLoader } from '../vendor/three/addons/GLTFLoader.js';
@@ -17,8 +17,15 @@ export function distanceToBox([x0, y0, z0, x1, y1, z1], [x, y, z]) {
 export function plan(parents, eye, { near0, near1 }, loaded) {
   const wanted = new Map(), // tile -> priority, lower first
     shown = new Set();
+  // Follow the haze in world.js. Use actual geometry bounds as well as the
+  // square: the background plane has triangles that span several kilometres.
+  const horizon = 2900 * (1 + Math.max(0, eye[1] - 400) / 260);
   for (const p of parents) {
     const d = distanceToBox(p.box, eye);
+    if (d > horizon && p.far && distanceToBox(p.far.box, eye) > horizon) {
+      p.close = false;
+      continue;
+    }
     if (p.far) wanted.set(p.far, 1e6 + d);
     p.close = d < near1 * (p.close ? RELEASE : 1);
     let ready = p.close;
@@ -93,12 +100,14 @@ export function createStream({ scene, world, materials, settings, onChange, base
     pending = new Map(), // tile -> AbortController
     failed = new Map(), // tile -> time to try again
     floating = new Set(),
+    waterMeshes = new Set(),
     abortAll = new AbortController();
   let wanted = new Map(),
     shown = new Set(),
     eye = [0, 0, 0],
     disposed = false,
     lift = 0,
+    floodMaterial = null,
     received = 0;
 
   const release = function () {
@@ -130,6 +139,11 @@ export function createStream({ scene, world, materials, settings, onChange, base
       mesh.castShadow = group.cast && !group.shared;
       mesh.receiveShadow = true;
       mesh.userData.group = group;
+      if (group.shared === 'water' || group.shared === 'tidalWater') {
+        mesh.userData.materialIndex = index;
+        waterMeshes.add(mesh);
+        if (floodMaterial) mesh.material = floodMaterial;
+      }
       if (group.tidalFloat || (group.shared === 'tidalWater' && !group.fixedLevel)) {
         mesh.userData.still = mesh.position.y;
         mesh.position.y += lift;
@@ -145,6 +159,7 @@ export function createStream({ scene, world, materials, settings, onChange, base
       if (o.isMesh) {
         o.geometry.dispose();
         floating.delete(o);
+        waterMeshes.delete(o);
       }
     });
   }
@@ -218,6 +233,11 @@ export function createStream({ scene, world, materials, settings, onChange, base
     look(position) {
       eye = position;
       refresh();
+    },
+    // Both the common waterways and any tidal sheets streamed during a flood.
+    setFloodMaterial(material) {
+      floodMaterial = material;
+      for (const mesh of waterMeshes) mesh.material = material ?? materials[mesh.userData.materialIndex];
     },
     // Moves everything that rides on the tide, including tiles still to come.
     setLift(value) {

@@ -85,7 +85,10 @@ for (let trial = 0; trial < 300; trial++) {
   for (const p of parents) {
     const cellsUp = p.cells.filter((c) => shown.has(c[0]) || shown.has(c[1])).length;
     for (const c of p.cells) assert.ok(!(c[0] && c[1] && shown.has(c[0]) && shown.has(c[1])), 'both levels drawn');
-    if (p.far) assert.ok(shown.has(p.far) ? cellsUp === 0 : cellsUp === p.cells.length, 'hole or overlap');
+    if (p.far && !wanted.has(p.far)) {
+      assert.ok(distanceToBox(p.box, eye) > 2900 && distanceToBox(p.far.box, eye) > 2900, 'visible tile culled');
+      assert.ok(!shown.has(p.far) && cellsUp === 0);
+    } else if (p.far) assert.ok(shown.has(p.far) ? cellsUp === 0 : cellsUp === p.cells.length, 'hole or overlap');
   }
   for (const t of shown) assert.ok(have.has(t) || t.level === 2);
   assert.ok(wanted.size);

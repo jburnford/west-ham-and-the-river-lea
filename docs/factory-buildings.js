@@ -1,22 +1,10 @@
 // Individually registered period-map envelopes. Elevations remain reconstructions.
 // Batched surfaces keep the several hundred ranges inexpensive to draw.
 import { createRandom } from './lib/prng.js';
-export function factoryBuildings({ THREE, scene, materials: m, data, box, cylinder, beam }) {
-  const batches = new Map();
-  const pale = m.wood.clone();
-  pale.color.set('#bcb9aa');
-  const stock = m.brick.clone();
-  stock.color.set('#918575');
-  const redbrick = m.brick.clone();
-  redbrick.color.set('#946653');
-  const sootInterior = m.dark.clone();
-  sootInterior.side = THREE.BackSide;
-  const frame = m.wood.clone();
-  frame.color.set('#827d6e');
-  const ironRoof = m.iron.clone();
-  ironRoof.color.set('#787d7b');
-  ironRoof.roughness = 0.78;
-  ironRoof.metalness = 0.28;
+// Every works uses the same corrugated sheet, including in the scene dump.
+const sheets = new WeakMap();
+function corrugatedSheet(THREE) {
+  if (sheets.has(THREE)) return sheets.get(THREE);
   const sheet = document.createElement('canvas');
   sheet.width = sheet.height = 128;
   const sheetContext = sheet.getContext('2d');
@@ -34,6 +22,27 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
   sheetMap.colorSpace = THREE.SRGBColorSpace;
   sheetMap.wrapS = sheetMap.wrapT = THREE.RepeatWrapping;
   sheetMap.repeat.set(0.5, 0.5);
+  sheets.set(THREE, sheetMap);
+  return sheetMap;
+}
+
+export function factoryBuildings({ THREE, scene, materials: m, data, box, cylinder, beam }) {
+  const batches = new Map();
+  const pale = m.wood.clone();
+  pale.color.set('#bcb9aa');
+  const stock = m.brick.clone();
+  stock.color.set('#918575');
+  const redbrick = m.brick.clone();
+  redbrick.color.set('#946653');
+  const sootInterior = m.dark.clone();
+  sootInterior.side = THREE.BackSide;
+  const frame = m.wood.clone();
+  frame.color.set('#827d6e');
+  const ironRoof = m.iron.clone();
+  ironRoof.color.set('#787d7b');
+  ironRoof.roughness = 0.78;
+  ironRoof.metalness = 0.28;
+  const sheetMap = corrugatedSheet(THREE);
   ironRoof.map = sheetMap;
   ironRoof.bumpMap = sheetMap.clone();
   ironRoof.bumpMap.colorSpace = THREE.NoColorSpace;
@@ -89,6 +98,7 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
     tanks: [],
     kilns: [],
     landmarks: [],
+    openGroundStoreys: [],
   };
   for (const b of data.buildings) {
     const angle = (b.rotation * Math.PI) / 180,
@@ -137,7 +147,21 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
             const u = at(divisions[j - 1]),
               v = at(divisions[j]);
             if (base > 0.2) quad(wall, world(u, 0), world(u, base), world(v, base), world(v, 0));
-            quad(wall, world(u, base), world(u, roofHeight(u)), world(v, roofHeight(v)), world(v, base));
+            quad(
+              wall,
+              world(u, base + (b.openGroundStoreyHeight || 0)),
+              world(u, roofHeight(u)),
+              world(v, roofHeight(v)),
+              world(v, base + (b.openGroundStoreyHeight || 0))
+            );
+          }
+          if (b.openGroundStoreyHeight) {
+            const posts = Math.max(1, Math.ceil(length / b.openGroundPostSpacing));
+            for (let j = 0; j < posts; j++) {
+              const [x, y, z] = world(at(j / posts), base);
+              box(scene, x, y, z, 0.55, 0.35, 0.55, m.stone);
+              cylinder(scene, x, y + 0.35, z, 0.13, 0.13, b.openGroundStoreyHeight - 0.35, m.iron, 8);
+            }
           }
           // Fenestration is an explicit typological estimate; no random apparatus.
           if (length < 5) continue;
@@ -187,12 +211,13 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
                 v = at(t + half).map((v, j) => v + normal[j]);
               const bottom = base + 1.2 + floor * 3.1,
                 top = Math.min(base + h - 0.55, bottom + 1.75);
-              if (top <= bottom) continue;
-              // The attached weatherboard panel supplies its own openings. Do not
-              // leave the generic masonry windows and projecting frames underneath.
-              if (top > 2.2 && b.landmarkDetails?.houseFacades) {
+              if (top <= bottom || bottom < base + (b.openGroundStoreyHeight || 0)) continue;
+              // Detailed facades supply their own openings (including weatherboard
+              // panels and Knight’s arches); omit generic frames underneath.
+              const detailedFacades = b.landmarkDetails?.houseFacades || b.landmarkDetails?.facades;
+              if (top > 2.2 && detailedFacades) {
                 const [wx, , wz] = world(at(t), 0);
-                const clad = b.landmarkDetails.houseFacades.some(([p, q]) => {
+                const clad = detailedFacades.some(([p, q]) => {
                   const dx = q[0] - p[0],
                     dz = q[1] - p[1],
                     length2 = dx * dx + dz * dz;
@@ -246,6 +271,23 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
         vectors,
         holes.map((r) => r.map((p) => new THREE.Vector2(...p)))
       );
+      if (b.openGroundStoreyHeight) {
+        for (const indices of triangles) {
+          const [a, c, d] = indices.map((i) => all[i]);
+          tri(
+            m.iron,
+            world(a, base + b.openGroundStoreyHeight),
+            world(d, base + b.openGroundStoreyHeight),
+            world(c, base + b.openGroundStoreyHeight)
+          );
+          tri(
+            m.iron,
+            world(a, base + b.openGroundStoreyHeight - 0.16),
+            world(c, base + b.openGroundStoreyHeight - 0.16),
+            world(d, base + b.openGroundStoreyHeight - 0.16)
+          );
+        }
+      }
       for (let k = 0; k < b.roofBays * 2; k++)
         for (const indices of triangles) {
           let p = indices.map((i) => all[i]);
@@ -261,6 +303,7 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
             );
         }
     }
+    if (b.openGroundStoreyHeight) counts.openGroundStoreys.push({ id: b.id, height: b.openGroundStoreyHeight });
     counts.ranges++;
     counts.roofPlanes += b.roofBays * 2;
     counts.siteRanges[b.siteId] = (counts.siteRanges[b.siteId] || 0) + 1;
@@ -370,7 +413,7 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
       scene.add(g);
       const iron = p.material === 'iron',
         material = iron ? m.iron : stock;
-      const sides = p.section === 'square' ? 4 : 16,
+      const sides = p.section === 'square' ? 4 : p.section === 'octagonal' ? 8 : 16,
         turn = sides === 4 ? Math.PI / 4 : 0;
       const radius = p.radius,
         top = radius * (p.topRadiusRatio ?? (iron ? 0.88 : 0.62)),

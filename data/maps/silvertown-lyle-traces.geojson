@@ -1,0 +1,5367 @@
+{
+  "type": "FeatureCollection",
+  "schemaVersion": 1,
+  "siteId": "abram-lyle",
+  "name": "Abram Lyle & Sons Ltd — Plaistow Wharf Sugar Refinery",
+  "epoch": "May 1900",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:27700"
+    }
+  },
+  "origin": {
+    "easting": 538900,
+    "northing": 183209
+  },
+  "verticalReference": {
+    "id": "channelsea-crest-v1",
+    "datum": "ODN",
+    "status": "provisional",
+    "historicCrestFeet": 31.6,
+    "liverpoolToNewlynFeet": -1.3,
+    "sceneCrestY": 7.4,
+    "odnMinusSceneYMetres": 1.83544,
+    "estimatedUncertaintyMetres": 0.3,
+    "evidence": "OS local correction TQ3883/TQ3983 and 2003 crest comparison. Historic Liverpool attribution and benchmark identity remain conditional; this is not a survey calibration.",
+    "comparison": "reference/topography-research-2026-09-28/channelsea-height-anchor/comparison.json"
+  },
+  "registration": "data/maps/silvertown-lyle-registration.json",
+  "evidenceNotes": [
+    "Goad records admission refused. Layout and process labels are evidence; elevations and details are interpretations.",
+    "G34 is an original scan; G35 is the largest archived catalogue preview (1920 pixels wide), not a 1920 date.",
+    "The repeated right-hand ends of D, Hx and E1 at the G34/G35 join are recorded once from G34.",
+    "Anglo-Continental buildings, North Woolwich Road dwellings, Q dwelling and office O north of the refinery are excluded.",
+    "No later Tate & Lyle branding or 1921 additions are copied into May 1900."
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-a",
+        "kind": "building",
+        "name": "Sugar warehouse A",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            585.0,
+            1916.2
+          ],
+          [
+            1058.2,
+            1916.2
+          ],
+          [
+            1058.2,
+            2035.8
+          ],
+          [
+            585.0,
+            2035.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540102.871912,
+              179978.209794
+            ],
+            [
+              540134.654881,
+              179999.375938
+            ],
+            [
+              540140.150829,
+              179991.546173
+            ],
+            [
+              540108.36786,
+              179970.380028
+            ],
+            [
+              540102.871912,
+              179978.209794
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-b",
+        "kind": "building",
+        "name": "Sugar warehouse B",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1138.8,
+            1916.2
+          ],
+          [
+            1713.4,
+            1916.2
+          ],
+          [
+            1713.4,
+            2035.8
+          ],
+          [
+            1138.8,
+            2035.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540140.068464,
+              180002.98116
+            ],
+            [
+              540178.66207,
+              180028.682907
+            ],
+            [
+              540184.158018,
+              180020.853142
+            ],
+            [
+              540145.564412,
+              179995.151395
+            ],
+            [
+              540140.068464,
+              180002.98116
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-c",
+        "kind": "building",
+        "name": "Sugar warehouse C",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1788.8,
+            1916.2
+          ],
+          [
+            2373.8,
+            1916.2
+          ],
+          [
+            2373.8,
+            2035.8
+          ],
+          [
+            1788.8,
+            2035.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540183.726389,
+              180032.055535
+            ],
+            [
+              540223.018521,
+              180058.222471
+            ],
+            [
+              540228.514469,
+              180050.392706
+            ],
+            [
+              540189.222337,
+              180024.225769
+            ],
+            [
+              540183.726389,
+              180032.055535
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-d",
+        "kind": "building",
+        "name": "Sugar warehouse D",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2454.4,
+            1916.2
+          ],
+          [
+            3018.6,
+            1916.2
+          ],
+          [
+            3018.6,
+            2035.8
+          ],
+          [
+            2454.4,
+            2035.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540228.432104,
+              180061.827694
+            ],
+            [
+              540266.327183,
+              180087.064251
+            ],
+            [
+              540271.823131,
+              180079.234485
+            ],
+            [
+              540233.928052,
+              180053.997929
+            ],
+            [
+              540228.432104,
+              180061.827694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-e",
+        "kind": "building",
+        "name": "Sugar warehouse E",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            139.2,
+            1164.8
+          ],
+          [
+            499.2,
+            1164.8
+          ],
+          [
+            499.2,
+            1238.4
+          ],
+          [
+            139.2,
+            1238.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540271.601157,
+              180090.74007
+            ],
+            [
+              540309.982073,
+              180116.185198
+            ],
+            [
+              540315.390576,
+              180108.084968
+            ],
+            [
+              540277.00966,
+              180082.63984
+            ],
+            [
+              540271.601157,
+              180090.74007
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-f",
+        "kind": "building",
+        "name": "Samples, dining room and kitchen F",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            544.0,
+            1163.2
+          ],
+          [
+            907.2,
+            1163.2
+          ],
+          [
+            907.2,
+            1238.4
+          ],
+          [
+            544.0,
+            1238.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540314.640788,
+              180119.527795
+            ],
+            [
+              540353.362868,
+              180145.199101
+            ],
+            [
+              540358.888947,
+              180136.922779
+            ],
+            [
+              540320.166868,
+              180111.251473
+            ],
+            [
+              540314.640788,
+              180119.527795
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-l",
+        "kind": "building",
+        "name": "Sugar warehouse L",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            140.8,
+            1288.0
+          ],
+          [
+            502.4,
+            1288.0
+          ],
+          [
+            502.4,
+            1441.6
+          ],
+          [
+            140.8,
+            1441.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 2,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540280.825103,
+              180077.294079
+            ],
+            [
+              540319.3766,
+              180102.852296
+            ],
+            [
+              540330.663911,
+              180085.947468
+            ],
+            [
+              540292.112413,
+              180060.38925
+            ],
+            [
+              540280.825103,
+              180077.294079
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-m",
+        "kind": "building",
+        "name": "Sugar, paper and case store M",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            547.2,
+            1286.4
+          ],
+          [
+            913.6,
+            1286.4
+          ],
+          [
+            913.6,
+            1441.6
+          ],
+          [
+            547.2,
+            1441.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 2,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540324.035316,
+              180106.194893
+            ],
+            [
+              540363.098559,
+              180132.092378
+            ],
+            [
+              540374.503445,
+              180115.011458
+            ],
+            [
+              540335.440202,
+              180089.113972
+            ],
+            [
+              540324.035316,
+              180106.194893
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-m-annex",
+        "kind": "building",
+        "name": "Warehouse M east annex",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            913.6,
+            1286.4
+          ],
+          [
+            939.2,
+            1286.4
+          ],
+          [
+            939.2,
+            1360.0
+          ],
+          [
+            913.6,
+            1360.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 3.5,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540363.098559,
+              180132.092378
+            ],
+            [
+              540365.827868,
+              180133.901809
+            ],
+            [
+              540371.236371,
+              180125.801579
+            ],
+            [
+              540368.507062,
+              180123.992148
+            ],
+            [
+              540363.098559,
+              180132.092378
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-timber-store-g",
+        "kind": "building",
+        "name": "Timber store and carpenter G",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            566.8,
+            2129.4
+          ],
+          [
+            1045.2,
+            2129.4
+          ],
+          [
+            1045.2,
+            2371.2
+          ],
+          [
+            566.8,
+            2371.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.6,
+        "roofBays": 2,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540111.446615,
+              179963.438304
+            ],
+            [
+              540143.578847,
+              179984.837043
+            ],
+            [
+              540154.69022,
+              179969.007301
+            ],
+            [
+              540122.557988,
+              179947.608561
+            ],
+            [
+              540111.446615,
+              179963.438304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-wood-store-h",
+        "kind": "building",
+        "name": "Wood store H",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1136.2,
+            2129.4
+          ],
+          [
+            1692.6,
+            2129.4
+          ],
+          [
+            1692.6,
+            2371.2
+          ],
+          [
+            1136.2,
+            2371.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2",
+        "storeys": 2,
+        "height": 7.6,
+        "roofBays": 2,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540149.690957,
+              179988.907456
+            ],
+            [
+              540187.062141,
+              180013.79512
+            ],
+            [
+              540198.173513,
+              179997.965377
+            ],
+            [
+              540160.80233,
+              179973.077713
+            ],
+            [
+              540149.690957,
+              179988.907456
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-kiln-house",
+        "kind": "building",
+        "name": "Kiln house 3",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1817.4,
+            2210.0
+          ],
+          [
+            2308.8,
+            2210.0
+          ],
+          [
+            2308.8,
+            2184.0
+          ],
+          [
+            2451.8,
+            2184.0
+          ],
+          [
+            2451.8,
+            2410.2
+          ],
+          [
+            1817.4,
+            2410.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "4 / floor notes",
+        "storeys": 4,
+        "height": 15.2,
+        "roofBays": 2,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Enclosed machinery floors, iron columns and girders, wood truss roof; estimated elevation.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540199.148253,
+              180014.100819
+            ],
+            [
+              540232.153644,
+              180036.081046
+            ],
+            [
+              540230.958873,
+              180037.783169
+            ],
+            [
+              540240.563616,
+              180044.179531
+            ],
+            [
+              540250.958127,
+              180029.371062
+            ],
+            [
+              540208.347992,
+              180000.994473
+            ],
+            [
+              540199.148253,
+              180014.100819
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-filter-house",
+        "kind": "building",
+        "name": "Filter house and warehouse 2",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2454.4,
+            2176.2
+          ],
+          [
+            2930.2,
+            2176.2
+          ],
+          [
+            2930.2,
+            2423.2
+          ],
+          [
+            2454.4,
+            2423.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1st, 2nd, 3rd, 4th floor notes",
+        "storeys": 4,
+        "height": 15.5,
+        "roofBays": 2,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Iron floors; block arches, columns and girders; height inferred from floor references.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540240.379817,
+              180044.806465
+            ],
+            [
+              540272.337418,
+              180066.088907
+            ],
+            [
+              540283.687745,
+              180049.91874
+            ],
+            [
+              540251.730144,
+              180028.636298
+            ],
+            [
+              540240.379817,
+              180044.806465
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-house",
+        "kind": "building",
+        "name": "Boiler house",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1430.0,
+            2537.6
+          ],
+          [
+            1890.2,
+            2537.6
+          ],
+          [
+            1890.2,
+            2649.4
+          ],
+          [
+            1430.0,
+            2649.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": null,
+        "storeys": 1,
+        "height": 8.0,
+        "roofBays": 5,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Hatched boiler plant remains enclosed under the roof.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540188.182248,
+              179975.325744
+            ],
+            [
+              540219.092059,
+              179995.910401
+            ],
+            [
+              540224.229575,
+              179988.591273
+            ],
+            [
+              540193.319765,
+              179968.006616
+            ],
+            [
+              540188.182248,
+              179975.325744
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-mechanics-workshops",
+        "kind": "building",
+        "name": "Mechanics workshops",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1890.2,
+            2537.6
+          ],
+          [
+            2329.6,
+            2537.6
+          ],
+          [
+            2329.6,
+            2649.4
+          ],
+          [
+            1890.2,
+            2649.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "4",
+        "storeys": 4,
+        "height": 14.8,
+        "roofBays": 3,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540219.092059,
+              179995.910401
+            ],
+            [
+              540248.604816,
+              180015.564678
+            ],
+            [
+              540253.742332,
+              180008.24555
+            ],
+            [
+              540224.229575,
+              179988.591273
+            ],
+            [
+              540219.092059,
+              179995.910401
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-engine-rooms",
+        "kind": "building",
+        "name": "Engine rooms",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2329.6,
+            2475.2
+          ],
+          [
+            2410.2,
+            2475.2
+          ],
+          [
+            2410.2,
+            2727.4
+          ],
+          [
+            2329.6,
+            2727.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "4",
+        "storeys": 4,
+        "height": 14.8,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540245.737365,
+              180019.649773
+            ],
+            [
+              540251.150948,
+              180023.254995
+            ],
+            [
+              540262.740229,
+              180006.744404
+            ],
+            [
+              540257.326646,
+              180003.139181
+            ],
+            [
+              540245.737365,
+              180019.649773
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-packing-workrooms",
+        "kind": "building",
+        "name": "Packing and workrooms",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1890.2,
+            2649.4
+          ],
+          [
+            2329.6,
+            2649.4
+          ],
+          [
+            2329.6,
+            2678.0
+          ],
+          [
+            1890.2,
+            2678.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2nd floor note",
+        "storeys": 2,
+        "height": 7.8,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540224.229575,
+              179988.591273
+            ],
+            [
+              540253.742332,
+              180008.24555
+            ],
+            [
+              540255.056581,
+              180006.373215
+            ],
+            [
+              540225.543824,
+              179986.718938
+            ],
+            [
+              540224.229575,
+              179988.591273
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-refinery-i",
+        "kind": "building",
+        "name": "Main refinery I",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2428.4,
+            2475.2
+          ],
+          [
+            2675.4,
+            2475.2
+          ],
+          [
+            2675.4,
+            2852.2
+          ],
+          [
+            2428.4,
+            2852.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "floor notes through 6th",
+        "storeys": 6,
+        "height": 24.4,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Brick arched floors on iron columns and girders; engine etc. 1st, tanks and mixers 2nd, pans 5th and 6th, tank roof. Tank contents and internal machinery remain covered.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540252.373369,
+              180024.069078
+            ],
+            [
+              540268.963381,
+              180035.11734
+            ],
+            [
+              540286.287564,
+              180010.436559
+            ],
+            [
+              540269.697553,
+              179999.388296
+            ],
+            [
+              540252.373369,
+              180024.069078
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-pump-north",
+        "kind": "building",
+        "name": "Pump house beside engine rooms",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2327.0,
+            2727.4
+          ],
+          [
+            2415.4,
+            2727.4
+          ],
+          [
+            2415.4,
+            2779.4
+          ],
+          [
+            2327.0,
+            2779.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 3.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540257.152015,
+              180003.022884
+            ],
+            [
+              540263.089492,
+              180006.976999
+            ],
+            [
+              540265.479035,
+              180003.572753
+            ],
+            [
+              540259.541557,
+              179999.618638
+            ],
+            [
+              540257.152015,
+              180003.022884
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-pump-south",
+        "kind": "building",
+        "name": "Southern pump house",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2197.0,
+            2789.8
+          ],
+          [
+            2423.2,
+            2789.8
+          ],
+          [
+            2423.2,
+            2888.6
+          ],
+          [
+            2197.0,
+            2888.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 3.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540251.287881,
+              179993.122914
+            ],
+            [
+              540266.480839,
+              180003.240796
+            ],
+            [
+              540271.020969,
+              179996.772729
+            ],
+            [
+              540255.828012,
+              179986.654847
+            ],
+            [
+              540251.287881,
+              179993.122914
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-saccharum-refining",
+        "kind": "building",
+        "name": "Saccharum refining and cooking rooms",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2779.4,
+            2631.2
+          ],
+          [
+            2930.2,
+            2613.0
+          ],
+          [
+            2935.4,
+            2719.6
+          ],
+          [
+            2787.2,
+            2735.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "3",
+        "storeys": 3,
+        "height": 11.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540283.117277,
+              180029.556503
+            ],
+            [
+              540292.409575,
+              180037.493243
+            ],
+            [
+              540297.657401,
+              180030.747135
+            ],
+            [
+              540288.420257,
+              180023.096904
+            ],
+            [
+              540283.117277,
+              180029.556503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-syrup-tanks-house",
+        "kind": "building",
+        "name": "Enclosed syrup tanks range",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2787.2,
+            2735.2
+          ],
+          [
+            2935.4,
+            2719.6
+          ],
+          [
+            3021.2,
+            2704.0
+          ],
+          [
+            3026.4,
+            2763.8
+          ],
+          [
+            2792.4,
+            2802.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": null,
+        "storeys": 1,
+        "height": 5.8,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "priorNativePixels": [
+          [
+            2787.2,
+            2735.2
+          ],
+          [
+            3021.2,
+            2704.0
+          ],
+          [
+            3026.4,
+            2763.8
+          ],
+          [
+            2792.4,
+            2802.8
+          ]
+        ],
+        "priorFootprintBNG": [
+          [
+            540288.420257,
+            180023.096904
+          ],
+          [
+            540302.703384,
+            180035.606226
+          ],
+          [
+            540305.800622,
+            180031.923938
+          ],
+          [
+            540291.875925,
+            180018.903979
+          ],
+          [
+            540288.420257,
+            180023.096904
+          ]
+        ],
+        "alignmentEvidence": "Native line join corrected to share the refining-house wall; prior first trace retained. This corrects manual tracing, not the registration.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540288.420257,
+              180023.096904
+            ],
+            [
+              540297.657401,
+              180030.747135
+            ],
+            [
+              540302.703384,
+              180035.606226
+            ],
+            [
+              540305.800622,
+              180031.923938
+            ],
+            [
+              540291.875925,
+              180018.903979
+            ],
+            [
+              540288.420257,
+              180023.096904
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-saccharum-house",
+        "kind": "building",
+        "name": "Saccharum house and store",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2792.4,
+            2802.8
+          ],
+          [
+            3026.4,
+            2763.8
+          ],
+          [
+            3036.8,
+            2860.0
+          ],
+          [
+            2797.6,
+            2904.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": null,
+        "storeys": 2,
+        "height": 8.0,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540291.875925,
+              180018.903979
+            ],
+            [
+              540305.800622,
+              180031.923938
+            ],
+            [
+              540310.919802,
+              180026.091274
+            ],
+            [
+              540296.884797,
+              180012.498295
+            ],
+            [
+              540291.875925,
+              180018.903979
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-new-melting-house",
+        "kind": "building",
+        "name": "New sugar melting house 6",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            985.4,
+            2789.8
+          ],
+          [
+            1133.6,
+            2779.4
+          ],
+          [
+            1133.6,
+            2880.8
+          ],
+          [
+            1383.2,
+            2854.8
+          ],
+          [
+            1380.6,
+            2789.8
+          ],
+          [
+            1456.0,
+            2782.0
+          ],
+          [
+            1461.2,
+            2938.0
+          ],
+          [
+            998.4,
+            2979.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "2 / machine room 1st, filter floor 2nd",
+        "storeys": 2,
+        "height": 8.2,
+        "roofBays": 2,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540169.909509,
+              179938.928281
+            ],
+            [
+              540179.385607,
+              179946.238087
+            ],
+            [
+              540184.045215,
+              179939.599808
+            ],
+            [
+              540199.615087,
+              179952.46649
+            ],
+            [
+              540196.453527,
+              179956.6055
+            ],
+            [
+              540201.159415,
+              179960.488764
+            ],
+            [
+              540208.677306,
+              179950.508622
+            ],
+            [
+              540179.504498,
+              179927.084271
+            ],
+            [
+              540169.909509,
+              179938.928281
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-raw-sugar-7",
+        "kind": "building",
+        "name": "Raw sugar storage 7",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            421.2,
+            2566.2
+          ],
+          [
+            933.4,
+            2498.6
+          ],
+          [
+            964.6,
+            2711.8
+          ],
+          [
+            886.6,
+            2727.4
+          ],
+          [
+            1008.8,
+            3341.0
+          ],
+          [
+            608.4,
+            3374.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 5.8,
+        "roofBays": 2,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "priorNativePixels": [
+          [
+            384.8,
+            2524.6
+          ],
+          [
+            933.4,
+            2480.4
+          ],
+          [
+            975.0,
+            2714.4
+          ],
+          [
+            886.6,
+            2724.8
+          ],
+          [
+            943.8,
+            3320.2
+          ],
+          [
+            540.8,
+            3377.4
+          ]
+        ],
+        "priorCoordinatesBNG": [
+          [
+            [
+              540117.382919,
+              179929.425212
+            ],
+            [
+              540152.199097,
+              179956.857592
+            ],
+            [
+              540165.746145,
+              179943.399247
+            ],
+            [
+              540160.286576,
+              179938.764283
+            ],
+            [
+              540191.488736,
+              179902.344215
+            ],
+            [
+              540167.049319,
+              179880.573432
+            ],
+            [
+              540117.382919,
+              179929.425212
+            ]
+          ]
+        ],
+        "alignmentEvidence": "First manual trace corrected after native plan crop and OS overlay review; prior coordinates retained. Raw store follows its wall, rather than the adjoining quay line; rail routes clear the mapped walls.",
+        "renderJoinExclusions": {
+          "buildingIds": [
+            "knight-tallow-refinery"
+          ],
+          "maximumAreaM2": 10,
+          "evidence": "Small overlap at independently registered G34/G36 join is trimmed only from rendered geometry. Corrected native wall trace and raw BNG envelope retained; Knight is unchanged."
+        },
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540121.739397,
+              179928.32998
+            ],
+            [
+              540153.035437,
+              179955.666106
+            ],
+            [
+              540164.928141,
+              179943.104269
+            ],
+            [
+              540160.406053,
+              179938.59407
+            ],
+            [
+              540196.810345,
+              179903.889954
+            ],
+            [
+              540171.470266,
+              179883.76738
+            ],
+            [
+              540121.739397,
+              179928.32998
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-southern-a-north",
+        "kind": "building",
+        "name": "Southern A1 range, northern compartment",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1146.6,
+            3047.2
+          ],
+          [
+            1731.6,
+            3031.6
+          ],
+          [
+            1736.8,
+            3151.2
+          ],
+          [
+            1151.8,
+            3198.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.5,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Function unspecified on this compartment; no production use inferred.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540192.56491,
+              179929.287709
+            ],
+            [
+              540231.140179,
+              179956.47592
+            ],
+            [
+              540236.985391,
+              179948.87875
+            ],
+            [
+              540199.843847,
+              179919.647992
+            ],
+            [
+              540192.56491,
+              179929.287709
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-southern-a-south",
+        "kind": "building",
+        "name": "Southern A1 range, southern compartment",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1151.8,
+            3198.0
+          ],
+          [
+            1736.8,
+            3151.2
+          ],
+          [
+            1742.0,
+            3286.4
+          ],
+          [
+            1154.4,
+            3333.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.5,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Function unspecified on this compartment; no production use inferred.",
+        "renderJoinExclusions": {
+          "buildingIds": [
+            "knight-tallow-refinery",
+            "knight-cake-store"
+          ],
+          "maximumAreaM2": 10,
+          "evidence": "Small overlaps at independently registered G34/G36 join are trimmed only from rendered geometry. Native trace and raw BNG envelope retained; adjacent Knight ranges unchanged."
+        },
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540199.843847,
+              179919.647992
+            ],
+            [
+              540236.985391,
+              179948.87875
+            ],
+            [
+              540243.547465,
+              179940.260306
+            ],
+            [
+              540206.231289,
+              179910.91325
+            ],
+            [
+              540199.843847,
+              179919.647992
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-sawmill",
+        "kind": "building",
+        "name": "Saw mill C1",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1801.8,
+            3026.4
+          ],
+          [
+            2397.2,
+            2997.8
+          ],
+          [
+            2405.0,
+            3125.2
+          ],
+          [
+            1807.0,
+            3179.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 5.0,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540235.616281,
+              179959.956377
+            ],
+            [
+              540274.292692,
+              179988.460839
+            ],
+            [
+              540280.670966,
+              179980.469329
+            ],
+            [
+              540243.014695,
+              179950.146447
+            ],
+            [
+              540235.616281,
+              179959.956377
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-case-wood-store",
+        "kind": "building",
+        "name": "Case wood store C1",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1807.0,
+            3179.8
+          ],
+          [
+            2405.0,
+            3125.2
+          ],
+          [
+            2410.2,
+            3255.2
+          ],
+          [
+            1814.8,
+            3315.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.5,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540243.014695,
+              179950.146447
+            ],
+            [
+              540280.670966,
+              179980.469329
+            ],
+            [
+              540286.994086,
+              179972.19131
+            ],
+            [
+              540249.751401,
+              179941.644301
+            ],
+            [
+              540243.014695,
+              179950.146447
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-box-store",
+        "kind": "building",
+        "name": "Box store E1",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2462.2,
+            2992.6
+          ],
+          [
+            3029.0,
+            2956.2
+          ],
+          [
+            3039.4,
+            3057.6
+          ],
+          [
+            2472.6,
+            3104.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.5,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540278.41953,
+              179991.708701
+            ],
+            [
+              540314.816561,
+              180019.444527
+            ],
+            [
+              540320.174695,
+              180013.271438
+            ],
+            [
+              540284.255573,
+              179984.854762
+            ],
+            [
+              540278.41953,
+              179991.708701
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-southern-packing",
+        "kind": "building",
+        "name": "Packing E1",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2472.6,
+            3104.4
+          ],
+          [
+            3039.4,
+            3057.6
+          ],
+          [
+            3047.2,
+            3156.4
+          ],
+          [
+            2483.0,
+            3224.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 5.0,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540284.255573,
+              179984.854762
+            ],
+            [
+              540320.174695,
+              180013.271438
+            ],
+            [
+              540325.238721,
+              180007.152263
+            ],
+            [
+              540290.450048,
+              179977.490187
+            ],
+            [
+              540284.255573,
+              179984.854762
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-treacle-packing",
+        "kind": "building",
+        "name": "Treacle tanks and packing H1",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            142.4,
+            1657.6
+          ],
+          [
+            403.2,
+            1644.8
+          ],
+          [
+            403.2,
+            1660.8
+          ],
+          [
+            496.0,
+            1649.6
+          ],
+          [
+            496.0,
+            1728.0
+          ],
+          [
+            142.4,
+            1753.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 5.8,
+        "roofBays": 2,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Mapped treacle tanks are inside the enclosed packing range, not exterior rooftop tanks.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540308.155776,
+              180036.729925
+            ],
+            [
+              540335.020008,
+              180056.572242
+            ],
+            [
+              540336.195769,
+              180054.811323
+            ],
+            [
+              540345.266483,
+              180062.603155
+            ],
+            [
+              540351.027715,
+              180053.974649
+            ],
+            [
+              540315.210345,
+              180026.164407
+            ],
+            [
+              540308.155776,
+              180036.729925
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-case-store-g1",
+        "kind": "building",
+        "name": "Case store G1",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            142.4,
+            1804.8
+          ],
+          [
+            502.4,
+            1787.2
+          ],
+          [
+            505.6,
+            1852.8
+          ],
+          [
+            145.6,
+            1873.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540318.972782,
+              180020.529465
+            ],
+            [
+              540356.06036,
+              180047.911604
+            ],
+            [
+              540361.222146,
+              180040.918012
+            ],
+            [
+              540324.36972,
+              180013.183689
+            ],
+            [
+              540318.972782,
+              180020.529465
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-cooperage",
+        "kind": "building",
+        "name": "Cooperage G1",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            145.6,
+            1873.6
+          ],
+          [
+            505.6,
+            1852.8
+          ],
+          [
+            508.8,
+            1916.8
+          ],
+          [
+            148.8,
+            1937.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540324.36972,
+              180013.183689
+            ],
+            [
+              540361.222146,
+              180040.918012
+            ],
+            [
+              540366.266355,
+              180034.100513
+            ],
+            [
+              540329.41393,
+              180006.36619
+            ],
+            [
+              540324.36972,
+              180013.183689
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-u",
+        "kind": "building",
+        "name": "Eastern warehouse U",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            995.2,
+            1523.2
+          ],
+          [
+            1107.2,
+            1512.0
+          ],
+          [
+            1132.8,
+            1820.8
+          ],
+          [
+            1020.8,
+            1835.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "3",
+        "storeys": 3,
+        "height": 11.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "processNotes": "Concrete floors and iron columns; internal subdivision and machinery interpreted.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540389.199503,
+              180111.79833
+            ],
+            [
+              540400.3172,
+              180120.947236
+            ],
+            [
+              540425.738707,
+              180088.770919
+            ],
+            [
+              540414.856163,
+              180079.269829
+            ],
+            [
+              540389.199503,
+              180111.79833
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-warehouse-u-annex",
+        "kind": "building",
+        "name": "Warehouse U1 annex",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            1116.8,
+            1627.2
+          ],
+          [
+            1160.0,
+            1622.4
+          ],
+          [
+            1179.2,
+            1819.2
+          ],
+          [
+            1132.8,
+            1820.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540409.806174,
+              180108.947151
+            ],
+            [
+              540414.059155,
+              180112.528843
+            ],
+            [
+              540430.568004,
+              180092.226605
+            ],
+            [
+              540425.738707,
+              180088.770919
+            ],
+            [
+              540409.806174,
+              180108.947151
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-u-engine",
+        "kind": "building",
+        "name": "Warehouse U engine room",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            968.0,
+            1800.0
+          ],
+          [
+            1017.6,
+            1795.2
+          ],
+          [
+            1020.8,
+            1857.6
+          ],
+          [
+            971.2,
+            1867.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 4.8,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540406.640286,
+              180079.4119
+            ],
+            [
+              540411.575595,
+              180083.445949
+            ],
+            [
+              540416.502229,
+              180076.804542
+            ],
+            [
+              540411.919648,
+              180072.242217
+            ],
+            [
+              540406.640286,
+              180079.4119
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-general-store-p",
+        "kind": "building",
+        "name": "General store P: oils and varnish",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            1236.8,
+            1366.4
+          ],
+          [
+            1352.0,
+            1366.4
+          ],
+          [
+            1352.0,
+            1438.4
+          ],
+          [
+            1236.8,
+            1438.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": null,
+        "storeys": 1,
+        "height": 3.8,
+        "roofBays": 1,
+        "roofMaterial": "slate",
+        "roofRise": 1.1,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540403.434899,
+              180146.13185
+            ],
+            [
+              540415.716792,
+              180154.274291
+            ],
+            [
+              540421.007719,
+              180146.350153
+            ],
+            [
+              540408.725826,
+              180138.207712
+            ],
+            [
+              540403.434899,
+              180146.13185
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-yard-store-t",
+        "kind": "building",
+        "name": "Small mapped timber store",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            628.8,
+            1640.0
+          ],
+          [
+            699.2,
+            1640.0
+          ],
+          [
+            699.2,
+            1680.0
+          ],
+          [
+            628.8,
+            1680.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 2.8,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540358.71932,
+              180073.046131
+            ],
+            [
+              540366.224921,
+              180078.022068
+            ],
+            [
+              540369.164325,
+              180073.619769
+            ],
+            [
+              540361.658723,
+              180068.643832
+            ],
+            [
+              540358.71932,
+              180073.046131
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boundary-store-t",
+        "kind": "building",
+        "name": "Small mapped timber store",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            528.0,
+            1892.8
+          ],
+          [
+            612.8,
+            1883.2
+          ],
+          [
+            616.0,
+            1907.2
+          ],
+          [
+            529.6,
+            1918.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 2.8,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540366.549695,
+              180038.098966
+            ],
+            [
+              540374.885076,
+              180045.149259
+            ],
+            [
+              540376.989882,
+              180042.734058
+            ],
+            [
+              540368.601495,
+              180035.394584
+            ],
+            [
+              540366.549695,
+              180038.098966
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-refinery-timber-store",
+        "kind": "building",
+        "name": "Small mapped timber store",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2964.0,
+            2467.4
+          ],
+          [
+            3021.2,
+            2467.4
+          ],
+          [
+            3021.2,
+            2532.4
+          ],
+          [
+            2964.0,
+            2532.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "goadStoreyLabel": "1",
+        "storeys": 1,
+        "height": 2.8,
+        "roofBays": 1,
+        "roofMaterial": "iron",
+        "roofRise": 0.8,
+        "heightEvidence": "Explicit estimate of eaves in metres; storey count interprets the retained Goad annotation and floor notes, not a measured elevation.",
+        "roofEvidence": "Explicit estimate of roof pitch, subdivisions and covering. Plant hatchings and printed iron-floor or column notes do not independently establish roof covering.",
+        "materialEvidence": "Explicit estimate of brick external walls and window dimensions; no photographic texture or later corporate branding used."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540287.989068,
+              180048.536999
+            ],
+            [
+              540291.830966,
+              180051.095544
+            ],
+            [
+              540294.817894,
+              180046.840237
+            ],
+            [
+              540290.975996,
+              180044.281692
+            ],
+            [
+              540287.989068,
+              180048.536999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-1",
+        "kind": "chimney",
+        "name": "Boiler chimney 1",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1482.0,
+            2696.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540198.962987,
+          179967.268745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-2",
+        "kind": "chimney",
+        "name": "Boiler chimney 2",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1573.0,
+            2697.5
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540205.134835,
+          179971.254051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-3",
+        "kind": "chimney",
+        "name": "Boiler chimney 3",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1664.0,
+            2698.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540211.306683,
+          179975.239357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-4",
+        "kind": "chimney",
+        "name": "Boiler chimney 4",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1755.0,
+            2700.1
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540217.478531,
+          179979.224663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-5",
+        "kind": "chimney",
+        "name": "Boiler chimney 5",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1846.0,
+            2701.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540223.650379,
+          179983.20997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-6",
+        "kind": "chimney",
+        "name": "Boiler chimney 6",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1937.0,
+            2702.7
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540229.822227,
+          179987.195276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-7",
+        "kind": "chimney",
+        "name": "Boiler chimney 7",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2025.4,
+            2704.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540235.819443,
+          179991.064285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-8",
+        "kind": "chimney",
+        "name": "Boiler chimney 8",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2113.8,
+            2705.3
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540241.81666,
+          179994.933293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-9",
+        "kind": "chimney",
+        "name": "Boiler chimney 9",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2197.0,
+            2706.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540247.464613,
+          179998.569707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-boiler-chimney-10",
+        "kind": "chimney",
+        "name": "Boiler chimney 10",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2282.8,
+            2707.9
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 24.384,
+        "mappedHeightFeet": 80,
+        "radius": 0.95,
+        "section": "square",
+        "heightEvidence": "Goad annotated 80 feet; converted exactly to 24.384 metres. Base width and taper explicitly estimated."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          540253.287197,
+          180002.322418
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-west-working-ground",
+        "kind": "yard",
+        "name": "Western working yards",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            234.0,
+            1913.6
+          ],
+          [
+            3023.8,
+            1913.6
+          ],
+          [
+            3088.8,
+            2438.8
+          ],
+          [
+            3086.2,
+            3156.4
+          ],
+          [
+            2483.0,
+            3224.0
+          ],
+          [
+            1814.8,
+            3315.0
+          ],
+          [
+            1154.4,
+            3333.2
+          ],
+          [
+            540.8,
+            3377.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "surface": "cinder",
+        "heightEvidence": "Explicit estimate of compacted working ground, draped on the visible scene surface. The 0.12 m surface clearance meets the interpreted building plinth and keeps the flat regional plan below the yard.",
+        "surfaceClearance": 0.12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540079.177156,
+              179962.679844
+            ],
+            [
+              540266.556969,
+              180087.467058
+            ],
+            [
+              540295.057141,
+              180055.991614
+            ],
+            [
+              540327.858197,
+              180008.896726
+            ],
+            [
+              540290.450048,
+              179977.490187
+            ],
+            [
+              540249.751401,
+              179941.644301
+            ],
+            [
+              540206.231289,
+              179910.91325
+            ],
+            [
+              540167.049319,
+              179880.573432
+            ],
+            [
+              540079.177156,
+              179962.679844
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-east-working-ground",
+        "kind": "yard",
+        "name": "Eastern working yards",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            100.8,
+            1155.2
+          ],
+          [
+            1059.2,
+            1155.2
+          ],
+          [
+            1288.0,
+            1505.6
+          ],
+          [
+            1488.0,
+            1521.6
+          ],
+          [
+            1708.8,
+            1811.2
+          ],
+          [
+            1168.0,
+            1864.0
+          ],
+          [
+            507.2,
+            1944.0
+          ],
+          [
+            115.2,
+            1968.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "surface": "cinder",
+        "heightEvidence": "Explicit estimate of compacted working ground, draped on the visible scene surface. The 0.12 m surface clearance meets the interpreted building plinth and keeps the flat regional plan below the yard.",
+        "surfaceClearance": 0.12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540266.801736,
+              180089.082475
+            ],
+            [
+              540368.980262,
+              180156.82306
+            ],
+            [
+              540419.122644,
+              180134.430712
+            ],
+            [
+              540441.621136,
+              180146.805975
+            ],
+            [
+              540486.442715,
+              180130.539675
+            ],
+            [
+              540432.666063,
+              180086.504404
+            ],
+            [
+              540368.094568,
+              180030.99386
+            ],
+            [
+              540328.065658,
+              180000.645564
+            ],
+            [
+              540266.801736,
+              180089.082475
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-platform-warehouse-a-b",
+        "kind": "platform",
+        "name": "Loading platform",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1058.2,
+            1957.8
+          ],
+          [
+            1136.2,
+            1957.8
+          ],
+          [
+            1136.2,
+            2035.8
+          ],
+          [
+            1058.2,
+            2035.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "deckHeight": 0.95,
+        "heightEvidence": "Explicit estimate of platform height; footprint and loading-platform label mapped by Goad."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540136.566516,
+              179996.652541
+            ],
+            [
+              540141.805467,
+              180000.141466
+            ],
+            [
+              540145.38978,
+              179995.035098
+            ],
+            [
+              540140.150829,
+              179991.546173
+            ],
+            [
+              540136.566516,
+              179996.652541
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-platform-warehouse-b-c",
+        "kind": "platform",
+        "name": "Loading platform",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1713.4,
+            1957.8
+          ],
+          [
+            1788.8,
+            1957.8
+          ],
+          [
+            1788.8,
+            2035.8
+          ],
+          [
+            1713.4,
+            2035.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "deckHeight": 0.95,
+        "heightEvidence": "Explicit estimate of platform height; footprint and loading-platform label mapped by Goad."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540180.573704,
+              180025.959511
+            ],
+            [
+              540185.638023,
+              180029.332138
+            ],
+            [
+              540189.222337,
+              180024.225769
+            ],
+            [
+              540184.158018,
+              180020.853142
+            ],
+            [
+              540180.573704,
+              180025.959511
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-platform-warehouse-l-m",
+        "kind": "platform",
+        "name": "Loading platform",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            504.0,
+            1334.4
+          ],
+          [
+            545.6,
+            1334.4
+          ],
+          [
+            545.6,
+            1384.0
+          ],
+          [
+            504.0,
+            1384.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "deckHeight": 0.95,
+        "heightEvidence": "Explicit estimate of platform height; footprint and loading-platform label mapped by Goad."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540322.95689,
+              180097.858718
+            ],
+            [
+              540327.392018,
+              180100.799044
+            ],
+            [
+              540331.036879,
+              180095.340194
+            ],
+            [
+              540326.601751,
+              180092.399868
+            ],
+            [
+              540322.95689,
+              180097.858718
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-platform-warehouse-e-f",
+        "kind": "platform",
+        "name": "Loading platform",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            500.8,
+            1196.8
+          ],
+          [
+            542.4,
+            1196.8
+          ],
+          [
+            542.4,
+            1238.4
+          ],
+          [
+            500.8,
+            1238.4
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "deckHeight": 0.95,
+        "heightEvidence": "Explicit estimate of platform height; footprint and loading-platform label mapped by Goad."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540312.504178,
+              180112.776448
+            ],
+            [
+              540316.939306,
+              180115.716774
+            ],
+            [
+              540319.996286,
+              180111.138383
+            ],
+            [
+              540315.561158,
+              180108.198057
+            ],
+            [
+              540312.504178,
+              180112.776448
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-gallery-melting-boiler",
+        "kind": "gallery",
+        "name": "Raised gangway",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            1133.6,
+            2808.0
+          ],
+          [
+            1482.0,
+            2693.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 4.5,
+        "width": 1.4,
+        "heightEvidence": "Explicit estimate of gangway clearance and width; plan route is mapped but no clearance annotation has been established."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540180.699856,
+            179944.365752
+          ],
+          [
+            540198.84351,
+            179967.438957
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-gallery-refinery-filter",
+        "kind": "gallery",
+        "name": "Raised gangway",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2639.0,
+            2470.0
+          ],
+          [
+            2779.4,
+            2418.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "height": 4.5,
+        "width": 1.4,
+        "heightEvidence": "Explicit estimate of gangway clearance and width; plan route is mapped but no clearance annotation has been established."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540266.279583,
+            180033.829599
+          ],
+          [
+            540273.320152,
+            180043.51391
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-warehouse-approach",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            361.4,
+            2064.4
+          ],
+          [
+            585.0,
+            2046.2
+          ],
+          [
+            1560.0,
+            2056.6
+          ],
+          [
+            2340.0,
+            2085.2
+          ],
+          [
+            3026.4,
+            2152.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540094.663782,
+            179958.506109
+          ],
+          [
+            540108.845769,
+            179969.699179
+          ],
+          [
+            540174.810564,
+            180012.629891
+          ],
+          [
+            540228.514323,
+            180045.646805
+          ],
+          [
+            540277.723496,
+            180071.923825
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-refinery-approach",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            390.0,
+            2472.6
+          ],
+          [
+            1599.0,
+            2451.8
+          ],
+          [
+            2433.6,
+            2454.4
+          ],
+          [
+            3036.8,
+            2431.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540115.34264,
+            179933.062052
+          ],
+          [
+            540195.590563,
+            179988.502087
+          ],
+          [
+            540251.766816,
+            180025.663371
+          ],
+          [
+            540291.206076,
+            180054.176301
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-south-siding-1",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            990.6,
+            2990.0
+          ],
+          [
+            1716.0,
+            2966.6
+          ],
+          [
+            2340.0,
+            2935.4
+          ],
+          [
+            3026.4,
+            2906.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle.",
+        "priorNativePixels": [
+          [
+            990.6,
+            3005.6
+          ],
+          [
+            1716.0,
+            2982.2
+          ],
+          [
+            2340.0,
+            2953.6
+          ],
+          [
+            3026.4,
+            2930.2
+          ]
+        ],
+        "priorCoordinatesBNG": [
+          [
+            540180.175374,
+            179925.033256
+          ],
+          [
+            540227.822324,
+            179959.012168
+          ],
+          [
+            540268.419683,
+            179988.795902
+          ],
+          [
+            540313.447158,
+            180021.030352
+          ]
+        ],
+        "alignmentEvidence": "First manual trace corrected after native plan crop and OS overlay review; prior coordinates retained. Raw store follows its wall, rather than the adjoining quay line; rail routes clear the mapped walls."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540179.458511,
+            179926.05453
+          ],
+          [
+            540227.105461,
+            179960.033442
+          ],
+          [
+            540267.583343,
+            179989.987388
+          ],
+          [
+            540312.371864,
+            180022.562263
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-south-siding-2",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            993.2,
+            3013.4
+          ],
+          [
+            1768.0,
+            2987.4
+          ],
+          [
+            2392.0,
+            2956.2
+          ],
+          [
+            3034.2,
+            2930.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle.",
+        "priorNativePixels": [
+          [
+            993.2,
+            3023.8
+          ],
+          [
+            1768.0,
+            3008.2
+          ],
+          [
+            2392.0,
+            2979.6
+          ],
+          [
+            3034.2,
+            2953.6
+          ]
+        ],
+        "priorCoordinatesBNG": [
+          [
+            540181.186345,
+            179923.958067
+          ],
+          [
+            540232.509729,
+            179959.635995
+          ],
+          [
+            540273.107089,
+            179989.41973
+          ],
+          [
+            540315.046347,
+            180019.847334
+          ]
+        ],
+        "alignmentEvidence": "First manual trace corrected after native plan crop and OS overlay review; prior coordinates retained. Raw store follows its wall, rather than the adjoining quay line; rail routes clear the mapped walls."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540180.708437,
+            179924.638917
+          ],
+          [
+            540231.553912,
+            179960.997693
+          ],
+          [
+            540272.031794,
+            179990.95164
+          ],
+          [
+            540313.971053,
+            180021.379245
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-east-warehouse-approach",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            116.8,
+            1262.4
+          ],
+          [
+            512.0,
+            1257.6
+          ],
+          [
+            907.2,
+            1259.2
+          ],
+          [
+            1043.2,
+            1278.4
+          ],
+          [
+            1140.8,
+            1332.8
+          ],
+          [
+            1188.8,
+            1444.8
+          ],
+          [
+            1248.0,
+            1502.4
+          ],
+          [
+            1568.0,
+            1736.0
+          ],
+          [
+            1654.4,
+            1803.2
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle.",
+        "priorNativePixels": [
+          [
+            116.8,
+            1262.4
+          ],
+          [
+            512.0,
+            1257.6
+          ],
+          [
+            907.2,
+            1259.2
+          ],
+          [
+            1043.2,
+            1278.4
+          ],
+          [
+            1180.8,
+            1339.2
+          ],
+          [
+            1312.0,
+            1475.2
+          ],
+          [
+            1568.0,
+            1736.0
+          ],
+          [
+            1654.4,
+            1803.2
+          ]
+        ],
+        "priorCoordinatesBNG": [
+          [
+            540276.385157,
+            180078.415208
+          ],
+          [
+            540318.166144,
+            180106.87658
+          ],
+          [
+            540360.417437,
+            180134.633584
+          ],
+          [
+            540376.327808,
+            180142.133084
+          ],
+          [
+            540395.46574,
+            180145.167283
+          ],
+          [
+            540419.447425,
+            180139.472801
+          ],
+          [
+            540465.905433,
+            180128.864125
+          ],
+          [
+            540480.055051,
+            180127.575093
+          ]
+        ],
+        "alignmentEvidence": "First manual trace corrected after native plan crop and OS overlay review; prior coordinates retained. Raw store follows its wall, rather than the adjoining quay line; rail routes clear the mapped walls."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540276.385157,
+            180078.415208
+          ],
+          [
+            540318.166144,
+            180106.87658
+          ],
+          [
+            540360.417437,
+            180134.633584
+          ],
+          [
+            540376.327808,
+            180142.133084
+          ],
+          [
+            540390.730889,
+            180143.044414
+          ],
+          [
+            540404.078675,
+            180134.110661
+          ],
+          [
+            540414.622945,
+            180131.95566
+          ],
+          [
+            540465.905433,
+            180128.864125
+          ],
+          [
+            540480.055051,
+            180127.575093
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-east-centre-approach",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            115.2,
+            1496.0
+          ],
+          [
+            630.4,
+            1492.8
+          ],
+          [
+            1104.0,
+            1489.6
+          ],
+          [
+            1392.0,
+            1540.8
+          ],
+          [
+            1588.8,
+            1640.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540293.380693,
+            180052.592692
+          ],
+          [
+            540348.072895,
+            180089.359681
+          ],
+          [
+            540398.32997,
+            180123.186344
+          ],
+          [
+            540432.797139,
+            180137.907504
+          ],
+          [
+            540461.068428,
+            180140.899805
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-east-spur",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            496.0,
+            1764.8
+          ],
+          [
+            563.2,
+            1716.8
+          ],
+          [
+            624.0,
+            1630.4
+          ],
+          [
+            664.0,
+            1561.6
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540353.731966,
+            180049.924534
+          ],
+          [
+            540357.369119,
+            180059.95705
+          ],
+          [
+            540357.502117,
+            180073.763415
+          ],
+          [
+            540356.710889,
+            180084.162606
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-east-yard-branch",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            504.0,
+            1771.2
+          ],
+          [
+            758.4,
+            1704.0
+          ],
+          [
+            870.4,
+            1652.8
+          ],
+          [
+            944.0,
+            1624.0
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540355.05518,
+            180049.785613
+          ],
+          [
+            540377.239495,
+            180075.162699
+          ],
+          [
+            540385.417788,
+            180088.713904
+          ],
+          [
+            540391.148182,
+            180097.085674
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-rail-shared-knight-approach",
+        "kind": "railway",
+        "name": "Mapped works railway siding",
+        "sourceId": "goad-g35",
+        "nativePixels": [
+          [
+            113.6,
+            1971.2
+          ],
+          [
+            832.0,
+            1904.0
+          ],
+          [
+            1179.2,
+            1883.2
+          ],
+          [
+            1526.4,
+            1867.2
+          ],
+          [
+            1692.8,
+            1836.8
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G35, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "gauge": 1.435,
+        "heightEvidence": "Explicit estimate of rail and sleeper dimensions; centreline traced from the mapped siding. The southern shared approach is labelled John Knight and Sons, not owned by Lyle.",
+        "priorNativePixels": [
+          [
+            113.6,
+            1952.0
+          ],
+          [
+            832.0,
+            1884.8
+          ],
+          [
+            1179.2,
+            1864.0
+          ],
+          [
+            1526.4,
+            1848.0
+          ],
+          [
+            1692.8,
+            1817.6
+          ]
+        ],
+        "priorCoordinatesBNG": [
+          [
+            540326.719314,
+            180002.293394
+          ],
+          [
+            540398.372365,
+            180060.466422
+          ],
+          [
+            540433.860136,
+            180087.29603
+          ],
+          [
+            540469.700635,
+            180113.597362
+          ],
+          [
+            540485.207201,
+            180128.704412
+          ]
+        ],
+        "alignmentEvidence": "First manual trace corrected after native plan crop and OS overlay review; prior coordinates retained. Raw store follows its wall, rather than the adjoining quay line; rail routes clear the mapped walls."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            540328.130228,
+            180000.18029
+          ],
+          [
+            540399.783279,
+            180058.353319
+          ],
+          [
+            540435.27105,
+            180085.182926
+          ],
+          [
+            540471.111549,
+            180111.484258
+          ],
+          [
+            540486.618115,
+            180126.591309
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-refinery-water-1",
+        "kind": "tank",
+        "name": "Tank beside refinery",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2722.2,
+            2761.2
+          ],
+          [
+            2721.563735,
+            2765.217221
+          ],
+          [
+            2719.717221,
+            2768.841208
+          ],
+          [
+            2716.841208,
+            2771.717221
+          ],
+          [
+            2713.217221,
+            2773.563735
+          ],
+          [
+            2709.2,
+            2774.2
+          ],
+          [
+            2705.182779,
+            2773.563735
+          ],
+          [
+            2701.558792,
+            2771.717221
+          ],
+          [
+            2698.682779,
+            2768.841208
+          ],
+          [
+            2696.836265,
+            2765.217221
+          ],
+          [
+            2696.2,
+            2761.2
+          ],
+          [
+            2696.836265,
+            2757.182779
+          ],
+          [
+            2698.682779,
+            2753.558792
+          ],
+          [
+            2701.558792,
+            2750.682779
+          ],
+          [
+            2705.182779,
+            2748.836265
+          ],
+          [
+            2709.2,
+            2748.2
+          ],
+          [
+            2713.217221,
+            2748.836265
+          ],
+          [
+            2716.841208,
+            2750.682779
+          ],
+          [
+            2719.717221,
+            2753.558792
+          ],
+          [
+            2721.563735,
+            2757.182779
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "planLabel": "Tank group beside refinery",
+        "contents": null,
+        "height": 1.2,
+        "heightEvidence": "Explicit estimate of open metal tank elevation and wall thickness. The plan circles establish position; contents are unverified."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540285.249236,
+              180018.487344
+            ],
+            [
+              540285.391102,
+              180018.195891
+            ],
+            [
+              540285.433612,
+              180017.876048
+            ],
+            [
+              540285.372602,
+              180017.559123
+            ],
+            [
+              540285.214045,
+              180017.276138
+            ],
+            [
+              540284.973463,
+              180017.054795
+            ],
+            [
+              540284.674404,
+              180016.916759
+            ],
+            [
+              540284.346143,
+              180016.875543
+            ],
+            [
+              540284.020811,
+              180016.935181
+            ],
+            [
+              540283.730256,
+              180017.089836
+            ],
+            [
+              540283.502919,
+              180017.324369
+            ],
+            [
+              540283.361052,
+              180017.615821
+            ],
+            [
+              540283.318543,
+              180017.935664
+            ],
+            [
+              540283.379552,
+              180018.252589
+            ],
+            [
+              540283.538109,
+              180018.535574
+            ],
+            [
+              540283.778691,
+              180018.756917
+            ],
+            [
+              540284.07775,
+              180018.894953
+            ],
+            [
+              540284.406012,
+              180018.936169
+            ],
+            [
+              540284.731343,
+              180018.876531
+            ],
+            [
+              540285.021898,
+              180018.721876
+            ],
+            [
+              540285.249236,
+              180018.487344
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-refinery-water-2",
+        "kind": "tank",
+        "name": "Tank beside refinery",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2761.2,
+            2761.2
+          ],
+          [
+            2760.563735,
+            2765.217221
+          ],
+          [
+            2758.717221,
+            2768.841208
+          ],
+          [
+            2755.841208,
+            2771.717221
+          ],
+          [
+            2752.217221,
+            2773.563735
+          ],
+          [
+            2748.2,
+            2774.2
+          ],
+          [
+            2744.182779,
+            2773.563735
+          ],
+          [
+            2740.558792,
+            2771.717221
+          ],
+          [
+            2737.682779,
+            2768.841208
+          ],
+          [
+            2735.836265,
+            2765.217221
+          ],
+          [
+            2735.2,
+            2761.2
+          ],
+          [
+            2735.836265,
+            2757.182779
+          ],
+          [
+            2737.682779,
+            2753.558792
+          ],
+          [
+            2740.558792,
+            2750.682779
+          ],
+          [
+            2744.182779,
+            2748.836265
+          ],
+          [
+            2748.2,
+            2748.2
+          ],
+          [
+            2752.217221,
+            2748.836265
+          ],
+          [
+            2755.841208,
+            2750.682779
+          ],
+          [
+            2758.717221,
+            2753.558792
+          ],
+          [
+            2760.563735,
+            2757.182779
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "planLabel": "Tank group beside refinery",
+        "contents": null,
+        "height": 1.2,
+        "heightEvidence": "Explicit estimate of open metal tank elevation and wall thickness. The plan circles establish position; contents are unverified."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540287.868711,
+              180020.231806
+            ],
+            [
+              540288.010578,
+              180019.940354
+            ],
+            [
+              540288.053087,
+              180019.62051
+            ],
+            [
+              540287.992077,
+              180019.303585
+            ],
+            [
+              540287.833521,
+              180019.0206
+            ],
+            [
+              540287.592938,
+              180018.799257
+            ],
+            [
+              540287.293879,
+              180018.661221
+            ],
+            [
+              540286.965618,
+              180018.620006
+            ],
+            [
+              540286.640287,
+              180018.679644
+            ],
+            [
+              540286.349732,
+              180018.834299
+            ],
+            [
+              540286.122394,
+              180019.068831
+            ],
+            [
+              540285.980527,
+              180019.360283
+            ],
+            [
+              540285.938018,
+              180019.680127
+            ],
+            [
+              540285.999028,
+              180019.997052
+            ],
+            [
+              540286.157584,
+              180020.280037
+            ],
+            [
+              540286.398167,
+              180020.50138
+            ],
+            [
+              540286.697226,
+              180020.639416
+            ],
+            [
+              540287.025487,
+              180020.680631
+            ],
+            [
+              540287.350818,
+              180020.620993
+            ],
+            [
+              540287.641373,
+              180020.466338
+            ],
+            [
+              540287.868711,
+              180020.231806
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-refinery-water-3",
+        "kind": "tank",
+        "name": "Tank beside refinery",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2722.2,
+            2805.4
+          ],
+          [
+            2721.563735,
+            2809.417221
+          ],
+          [
+            2719.717221,
+            2813.041208
+          ],
+          [
+            2716.841208,
+            2815.917221
+          ],
+          [
+            2713.217221,
+            2817.763735
+          ],
+          [
+            2709.2,
+            2818.4
+          ],
+          [
+            2705.182779,
+            2817.763735
+          ],
+          [
+            2701.558792,
+            2815.917221
+          ],
+          [
+            2698.682779,
+            2813.041208
+          ],
+          [
+            2696.836265,
+            2809.417221
+          ],
+          [
+            2696.2,
+            2805.4
+          ],
+          [
+            2696.836265,
+            2801.382779
+          ],
+          [
+            2698.682779,
+            2797.758792
+          ],
+          [
+            2701.558792,
+            2794.882779
+          ],
+          [
+            2705.182779,
+            2793.036265
+          ],
+          [
+            2709.2,
+            2792.4
+          ],
+          [
+            2713.217221,
+            2793.036265
+          ],
+          [
+            2716.841208,
+            2794.882779
+          ],
+          [
+            2719.717221,
+            2797.758792
+          ],
+          [
+            2721.563735,
+            2801.382779
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "planLabel": "Tank group beside refinery",
+        "contents": null,
+        "height": 1.2,
+        "heightEvidence": "Explicit estimate of open metal tank elevation and wall thickness. The plan circles establish position; contents are unverified."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540287.280347,
+              180015.593735
+            ],
+            [
+              540287.422214,
+              180015.302282
+            ],
+            [
+              540287.464723,
+              180014.982439
+            ],
+            [
+              540287.403713,
+              180014.665514
+            ],
+            [
+              540287.245157,
+              180014.382529
+            ],
+            [
+              540287.004574,
+              180014.161186
+            ],
+            [
+              540286.705515,
+              180014.02315
+            ],
+            [
+              540286.377254,
+              180013.981934
+            ],
+            [
+              540286.051923,
+              180014.041573
+            ],
+            [
+              540285.761367,
+              180014.196227
+            ],
+            [
+              540285.53403,
+              180014.43076
+            ],
+            [
+              540285.392163,
+              180014.722212
+            ],
+            [
+              540285.349654,
+              180015.042055
+            ],
+            [
+              540285.410663,
+              180015.358981
+            ],
+            [
+              540285.56922,
+              180015.641965
+            ],
+            [
+              540285.809803,
+              180015.863309
+            ],
+            [
+              540286.108862,
+              180016.001344
+            ],
+            [
+              540286.437123,
+              180016.04256
+            ],
+            [
+              540286.762454,
+              180015.982922
+            ],
+            [
+              540287.053009,
+              180015.828267
+            ],
+            [
+              540287.280347,
+              180015.593735
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-refinery-water-4",
+        "kind": "tank",
+        "name": "Tank beside refinery",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2761.2,
+            2805.4
+          ],
+          [
+            2760.563735,
+            2809.417221
+          ],
+          [
+            2758.717221,
+            2813.041208
+          ],
+          [
+            2755.841208,
+            2815.917221
+          ],
+          [
+            2752.217221,
+            2817.763735
+          ],
+          [
+            2748.2,
+            2818.4
+          ],
+          [
+            2744.182779,
+            2817.763735
+          ],
+          [
+            2740.558792,
+            2815.917221
+          ],
+          [
+            2737.682779,
+            2813.041208
+          ],
+          [
+            2735.836265,
+            2809.417221
+          ],
+          [
+            2735.2,
+            2805.4
+          ],
+          [
+            2735.836265,
+            2801.382779
+          ],
+          [
+            2737.682779,
+            2797.758792
+          ],
+          [
+            2740.558792,
+            2794.882779
+          ],
+          [
+            2744.182779,
+            2793.036265
+          ],
+          [
+            2748.2,
+            2792.4
+          ],
+          [
+            2752.217221,
+            2793.036265
+          ],
+          [
+            2755.841208,
+            2794.882779
+          ],
+          [
+            2758.717221,
+            2797.758792
+          ],
+          [
+            2760.563735,
+            2801.382779
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "planLabel": "Tank group beside refinery",
+        "contents": null,
+        "height": 1.2,
+        "heightEvidence": "Explicit estimate of open metal tank elevation and wall thickness. The plan circles establish position; contents are unverified."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540289.899822,
+              180017.338197
+            ],
+            [
+              540290.041689,
+              180017.046745
+            ],
+            [
+              540290.084198,
+              180016.726902
+            ],
+            [
+              540290.023189,
+              180016.409976
+            ],
+            [
+              540289.864632,
+              180016.126992
+            ],
+            [
+              540289.624049,
+              180015.905648
+            ],
+            [
+              540289.32499,
+              180015.767613
+            ],
+            [
+              540288.996729,
+              180015.726397
+            ],
+            [
+              540288.671398,
+              180015.786035
+            ],
+            [
+              540288.380843,
+              180015.94069
+            ],
+            [
+              540288.153505,
+              180016.175222
+            ],
+            [
+              540288.011638,
+              180016.466675
+            ],
+            [
+              540287.969129,
+              180016.786518
+            ],
+            [
+              540288.030139,
+              180017.103443
+            ],
+            [
+              540288.188695,
+              180017.386428
+            ],
+            [
+              540288.429278,
+              180017.607771
+            ],
+            [
+              540288.728337,
+              180017.745807
+            ],
+            [
+              540289.056598,
+              180017.787023
+            ],
+            [
+              540289.381929,
+              180017.727384
+            ],
+            [
+              540289.672485,
+              180017.57273
+            ],
+            [
+              540289.899822,
+              180017.338197
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lyle-refinery-water-5",
+        "kind": "tank",
+        "name": "Tank beside refinery",
+        "sourceId": "goad-g34",
+        "nativePixels": [
+          [
+            2737.8,
+            2839.2
+          ],
+          [
+            2737.163735,
+            2843.217221
+          ],
+          [
+            2735.317221,
+            2846.841208
+          ],
+          [
+            2732.441208,
+            2849.717221
+          ],
+          [
+            2728.817221,
+            2851.563735
+          ],
+          [
+            2724.8,
+            2852.2
+          ],
+          [
+            2720.782779,
+            2851.563735
+          ],
+          [
+            2717.158792,
+            2849.717221
+          ],
+          [
+            2714.282779,
+            2846.841208
+          ],
+          [
+            2712.436265,
+            2843.217221
+          ],
+          [
+            2711.8,
+            2839.2
+          ],
+          [
+            2712.436265,
+            2835.182779
+          ],
+          [
+            2714.282779,
+            2831.558792
+          ],
+          [
+            2717.158792,
+            2828.682779
+          ],
+          [
+            2720.782779,
+            2826.836265
+          ],
+          [
+            2724.8,
+            2826.2
+          ],
+          [
+            2728.817221,
+            2826.836265
+          ],
+          [
+            2732.441208,
+            2828.682779
+          ],
+          [
+            2735.317221,
+            2831.558792
+          ],
+          [
+            2737.163735,
+            2835.182779
+          ]
+        ],
+        "footprintEvidence": "Mapped outline traced from May 1900 Goad G34, British Library; native source pixels retained. Refused admission; internal detail is not independently verified.",
+        "planLabel": "Tank group beside refinery",
+        "contents": null,
+        "height": 1.2,
+        "heightEvidence": "Explicit estimate of open metal tank elevation and wall thickness. The plan circles establish position; contents are unverified."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              540289.88134,
+              180014.07876
+            ],
+            [
+              540290.023207,
+              180013.787308
+            ],
+            [
+              540290.065716,
+              180013.467464
+            ],
+            [
+              540290.004706,
+              180013.150539
+            ],
+            [
+              540289.846149,
+              180012.867554
+            ],
+            [
+              540289.605567,
+              180012.646211
+            ],
+            [
+              540289.306508,
+              180012.508175
+            ],
+            [
+              540288.978247,
+              180012.46696
+            ],
+            [
+              540288.652915,
+              180012.526598
+            ],
+            [
+              540288.36236,
+              180012.681253
+            ],
+            [
+              540288.135023,
+              180012.915785
+            ],
+            [
+              540287.993156,
+              180013.207237
+            ],
+            [
+              540287.950647,
+              180013.527081
+            ],
+            [
+              540288.011656,
+              180013.844006
+            ],
+            [
+              540288.170213,
+              180014.126991
+            ],
+            [
+              540288.410795,
+              180014.348334
+            ],
+            [
+              540288.709854,
+              180014.48637
+            ],
+            [
+              540289.038116,
+              180014.527585
+            ],
+            [
+              540289.363447,
+              180014.467947
+            ],
+            [
+              540289.654002,
+              180014.313292
+            ],
+            [
+              540289.88134,
+              180014.07876
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "lyle-overview",
+      "portrait": {"eyeFromTarget": [-200, 265, 149], "fov": 73, "evidence": "Viewing choice for a narrow screen, looking along the mapped ranges to keep the chimney tops in frame."},
+      "name": "Abram Lyle — complete refinery",
+      "position": [
+        540176.719958,
+        179779.0208355
+      ],
+      "positionY": 240,
+      "target": [
+        540266.719958,
+        180019.0208355
+      ],
+      "targetY": 12,
+      "fov": 60,
+      "priorPositionBNG": [
+        540257.958357,
+        179923.380779
+      ],
+      "priorTargetBNG": [
+        540236.729714,
+        180002.910547
+      ]
+    },
+    {
+      "id": "lyle-thames-frontage",
+      "name": "Abram Lyle — Plaistow Wharf from the Thames",
+      "position": [
+        540081.215088,
+        179883.108589
+      ],
+      "positionY": 37,
+      "target": [
+        540234.110238,
+        180001.166085
+      ],
+      "targetY": 14,
+      "fov": 50
+    },
+    {
+      "id": "lyle-boiler-yard",
+      "name": "Abram Lyle — boiler and refinery yard",
+      "position": [
+        540254.0990039476,
+        179950.78410260455
+      ],
+      "positionY": 26,
+      "target": [
+        540226.2241612059,
+        179993.4164921882
+      ],
+      "targetY": 14,
+      "fov": 70,
+      "priorPositionBNG": [
+        540238.337044,
+        179967.762991
+      ],
+      "priorTargetBNG": [
+        540226.224161,
+        179993.416492
+      ]
+    },
+    {
+      "id": "lyle-eastern-warehouses",
+      "name": "Abram Lyle — eastern warehouses and cooperage",
+      "position": [
+        540446.6499112092,
+        180036.07563634572
+      ],
+      "positionY": 95,
+      "target": [
+        540346.7198053885,
+        180087.70051091036
+      ],
+      "targetY": 10,
+      "fov": 60,
+      "priorPositionBNG": [
+        540402.722683,
+        180053.95102
+      ],
+      "priorTargetBNG": [
+        540346.719805,
+        180087.700511
+      ]
+    }
+  ]
+}
