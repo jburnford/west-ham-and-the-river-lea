@@ -17,10 +17,9 @@ Lyle and Anglo retain independent G34/G35 registrations. Walmsley uses a new
 G33 registration and original scan obtained on 14 October 2026. Admission was
 refused at Lyle and Walmsley, so internal details retain that source limitation.
 
-Current continuation: branch `silvertown-walmsley`, worktree
-`/tmp/book_website-walmsley`, preview port 4203. It includes the completed Lyle
-and Anglo branches; the main checkout still carries only Knight and the earlier
-Thames extension. Preserve that checkout's uncommitted work when integrating.
+The [streamed world report](STREAMED_REPORT.md) covers the December integration,
+including sources, checks, screenshots and the rebuild order after a change of
+ground. The October reports describe their own worktrees and previews.
 
 Next westward property: Thomas Farmer and Company Limited Chemical Manure
 Works at Hall's Wharf, G149 on G33. Its storage, acid chambers, pyrites furnaces
