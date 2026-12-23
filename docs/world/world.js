@@ -348,7 +348,7 @@ async function build() {
   const observer = new ResizeObserver(resize);
 
   /* Tide and flood share one water level. */
-  const water = await stream.loadWater();
+  await stream.loadWater();
   const plain = new THREE.MeshStandardMaterial({ color: 0x477987, roughness: 0.9 });
   let floodLevel = null;
   function applyLevel(level) {
@@ -369,9 +369,7 @@ async function build() {
     flooded = levelODN !== null;
     floodLevel = flooded ? levelODN - world.odnMinusSceneY : null;
     // The flood's colours show depth; reflections would hide them.
-    water.traverse((o) => {
-      if (o.isMesh) o.material = flooded ? plain : surfaces.materials[o.userData.group.shared];
-    });
+    stream.setFloodMaterial(flooded ? plain : null);
     applyLevel(floodLevel ?? tideControl.snapshot().level);
     invalidate();
   }

@@ -3,6 +3,11 @@
 import * as THREE from './vendor/three/three.module.js';
 import { photoDetails } from './photo-details.js';
 import { factoryBuildings } from './factory-buildings.js';
+import { silvertownFactories } from './silvertown-factories.js';
+import { lyleFactories } from './silvertown-lyle.js';
+import { angloFactories } from './silvertown-anglo.js';
+import { walmsleyFactories } from './silvertown-walmsley.js';
+import { loadThamesBarking, applyThamesBarking, thamesBarking } from './thames-barking.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
 import { regionalFootprints } from './regional-footprints.js';
@@ -209,6 +214,15 @@ function populateDestinations() {
   for (const [label, views] of [
     ['Areas', districtViews],
     ['Factories', factoryViews(data.factoryBuildings)],
+    [
+      'Silvertown',
+      data.silvertown.map(({ sites: [site], views: [view] }) => ({
+        ...view,
+        id: `factory-${site.id}`,
+        name: site.name,
+      })),
+    ],
+    ['Thames', data.thamesBarking?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
   ]) {
@@ -498,6 +512,11 @@ function update() {
     tideObjects: scene?.userData.tideObjects,
     gardens: scene?.userData.gardenReview,
     factoryBuildings: scene?.userData.factoryBuildings,
+    silvertownFactories: scene?.userData.silvertownFactories,
+    lyleFactories: scene?.userData.lyleFactories,
+    angloFactories: scene?.userData.angloFactories,
+    walmsleyFactories: scene?.userData.walmsleyFactories,
+    thamesBarking: scene?.userData.thamesBarking,
     factoryYards: scene?.userData.factoryYards,
     housing: scene?.userData.housingDetails,
     regionalFootprints: regionalPlans?.stats,
@@ -522,7 +541,14 @@ function planPath(polygons) {
 function setPlanScope(plan, regional) {
   if (plan.regional === regional) return;
   plan.regional = regional;
-  const [a, b, c, d] = data.regionalFootprints.bounds;
+  const [a, b, c, d] = data.thamesBarking
+    ? [
+        data.thamesBarking.navigationBounds.x[0],
+        data.thamesBarking.navigationBounds.z[0],
+        data.thamesBarking.navigationBounds.x[1],
+        data.thamesBarking.navigationBounds.z[1],
+      ]
+    : data.regionalFootprints.bounds;
   plan.svg.setAttribute('viewBox', regional ? `${a} ${b} ${c - a} ${d - b}` : plan.viewBox);
   plan.marker.setAttribute('r', regional ? (plan.labels ? 65 : 140) : plan.markerRadius);
   plan.label?.setAttribute('font-size', regional ? '90' : '24');
@@ -567,6 +593,9 @@ function buildPlan(container, { viewBox, labels = true, markerRadius = 8, stroke
     element('path', { d: planPath(r.polygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' })
   );
   element('path', { d: planPath(data.riverSystem.waterPolygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
+  element('path', { d: planPath(data.riverSystem.tidalWaterPolygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
+  if (data.thamesBarking)
+    element('path', { d: planPath(data.thamesBarking.waterPolygons), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
   for (const r of data.infrastructure.railways)
     if (r.northernWater) element('path', { d: planPath(r.northernWater), fill: '#9bb8b7', 'fill-rule': 'evenodd' });
   for (const ditch of data.riverNetwork.marshDitches.features)
@@ -1195,6 +1224,27 @@ function buildScene() {
       box(scene, edge[i - 1][0], ha, edge[i - 1][1], 0.1, 1.1, 0.1, materials.iron);
     }
   }
+  mark('thames-barking');
+  scene.userData.thamesBarking = thamesBarking({ THREE, scene, data: data.thamesBarking, materials });
+  const works = {
+    THREE,
+    scene,
+    materials,
+    level: terrain.level,
+    regionalGround: data.riverSystem.regionalGround,
+    box,
+    cylinder,
+    beam,
+  };
+  const [knight, lyle, anglo, walmsley] = data.silvertown;
+  mark('silvertown-factories');
+  scene.userData.silvertownFactories = silvertownFactories({ ...works, data: knight });
+  mark('silvertown-lyle');
+  scene.userData.lyleFactories = lyleFactories({ ...works, data: lyle });
+  mark('silvertown-anglo');
+  scene.userData.angloFactories = angloFactories({ ...works, data: anglo });
+  mark('silvertown-walmsley');
+  scene.userData.walmsleyFactories = walmsleyFactories({ ...works, data: walmsley });
   mark(null);
   batchStatic();
   const tidalMeshes = [],
@@ -1256,6 +1306,7 @@ function buildScene() {
     landMaterial: materials.land,
     existingGround: data.riverNetwork.baseGround,
     regionalGround: data.riverSystem.regionalGround,
+    waterGround: data.thamesBarking?.regionalWaterGround,
     landscapeActive: Boolean(data.mainLandscape),
     lite,
     render: () => requestAnimationFrame(update),
@@ -1369,6 +1420,8 @@ try {
     cranesData,
     coalTrafficData,
     yardAtlas,
+    silvertown,
+    thamesBarkingData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1390,6 +1443,8 @@ try {
     load('./data/wharf-cranes.json'),
     load('./data/coal-traffic.json'),
     loadYardAtlas(load, { lite }),
+    Promise.all(['factories', 'lyle', 'anglo', 'walmsley'].map((file) => load(`./data/silvertown-${file}.json`))),
+    loadThamesBarking(load),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1408,12 +1463,14 @@ try {
   data.wharfCranes = cranesData;
   data.coalTraffic = coalTrafficData;
   data.yardAtlas = yardAtlas;
+  data.silvertown = silvertown;
   data.paths = pathsData;
   data.elevation = elevation;
   applyHistoricElevation(data);
   data.riverSystem = system;
   applyRiverSystem(data);
   applyMainLandscape(data, mainLandscape);
+  applyThamesBarking(data, thamesBarkingData);
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([
@@ -1421,6 +1478,8 @@ try {
     data.mainLandscape && { positions: data.mainLandscape.grids.groundMesh },
     { positions: data.riverNetwork.positions, indices: data.riverNetwork.indices },
     { positions: data.riverSystem.positions, indices: data.riverSystem.indices },
+    data.thamesBarking && { positions: data.thamesBarking.positions, indices: data.thamesBarking.indices },
+    data.thamesBarking && { positions: data.thamesBarking.systemEdges },
   ]);
   data.neighbourhood.terraces = housing.rows.filter((r) => r.group === 'district');
   data.southwest.rows = housing.rows.filter((r) => r.group === 'southwest');

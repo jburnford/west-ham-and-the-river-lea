@@ -7,6 +7,7 @@ export function regionalFootprints({
   landMaterial,
   existingGround,
   regionalGround,
+  waterGround,
   landscapeActive = false,
   lite,
   render,
@@ -103,7 +104,12 @@ export function regionalFootprints({
     ].map(([x, z]) => new THREE.Vector2(x, -z))
   );
   waterOutline.holes.push(outline.holes[0]);
-  const waterGeometry = new THREE.ShapeGeometry(waterOutline);
+  const waterShapes = waterGround?.map((rings) => {
+    const shape = new THREE.Shape(rings[0].map(([x, z]) => new THREE.Vector2(x, -z)));
+    for (const ring of rings.slice(1)) shape.holes.push(new THREE.Path(ring.map(([x, z]) => new THREE.Vector2(x, -z))));
+    return shape;
+  });
+  const waterGeometry = new THREE.ShapeGeometry(waterShapes || waterOutline);
   waterGeometry.rotateX(-Math.PI / 2);
   waterGeometry.translate(0, -0.085, 0);
   const waterPositions = waterGeometry.attributes.position,
