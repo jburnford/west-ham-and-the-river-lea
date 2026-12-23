@@ -12,10 +12,12 @@ from scipy.spatial import Delaunay
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.strtree import STRtree
 
+from trace_south_streets import street_polygon
 from build_royal_docks import E0, N0, OUT, ROOT, applied, level_of, polygons, sha, upward
 
 SPACING = 3.4  # metres between parallel tracks
-GRADE = 1 / 26  # how steeply a road or railway climbs to a bridge or a quay: estimate
+GRADE = 1 / 26  # how steeply a railway climbs to a bridge or a quay: estimate
+ROAD_GRADE = 1 / 17  # roads: from 20 ft at the station to about 10 ft at Burnham Street on the plan
 FOOTWAY = 1.9
 
 
@@ -72,23 +74,23 @@ def build():
     decks = [(level_of(f["properties"]["value_ft"]), local(shape(f["geometry"]))) for f in lines["features"] if f["properties"]["kind"] == "deck"]
     quays = [(e["level"], polygons(e["rings"])) for e in docks["estates"]]
 
-    def climb(xz, places):
+    def climb(xz, places, grade=GRADE):
         points, y = shapely.points(np.asarray(xz, float)), np.full(len(xz), -np.inf)
         for level, g in places:
-            y = np.maximum(y, level + 0.02 - shapely.distance(points, g) * GRADE)
+            y = np.maximum(y, level + 0.02 - shapely.distance(points, g) * grade)
         return y
 
-    exclude = shapely.union_all([local(shape(f["geometry"])) for f in lines["features"] if f["properties"]["kind"] == "exclude"] + [q for _, q in quays])
+    estate = shapely.union_all([q for _, q in quays])
     iron_bridge = local(shape(next(f for f in lines["features"] if f["properties"]["id"] == "iron-bridge")["geometry"])).buffer(75)
     water = shapely.union_all([polygons(docks["waterPolygons"]), polygons(docks["dryDocks"]), polygons(thames["waterPolygons"])])
-    printed = shapely.union_all([local(shape(f["geometry"])).buffer(0) for f in streets["features"]])
     crossing = shapely.union_all([g.buffer(3) for _, g in decks])
-    printed = printed.difference(exclude.union(water).difference(crossing))
-    links = shapely.union_all([local(shape(f["geometry"])).buffer(f["properties"]["width"] / 2, join_style="mitre", cap_style="round") for f in lines["features"] if f["properties"]["kind"] == "road"])
-    links = links.difference(water.difference(crossing))
-    road = printed.union(links).buffer(1.5, quad_segs=2).buffer(-1.5, quad_segs=2)
+    # Every street is a strip along its centreline, with rounded kerbs where streets meet.
+    way = [(f["properties"], street_polygon(shapely.get_coordinates(local(shape(f["geometry"]))), f["properties"]["widths"])) for f in streets["features"]]
+    plain = shapely.union_all([g for p, g in way if not p["climb"]]).difference(estate.difference(crossing))
+    road = plain.union(shapely.union_all([g for p, g in way if p["climb"]])).difference(water.difference(crossing))
+    road = road.buffer(2.5, quad_segs=3).buffer(-2.5, quad_segs=3)
     road = road.intersection(borough.buffer(4).union(iron_bridge)).intersection(area)
-    road = shapely.simplify(road, 0.35).buffer(0)
+    road = shapely.simplify(road, 0.12).buffer(0)
     road = shapely.union_all([g for g in shapely.get_parts(road) if g.area > 260])
 
     rails = [(f["properties"], local(shape(f["geometry"]))) for f in lines["features"] if f["properties"]["kind"] == "rail"]
@@ -105,13 +107,13 @@ def build():
     bed = shapely.simplify(bed, 0.2).buffer(0)
     climbing = shapely.union_all([t.buffer(3) for p, t in tracks if p.get("ramp")])
     # Only the roads that really go up to a bridge or the quays climb.
-    ways = shapely.union_all([local(shape(f["geometry"])).buffer(f["properties"]["width"] / 2 + 3) for f in lines["features"] if f["properties"].get("climb")])
+    ways = shapely.union_all([g.buffer(3) for p, g in way if p["climb"]])
     uphill = shapely.union_all([g.buffer(125) for _, g in decks]).intersection(ways)
 
     def road_height(xz):
         y = old_level(xz)
         near = shapely.contains_xy(uphill, *np.asarray(xz).T)
-        return np.where(near, np.maximum(y, climb(xz, decks)), y)
+        return np.where(near, np.maximum(y, climb(xz, decks, ROAD_GRADE)), y)
 
     def rail_height(xz):
         y, points = old_level(xz), np.asarray(xz)
@@ -191,11 +193,12 @@ def build():
         "schemaVersion": 1, "epoch": "1900", "origin": {"easting": E0, "northing": N0}, "crs": "EPSG:27700", "inputHashes": {p: sha(p) for p in dict.fromkeys(inputs)},
         "surfaces": surfaces, "skirts": len(skirts), "rails": len(steel), "sleepers": len(sleepers), "trackMetres": round(length), "roadAreaM2": round(road.area),
         "roadPolygons": [[np.round(shapely.get_coordinates(r), 1).tolist() for r in [g.exterior, *g.interiors]] for g in shapely.get_parts(shapely.simplify(road, 1))],
+        "streets": [{"name": p["name"], "printed": p["printed"], "route": np.round(shapely.get_coordinates(local(shape(f["geometry"]))), 1).tolist()} for f in streets["features"] for p in [f["properties"]]],
         "railRoutes": [{"name": p["name"], "route": np.round(shapely.get_coordinates(t), 1).tolist()} for p, t in rails],
         "views": [seen("canning-town", "Canning Town — Barking Road and the station", [330, 130, 1900], [520, 0, 1620]),
                   seen("thames-wharf-sidings", "Thames Wharf — railway sidings", [980, 110, 2760], [880, 0, 2560]),
                   seen("silvertown-streets", "Silvertown — North Woolwich Road", [2560, 120, 3330], [2820, 0, 3060])],
-        "limitations": ["Streets are the space between the printed lines of the plan; paving, footway width and gradients are estimates.",
+        "limitations": ["Streets are read by eye and fitted between the building footprints of 1891-96; paving, footway width and gradients are estimates.",
                         "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, stations and signals are not modelled.",
                         "Houses beside these streets are not modelled yet."]}, separators=(",", ":")) + "\n")
     print({k: v["triangles"] for k, v in surfaces.items()}, "skirts", len(skirts), "track km", round(length / 1000, 1), "sleepers", len(sleepers), "road ha", round(road.area / 1e4, 1))

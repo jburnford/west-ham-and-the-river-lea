@@ -37,6 +37,20 @@ for (const [name, x, z] of [
   for (let dx = -20; dx <= 20; dx += 4) for (let dz = -20; dz <= 20; dz += 4) found ||= onRoad(x + dx, z + dz);
   assert.ok(found, `${name} is missing`);
 }
+// Each street is drawn, unbroken, along its whole centreline.
+assert.ok(data.streets.length > 280, `only ${data.streets.length} streets`);
+const broken = [];
+for (const { name, route } of data.streets)
+  for (let i = 1; i < route.length; i++) {
+    const [[ax, az], [bx, bz]] = [route[i - 1], route[i]],
+      steps = Math.ceil(Math.hypot(bx - ax, bz - az) / 5);
+    for (let k = 1; k < steps; k++) {
+      const x = ax + ((bx - ax) * k) / steps,
+        z = az + ((bz - az) * k) / steps;
+      if (z > 602 && !onRoad(x, z)) broken.push(`${name} at ${x.toFixed(0)}, ${z.toFixed(0)}`);
+    }
+  }
+assert.deepEqual(broken, [], 'streets with gaps');
 for (const id of ['canning-town', 'thames-wharf-sidings', 'silvertown-streets', 'coal-depot', 'premier-mills'])
   assert.ok(
     world.views.some((v) => v.id === id),
