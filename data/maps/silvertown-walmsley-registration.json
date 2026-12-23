@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "siteId": "walmsley",
+  "epoch": "May 1900",
+  "crs": "EPSG:27700",
+  "origin": {
+    "easting": 538900,
+    "northing": 183209
+  },
+  "method": "Independent affine fit using four corners of the southern warehouse/kiln block and two points on the main malt-house east wall.",
+  "accuracyCaution": "Control residuals describe these selected envelopes only. Earlier OS and May 1900 Goad differ; elevations and internal continuity are not measured. Admission refused is recorded on Goad.",
+  "sheets": {
+    "g33": {
+      "sourceId": "goad-g33",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_33_%28BL_152183%29.tiff",
+      "sourceArchive": "reference/silvertown-factories-2026-10-10/goad-g33.tiff",
+      "archiveKind": "original_scan",
+      "pixelDimensions": [
+        3119,
+        3683
+      ],
+      "workingPreviewWidth": 3119,
+      "sha256": "80eb1757a1a706aa69cbe29c9d24d95a89749aae259623ba7f5f857c655108f8",
+      "nativePixelToBNGMatrix": [
+        [
+          0.06316571230493548,
+          -0.052387529275995354
+        ],
+        [
+          -0.05331792388227541,
+          -0.06133227508735217
+        ],
+        [
+          540085.9576193898,
+          180387.75749690784
+        ]
+      ],
+      "rmsMetres": 0.423717284580272,
+      "controls": [
+        {
+          "osSourceFid": 2197,
+          "nativePixel": [
+            2037,
+            2848
+          ],
+          "bng": [
+            540063.0070512154,
+            180106.87930436525
+          ],
+          "residualMetres": 0.5591631860688074
+        },
+        {
+          "osSourceFid": 2197,
+          "nativePixel": [
+            2323,
+            2925
+          ],
+          "bng": [
+            540076.7086342273,
+            180087.2278915724
+          ],
+          "residualMetres": 0.564225361597996
+        },
+        {
+          "osSourceFid": 2197,
+          "nativePixel": [
+            2200,
+            3366
+          ],
+          "bng": [
+            540045.4792347869,
+            180065.79821375175
+          ],
+          "residualMetres": 0.2634867335260627
+        },
+        {
+          "osSourceFid": 2197,
+          "nativePixel": [
+            1910,
+            3288
+          ],
+          "bng": [
+            540031.0689140864,
+            180085.54318441323
+          ],
+          "residualMetres": 0.5428394080020318
+        },
+        {
+          "osSourceFid": 2374,
+          "nativePixel": [
+            2676,
+            1624
+          ],
+          "bng": [
+            540168.2876405198,
+            180147.74891311664
+          ],
+          "residualMetres": 0.24377398755747612
+        },
+        {
+          "osSourceFid": 2374,
+          "nativePixel": [
+            2463,
+            2400
+          ],
+          "bng": [
+            540113.683254473,
+            180111.42833084887
+          ],
+          "residualMetres": 0.1505943476813221
+        }
+      ],
+      "independentChecks": [
+        {
+          "osSourceFid": 18693,
+          "workingPixelEnvelope": [
+            [
+              2177,
+              2455
+            ],
+            [
+              2293,
+              2486
+            ],
+            [
+              2205,
+              2805
+            ],
+            [
+              2088,
+              2774
+            ]
+          ],
+          "tracedAreaCoveredByOSEnvelope": 0.9181747074876,
+          "evidence": "Independent long malt-house outline, not a control used for the affine fit."
+        },
+        {
+          "osSourceFid": 21893,
+          "workingPixelEnvelope": [
+            [
+              2361,
+              2503
+            ],
+            [
+              2433,
+              2522
+            ],
+            [
+              2325,
+              2919
+            ],
+            [
+              2209,
+              2888
+            ],
+            [
+              2220,
+              2857
+            ],
+            [
+              2253,
+              2866
+            ]
+          ],
+          "tracedAreaCoveredByOSEnvelope": 0.9730978269433684,
+          "evidence": "Independent long malt-house outline, not a control used for the affine fit."
+        }
+      ]
+    }
+  }
+}

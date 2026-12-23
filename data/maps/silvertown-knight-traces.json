@@ -1,0 +1,2003 @@
+{
+  "schemaVersion": 1,
+  "siteId": "john-knight",
+  "name": "John Knight & Sons — Silvertown Soap Works",
+  "epoch": "May 1900",
+  "sourceId": "goad-g36-1",
+  "sourceNativePixelDimensions": [
+    3126,
+    2206
+  ],
+  "planSourceUrl": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_36-1_%28BL_152189%29.tiff",
+  "facadeSourceUrl": "https://commons.wikimedia.org/wiki/File:John_Knight_%26_Sons_Silvertown_factory.png",
+  "interpretation": "Manual compartment tracing. Unexplained 1=2 labels retained without claiming two separate floors. Eaves, openings, roof subdivisions, stock quantities and minor chimney heights estimated.",
+  "buildings": [
+    {
+      "id": "knight-tallow-refinery",
+      "name": "Tallow refinery",
+      "nativePixels": [
+        [
+          457.867059,
+          126.845
+        ],
+        [
+          735.529412,
+          126.845
+        ],
+        [
+          735.529412,
+          264.72
+        ],
+        [
+          457.867059,
+          264.72
+        ]
+      ],
+      "goadStoreyLabel": "2",
+      "height": 8,
+      "storeys": 2,
+      "roofBays": 2,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-cotton-seed-cake",
+      "name": "Cotton seed and cake store",
+      "nativePixels": [
+        [
+          457.867059,
+          264.72
+        ],
+        [
+          735.529412,
+          264.72
+        ],
+        [
+          735.529412,
+          448.553333
+        ],
+        [
+          457.867059,
+          448.553333
+        ]
+      ],
+      "goadStoreyLabel": null,
+      "height": 7.4,
+      "storeys": 2,
+      "roofBays": 2,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-cake-store",
+      "name": "Cotton seed cake store",
+      "nativePixels": [
+        [
+          735.529412,
+          126.845
+        ],
+        [
+          844.02,
+          126.845
+        ],
+        [
+          844.02,
+          226.115
+        ],
+        [
+          735.529412,
+          226.115
+        ]
+      ],
+      "goadStoreyLabel": "2",
+      "height": 7.4,
+      "storeys": 2,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-seed-engine",
+      "name": "Cotton-seed engine and hopper",
+      "nativePixels": [
+        [
+          735.529412,
+          340.091667
+        ],
+        [
+          864.247059,
+          340.091667
+        ],
+        [
+          864.247059,
+          448.553333
+        ],
+        [
+          735.529412,
+          448.553333
+        ]
+      ],
+      "goadStoreyLabel": null,
+      "height": 5.2,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-boiler-house",
+      "name": "Main boiler house",
+      "nativePixels": [
+        [
+          880.796471,
+          290.456667
+        ],
+        [
+          1121.682353,
+          290.456667
+        ],
+        [
+          1121.682353,
+          448.553333
+        ],
+        [
+          880.796471,
+          448.553333
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 6,
+      "storeys": 1,
+      "roofBays": 2,
+      "roofMaterial": "iron",
+      "roofRise": 0.8,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-stuff-house",
+      "name": "Stuff house",
+      "nativePixels": [
+        [
+          1123.521176,
+          224.276667
+        ],
+        [
+          1254.077647,
+          224.276667
+        ],
+        [
+          1254.077647,
+          351.121667
+        ],
+        [
+          1123.521176,
+          351.121667
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 5.2,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-boiling-house",
+      "name": "Boiling soap house",
+      "nativePixels": [
+        [
+          656.46,
+          448.553333
+        ],
+        [
+          941.477647,
+          448.553333
+        ],
+        [
+          941.477647,
+          1012.921667
+        ],
+        [
+          656.46,
+          1012.921667
+        ]
+      ],
+      "goadStoreyLabel": "3",
+      "height": 12.5,
+      "storeys": 3,
+      "roofBays": 1,
+      "roofMaterial": "iron",
+      "roofRise": 0.65,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad.",
+      "facade": {
+        "nativePixels": [
+          [
+            656.46,
+            448.553333
+          ],
+          [
+            656.46,
+            1012.921667
+          ]
+        ],
+        "bays": 9,
+        "sign": "JOHN KNIGHT & SONS  SILVERTOWN SOAP WORKS",
+        "basis": "Circa 1880 company engraving: arched openings, pilasters, cornice and rooftop lettering. Attribution to this May 1900 river-facing range is provisional; dimensions are estimated."
+      }
+    },
+    {
+      "id": "knight-frames-packing",
+      "name": "Frames, cutting and packing soap house",
+      "nativePixels": [
+        [
+          941.477647,
+          448.553333
+        ],
+        [
+          1263.271765,
+          448.553333
+        ],
+        [
+          1263.271765,
+          1012.921667
+        ],
+        [
+          941.477647,
+          1012.921667
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 6.6,
+      "storeys": 1,
+      "roofBays": 3,
+      "roofMaterial": "iron",
+      "roofRise": 0.75,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-melting-house",
+      "name": "Melting house",
+      "nativePixels": [
+        [
+          1373.601176,
+          235.306667
+        ],
+        [
+          1756.076471,
+          235.306667
+        ],
+        [
+          1756.076471,
+          599.296667
+        ],
+        [
+          1373.601176,
+          599.296667
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 7.2,
+      "storeys": 1,
+      "roofBays": 3,
+      "roofMaterial": "iron",
+      "roofRise": 0.8,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-fat-drying",
+      "name": "Fat drying and margarine",
+      "nativePixels": [
+        [
+          1379.117647,
+          709.596667
+        ],
+        [
+          1754.237647,
+          709.596667
+        ],
+        [
+          1754.237647,
+          893.43
+        ],
+        [
+          1379.117647,
+          893.43
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 6.6,
+      "storeys": 1,
+      "roofBays": 2,
+      "roofMaterial": "iron",
+      "roofRise": 0.75,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-toilet-house",
+      "name": "Toilet soap house",
+      "nativePixels": [
+        [
+          1379.117647,
+          893.43
+        ],
+        [
+          1645.747059,
+          893.43
+        ],
+        [
+          1645.747059,
+          1086.455
+        ],
+        [
+          1379.117647,
+          1086.455
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 6.6,
+      "storeys": 1,
+      "roofBays": 2,
+      "roofMaterial": "iron",
+      "roofRise": 0.75,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-hot-rooms",
+      "name": "Hot rooms",
+      "nativePixels": [
+        [
+          1645.747059,
+          893.43
+        ],
+        [
+          1754.237647,
+          893.43
+        ],
+        [
+          1754.237647,
+          1086.455
+        ],
+        [
+          1645.747059,
+          1086.455
+        ]
+      ],
+      "goadStoreyLabel": "2",
+      "height": 7.4,
+      "storeys": 2,
+      "roofBays": 1,
+      "roofMaterial": "iron",
+      "roofRise": 0.7,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-fodder-store",
+      "name": "Fodder store and candle department",
+      "nativePixels": [
+        [
+          1866.405882,
+          193.025
+        ],
+        [
+          2042.932941,
+          193.025
+        ],
+        [
+          2042.932941,
+          599.296667
+        ],
+        [
+          1866.405882,
+          599.296667
+        ]
+      ],
+      "goadStoreyLabel": "2",
+      "height": 7.6,
+      "storeys": 2,
+      "roofBays": 2,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-wheelwright",
+      "name": "Wheelwright shop",
+      "nativePixels": [
+        [
+          2197.394118,
+          227.953333
+        ],
+        [
+          2305.884706,
+          227.953333
+        ],
+        [
+          2305.884706,
+          549.661667
+        ],
+        [
+          2197.394118,
+          549.661667
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 4.6,
+      "storeys": 1,
+      "roofBays": 2,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-paint-shop",
+      "name": "Paint shop",
+      "nativePixels": [
+        [
+          2197.394118,
+          549.661667
+        ],
+        [
+          2305.884706,
+          549.661667
+        ],
+        [
+          2305.884706,
+          599.296667
+        ],
+        [
+          2197.394118,
+          599.296667
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 4.1,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-wash-house",
+      "name": "Wash house",
+      "nativePixels": [
+        [
+          2197.394118,
+          599.296667
+        ],
+        [
+          2305.884706,
+          599.296667
+        ],
+        [
+          2305.884706,
+          656.285
+        ],
+        [
+          2197.394118,
+          656.285
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 3.7,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-cases-lumber",
+      "name": "Cases and lumber store",
+      "nativePixels": [
+        [
+          2197.394118,
+          656.285
+        ],
+        [
+          2337.144706,
+          656.285
+        ],
+        [
+          2337.144706,
+          729.818333
+        ],
+        [
+          2197.394118,
+          729.818333
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 4.4,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-mens-room",
+      "name": "Mens room",
+      "nativePixels": [
+        [
+          2145.907059,
+          729.818333
+        ],
+        [
+          2248.881176,
+          729.818333
+        ],
+        [
+          2248.881176,
+          878.723333
+        ],
+        [
+          2145.907059,
+          878.723333
+        ]
+      ],
+      "goadStoreyLabel": "2=2",
+      "height": 7.4,
+      "storeys": 2,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-fire-brigade",
+      "name": "Fire brigade room",
+      "nativePixels": [
+        [
+          1897.665882,
+          689.375
+        ],
+        [
+          2011.672941,
+          689.375
+        ],
+        [
+          2011.672941,
+          878.723333
+        ],
+        [
+          1897.665882,
+          878.723333
+        ]
+      ],
+      "goadStoreyLabel": "2",
+      "height": 7.4,
+      "storeys": 2,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-office",
+      "name": "Offices",
+      "nativePixels": [
+        [
+          1899.504706,
+          1036.82
+        ],
+        [
+          2048.449412,
+          1022.113333
+        ],
+        [
+          2048.449412,
+          1345.66
+        ],
+        [
+          1903.182353,
+          1345.66
+        ]
+      ],
+      "goadStoreyLabel": "2",
+      "height": 7.5,
+      "storeys": 2,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-lie-house",
+      "name": "Lye house",
+      "nativePixels": [
+        [
+          294.211765,
+          748.201667
+        ],
+        [
+          470.738824,
+          729.818333
+        ],
+        [
+          501.998824,
+          1014.76
+        ],
+        [
+          321.794118,
+          1033.143333
+        ]
+      ],
+      "goadStoreyLabel": "2 / 1=2",
+      "height": 8,
+      "storeys": 2,
+      "roofBays": 2,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-old-glycerine",
+      "name": "Old glycerine house",
+      "nativePixels": [
+        [
+          641.749412,
+          1112.191667
+        ],
+        [
+          967.221176,
+          1112.191667
+        ],
+        [
+          967.221176,
+          1198.593333
+        ],
+        [
+          704.269412,
+          1198.593333
+        ],
+        [
+          671.170588,
+          1163.665
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 6.2,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-glycerine-engine",
+      "name": "Glycerine engine house",
+      "nativePixels": [
+        [
+          761.272941,
+          1198.593333
+        ],
+        [
+          967.221176,
+          1198.593333
+        ],
+        [
+          967.221176,
+          1284.995
+        ],
+        [
+          761.272941,
+          1284.995
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 4.8,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-acid-house",
+      "name": "Acid house",
+      "nativePixels": [
+        [
+          704.269412,
+          1284.995
+        ],
+        [
+          967.221176,
+          1284.995
+        ],
+        [
+          967.221176,
+          1369.558333
+        ],
+        [
+          704.269412,
+          1369.558333
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 6.2,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-glycerine-house",
+      "name": "Glycerine house",
+      "nativePixels": [
+        [
+          967.221176,
+          1194.916667
+        ],
+        [
+          1357.051765,
+          1194.916667
+        ],
+        [
+          1357.051765,
+          1373.235
+        ],
+        [
+          967.221176,
+          1373.235
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 6.8,
+      "storeys": 1,
+      "roofBays": 3,
+      "roofMaterial": "iron",
+      "roofRise": 0.75,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-mechanics-shop",
+      "name": "Mechanics shop",
+      "nativePixels": [
+        [
+          1357.051765,
+          1196.755
+        ],
+        [
+          1529.901176,
+          1196.755
+        ],
+        [
+          1529.901176,
+          1373.235
+        ],
+        [
+          1357.051765,
+          1373.235
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 5.4,
+      "storeys": 1,
+      "roofBays": 2,
+      "roofMaterial": "iron",
+      "roofRise": 0.65,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-bone-house",
+      "name": "Bone boiling house",
+      "nativePixels": [
+        [
+          1529.901176,
+          1152.635
+        ],
+        [
+          1634.714118,
+          1152.635
+        ],
+        [
+          1634.714118,
+          1373.235
+        ],
+        [
+          1529.901176,
+          1373.235
+        ]
+      ],
+      "goadStoreyLabel": "3",
+      "height": 11.1,
+      "storeys": 3,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-smithy",
+      "name": "Smithy",
+      "nativePixels": [
+        [
+          1634.714118,
+          1196.755
+        ],
+        [
+          1732.171765,
+          1196.755
+        ],
+        [
+          1732.171765,
+          1373.235
+        ],
+        [
+          1634.714118,
+          1373.235
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 5.2,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-tallow-candles",
+      "name": "Tallow candles",
+      "nativePixels": [
+        [
+          1732.171765,
+          1196.755
+        ],
+        [
+          1814.918824,
+          1196.755
+        ],
+        [
+          1814.918824,
+          1373.235
+        ],
+        [
+          1732.171765,
+          1373.235
+        ]
+      ],
+      "goadStoreyLabel": null,
+      "height": 6,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-bone-shed",
+      "name": "Bone shed",
+      "nativePixels": [
+        [
+          365.925882,
+          1115.868333
+        ],
+        [
+          524.064706,
+          1115.868333
+        ],
+        [
+          524.064706,
+          1284.995
+        ],
+        [
+          365.925882,
+          1284.995
+        ]
+      ],
+      "goadStoreyLabel": null,
+      "height": 4,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-cooperage",
+      "name": "Cooperage",
+      "nativePixels": [
+        [
+          1022.385882,
+          1378.75
+        ],
+        [
+          1176.847059,
+          1378.75
+        ],
+        [
+          1176.847059,
+          1444.93
+        ],
+        [
+          1022.385882,
+          1444.93
+        ]
+      ],
+      "goadStoreyLabel": "1=2",
+      "height": 4.8,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-pump-house",
+      "name": "Pump house",
+      "nativePixels": [
+        [
+          1222.817647,
+          1378.75
+        ],
+        [
+          1347.857647,
+          1378.75
+        ],
+        [
+          1347.857647,
+          1446.768333
+        ],
+        [
+          1222.817647,
+          1446.768333
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 4.1,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-east-store",
+      "name": "East store",
+      "nativePixels": [
+        [
+          2042.932941,
+          193.025
+        ],
+        [
+          2197.394118,
+          193.025
+        ],
+        [
+          2197.394118,
+          599.296667
+        ],
+        [
+          2042.932941,
+          599.296667
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 4.6,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "iron",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-store-extension",
+      "name": "Store extension",
+      "nativePixels": [
+        [
+          2042.932941,
+          599.296667
+        ],
+        [
+          2145.907059,
+          599.296667
+        ],
+        [
+          2145.907059,
+          878.723333
+        ],
+        [
+          2042.932941,
+          878.723333
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 4.6,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "iron",
+      "roofRise": 1.1,
+      "elevationBasis": "Estimated eaves, roof pitch and openings; plan compartment and raw storey label from May 1900 Goad."
+    },
+    {
+      "id": "knight-wheel-store",
+      "name": "Wheel store",
+      "nativePixels": [
+        [
+          2164.295294,
+          110.3
+        ],
+        [
+          2265.430588,
+          106.623333
+        ],
+        [
+          2265.430588,
+          141.551667
+        ],
+        [
+          2164.295294,
+          145.228333
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 3.4,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 0.6,
+      "elevationBasis": "May 1900 Goad single-storey store along the northern boundary; eaves, roof pitch and openings estimated."
+    },
+    {
+      "id": "knight-barrel-store",
+      "name": "Barrel store",
+      "nativePixels": [
+        [
+          2342.661176,
+          104.785
+        ],
+        [
+          2489.767059,
+          99.27
+        ],
+        [
+          2489.767059,
+          134.198333
+        ],
+        [
+          2342.661176,
+          139.713333
+        ]
+      ],
+      "goadStoreyLabel": "1",
+      "height": 3.4,
+      "storeys": 1,
+      "roofBays": 1,
+      "roofMaterial": "slate",
+      "roofRise": 0.6,
+      "elevationBasis": "May 1900 Goad single-storey store along the northern boundary; eaves, roof pitch and openings estimated."
+    }
+  ],
+  "chimneys": [
+    {
+      "id": "knight-main-chimney",
+      "nativePixel": [
+        1219.14,
+        395.241667
+      ],
+      "mappedHeightFeet": 250,
+      "height": 76.2,
+      "radius": 2.0,
+      "section": "octagonal",
+      "heightBasis": "Goad annotated height"
+    },
+    {
+      "id": "knight-glycerine-chimney",
+      "nativePixel": [
+        1088.583529,
+        1347.498333
+      ],
+      "mappedHeightFeet": 60,
+      "height": 18.288,
+      "radius": 1.05,
+      "section": "square",
+      "heightBasis": "Goad annotated height"
+    },
+    {
+      "id": "knight-mechanics-chimney",
+      "nativePixel": [
+        1390.150588,
+        1351.175
+      ],
+      "mappedHeightFeet": 50,
+      "height": 15.24,
+      "radius": 0.85,
+      "section": "square",
+      "heightBasis": "Goad annotated height"
+    },
+    {
+      "id": "knight-candles-chimney",
+      "nativePixel": [
+        1653.102353,
+        1358.528333
+      ],
+      "mappedHeightFeet": null,
+      "height": 12,
+      "radius": 0.6,
+      "section": "square",
+      "heightBasis": "Mapped base; height estimated"
+    },
+    {
+      "id": "knight-old-glycerine-chimney",
+      "nativePixel": [
+        970.898824,
+        1150.796667
+      ],
+      "mappedHeightFeet": null,
+      "height": 12,
+      "radius": 0.6,
+      "section": "square",
+      "heightBasis": "Mapped base; height estimated"
+    }
+  ],
+  "canopies": [
+    {
+      "id": "knight-covered-yard",
+      "nativePixels": [
+        [
+          1263.271765,
+          448.553333
+        ],
+        [
+          1373.601176,
+          448.553333
+        ],
+        [
+          1373.601176,
+          599.296667
+        ],
+        [
+          1756.076471,
+          599.296667
+        ],
+        [
+          1756.076471,
+          709.596667
+        ],
+        [
+          1373.601176,
+          709.596667
+        ],
+        [
+          1373.601176,
+          882.4
+        ],
+        [
+          1263.271765,
+          882.4
+        ]
+      ],
+      "height": 6.3,
+      "basis": "Goad covered yard; open sides, height and support spacing estimated"
+    }
+  ],
+  "yards": [
+    {
+      "id": "knight-working-ground",
+      "nativePixels": [
+        [
+          80.908235,
+          113.976667
+        ],
+        [
+          2629.517647,
+          113.976667
+        ],
+        [
+          2629.517647,
+          878.723333
+        ],
+        [
+          2066.837647,
+          878.723333
+        ],
+        [
+          2066.837647,
+          1375.073333
+        ],
+        [
+          1814.918824,
+          1375.073333
+        ],
+        [
+          1814.918824,
+          1452.283333
+        ],
+        [
+          1022.385882,
+          1452.283333
+        ],
+        [
+          1022.385882,
+          1375.073333
+        ],
+        [
+          312.6,
+          1400.81
+        ]
+      ],
+      "use": "Compacted ground within the mapped works; surfacing material estimated",
+      "surface": "cinder"
+    },
+    {
+      "id": "knight-resin-yard",
+      "nativePixels": [
+        [
+          147.105882,
+          257.366667
+        ],
+        [
+          448.672941,
+          257.366667
+        ],
+        [
+          448.672941,
+          448.553333
+        ],
+        [
+          643.588235,
+          448.553333
+        ],
+        [
+          643.588235,
+          1020.275
+        ],
+        [
+          514.870588,
+          1020.275
+        ],
+        [
+          483.610588,
+          722.465
+        ],
+        [
+          285.017647,
+          740.848333
+        ]
+      ],
+      "use": "Resin in barrels and empties"
+    },
+    {
+      "id": "knight-barrel-yard",
+      "nativePixels": [
+        [
+          2344.5,
+          176.48
+        ],
+        [
+          2500.8,
+          176.48
+        ],
+        [
+          2500.8,
+          518.41
+        ],
+        [
+          2629.517647,
+          518.41
+        ],
+        [
+          2629.517647,
+          878.723333
+        ],
+        [
+          2261.752941,
+          878.723333
+        ],
+        [
+          2261.752941,
+          733.495
+        ],
+        [
+          2344.5,
+          733.495
+        ]
+      ],
+      "use": "Barrel yard"
+    }
+  ],
+  "unfinished": [
+    {
+      "id": "knight-unfinished-pits",
+      "nativePixels": [
+        [
+          847.697647,
+          128.683333
+        ],
+        [
+          1121.682353,
+          128.683333
+        ],
+        [
+          1121.682353,
+          183.833333
+        ],
+        [
+          847.697647,
+          183.833333
+        ]
+      ],
+      "state": "Pits under construction May 1900"
+    }
+  ],
+  "tramways": [
+    {
+      "id": "knight-north-tramway",
+      "nativePixels": [
+        [
+          735.529412,
+          261.043333
+        ],
+        [
+          1121.682353,
+          261.043333
+        ]
+      ],
+      "mappedClearanceFeet": 12
+    },
+    {
+      "id": "knight-south-tramway",
+      "nativePixels": [
+        [
+          312.6,
+          1071.748333
+        ],
+        [
+          643.588235,
+          1071.748333
+        ],
+        [
+          1261.432941,
+          1121.383333
+        ],
+        [
+          1528.062353,
+          1196.755
+        ]
+      ],
+      "mappedClearanceFeet": 15
+    }
+  ],
+  "barrelGroups": [
+    {
+      "nativePixel": [
+        248.241176,
+        312.516667
+      ],
+      "rows": 2,
+      "columns": 5
+    },
+    {
+      "nativePixel": [
+        314.438824,
+        422.816667
+      ],
+      "rows": 2,
+      "columns": 5
+    },
+    {
+      "nativePixel": [
+        338.343529,
+        558.853333
+      ],
+      "rows": 2,
+      "columns": 5
+    },
+    {
+      "nativePixel": [
+        557.163529,
+        536.793333
+      ],
+      "rows": 2,
+      "columns": 5
+    },
+    {
+      "nativePixel": [
+        2416.214118,
+        582.751667
+      ],
+      "rows": 2,
+      "columns": 5
+    },
+    {
+      "nativePixel": [
+        2515.510588,
+        797.836667
+      ],
+      "rows": 2,
+      "columns": 5
+    }
+  ],
+  "viewPixels": [
+    {
+      "id": "knight-overview",
+      "name": "John Knight — complete works",
+      "position": [
+        760,
+        1110,
+        160
+      ],
+      "target": [
+        735,
+        425,
+        18
+      ],
+      "fov": 55
+    },
+    {
+      "id": "knight-riverfront",
+      "name": "John Knight — arched soap house",
+      "position": [
+        65,
+        310,
+        19
+      ],
+      "target": [
+        435,
+        395,
+        8
+      ],
+      "fov": 52
+    },
+    {
+      "id": "knight-yard",
+      "name": "John Knight — soap and glycerine yard",
+      "position": [
+        707,
+        652,
+        9
+      ],
+      "target": [
+        657,
+        320,
+        10
+      ],
+      "fov": 64
+    },
+    {
+      "id": "knight-thames-frontage",
+      "name": "John Knight — from the Thames",
+      "position": [
+        -520,
+        450,
+        46
+      ],
+      "target": [
+        665,
+        405,
+        22
+      ],
+      "fov": 52
+    }
+  ],
+  "outdoorTanks": [
+    {
+      "id": "knight-tank-melting-west",
+      "nativePixels": [
+        [
+          1634.346353,
+          218.761667
+        ],
+        [
+          1634.170915,
+          220.093895
+        ],
+        [
+          1633.656557,
+          221.335333
+        ],
+        [
+          1632.838332,
+          222.401381
+        ],
+        [
+          1631.772,
+          223.219388
+        ],
+        [
+          1630.53023,
+          223.733609
+        ],
+        [
+          1629.197647,
+          223.909
+        ],
+        [
+          1627.865064,
+          223.733609
+        ],
+        [
+          1626.623294,
+          223.219388
+        ],
+        [
+          1625.556962,
+          222.401381
+        ],
+        [
+          1624.738737,
+          221.335333
+        ],
+        [
+          1624.224379,
+          220.093895
+        ],
+        [
+          1624.048941,
+          218.761667
+        ],
+        [
+          1624.224379,
+          217.429439
+        ],
+        [
+          1624.738737,
+          216.188
+        ],
+        [
+          1625.556962,
+          215.121952
+        ],
+        [
+          1626.623294,
+          214.303945
+        ],
+        [
+          1627.865064,
+          213.789724
+        ],
+        [
+          1629.197647,
+          213.614333
+        ],
+        [
+          1630.53023,
+          213.789724
+        ],
+        [
+          1631.772,
+          214.303945
+        ],
+        [
+          1632.838332,
+          215.121952
+        ],
+        [
+          1633.656557,
+          216.188
+        ],
+        [
+          1634.170915,
+          217.429439
+        ]
+      ],
+      "planLabel": "Tanks",
+      "contents": null,
+      "height": 1.5,
+      "basis": "Outdoor tank outline on May 1900 Goad; contents, elevation and metal construction unverified. Height and open rim are interpretations."
+    },
+    {
+      "id": "knight-tank-melting-east",
+      "nativePixels": [
+        [
+          1649.056941,
+          218.761667
+        ],
+        [
+          1648.881503,
+          220.093895
+        ],
+        [
+          1648.367145,
+          221.335333
+        ],
+        [
+          1647.54892,
+          222.401381
+        ],
+        [
+          1646.482588,
+          223.219388
+        ],
+        [
+          1645.240818,
+          223.733609
+        ],
+        [
+          1643.908235,
+          223.909
+        ],
+        [
+          1642.575652,
+          223.733609
+        ],
+        [
+          1641.333882,
+          223.219388
+        ],
+        [
+          1640.26755,
+          222.401381
+        ],
+        [
+          1639.449325,
+          221.335333
+        ],
+        [
+          1638.934967,
+          220.093895
+        ],
+        [
+          1638.759529,
+          218.761667
+        ],
+        [
+          1638.934967,
+          217.429439
+        ],
+        [
+          1639.449325,
+          216.188
+        ],
+        [
+          1640.26755,
+          215.121952
+        ],
+        [
+          1641.333882,
+          214.303945
+        ],
+        [
+          1642.575652,
+          213.789724
+        ],
+        [
+          1643.908235,
+          213.614333
+        ],
+        [
+          1645.240818,
+          213.789724
+        ],
+        [
+          1646.482588,
+          214.303945
+        ],
+        [
+          1647.54892,
+          215.121952
+        ],
+        [
+          1648.367145,
+          216.188
+        ],
+        [
+          1648.881503,
+          217.429439
+        ]
+      ],
+      "planLabel": "Tanks",
+      "contents": null,
+      "height": 1.5,
+      "basis": "Outdoor tank outline on May 1900 Goad; contents, elevation and metal construction unverified. Height and open rim are interpretations."
+    },
+    {
+      "id": "knight-tank-glycerine-west",
+      "nativePixels": [
+        [
+          1038.383647,
+          1152.635
+        ],
+        [
+          1037.932521,
+          1156.060729
+        ],
+        [
+          1036.609886,
+          1159.253
+        ],
+        [
+          1034.505879,
+          1161.994265
+        ],
+        [
+          1031.763882,
+          1164.097712
+        ],
+        [
+          1028.57076,
+          1165.419994
+        ],
+        [
+          1025.144118,
+          1165.871
+        ],
+        [
+          1021.717475,
+          1165.419994
+        ],
+        [
+          1018.524353,
+          1164.097712
+        ],
+        [
+          1015.782357,
+          1161.994265
+        ],
+        [
+          1013.678349,
+          1159.253
+        ],
+        [
+          1012.355714,
+          1156.060729
+        ],
+        [
+          1011.904588,
+          1152.635
+        ],
+        [
+          1012.355714,
+          1149.209271
+        ],
+        [
+          1013.678349,
+          1146.017
+        ],
+        [
+          1015.782357,
+          1143.275735
+        ],
+        [
+          1018.524353,
+          1141.172288
+        ],
+        [
+          1021.717475,
+          1139.850006
+        ],
+        [
+          1025.144118,
+          1139.399
+        ],
+        [
+          1028.57076,
+          1139.850006
+        ],
+        [
+          1031.763882,
+          1141.172288
+        ],
+        [
+          1034.505879,
+          1143.275735
+        ],
+        [
+          1036.609886,
+          1146.017
+        ],
+        [
+          1037.932521,
+          1149.209271
+        ]
+      ],
+      "planLabel": "Tanks",
+      "contents": null,
+      "height": 1.5,
+      "basis": "Outdoor tank outline on May 1900 Goad; contents, elevation and metal construction unverified. Height and open rim are interpretations."
+    },
+    {
+      "id": "knight-tank-glycerine-east",
+      "nativePixels": [
+        [
+          1065.046588,
+          1154.473333
+        ],
+        [
+          1064.720775,
+          1156.947471
+        ],
+        [
+          1063.765539,
+          1159.253
+        ],
+        [
+          1062.245978,
+          1161.232803
+        ],
+        [
+          1060.265647,
+          1162.751959
+        ],
+        [
+          1057.959503,
+          1163.70694
+        ],
+        [
+          1055.484706,
+          1164.032667
+        ],
+        [
+          1053.009909,
+          1163.70694
+        ],
+        [
+          1050.703765,
+          1162.751959
+        ],
+        [
+          1048.723434,
+          1161.232803
+        ],
+        [
+          1047.203873,
+          1159.253
+        ],
+        [
+          1046.248637,
+          1156.947471
+        ],
+        [
+          1045.922824,
+          1154.473333
+        ],
+        [
+          1046.248637,
+          1151.999196
+        ],
+        [
+          1047.203873,
+          1149.693667
+        ],
+        [
+          1048.723434,
+          1147.713864
+        ],
+        [
+          1050.703765,
+          1146.194708
+        ],
+        [
+          1053.009909,
+          1145.239726
+        ],
+        [
+          1055.484706,
+          1144.914
+        ],
+        [
+          1057.959503,
+          1145.239726
+        ],
+        [
+          1060.265647,
+          1146.194708
+        ],
+        [
+          1062.245978,
+          1147.713864
+        ],
+        [
+          1063.765539,
+          1149.693667
+        ],
+        [
+          1064.720775,
+          1151.999196
+        ]
+      ],
+      "planLabel": "Tanks",
+      "contents": null,
+      "height": 1.5,
+      "basis": "Outdoor tank outline on May 1900 Goad; contents, elevation and metal construction unverified. Height and open rim are interpretations."
+    },
+    {
+      "id": "knight-tank-glycerine-rectangular",
+      "nativePixels": [
+        [
+          1072.034118,
+          1110.353333
+        ],
+        [
+          1130.876471,
+          1110.353333
+        ],
+        [
+          1130.876471,
+          1183.886667
+        ],
+        [
+          1072.034118,
+          1183.886667
+        ]
+      ],
+      "planLabel": "Tanks",
+      "contents": null,
+      "height": 1.5,
+      "basis": "Outdoor tank outline and label on May 1900 Goad; height, metal construction and open rim are interpretations."
+    },
+    {
+      "id": "knight-tank-glycerine-water",
+      "nativePixels": [
+        [
+          1152.942353,
+          1112.191667
+        ],
+        [
+          1233.850588,
+          1123.221667
+        ],
+        [
+          1228.334118,
+          1193.078333
+        ],
+        [
+          1147.425882,
+          1182.048333
+        ]
+      ],
+      "planLabel": "Water tank",
+      "contents": "water",
+      "height": 1.5,
+      "basis": "Outdoor tank outline and label on May 1900 Goad; height, metal construction and open rim are interpretations."
+    },
+    {
+      "id": "knight-tank-river-west",
+      "nativePixels": [
+        [
+          428.445882,
+          1367.72
+        ],
+        [
+          549.808235,
+          1341.983333
+        ],
+        [
+          555.324706,
+          1365.881667
+        ],
+        [
+          433.962353,
+          1389.78
+        ]
+      ],
+      "planLabel": "Water tanks",
+      "contents": "water",
+      "height": 1.5,
+      "basis": "Outdoor tank outline and label on May 1900 Goad; height, metal construction and open rim are interpretations."
+    },
+    {
+      "id": "knight-tank-river-east",
+      "nativePixels": [
+        [
+          568.196471,
+          1345.66
+        ],
+        [
+          685.881176,
+          1349.336667
+        ],
+        [
+          685.881176,
+          1371.396667
+        ],
+        [
+          568.196471,
+          1367.72
+        ]
+      ],
+      "planLabel": "Water tanks",
+      "contents": "water",
+      "height": 1.5,
+      "basis": "Outdoor tank outline and label on May 1900 Goad; height, metal construction and open rim are interpretations."
+    }
+  ]
+}

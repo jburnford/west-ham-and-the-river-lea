@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "siteId": "john-knight",
+  "status": "Provisional May 1900 registration used for the first native Knight model; elevations and illustrated frontage remain interpretations.",
+  "sourceId": "goad-g36-1",
+  "sourceNativePixelDimensions": [
+    3126,
+    2206
+  ],
+  "workingPreviewPixelDimensions": [
+    1700,
+    1200
+  ],
+  "sceneOriginBNG": [
+    538900,
+    183209
+  ],
+  "sceneAxes": {
+    "x": "BNG easting minus 538900",
+    "z": "183209 minus BNG northing"
+  },
+  "affineConvention": "[pixel_x, pixel_y, 1] multiplied by the 3 by 2 matrix returns scene [x,z] in metres",
+  "previewPixelToSceneMatrix": [
+    [
+      0.11572946860021853,
+      -0.08748309178430634
+    ],
+    [
+      0.09088834951250035,
+      0.11672330096541117
+    ],
+    [
+      1255.4225723934123,
+      3322.688898691429
+    ]
+  ],
+  "nativePixelToSceneMatrix": [
+    [
+      0.06293669117734213,
+      -0.047575577745784
+    ],
+    [
+      0.04944062530145078,
+      0.06349408937375041
+    ],
+    [
+      1255.4225723934123,
+      3322.688898691429
+    ]
+  ],
+  "fit": {
+    "osSourceFid": 2206,
+    "goadCompartment": "Fat drying and toilet house envelope",
+    "method": "Least squares affine fit from four corners of one near-rectangular envelope",
+    "controls": [
+      {
+        "scanPreviewPixel": [
+          747,
+          385
+        ],
+        "scanNativePixel": [
+          1373.601176,
+          707.758333
+        ],
+        "osSceneXZ": [
+          1376.769,
+          3302.247
+        ],
+        "mappedSceneXZ": [
+          1376.8645,
+          3302.2775
+        ],
+        "residualMetres": 0.100252
+      },
+      {
+        "scanPreviewPixel": [
+          954,
+          385
+        ],
+        "scanNativePixel": [
+          1754.237647,
+          707.758333
+        ],
+        "osSceneXZ": [
+          1400.916,
+          3284.199
+        ],
+        "mappedSceneXZ": [
+          1400.8205,
+          3284.1685
+        ],
+        "residualMetres": 0.100252
+      },
+      {
+        "scanPreviewPixel": [
+          954,
+          591
+        ],
+        "scanNativePixel": [
+          1754.237647,
+          1086.455
+        ],
+        "osSceneXZ": [
+          1419.448,
+          3308.183
+        ],
+        "mappedSceneXZ": [
+          1419.5435,
+          3308.2135
+        ],
+        "residualMetres": 0.100252
+      },
+      {
+        "scanPreviewPixel": [
+          747,
+          591
+        ],
+        "scanNativePixel": [
+          1373.601176,
+          1086.455
+        ],
+        "osSceneXZ": [
+          1395.683,
+          3326.353
+        ],
+        "mappedSceneXZ": [
+          1395.5875,
+          3326.3225
+        ],
+        "residualMetres": 0.100252
+      }
+    ],
+    "accuracyCaution": "Residuals describe this fitted rectangle. They are not a survey accuracy estimate and do not validate the river edge or all outbuildings."
+  },
+  "independentChecks": [
+    {
+      "name": "melting-house-west-corner",
+      "osSourceFid": 2185,
+      "scanPreviewPixel": [
+        747,
+        128
+      ],
+      "scanNativePixel": [
+        1373.601176,
+        235.306667
+      ],
+      "osSceneXZ": [
+        1352.974,
+        3271.547
+      ],
+      "mappedSceneXZ": [
+        1353.506194,
+        3272.279612
+      ],
+      "residualMetres": 0.905511
+    },
+    {
+      "name": "melting-house-east-corner",
+      "osSourceFid": 2185,
+      "scanPreviewPixel": [
+        954,
+        325
+      ],
+      "scanNativePixel": [
+        1754.237647,
+        597.458333
+      ],
+      "osSceneXZ": [
+        1395.581,
+        3277.02
+      ],
+      "mappedSceneXZ": [
+        1395.367199,
+        3277.165102
+      ],
+      "residualMetres": 0.25839
+    },
+    {
+      "name": "office-corner",
+      "osSourceFid": 12115,
+      "scanPreviewPixel": [
+        1043,
+        564
+      ],
+      "scanNativePixel": [
+        1917.892941,
+        1036.82
+      ],
+      "osSceneXZ": [
+        1425.975,
+        3297.691
+      ],
+      "mappedSceneXZ": [
+        1427.389437,
+        3297.275976
+      ],
+      "residualMetres": 1.474069
+    }
+  ],
+  "osInputs": {
+    "industryParcel": "docs/maps/data/Industry_1893-95.geojson",
+    "industryParcelLabel": "Royal Primrose Soap Works John Knight Ltd.",
+    "industryParcelSceneCentroid": [
+      1390.6006,
+      3286.717
+    ],
+    "footprintArchive": "reference/historic-building-footprints-2026-09-28/west-ham-buffer-buildings-bng.geojson.gz",
+    "extractedCandidateArchive": "reference/silvertown-factories-2026-10-10/knight-source-footprints.geojson",
+    "candidateCount": 20,
+    "caution": "Parcel intersection finds candidates only. It does not establish ownership, date continuity or a particular facade attribution."
+  },
+  "reportedChimneyHeights": [
+    {
+      "goadLabelFeet": 250,
+      "heightMetres": 76.2,
+      "association": "main engine and boiler house chimney",
+      "evidence": "goad-main-chimney-detail.png",
+      "planSourceId": "goad-g36-1"
+    },
+    {
+      "goadLabelFeet": 60,
+      "heightMetres": 18.288,
+      "association": "glycerine plant chimney",
+      "planSourceId": "goad-g36-1"
+    },
+    {
+      "goadLabelFeet": 50,
+      "heightMetres": 15.24,
+      "association": "mechanics shop chimney",
+      "planSourceId": "goad-g36-1"
+    }
+  ],
+  "independentEnvelopeChecks": [
+    {
+      "buildingId": "knight-boiling-house",
+      "osSourceFid": 374,
+      "tracedAreaCoveredByOSEnvelope": 0.987253504,
+      "method": "Intersection of independently traced Goad envelope with author OS polygon; tests overall plan registration, not facade attribution or date continuity."
+    },
+    {
+      "buildingId": "knight-frames-packing",
+      "osSourceFid": 374,
+      "tracedAreaCoveredByOSEnvelope": 0.980083263,
+      "method": "Intersection of independently traced Goad envelope with author OS polygon; tests overall plan registration, not facade attribution or date continuity."
+    },
+    {
+      "buildingId": "knight-office",
+      "osSourceFid": 12115,
+      "tracedAreaCoveredByOSEnvelope": 0.981953137,
+      "method": "Intersection of independently traced Goad envelope with author OS polygon; tests overall plan registration, not facade attribution or date continuity."
+    },
+    {
+      "buildingId": "knight-melting-house",
+      "osSourceFid": 2185,
+      "tracedAreaCoveredByOSEnvelope": 0.993517164,
+      "method": "Intersection of independently traced Goad envelope with author OS polygon; tests overall plan registration, not facade attribution or date continuity."
+    }
+  ],
+  "remainingInterpretations": [
+    "Circa 1880 frontage attached provisionally to the May 1900 boiling soap house; exact attribution unverified.",
+    "Special Goad storey notation remains raw; 1=2 is represented as one tall volume without asserting two floors.",
+    "Eaves heights, roof subdivisions, openings and minor chimney heights are estimated.",
+    "Native plan registration is checked against building envelopes; riverbank and complete property boundary remain approximate."
+  ]
+}
