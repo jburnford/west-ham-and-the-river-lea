@@ -15,6 +15,7 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Point, shape
 
+import south_railways
 from footprint_frame import BNG_TO_SCENE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +33,7 @@ def register():
     for line in (ROOT / "data/maps/south-streets-1893.txt").read_text().splitlines():
         if line.strip() and not line.startswith("#"):
             name, width, route = [v.strip() for v in line.split("|")]
-            yield {"name": name.strip("^?"), "printed": not name.endswith("?"), "climb": name.startswith("^"), "fixed": width.startswith("="),
+            yield {"name": name.strip("^%?"), "crosses": name.startswith("%"), "printed": not name.endswith("?"), "climb": name.startswith("^"), "fixed": width.startswith("="),
                    "width": float(width.strip("=")), "line": np.array([[float(v) for v in p.split(",")] for p in route.split()])}
 
 
@@ -61,11 +62,17 @@ def footprints():
             buffer = mark + pieces[-1] + more
 
 
-def plan(buildings):
+def plan(buildings, tracks, fences):
     grid = np.zeros((round((AREA[3] - AREA[1]) / CELL), round((AREA[2] - AREA[0]) / CELL)), np.uint8)
     pixel = lambda r: ((shapely.get_coordinates(r) - AREA[:2]) / CELL).round().astype(np.int32)
     for g in buildings:
         cv2.fillPoly(grid, [pixel(g.exterior), *[pixel(r) for r in g.interiors]], 1)
+    # Railway land beyond its fence is as closed to a street as a house.
+    rails = shapely.union_all([t["line"] for t in tracks]).buffer(3)
+    for _, fence in fences:
+        side = max((fence.buffer(w, single_sided=True, join_style="mitre") for w in (4, -4)), key=lambda g: g.intersection(rails.buffer(3)).area)
+        for g in shapely.get_parts(side):
+            cv2.fillPoly(grid, [pixel(g.exterior)], 1)
     return grid
 
 
@@ -133,7 +140,7 @@ def street_polygon(line, widths):
 
 def main():
     streets, buildings = list(register()), list(footprints())
-    grid = plan(buildings)
+    grid = plan(buildings, *south_railways.read(ROOT))
     for s in streets:
         s["read"] = s["line"]
         if "bridge" in s["name"]:
@@ -175,7 +182,7 @@ def main():
             total += g.area
             if g.area > 12:
                 worst.append((round(g.area), s["name"], *np.round(g.centroid.coords[0]).astype(int).tolist()))
-    features = [{"type": "Feature", "properties": {"name": s["name"], "printed": s["printed"], "width": round(s["width"], 2), "widths": np.round(s["widths"], 2).tolist(), "climb": s["climb"], "meets": s["ends"]},
+    features = [{"type": "Feature", "properties": {"name": s["name"], "printed": s["printed"], "width": round(s["width"], 2), "widths": np.round(s["widths"], 2).tolist(), "climb": s["climb"], "crosses": s["crosses"], "meets": s["ends"]},
                  "geometry": {"type": "LineString", "coordinates": [[round(E0 + x, 2), round(N0 - z, 2)] for x, z in s["line"]]}} for s in streets]
     (ROOT / "data/maps/south-streets-1893.geojson").write_text(json.dumps({
         "type": "FeatureCollection", "name": "south-streets-1893", "crs": {"type": "name", "properties": {"name": "EPSG:27700"}},

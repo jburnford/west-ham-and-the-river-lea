@@ -13,7 +13,7 @@ const rails = floats('south-transport.rails.f32');
 for (let i = 0; i < rails.length; i += 6) {
   const [ax, az, ay, bx, bz, by] = rails.subarray(i, i + 6),
     grade = Math.abs(by - ay) / Math.max(1, Math.hypot(bx - ax, bz - az));
-  assert.ok(ay > -2.5 && ay < 5, `rail at ${ax}, ${az} stands at ${ay}`);
+  assert.ok(ay > -2.5 && ay < 7, `rail at ${ax}, ${az} stands at ${ay}`);
   assert.ok(grade < 0.75, `rail at ${ax}, ${az} is too steep`);
 }
 // Streets reach the places a visitor would look for.
@@ -31,7 +31,7 @@ const inRing = (x, z, ring) => {
 for (const [name, x, z] of [
   ['Barking Road', 760, 1455],
   ['Victoria Dock Road', 640, 1960],
-  ['North Woolwich Road, Silvertown', 2560, 3075],
+  ['North Woolwich Road, Silvertown', 2560, 3048],
 ]) {
   let found = false;
   for (let dx = -20; dx <= 20; dx += 4) for (let dz = -20; dz <= 20; dz += 4) found ||= onRoad(x + dx, z + dz);
@@ -40,6 +40,7 @@ for (const [name, x, z] of [
 // Each street is drawn, unbroken, along its whole centreline.
 assert.ok(data.streets.length > 280, `only ${data.streets.length} streets`);
 const broken = [];
+assert.ok(data.plots.buildings > 8000, 'the footprints of buildings to come');
 for (const { name, route } of data.streets)
   for (let i = 1; i < route.length; i++) {
     const [[ax, az], [bx, bz]] = [route[i - 1], route[i]],

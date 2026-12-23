@@ -15,6 +15,8 @@ from scipy.spatial import Delaunay
 from shapely.geometry import Point, Polygon, box, mapping, shape
 from shapely.strtree import STRtree
 
+import south_railways
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/data"
 E0, N0 = 538900, 183209
@@ -323,10 +325,10 @@ def build():
     heaps, wagons = [], []
     for n in range(6):
         heaps.append([round(float(v), 2) for v in (*(depot + axis * (n * 13 - 14) + side * (1.5 if n % 2 else -4.5)), 4.4 + n % 3 * 0.7, 2.3 + n % 2 * 0.8)])
-    transport = read("data/maps/south-transport-1893.geojson")["features"]
-    for f in transport:
-        if f["properties"]["id"] in ("coal-depot-0", "coal-depot-1", "coal-depot-3"):
-            track = shapely.LineString(scene(f["geometry"]["coordinates"]))
+    inputs.append(south_railways.PATH)
+    for t in south_railways.read(ROOT)[0]:
+        if t["name"] in ("Coal depot, 0", "Coal depot, 1", "Coal depot, 3"):
+            track = t["line"]
             for n in range(9):
                 q, r = track.interpolate(8 + n * 7.0), track.interpolate(8.5 + n * 7.0)
                 if (n * 5 + len(wagons)) % 7 == 0 or not raised.contains(q):

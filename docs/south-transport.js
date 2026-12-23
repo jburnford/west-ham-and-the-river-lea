@@ -39,12 +39,17 @@ export function southTransport({ THREE, scene, data, materials: m }) {
   pavement.roughness = 0.96;
   const ballast = roadMaterial(THREE, m, 'cinder');
   ballast.color.set('#8d877b');
-  const { road, pavement: footway, ballast: bed } = data.surfaces;
+  const { road, pavement: footway, ballast: bed, plots } = data.surfaces;
   const macadam = roadMaterial(THREE, m, 'macadam');
   macadam.color.set('#97948a');
   mesh(road.positions, macadam, 'Southern streets — carriageways', road.indices);
   mesh(footway.positions, pavement, 'Southern streets — footways', footway.indices);
   mesh(bed.positions, ballast, 'Southern railways — ballast', bed.indices);
+
+  // The footprints of buildings that are still to be modelled.
+  const cleared = m.ground.clone();
+  cleared.color.set('#c9a78f');
+  mesh(plots.positions, cleared, 'Southern plots — building footprints', plots.indices);
 
   // Banks and bridge sides: ax, az, top, foot, bx, bz, top, foot, on a bridge.
   const earth = m.ground.clone();
