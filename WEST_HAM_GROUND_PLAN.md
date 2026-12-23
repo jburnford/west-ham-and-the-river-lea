@@ -1,0 +1,38 @@
+# Plan: ground, rivers, flooding and roads for all of West Ham
+
+23 December 2026. Author's direction: get elevation, rivers and the flood model right across West Ham before adding much. Silvertown's existing factories are being moved into the streamed world separately (branch `silvertown-streamed`); they reseat on whatever ground this plan produces.
+
+## What we have (measured 23 December)
+
+| Layer | Now | Gap |
+| --- | --- | --- |
+| OS heights | 2,473 marks inside the 1911 borough (20.2 km²); median distance to the nearest mark 49 m | South of scene z 3000 (1.9 km² of the borough, the Silvertown riverside), 81% of the area is over 200 m from a mark. The five-foot sheets are in the local archive but unread |
+| Ground | 10 m regional ground to z 3209, x 3100, about 92% of the borough; fine ground only around Stratford and Mill Meads | Nothing south of z 3209; regional marsh interiors are estimates |
+| Rivers | Lea, back rivers, Channelsea, Bow Creek to the Thames; the October Thames extension to Barking is separate | No joined Thames, docks or marsh sewers outside the core |
+| Flood | 10 m grid over 92% of the borough, 2 m grid over 17% | **No Thames wall east of Bow Creek**: the Thames shore is a closed edge, so a surge cannot overtop at Silvertown |
+| Roads | 105 modelled roads, x -1234..638, z -1267..603 | Everything else |
+
+Sample evidence for the wall (five-foot sheet mosaic m18_131093_87176): ground behind the wall 7·3 ft; wall top 18·2, 18·4, 18·6, 19·3, 20·2 ft; bench marks 17·00 and 18·57 (OS figures, Ordnance Datum Liverpool). The marsh stood about 11 to 13 ft below the crest.
+
+## Order of work
+
+1. **Read the southern sheets.** Same method, reading guide and double-reading as October. Output: heights along the river wall, dock quays, North Woolwich Road and the works.
+2. **River wall register.** Trace the Thames and lower Bow Creek walls from the five-foot plan, with crest heights from the marks and gaps recorded as estimates. Dock entrance gates are part of the line.
+3. **Docks and water.** Royal Victoria and Royal Albert docks as impounded water at their own level, not tidal. King George V Dock opened in 1921 and must not appear. Join the Thames extension, Bow Creek and the marsh sewers.
+4. **One ground for the borough.** Extend the regional ground to the Thames; 10 m base, finer strips along walls, banks, docks and railways. Compare unmade streets and marsh with the 2003 LiDAR; do not copy it, since docks, factories and tipping changed the ground.
+5. **Flood model over all of it.** Replace the closed Thames edge with the wall. Test against the recorded events in `historic-flood-events.json`: an ordinary high tide must leave Silvertown dry; see what 1897, 1904 and 1928 levels do before drawing conclusions.
+6. **Mills and locks** (October's Phase 2, unfinished): held mill ponds and the Navigation at their own levels.
+7. **Roads**, on the finished ground. Main routes first (Barking Road, North Woolwich Road, Victoria Dock Road, Romford Road, Plaistow Road), then the residential grid district by district. Trace from the OS plan. The 295 named 1890s streets (90 km inside the borough) already placed in `oe_sources/london_streets` are a checklist only: their lines come from OpenStreetMap, whose licence would carry over to our data.
+8. **Then buildings by region**: Silvertown, Canning Town and the docks, Plaistow and beyond.
+
+## Rules
+
+- Each step ends with a check that fails if it is wrong (for example: ordinary high water behind the wall is dry; no road under the ground; no seam at the old edge) and with pictures for the author.
+- Generated ground files have one owner at a time. No factory work rebuilds them.
+- Phone memory in the existing area must not rise as the borough grows.
+- WSL: check `df -h /mnt/c` and `free -m` first; one heavy job at a time.
+
+## For the author
+
+- Which flood should the finished model be judged against first? 1897 and 1904 are inside the period; 1928 has the fullest record in the book but came after the landscape had changed.
+- Any local source for the state of the Thames wall at Silvertown in the 1890s: breaches, low spots, dock gates.
