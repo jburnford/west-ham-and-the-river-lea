@@ -58,7 +58,7 @@ export function createLabels({ host, list, avoid }) {
         if (point.z > 1 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1) continue;
         item.x = ((point.x + 1) / 2) * w;
         item.y = ((1 - point.y) / 2) * h;
-        item.order = metres * item.rank * (item.shown ? 0.8 : 1);
+        item.order = metres * item.rank ** 1.6 * (item.shown ? 0.8 : 1);
         ready.push(item);
       }
       ready.sort((a, b) => a.order - b.order);
