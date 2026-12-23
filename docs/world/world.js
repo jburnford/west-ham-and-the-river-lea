@@ -674,7 +674,9 @@ function openCard(item, focus = true) {
     ? 'Railway'
     : item.text.endsWith('Cut')
       ? 'Canal'
-      : KINDS[item.kind];
+      : /(Dock|Basin)$/.test(item.text)
+        ? 'Dock'
+        : KINDS[item.kind];
   $('#card-title').textContent = item.text;
   $('#card-words').replaceChildren(...card.text.map((textContent) => make('p', { textContent })));
   $('#card-sources').replaceChildren(
