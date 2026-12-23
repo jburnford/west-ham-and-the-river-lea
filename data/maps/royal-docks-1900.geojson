@@ -3467,6 +3467,952 @@
      ]
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "stage",
+    "id": "coal-stage-west",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m. Timber or iron stages: material and form interpreted.",
+    "name": "Coal stage"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540324.64,
+       180538.07
+      ],
+      [
+       540328.36,
+       180538.17
+      ],
+      [
+       540337.54,
+       180462.25
+      ],
+      [
+       540333.82,
+       180462.15
+      ],
+      [
+       540324.64,
+       180538.07
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "stage",
+    "id": "coal-stage-west-arm",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m. Timber or iron stages: material and form interpreted.",
+    "name": "Coal stage"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540335.96,
+       180465.55
+      ],
+      [
+       540347.89,
+       180465.14
+      ],
+      [
+       540350.79,
+       180468.19
+      ],
+      [
+       540350.92,
+       180463.37
+      ],
+      [
+       540347.95,
+       180462.91
+      ],
+      [
+       540336.03,
+       180462.96
+      ],
+      [
+       540335.96,
+       180465.55
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "stage",
+    "id": "coal-stage-east",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m. Timber or iron stages: material and form interpreted.",
+    "name": "Coal stage"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540394.64,
+       180526.26
+      ],
+      [
+       540399.47,
+       180526.39
+      ],
+      [
+       540404.82,
+       180481.2
+      ],
+      [
+       540400.36,
+       180480.71
+      ],
+      [
+       540394.64,
+       180526.26
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "stage",
+    "id": "coal-stage-east-arm-n",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m. Timber or iron stages: material and form interpreted.",
+    "name": "Coal stage"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540378.87,
+       180516.9
+      ],
+      [
+       540396.34,
+       180518.5
+      ],
+      [
+       540396.84,
+       180514.05
+      ],
+      [
+       540379.0,
+       180512.45
+      ],
+      [
+       540378.87,
+       180516.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "stage",
+    "id": "coal-stage-east-arm-s",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m. Timber or iron stages: material and form interpreted.",
+    "name": "Coal stage"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540381.48,
+       180489.85
+      ],
+      [
+       540399.31,
+       180491.83
+      ],
+      [
+       540399.81,
+       180487.38
+      ],
+      [
+       540381.6,
+       180485.77
+      ],
+      [
+       540381.48,
+       180489.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "jetty",
+    "id": "south-stub-0",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540532.15,
+       180450.85
+      ],
+      [
+       540537.36,
+       180450.99
+      ],
+      [
+       540538.64,
+       180431.7
+      ],
+      [
+       540531.94,
+       180431.52
+      ],
+      [
+       540532.15,
+       180450.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "jetty",
+    "id": "south-stub-1",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540572.32,
+       180453.44
+      ],
+      [
+       540577.53,
+       180453.59
+      ],
+      [
+       540578.81,
+       180434.3
+      ],
+      [
+       540572.11,
+       180434.12
+      ],
+      [
+       540572.32,
+       180453.44
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "jetty",
+    "id": "south-stub-2",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540603.4,
+       180460.99
+      ],
+      [
+       540608.61,
+       180461.14
+      ],
+      [
+       540609.89,
+       180441.85
+      ],
+      [
+       540603.19,
+       180441.66
+      ],
+      [
+       540603.4,
+       180460.99
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "jetty",
+    "id": "south-stub-3",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540646.16,
+       180464.03
+      ],
+      [
+       540651.37,
+       180464.18
+      ],
+      [
+       540652.65,
+       180444.89
+      ],
+      [
+       540645.95,
+       180444.7
+      ],
+      [
+       540646.16,
+       180464.03
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "jetty",
+    "id": "south-stub-4",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540683.34,
+       180466.92
+      ],
+      [
+       540688.55,
+       180467.06
+      ],
+      [
+       540689.83,
+       180447.78
+      ],
+      [
+       540683.13,
+       180447.59
+      ],
+      [
+       540683.34,
+       180466.92
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "dry",
+    "id": "dry-dock-west",
+    "evidence": "OS five-foot plan 1893-96, traced by eye at zoom 17 or 18, 23 December 2026; 1 to 3 m.",
+    "name": "Dry dock"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       541859.69,
+       180468.24
+      ],
+      [
+       541944.31,
+       180559.78
+      ],
+      [
+       541966.98,
+       180548.52
+      ],
+      [
+       541881.49,
+       180461.41
+      ],
+      [
+       541865.89,
+       180459.49
+      ],
+      [
+       541859.69,
+       180468.24
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "dry",
+    "id": "dry-dock-east",
+    "evidence": "OS five-foot plan 1893-96, traced by eye at zoom 17 or 18, 23 December 2026; 1 to 3 m.",
+    "name": "Dry dock"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       541919.13,
+       180447.6
+      ],
+      [
+       541921.86,
+       180456.6
+      ],
+      [
+       542021.83,
+       180558.98
+      ],
+      [
+       542044.49,
+       180547.72
+      ],
+      [
+       541941.53,
+       180446.0
+      ],
+      [
+       541919.13,
+       180447.6
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "gate",
+    "id": "gate-lock-outer",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m.",
+    "name": "Lock gate"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      539858.03,
+      180397.89
+     ],
+     [
+      539872.54,
+      180384.92
+     ],
+     [
+      539870.7,
+      180370.74
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "gate",
+    "id": "gate-lock-inner",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m.",
+    "name": "Lock gate"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      539941.66,
+      180445.53
+     ],
+     [
+      539958.29,
+      180437.07
+     ],
+     [
+      539957.99,
+      180420.71
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "gate",
+    "id": "gate-basin",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 18, 23 December 2026; about 1 m.",
+    "name": "Lock gate"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      540349.63,
+      180591.15
+     ],
+     [
+      540356.26,
+      180580.19
+     ],
+     [
+      540353.99,
+      180568.24
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-1",
+    "label": "Hydraulic Crane",
+    "headingDegrees": 135.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539924.1,
+     180170.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-2",
+    "label": "Hydraulic Crane",
+    "headingDegrees": 135.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539936.3,
+     180156.7
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-3",
+    "label": "Crane",
+    "headingDegrees": 135.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539940.0,
+     180152.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-4",
+    "label": "Crane",
+    "headingDegrees": 135.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539695.5,
+     180454.4
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-5",
+    "label": "Cr.",
+    "headingDegrees": 15.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540088.2,
+     180700.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-6",
+    "label": "Crane",
+    "headingDegrees": -15.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540090.0,
+     180686.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-7",
+    "label": "Crane",
+    "headingDegrees": -15.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540101.7,
+     180610.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-8",
+    "label": "Crane",
+    "headingDegrees": -15.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540105.6,
+     180584.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-9",
+    "label": "Crane",
+    "headingDegrees": 120.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540236.1,
+     179828.4
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-10",
+    "label": "Crane",
+    "headingDegrees": 165.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540316.0,
+     180742.4
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-11",
+    "label": "Crane",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540608.0,
+     180650.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-12",
+    "label": "Crane",
+    "headingDegrees": -15.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540806.4,
+     180460.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-13",
+    "label": "Crane O",
+    "headingDegrees": 30.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540881.8,
+     180623.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-14",
+    "label": "Crane",
+    "headingDegrees": -135.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540534.7,
+     180448.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-15",
+    "label": "Crane",
+    "headingDegrees": 135.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540527.8,
+     180595.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-16",
+    "label": "Travelling Crane",
+    "headingDegrees": -105.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541109.8,
+     180179.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-17",
+    "label": "Crane",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. At the printed word; the symbol lies within about 8 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     543051.5,
+     180746.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-18",
+    "label": "Crane",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. At the printed word; the symbol lies within about 8 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542934.7,
+     180748.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-19",
+    "label": "Crane D",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. At the printed word; the symbol lies within about 8 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542811.4,
+     180751.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-20",
+    "label": "To Crane",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. At the printed word; the symbol lies within about 8 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542590.3,
+     180756.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-21",
+    "label": "P Cranes",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. At the printed word; the symbol lies within about 8 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542315.4,
+     180762.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-22",
+    "label": "Crane",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542460.0,
+     180711.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-23",
+    "label": "Crane",
+    "headingDegrees": 90.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540982.9,
+     180664.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-24",
+    "label": "Cr.",
+    "headingDegrees": 150.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     544060.8,
+     180540.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "crane",
+    "id": "crane-25",
+    "label": "Cr.",
+    "headingDegrees": -60.0,
+    "evidence": "OS five-foot plan 1893-96, from the EPFL reading of its lettering. The printed word moved to the nearest quay edge, 3 m back; within about 10 m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     544098.8,
+     180393.3
+    ]
+   }
   }
  ]
 }

@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from shapely.ops import nearest_points, unary_union
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 load = lambda f: json.loads((DOCS / f).read_text())
@@ -164,6 +164,24 @@ for name, x, z, rank in [("Royal Victoria Dock", 1900, 2590, 1), ("Royal Victori
 mill = next(v for v in world["views"] if v["id"] == "millennium-mills")["target"]
 add("Millennium Mills", "works", mill[0], 38, mill[2], 1)
 
+place = next(v for v in world["views"] if v["id"] == "premier-mills")["target"]
+add("Premier Mills", "works", place[0], 28, place[2], 1)
+add("Coal depot", "works", 1462, 10, 2700, 1)
+for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1678, 2), ("Victoria Dock Road", 640, 1960, 1), ("Victoria Dock Road", 1000, 2345, 2),
+                         ("North Woolwich Road", 1290, 2915, 1), ("North Woolwich Road", 2560, 3075, 1), ("Beckton Road", 1160, 1490, 2), ("Hermit Road", 815, 1150, 2),
+                         ("Connaught Road", 2905, 2880, 2), ("Railway to North Woolwich", 300, 1330, 2), ("Railway to North Woolwich", 1330, 2318, 2),
+                         ("Thames Wharf sidings", 815, 2590, 1), ("Silvertown Tramway", 1700, 3100, 2)]:
+    add(name, "street", x, 8 if "Rail" in name or "Tram" in name else 5, z, rank)
+
+# Streets the 1907 inquiry and the health reports describe, at their printed names on the five-foot plan.
+for name, x, z, rank in [("Bidder Street", 285, 1603, 1), ("Hallsville Road", 730, 1965, 2), ("Vincent Street", 1000, 1712, 1), ("Oriental Road", 2713, 2910, 2), ("Rathbone Street", 775, 1750, 2), ("Arkwright Street", 763, 2030, 2), ("Star Lane", 1176, 1206, 2),
+                         ("Croydon Road", 1020, 1088, 2), ("Fisher Street", 1116, 1358, 2), ("Ethel Road", 1576, 914, 2), ("Outram Street", 1578, 1128, 2),
+                         ("Freemasons Road", 1713, 1894, 2), ("Wilton Street", 3608, 2943, 1)]:
+    add(name, "street", x, 5, z, rank)
+for name, x, y, z, rank in [("Canning Town", 880, 18, 1600, 1), ("Tate Institute", 3286, 14, 3082, 2), ("Public Hall and Library", 740, 16, 1452, 2), ("Bell and Anchor Cottages", 1090, 10, 2671, 2),
+                            ("West Silvertown", 1610, 16, 2965, 1), ("Silvertown", 3120, 16, 2950, 1), ("Custom House Station", 1848, 10, 2276, 2)]:
+    add(name, "place", x, y, z, rank)
+
 # Follow the main Thames channel only. Keep the core search and its existing
 # river names unchanged. The widest low-water crossing avoids the creek arms.
 thames = load("data/thames-barking.json")
@@ -174,6 +192,16 @@ for x in range(0, 8700, 600):
     z = round(reach.interpolate(0.5, normalized=True).y)
     assert channel.contains(Point(x, z))
     add("River Thames", "water", x, 2, z, 1 if x == 1200 else 2)
+
+# A street's name stands on the street, even where its printed name was read a few metres off.
+south = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in load("data/south-transport.json")["roadPolygons"]])
+for l in labels:
+    p = Point(l["at"][0], l["at"][2])
+    if l["kind"] == "street" and p.y > 900 and "Rail" not in l["text"] and "Tram" not in l["text"] and "siding" not in l["text"]:
+        inner = south.buffer(-2.5)
+        near = inner.interpolate(0) if inner.is_empty else p if inner.contains(p) else nearest_points(inner, p)[0]
+        assert near.distance(p) < 45, (l["text"], round(near.distance(p)))
+        l["at"][0], l["at"][2] = round(near.x), round(near.y)
 
 (DOCS / "world/labels.json").write_text(
     "[\n" + ",\n".join(json.dumps(l, ensure_ascii=False) for l in labels) + "\n]\n")

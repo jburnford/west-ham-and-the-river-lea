@@ -51,8 +51,13 @@ async def main():
         page = await browser.new_page(viewport={'width': 640, 'height': 400})
         page.set_default_timeout(1500000)
         page.on('pageerror', lambda e: errors.append(str(e)))
+        # The page reports a failed scene as a warning and stays open: stop rather than wait for it.
+        page.on('console', lambda m: errors.append(m.text) if '3D view unavailable' in m.text else None)
         await page.goto(f'http://127.0.0.1:{port}/?export=1&quality={quality}')
-        await page.wait_for_function('window.panoramaReview?.ready === true && Boolean(window.sceneExport)', polling=1000)
+        while not await page.evaluate('window.panoramaReview?.ready === true && Boolean(window.sceneExport)'):
+            if errors:
+                raise SystemExit('Page errors:\n  ' + '\n  '.join(errors))
+            await asyncio.sleep(1)
         result = await page.evaluate("""() => window.sceneExport.dump(async (name, blob) => {
             const r = await fetch('/' + name, { method: 'POST', body: blob });
             if (!r.ok) throw Error('dump failed: ' + name);

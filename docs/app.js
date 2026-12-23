@@ -9,6 +9,7 @@ import { angloFactories } from './silvertown-anglo.js';
 import { walmsleyFactories } from './silvertown-walmsley.js';
 import { loadThamesBarking, applyThamesBarking, thamesBarking } from './thames-barking.js';
 import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
+import { loadSouthTransport, southTransport } from './south-transport.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
 import { regionalFootprints } from './regional-footprints.js';
@@ -225,6 +226,7 @@ function populateDestinations() {
     ],
     ['Thames', data.thamesBarking?.views ?? []],
     ['Royal Docks', data.royalDocks?.views ?? []],
+    ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
   ]) {
@@ -1231,7 +1233,19 @@ function buildScene() {
   mark('thames-barking');
   scene.userData.thamesBarking = thamesBarking({ THREE, scene, data: data.thamesBarking, materials });
   mark('royal-docks');
-  scene.userData.royalDocks = royalDocks({ THREE, scene, data: data.royalDocks, materials, box, cylinder, beam });
+  scene.userData.royalDocks = royalDocks({
+    THREE,
+    scene,
+    data: data.royalDocks,
+    coalTraffic: data.coalTraffic,
+    materials,
+    box,
+    cylinder,
+    beam,
+    lite,
+  });
+  mark('south-transport');
+  scene.userData.southTransport = southTransport({ THREE, scene, data: data.southTransport, materials });
   const works = {
     THREE,
     scene,
@@ -1429,6 +1443,7 @@ try {
     silvertown,
     thamesBarkingData,
     royalDocksData,
+    southTransportData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1453,6 +1468,7 @@ try {
     Promise.all(['factories', 'lyle', 'anglo', 'walmsley'].map((file) => load(`./data/silvertown-${file}.json`))),
     loadThamesBarking(load),
     loadRoyalDocks(load),
+    loadSouthTransport(load),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1480,6 +1496,7 @@ try {
   applyMainLandscape(data, mainLandscape);
   applyThamesBarking(data, thamesBarkingData);
   applyRoyalDocks(data, royalDocksData);
+  data.southTransport = southTransportData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([

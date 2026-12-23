@@ -102,7 +102,11 @@ def build():
 
     local = lambda g: shapely.transform(g, lambda p: np.column_stack([p[:, 0] - E0, N0 - p[:, 1]])).buffer(0)
     parts = {}
+    lines = {}
     for f in register["features"]:
+        if f["geometry"]["type"] != "Polygon":
+            lines.setdefault(f["properties"]["kind"], []).append({**f["properties"], **f["geometry"]})
+            continue
         parts.setdefault(f["properties"]["kind"], []).append((f["properties"], local(shape(f["geometry"]))))
     jetties = shapely.union_all([g for _, g in parts["jetty"]] + [Polygon([[e - E0, N0 - n] for e, n in mill["quayBNG"]])])
     named = {p["id"]: g for p, g in parts["water"]}
@@ -136,6 +140,7 @@ def build():
     estates.append((level_of(18.2), shapely.union_all([basins.buffer(45), named["royal-albert-dock"].buffer(20)])))
     estates.append((level_of(18.5), named["victoria-tidal-basin"].buffer(16)))
     estates.append((level_of(feet(graving, 16.5)), graving))
+    dry = shapely.union_all([g for _, g in parts["dry"]]).difference(water.buffer(0.3))
     raised = shapely.union_all([g for _, g in estates])
     # Keep clear of the Thames bank, except where a lock opens through it.
     estates.append((level_of(18.2), entrance.buffer(12)))
@@ -145,7 +150,7 @@ def build():
     envelope = max(shapely.get_parts(envelope.buffer(-0.5).buffer(0.5)), key=lambda g: g.area)
     water = water.intersection(envelope)
     entrance = entrance.intersection(envelope)
-    land = envelope.difference(water).difference(entrance)
+    land = envelope.difference(water).difference(entrance).difference(dry)
 
     ground = raw("docs/data/" + main["files"]["groundMesh"]).reshape(-1, 3, 3)
     ground = applied(ground, thames["groundCuts"]["background"], raw("docs/data/" + thames["groundCuts"]["background"]["edgeFile"]).reshape(-1, 3, 3))
@@ -226,6 +231,12 @@ def build():
             top = np.maximum(height(route[i:i + 2]), level_of(17))
             walls.append([[round(float(x), 3), round(float(z), 3), round(float(t), 3)] for (x, z), t in zip(route[i:i + 2], top)])
 
+    pits = []
+    for p in shapely.get_parts(dry):
+        route = shapely.get_coordinates(shapely.segmentize(p.exterior, 20))
+        walls.append([[round(float(x), 3), round(float(z), 3), round(float(t), 3)] for (x, z), t in zip(route, height(route))])
+        pits.append(rings(p)[0])
+
     # Buildings: mapped outlines, with sizes estimated from their type.
     shapes = [(f"os-{f['properties']['sourceFid']}", "Dock building", local(shape(f["geometry"]))) for f in outlines["features"]]
     shapes += [(p["id"], p["name"], g) for p, g in parts["building"]]
@@ -248,7 +259,7 @@ def build():
     scene = lambda points: [[e - E0, N0 - n] for e, n in points]
     parts_of_mill = [(b, Polygon(scene(b["footprintBNG"]))) for b in mill["buildings"]]
     mill_ground = shapely.union_all([g for _, g in parts_of_mill])
-    mill_base = float(height(shapely.get_coordinates(mill_ground.convex_hull.exterior)).max())
+    mill_base = level_of(18.5)
     for b, g in parts_of_mill:
         c = shapely.get_coordinates(g.exterior)
         d = c[1] - c[0] if np.hypot(*(c[1] - c[0])) > np.hypot(*(c[2] - c[1])) else c[2] - c[1]
@@ -258,7 +269,7 @@ def build():
                  b.get("bays", 1), 0.05 if b.get("flat") else b["rise"], mill_base, **({"finish": b["finish"]} if "finish" in b else {}))
     replaced = 0
     for key, name, g in shapes:
-        if g.intersection(mill_ground.convex_hull).area > 0.15 * g.area:
+        if g.intersection(mill_ground.buffer(8).buffer(-6)).area > 0.12 * g.area:
             replaced += 1
             continue
         g = shapely.simplify(max(shapely.get_parts(g), key=lambda q: q.area), 0.4)
@@ -274,13 +285,54 @@ def build():
             continue
         centre = np.array([g.centroid.x, g.centroid.y])
         turn = np.arctan2(long[1][1], long[1][0])
-        west = centre[0] < split
-        storeys = (2 if west else 1) if large else 1
-        eaves = (8.6 if west else 6.8) if large else 3.6
+        western = centre[0] < split
+        storeys = (2 if western else 1) if large else 1
+        eaves = (8.6 if western else 6.8) if large else 3.6
         bays = max(1, round(short[0] / 13)) if large else 1
         base = float(height(shapely.get_coordinates(g.exterior)).max())
         building(key, name, g, float(turn), eaves, storeys, bays, min(3.2, short[0] / bays * 0.24), base,
-                 **({"roofMaterial": "iron"} if large and not west else {}))
+                 **({"roofMaterial": "iron"} if large and not western else {}))
+    # Cranes at the printed symbols. The plan gives a place; the form is a type: hydraulic jib cranes on the quays.
+    crane_form = {"baseSize": 2.6, "baseHeight": 0.9, "postHeight": 6.2, "postRadius": 0.34,
+                  "jibFoot": 1.2, "jibReach": 9.5, "jibTipHeight": 10.5, "jibRadius": 0.2, "tieRadius": 0.06, "winchSize": [1.8, 1.9, 1.7], "hookDrop": 4.5}
+    cranes = []
+    for c in lines["crane"]:
+        x, z = scene([c["coordinates"]])[0]
+        cranes.append({"id": c["id"], "x": round(x, 2), "z": round(z, 2), "ground": round(float(height(np.array([[x, z]]))[0]), 3), "headingDegrees": c["headingDegrees"]})
+    # The coal depot. The plan gives the stages, tracks and yard; the heaps, wagons, cranes and moored ships are illustrative.
+    stage = {p["id"]: g for p, g in parts["stage"]}
+    def berths(name, outward):
+        """The middle of a stage, the way it runs (southward) and the side its ships lie on."""
+        c = shapely.get_coordinates(shapely.minimum_rotated_rectangle(stage[name]))
+        long = max((c[1] - c[0], c[2] - c[1]), key=lambda d: np.hypot(*d))
+        long = long / np.hypot(*long) * (1 if long[1] > 0 else -1)
+        middle = np.array([stage[name].centroid.x, stage[name].centroid.y])
+        return middle, long, np.array([long[1], -long[0]]) * outward
+
+    middle, axis, side = berths("coal-stage-east", 1)
+    top = level_of(18.5)
+    for n, along in enumerate((-13, 13)):
+        q = middle + axis * along
+        cranes.append({"id": f"coal-stage-crane-{n}", "x": round(q[0], 2), "z": round(q[1], 2), "ground": round(top, 3), "headingDegrees": round(float(np.degrees(np.arctan2(side[1], side[0]))), 1)})
+    vessel = lambda i, form, q, way, seed: {"id": i, "form": form, "label": i.replace("-", " "), "x": round(float(q[0]), 2), "z": round(float(q[1]), 2), "heading": round(float(np.degrees(np.arctan2(way[0], way[1]))), 2), "water": "dock", "laden": True, "seed": seed,
+                                            "positionEvidence": "Illustrative berth beside a mapped coal stage."}
+    vessels = [vessel("dock-collier", "steam-collier", middle + side * 8.4, axis, 1601)]
+    westward, waxis, wside = berths("coal-stage-west", -1)
+    vessels += [vessel(f"dock-lighter-{n}", "thames-lighter", westward + waxis * (26 * n - 13) + wside * 6, waxis, 1610 + n) for n in range(2)]
+    depot = np.array(scene([[E0 + 1447, N0 - 2690]]))[0]
+    heaps, wagons = [], []
+    for n in range(6):
+        heaps.append([round(float(v), 2) for v in (*(depot + axis * (n * 13 - 14) + side * (1.5 if n % 2 else -4.5)), 4.4 + n % 3 * 0.7, 2.3 + n % 2 * 0.8)])
+    transport = read("data/maps/south-transport-1893.geojson")["features"]
+    for f in transport:
+        if f["properties"]["id"] in ("coal-depot-0", "coal-depot-1", "coal-depot-3"):
+            track = shapely.LineString(scene(f["geometry"]["coordinates"]))
+            for n in range(9):
+                q, r = track.interpolate(8 + n * 7.0), track.interpolate(8.5 + n * 7.0)
+                if (n * 5 + len(wagons)) % 7 == 0 or not raised.contains(q):
+                    continue
+                wagons.append([round(q.x, 2), round(q.y, 2), round(float(np.degrees(np.arctan2(r.y - q.y, r.x - q.x))), 1)])
+
     total = {k: polygons(thames[k]).difference(envelope) for k in ("replacementBaseGround", "replacementRegionalGround", "regionalWaterGround")}
     seen = lambda i, n, position, target: {"id": i, "name": n, "position": position, "target": target, "fov": 60}
     result = {
@@ -291,13 +343,18 @@ def build():
         "bounds": list(envelope.bounds), "envelope": rings(envelope), "waterPolygons": rings(water), "waterLevel": round(surface, 3),
         "waterAreaM2": water.area, "walls": walls, "wallFoot": round(thames["tideLow"] - 0.4, 3), "groundCuts": cuts,
         "replacementBaseGround": rings(total["replacementBaseGround"]), "replacementRegionalGround": rings(total["replacementRegionalGround"]),
-        "regionalWaterGround": rings(total["regionalWaterGround"]), "paving": segments(np.flatnonzero(paving)), "entrancePolygons": rings(entrance), "tideLow": thames["tideLow"],
+        "regionalWaterGround": rings(total["regionalWaterGround"]), "dryDocks": pits, "dryDockFloor": round(level_of(18.2) - 7.6, 3), "estates": [{"level": round(l, 3), "rings": rings(g)} for l, g in estates],
+        "stages": [rings(g)[0][0] for _, g in parts["stage"]], "gates": [scene(p["coordinates"]) for p in lines["gate"]],
+        "cranes": cranes, "craneForm": crane_form, "coalDepot": {"heaps": heaps, "wagons": wagons, "vessels": vessels},
+        "paving": segments(np.flatnonzero(paving)), "entrancePolygons": rings(entrance), "tideLow": thames["tideLow"],
         "sites": [{"id": "royal-docks", "name": "Royal Docks"}], "buildings": buildings, "structures": [], "holders": [], "leastWall": 0.05,
         "mill": {"front": np.round(scene(mill["frontBNG"]), 3).tolist(), "base": round(mill_base, 3), "chimney": np.round(scene([mill["chimneyBNG"]])[0], 3).tolist(),
                  "dateNote": mill["dateNote"], "replacedBuildings": replaced, **mill["details"]},
         "views": [
             seen("royal-victoria-dock", "Royal Victoria Dock", [1180, 190, 3010], [1900, 0, 2580]),
             seen("millennium-mills", "Millennium Mills (built 1905)", [2260, 75, 2560], [2160, 14, 2770]),
+            seen("premier-mills", "Premier Mills (built 1904)", [2345, 60, 2600], [2250, 10, 2790]),
+            seen("coal-depot", "Coal depot, Royal Victoria Dock", [1545, 48, 2790], [1462, 3, 2700]),
             seen("victoria-graving-dock", "Victoria Graving Dock", [1960, 120, 3160], [2230, 0, 2930]),
             seen("royal-albert-dock", "Royal Albert Dock", [2480, 170, 2830], [3300, 0, 2570]),
             seen("albert-dock-basin", "Royal Albert Dock — Gallions Reach entrance", [5620, 210, 3000], [5080, 0, 2700])],
@@ -306,7 +363,7 @@ def build():
             "Quay heights are medians of the OS spot heights; the edge of the raised estate is simplified and its slope is an estimate.",
             "Building outlines are mapped; heights, storeys, roofs and materials are explicit estimates by type.",
             "Millennium Mills was built in 1905 and is shown out of time by the author's decision, on the plan of 1914; its heights are scaled from a photograph.",
-            "Lock gates, swing bridges, cranes, dry docks, railways and roads are not modelled.",
+            "Crane positions come from the printed plan; their form is a type. Coal heaps, wagons and moored ships are illustrative.",
             "The flood model does not cover the docks."]}
     (OUT / "royal-docks.json").write_text(json.dumps(result, separators=(",", ":")) + "\n")
     print(f"docks: {water.area / 1e4:.1f} ha water at {surface:.2f}, {len(index)} triangles, {len(buildings)} buildings")
@@ -323,7 +380,7 @@ def check():
     assert len(p) == d["vertices"] and len(t) == d["triangles"] and np.isfinite(p).all()
     assert (np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 1] > 0).all(), "ground must face up"
     water, envelope = polygons(d["waterPolygons"]), polygons(d["envelope"])
-    assert abs(shapely.union_all(shapely.polygons(t[:, :, [0, 2]])).area + water.area + polygons(d["entrancePolygons"]).area - envelope.area) < 80, "holes in the quays"
+    assert abs(shapely.union_all(shapely.polygons(t[:, :, [0, 2]])).area + water.area + polygons(d["entrancePolygons"]).area + polygons(d["dryDocks"]).area - envelope.area) < 80, "holes in the quays"
     assert 60e4 < water.area < 90e4 and shapely.get_num_geometries(water) <= 4
     assert not water.intersects(box(2600, 2700, 4700, 3100)), "King George V Dock was not built until 1921"
     for wall in d["walls"]:

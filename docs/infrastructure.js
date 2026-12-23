@@ -4,55 +4,49 @@ import { greatEastern } from './great-eastern.js';
 import { roadProfileHeight } from './road-levels.js';
 import { createRandom } from './lib/prng.js';
 import { bridgeClearance, bridgeForms, deckEndLevel, roadBridges } from './road-bridges.js';
-import {
-  railwayWorks,
-  bridgeIntervals,
-  replacedCrossings,
-  railwayBridges,
-  railwayWalls,
-} from './railway-bridges.js';
+import { railwayWorks, bridgeIntervals, replacedCrossings, railwayBridges, railwayWalls } from './railway-bridges.js';
+// Original code-generated paving: no modern blacktop or painted road markings.
+// Surface assignment is provisional, not a claim about street adoption records.
+export function roadMaterial(THREE, m, kind) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const rnd = createRandom(kind === 'setts' ? 479 : kind === 'macadam' ? 871 : 316);
+  ctx.fillStyle = kind === 'setts' ? '#777970' : kind === 'macadam' ? '#aaa292' : '#938775';
+  ctx.fillRect(0, 0, 512, 512);
+  if (kind === 'setts')
+    for (let row = 0; row < 16; row++)
+      for (let col = -1; col < 9; col++) {
+        const value = Math.floor(132 + rnd() * 34);
+        ctx.fillStyle = `rgb(${value},${value + 1},${value - 3})`;
+        ctx.fillRect(col * 64 + (row % 2) * 32 + 2, row * 32 + 2, 60, 28);
+      }
+  for (let i = 0; i < 40000; i++) {
+    const value = kind === 'cinder' ? 45 + rnd() * 120 : 80 + rnd() * 125;
+    ctx.fillStyle = `rgba(${value},${value},${value - 8},${0.05 + rnd() * 0.2})`;
+    const size = kind === 'cinder' ? 1 + rnd() * 3 : 1 + rnd();
+    ctx.fillRect(rnd() * 512, rnd() * 512, size, size);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(0.5, 0.5);
+  texture.anisotropy = 8;
+  const bump = texture.clone();
+  bump.colorSpace = THREE.NoColorSpace;
+  bump.needsUpdate = true;
+  const material = m.stone.clone();
+  material.color.set('#b6af9f');
+  material.map = texture;
+  material.bumpMap = bump;
+  material.bumpScale = kind === 'setts' ? 0.018 : kind === 'cinder' ? 0.024 : 0.009;
+  material.roughness = 0.96;
+  return material;
+}
 export function infrastructure({ THREE, scene, materials: m, data, box, level }) {
   const infra = data.infrastructure,
     [x0, z0, x1, z1] = data.terrain.bounds;
-  // Original code-generated paving: no modern blacktop or painted road markings.
-  // Surface assignment is provisional, not a claim about street adoption records.
-  function roadMaterial(kind) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 512;
-    const ctx = canvas.getContext('2d');
-    const rnd = createRandom(kind === 'setts' ? 479 : kind === 'macadam' ? 871 : 316);
-    ctx.fillStyle = kind === 'setts' ? '#777970' : kind === 'macadam' ? '#aaa292' : '#938775';
-    ctx.fillRect(0, 0, 512, 512);
-    if (kind === 'setts')
-      for (let row = 0; row < 16; row++)
-        for (let col = -1; col < 9; col++) {
-          const value = Math.floor(132 + rnd() * 34);
-          ctx.fillStyle = `rgb(${value},${value + 1},${value - 3})`;
-          ctx.fillRect(col * 64 + (row % 2) * 32 + 2, row * 32 + 2, 60, 28);
-        }
-    for (let i = 0; i < 40000; i++) {
-      const value = kind === 'cinder' ? 45 + rnd() * 120 : 80 + rnd() * 125;
-      ctx.fillStyle = `rgba(${value},${value},${value - 8},${0.05 + rnd() * 0.2})`;
-      const size = kind === 'cinder' ? 1 + rnd() * 3 : 1 + rnd();
-      ctx.fillRect(rnd() * 512, rnd() * 512, size, size);
-    }
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(0.5, 0.5);
-    texture.anisotropy = 8;
-    const bump = texture.clone();
-    bump.colorSpace = THREE.NoColorSpace;
-    bump.needsUpdate = true;
-    const material = m.stone.clone();
-    material.color.set('#b6af9f');
-    material.map = texture;
-    material.bumpMap = bump;
-    material.bumpScale = kind === 'setts' ? 0.018 : kind === 'cinder' ? 0.024 : 0.009;
-    material.roughness = 0.96;
-    return material;
-  }
-  const roads = Object.fromEntries(['macadam', 'setts', 'cinder'].map((kind) => [kind, roadMaterial(kind)]));
+  const roads = Object.fromEntries(['macadam', 'setts', 'cinder'].map((kind) => [kind, roadMaterial(THREE, m, kind)]));
   const pavement = m.stone.clone();
   pavement.color.set('#aaa392');
   pavement.roughness = 0.96;

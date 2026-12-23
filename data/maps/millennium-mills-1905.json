@@ -33,12 +33,28 @@
    180477.08
   ],
   [
-   541095.05,
-   180472.03
+   541095.08,
+   180470.76
   ],
   [
-   541095.79,
-   180447.84
+   541110.68,
+   180481.43
+  ],
+  [
+   541154.61,
+   180482.79
+  ],
+  [
+   541161.54,
+   180319.89
+  ],
+  [
+   541090.25,
+   180317.69
+  ],
+  [
+   541086.24,
+   180447.55
   ],
   [
    540949.39,
@@ -262,6 +278,190 @@
    "height": 17,
    "storeys": 1,
    "rise": 2.4
+  },
+  {
+   "id": "premier-mills-dockside",
+   "name": "Premier Mills, dockside range",
+   "footprintBNG": [
+    [
+     541096.19,
+     180470.15
+    ],
+    [
+     541152.84,
+     180471.9
+    ],
+    [
+     541153.62,
+     180446.44
+    ],
+    [
+     541096.97,
+     180444.69
+    ]
+   ],
+   "height": 25,
+   "storeys": 7,
+   "evidence": "Outline: OS 25-inch revised 1914. Height, storeys and brick: the surviving dockside range in a modern photograph supplied by the author (seven floors of segment-headed windows in yellow stock brick; the top floor and the end wall look rebuilt). The mill was built in 1904 by Joseph Rank and rebuilt in 1954 (https://new.millsarchive.org/mills/index/12767): how much of the range is of 1904 is not established.",
+   "flat": true
+  },
+  {
+   "id": "premier-mills-elevator",
+   "name": "Premier Mills, waterside elevator",
+   "footprintBNG": [
+    [
+     541111.83,
+     180479.56
+    ],
+    [
+     541152.56,
+     180480.81
+    ],
+    [
+     541152.83,
+     180472.22
+    ],
+    [
+     541112.09,
+     180470.96
+    ]
+   ],
+   "height": 11,
+   "storeys": 2,
+   "evidence": "Outline: OS 25-inch revised 1914. Height, storeys and brick: the surviving dockside range in a modern photograph supplied by the author (seven floors of segment-headed windows in yellow stock brick; the top floor and the end wall look rebuilt). The mill was built in 1904 by Joseph Rank and rebuilt in 1954 (https://new.millsarchive.org/mills/index/12767): how much of the range is of 1904 is not established.",
+   "rise": 2.2
+  },
+  {
+   "id": "premier-mills-west",
+   "name": "Premier Mills, west range",
+   "footprintBNG": [
+    [
+     541087.77,
+     180439.31
+    ],
+    [
+     541104.96,
+     180439.84
+    ],
+    [
+     541106.76,
+     180381.28
+    ],
+    [
+     541089.58,
+     180380.75
+    ]
+   ],
+   "height": 20,
+   "storeys": 5,
+   "evidence": "Outline: OS 25-inch revised 1914. Height, storeys and brick: the surviving dockside range in a modern photograph supplied by the author (seven floors of segment-headed windows in yellow stock brick; the top floor and the end wall look rebuilt). The mill was built in 1904 by Joseph Rank and rebuilt in 1954 (https://new.millsarchive.org/mills/index/12767): how much of the range is of 1904 is not established.",
+   "rise": 3
+  },
+  {
+   "id": "premier-mills-middle",
+   "name": "Premier Mills, middle range",
+   "footprintBNG": [
+    [
+     541117.05,
+     180440.22
+    ],
+    [
+     541133.92,
+     180440.74
+    ],
+    [
+     541135.73,
+     180382.17
+    ],
+    [
+     541118.86,
+     180381.65
+    ]
+   ],
+   "height": 20,
+   "storeys": 5,
+   "evidence": "Outline: OS 25-inch revised 1914. Height, storeys and brick: the surviving dockside range in a modern photograph supplied by the author (seven floors of segment-headed windows in yellow stock brick; the top floor and the end wall look rebuilt). The mill was built in 1904 by Joseph Rank and rebuilt in 1954 (https://new.millsarchive.org/mills/index/12767): how much of the range is of 1904 is not established.",
+   "rise": 3
+  },
+  {
+   "id": "premier-mills-south",
+   "name": "Premier Mills, south range",
+   "footprintBNG": [
+    [
+     541089.3,
+     180379.47
+    ],
+    [
+     541125.26,
+     180380.58
+    ],
+    [
+     541125.95,
+     180358.3
+    ],
+    [
+     541089.99,
+     180357.19
+    ]
+   ],
+   "height": 14,
+   "storeys": 4,
+   "evidence": "Outline: OS 25-inch revised 1914. Height, storeys and brick: the surviving dockside range in a modern photograph supplied by the author (seven floors of segment-headed windows in yellow stock brick; the top floor and the end wall look rebuilt). The mill was built in 1904 by Joseph Rank and rebuilt in 1954 (https://new.millsarchive.org/mills/index/12767): how much of the range is of 1904 is not established.",
+   "rise": 3,
+   "bays": 2
+  },
+  {
+   "id": "premier-mills-south-east",
+   "name": "Premier Mills, south-east stores",
+   "footprintBNG": [
+    [
+     541126.67,
+     180376.16
+    ],
+    [
+     541152.14,
+     180376.94
+    ],
+    [
+     541153.65,
+     180327.93
+    ],
+    [
+     541128.19,
+     180327.15
+    ]
+   ],
+   "height": 14,
+   "storeys": 4,
+   "evidence": "Outline: OS 25-inch revised 1914. Height, storeys and brick: the surviving dockside range in a modern photograph supplied by the author (seven floors of segment-headed windows in yellow stock brick; the top floor and the end wall look rebuilt). The mill was built in 1904 by Joseph Rank and rebuilt in 1954 (https://new.millsarchive.org/mills/index/12767): how much of the range is of 1904 is not established.",
+   "rise": 3,
+   "bays": 2
+  },
+  {
+   "id": "premier-mills-east-store",
+   "name": "Premier Mills, east store",
+   "footprintBNG": [
+    [
+     541140.62,
+     180440.3
+    ],
+    [
+     541152.08,
+     180440.66
+    ],
+    [
+     541153.02,
+     180410.1
+    ],
+    [
+     541141.57,
+     180409.75
+    ]
+   ],
+   "height": 8,
+   "storeys": 2,
+   "evidence": "Outline: OS 25-inch revised 1914. Height, storeys and brick: the surviving dockside range in a modern photograph supplied by the author (seven floors of segment-headed windows in yellow stock brick; the top floor and the end wall look rebuilt). The mill was built in 1904 by Joseph Rank and rebuilt in 1954 (https://new.millsarchive.org/mills/index/12767): how much of the range is of 1904 is not established.",
+   "rise": 2.2
   }
  ],
  "chimneyBNG": [

@@ -3,6 +3,8 @@
 import { retainTriangles } from './thames-barking.js';
 import { factoryBuildings } from './factory-buildings.js';
 import { millenniumMills } from './millennium-mills.js';
+import { wharfCranes } from './wharf-cranes.js';
+import { coalVessels } from './coal-vessels.js';
 
 export async function loadRoyalDocks(load) {
   const data = await load('./data/royal-docks.json');
@@ -37,7 +39,7 @@ export function applyRoyalDocks(data, docks) {
   data.royalDocks = docks;
 }
 
-export function royalDocks({ THREE, scene, data, materials, box, cylinder, beam }) {
+export function royalDocks({ THREE, scene, data, coalTraffic, materials, box, cylinder, beam, lite }) {
   if (!data) return null;
   function land(positions, indices, name, sediment) {
     const geometry = new THREE.BufferGeometry(),
@@ -127,6 +129,91 @@ export function royalDocks({ THREE, scene, data, materials, box, cylinder, beam 
   mesh.name = 'Royal Docks — quay walls';
   mesh.receiveShadow = true;
   scene.add(mesh);
+  // Dry docks: a stone floor well below the quay.
+  const floorStone = materials.stone.clone();
+  floorStone.color.set('#8a8779');
+  floorStone.side = THREE.DoubleSide;
+  const slab = (ring, y, material, name) => {
+    const g = new THREE.ShapeGeometry(new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z))));
+    g.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(g, material);
+    m.position.y = y;
+    m.name = name;
+    m.receiveShadow = m.castShadow = true;
+    scene.add(m);
+  };
+  for (const [outer] of data.dryDocks) slab(outer, data.dryDockFloor, floorStone, 'Royal Docks — dry dock floor');
+  // Coal stages stand in the water on timber piles.
+  const timber = materials.wood.clone();
+  timber.color.set('#6d6251');
+  const deck = data.estates[0].level;
+  for (const ring of data.stages) {
+    slab(ring, deck, timber, 'Coal stage');
+    slab(ring, deck - 0.6, timber, 'Coal stage');
+    for (let i = 0; i < ring.length - 1; i++) {
+      const [ax, az] = ring[i],
+        [bx, bz] = ring[i + 1],
+        n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 4));
+      beam(scene, [ax, deck - 0.3, az], [bx, deck - 0.3, bz], 0.32, timber);
+      for (let k = 0; k < n; k++)
+        cylinder(
+          scene,
+          ax + ((bx - ax) * k) / n,
+          data.waterLevel - 0.8,
+          az + ((bz - az) * k) / n,
+          0.18,
+          0.2,
+          deck - data.waterLevel + 0.8,
+          timber,
+          6
+        );
+    }
+  }
+  for (const gate of data.gates)
+    for (let i = 1; i < gate.length; i++) {
+      const [ax, az] = gate[i - 1],
+        [bx, bz] = gate[i],
+        g = new THREE.Group();
+      g.position.set((ax + bx) / 2, data.waterLevel - 1, (az + bz) / 2);
+      g.rotation.y = -Math.atan2(bz - az, bx - ax);
+      scene.add(g);
+      box(g, 0, 0, 0, Math.hypot(bx - ax, bz - az), deck - data.waterLevel + 0.7, 0.7, timber);
+    }
+  const { heaps, wagons, vessels } = data.coalDepot;
+  const coal = materials.dark.clone();
+  coal.color.set('#1d1d1c');
+  coal.roughness = 1;
+  for (const [x, z, radius, height] of heaps) cylinder(scene, x, deck, z, radius * 0.22, radius, height, coal, 11);
+  for (const [x, z, heading] of wagons) {
+    const g = new THREE.Group();
+    g.position.set(x, deck + 0.2, z);
+    g.rotation.y = (-heading * Math.PI) / 180;
+    scene.add(g);
+    box(g, 0, 0.75, 0, 4.9, 1.15, 2.2, timber);
+    box(g, 0, 1.75, 0, 4.5, 0.32, 1.85, coal);
+    for (const dx of [-1.45, 1.45]) box(g, dx, 0, 0, 0.92, 0.75, 1.6, materials.iron);
+  }
+  wharfCranes({
+    THREE,
+    scene,
+    materials,
+    data: { wharfCranes: { cranes: data.cranes, form: data.craneForm, deferred: [] } },
+    level: (x, z) => data.cranes.find((c) => c.x === x && c.z === z).ground,
+  });
+  coalVessels({
+    THREE,
+    scene,
+    materials,
+    lite,
+    tideLow: data.tideLow,
+    waterLevel: data.waterLevel,
+    spec: {
+      ...coalTraffic,
+      vessels,
+      transfers: [],
+      tows: [],
+    },
+  });
   const { ranges } = factoryBuildings({ THREE, scene, materials, data, box, cylinder, beam });
   millenniumMills({ THREE, scene, materials, mill: data.mill, buildings: data.buildings, cylinder });
   return { waterAreaM2: data.waterAreaM2, waterLevel: data.waterLevel, triangles: data.triangles, buildings: ranges };

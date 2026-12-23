@@ -33,6 +33,8 @@ for (const { id, text, kind, at, rank } of labels) {
       royal.waterPolygons.some(([outer, ...holes]) => inRing(x, z, outer) && !holes.some((h) => inRing(x, z, h))),
       `${text} is not over its water`
     );
+  } else if (kind !== 'water' && z > 1180 && !works.includes(id) && id !== 'millennium-mills') {
+    assert.ok(x > 200 && x < 3700 && z < 3500, text);
   } else if (id === 'millennium-mills') {
     assert.ok(Math.hypot(x - royal.mill.front[0][0], z - royal.mill.front[0][1]) < 130, text);
   } else if (works.includes(id)) {

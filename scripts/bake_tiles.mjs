@@ -23,6 +23,9 @@ const [source, target] = process.argv.slice(2);
 const TILE = 250,
   PARENT = 2; // level-2 tiles are PARENT x PARENT level-1 tiles
 const GROUND_ERROR = { 1: 0.15, 2: 1.0 };
+// Streets and railways laid on the ground are lifted a little at the levels where the ground under them is simplified,
+// so that it does not come through them.
+const LAID = { layer: 'south-transport', lift: { 1: 0.12, 2: 0.7 } };
 const FAR_MIN_WIDTH = 1.5, // level 2 keeps objects at least this thick and this long
   FAR_MIN_LENGTH = 4;
 const SPLIT_LENGTH = 100; // longer connected objects (parapets, tracks) are cut by triangle
@@ -137,6 +140,7 @@ function loadTier(tier, want) {
       colour: colourIndex(m.color),
       index: I,
       group: groupOf(m, r),
+      laid: r.layer === LAID.layer,
       ground,
       tidalSheet,
       water,
@@ -579,9 +583,10 @@ const far = (b) => {
   const d = [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
   return d[1] >= FAR_MIN_WIDTH && d[2] >= FAR_MIN_LENGTH;
 };
+const lifted = (m, by) => ({ ...m, parts: undefined, position: m.position.map((v, i) => (i % 3 === 1 ? v + by : v)) });
 for (const m of lite.meshes) {
-  place(level1, m, TILE);
-  place(level2, m, TILE * PARENT, far);
+  place(level1, m.laid ? lifted(m, LAID.lift[1]) : m, TILE);
+  place(level2, m.laid ? lifted(m, LAID.lift[2]) : m, TILE * PARENT, far);
 }
 emit(1, level1);
 emit(2, level2);
