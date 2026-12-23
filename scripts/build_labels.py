@@ -18,6 +18,10 @@ world, rivers, lines = load("world/data/world.json"), load("data/river-system-19
 
 # Shorter names for the landscape, with a rank. Everything else keeps its name at rank 3.
 WORKS = {
+    "john-knight": ("John Knight’s soap works", 1),
+    "abram-lyle": ("Abram Lyle’s sugar refinery", 1),
+    "anglo-continental": ("Anglo-Continental Guano Works", 1),
+    "walmsley": ("Walmsley’s malt factory", 1),
     "873": ("West Ham Gasworks", 1),
     "924": ("Bromley-by-Bow Gasworks", 1),
     "419": ("Three Mills Distillery", 1),
@@ -151,6 +155,17 @@ for name, parts in water.items():
             chosen.append(p)
     for i, p in enumerate(chosen):
         add(name, "water", p.x, 2, p.y, 1 if i == 0 else 2)
+
+# Follow the main Thames channel only. Keep the core search and its existing
+# river names unchanged. The widest low-water crossing avoids the creek arms.
+thames = load("data/thames-barking.json")
+channel = unary_union([Polygon(r[0], r[1:]) for r in thames["lowWaterPolygons"]])
+for x in range(0, 8700, 600):
+    crossing = channel.intersection(LineString([(x, 0), (x, 4500)]))
+    reach = max(getattr(crossing, "geoms", [crossing]), key=lambda line: line.length)
+    z = round(reach.interpolate(0.5, normalized=True).y)
+    assert channel.contains(Point(x, z))
+    add("River Thames", "water", x, 2, z, 1 if x == 1200 else 2)
 
 (DOCS / "world/labels.json").write_text(
     "[\n" + ",\n".join(json.dumps(l, ensure_ascii=False) for l in labels) + "\n]\n")
