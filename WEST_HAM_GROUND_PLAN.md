@@ -16,7 +16,7 @@ Sample evidence for the wall (five-foot sheet mosaic m18_131093_87176): ground b
 
 ## Order of work
 
-1. **Read the southern sheets.** Same method, reading guide and double-reading as October. Output: heights along the river wall, dock quays, North Woolwich Road and the works.
+1. **Read the southern sheets. DONE 23 December 2026**: 36 sheets, readers opus-sw, opus-sc, opus-se; merged copy `reference/spot-heights/heights-2026-12-23.geojson` (the shared `heights.geojson` is unchanged until the Silvertown branch is in, because checks read it). North-bank crest marks: `data/maps/thames-wall-heights-1893.geojson`, every value read twice. Same method, reading guide and double-reading as October. Output: heights along the river wall, dock quays, North Woolwich Road and the works.
 2. **River wall register.** Trace the Thames and lower Bow Creek walls from the five-foot plan, with crest heights from the marks and gaps recorded as estimates. Dock entrance gates are part of the line.
 3. **Docks and water.** Royal Victoria and Royal Albert docks as impounded water at their own level, not tidal. King George V Dock opened in 1921 and must not appear. Join the Thames extension, Bow Creek and the marsh sewers.
 4. **One ground for the borough.** Extend the regional ground to the Thames; 10 m base, finer strips along walls, banks, docks and railways. Compare unmade streets and marsh with the 2003 LiDAR; do not copy it, since docks, factories and tipping changed the ground.
@@ -34,5 +34,5 @@ Sample evidence for the wall (five-foot sheet mosaic m18_131093_87176): ground b
 
 ## For the author
 
-- Which flood should the finished model be judged against first? 1897 and 1904 are inside the period; 1928 has the fullest record in the book but came after the landscape had changed.
-- Any local source for the state of the Thames wall at Silvertown in the 1890s: breaches, low spots, dock gates.
+- Decided 23 December 2026: judge the model against **1904** first. Its absolute level is not in our register (only two feet in Stratford High Street, and its mark below 1928's at Three Mills). Find it from the flood-mark photograph (offset below the 1928 mark) or the archives; 1928 at the Albert Dock (Gallions Pier) is 5.02 m ODN.
+- The author knows of no source on the wall's condition in the 1890s: treat it as the OS drew it, and label any breach as a scenario.

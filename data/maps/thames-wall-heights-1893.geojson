@@ -1,0 +1,842 @@
+{
+ "type": "FeatureCollection",
+ "name": "thames-wall-heights-1893",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:27700"
+  }
+ },
+ "description": "Heights on the crest of the north-bank Thames wall and quays, Plaistow Wharf to the draw dock at North Woolwich, read from the OS five-foot plan (1893-96). Bench marks are cut on the wall and may not be the coping. Unwalled banks, the 14.1 ft figure at Tay Wharf (541807, 179923; possibly foreshore) and ground behind the wall are excluded.",
+ "datum": {
+  "source": "feet above Ordnance Datum Liverpool",
+  "toNewlyn": "(feet - 1.3) x 0.3048, provisional, as data/maps/os-ground-levels.json"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-539818-180308",
+    "value_ft": 18.1,
+    "raw": "18·1",
+    "odnMetres": 5.121,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131078_87173",
+    "pixel": [
+     912,
+     15
+    ],
+    "evidence": "north (Silvertown) bank; dot on the vertex of the river-wall line at the north end of Odams' Wharf; river side is foreshore",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539818,
+     180308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-539852-180267",
+    "value_ft": 16.3,
+    "raw": "16·3",
+    "odnMetres": 4.572,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131081_87173",
+    "pixel": [
+     232,
+     127
+    ],
+    "evidence": "north (Silvertown) bank; dot on the river-front line at a building corner, Odams' Wharf",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539852,
+     180267
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-539896-180202",
+    "value_ft": 17.7,
+    "raw": "17·7",
+    "odnMetres": 4.999,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131081_87173",
+    "pixel": [
+     347,
+     307
+    ],
+    "evidence": "north (Silvertown) bank; dot on the river-wall line at the south corner of Odams' works",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539896,
+     180202
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-539917-180174",
+    "value_ft": 17.0,
+    "raw": "17·0",
+    "odnMetres": 4.785,
+    "confidence": "medium",
+    "setting": "wall_top",
+    "mosaic": "m18_131081_87173",
+    "pixel": [
+     400,
+     383
+    ],
+    "evidence": "north (Silvertown) bank; figure over the foreshore, dot on the river-wall line at the building turret; dot touches the building outline and ",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539917,
+     180174
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-539962-180112",
+    "value_ft": 17.0,
+    "raw": "17·0",
+    "odnMetres": 4.785,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131081_87173",
+    "pixel": [
+     516,
+     554
+    ],
+    "evidence": "north (Silvertown) bank; dot about 3 px behind the river-wall line, landward, Clyde Wharf quay corner",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539962,
+     180112
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-539996-180124",
+    "value_ft": 18.5,
+    "raw": "18·5",
+    "odnMetres": 5.243,
+    "confidence": "medium",
+    "setting": "wall_top",
+    "mosaic": "m18_131081_87173",
+    "pixel": [
+     610,
+     524
+    ],
+    "evidence": "north (Silvertown) bank; dot at the building corner at the head of the stone-pitched river slope, Clyde/Hall's Wharf recess; could be read a",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     539996,
+     180124
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540033-180056",
+    "value_ft": 18.8,
+    "raw": "18·8",
+    "odnMetres": 5.334,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131081_87173",
+    "pixel": [
+     703,
+     710
+    ],
+    "evidence": "north (Silvertown) bank; dot on the corner of the river-wall line",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540033,
+     180056
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540090-179982",
+    "value_ft": 17.3,
+    "raw": "17·3",
+    "odnMetres": 4.877,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131081_87176",
+    "pixel": [
+     851,
+     144
+    ],
+    "evidence": "north (Silvertown) bank; dot touching the landward side of the river-wall line",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540090,
+     179982
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540250-179813",
+    "value_ft": 17.7,
+    "raw": "17·7",
+    "odnMetres": 4.999,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131084_87176",
+    "pixel": [
+     499,
+     612
+    ],
+    "evidence": "north (Silvertown) bank; dot on the vertex of the river-wall line, Soap Works / Manhattan Wharf boundary",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540250,
+     179813
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540359-179796",
+    "value_ft": 17.7,
+    "raw": "17·7",
+    "odnMetres": 4.999,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131084_87176",
+    "pixel": [
+     792,
+     666
+    ],
+    "evidence": "north (Silvertown) bank; dot about 4 px behind (landward of) the wall line at the head of the mud inlet",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540359,
+     179796
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540474-179718",
+    "value_ft": 18.47,
+    "raw": "B.M.18·47",
+    "odnMetres": 5.233,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131087_87176",
+    "pixel": [
+     326,
+     885
+    ],
+    "evidence": "north (Silvertown) bank; pheon on the river-wall line at its south-east corner",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540474,
+     179718
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540804-179695",
+    "value_ft": 18.8,
+    "raw": "18·8",
+    "odnMetres": 5.334,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131090_87179",
+    "pixel": [
+     442,
+     201
+    ],
+    "evidence": "Thames river wall, south-west corner of Crescent Wharf; dot inside the wall angle, on the wall crest; figure written over the foreshore; sam",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540804,
+     179695
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540881-179706",
+    "value_ft": 18.8,
+    "raw": "18·8",
+    "odnMetres": 5.334,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131090_87179",
+    "pixel": [
+     648,
+     177
+    ],
+    "evidence": "Thames river wall of Crescent Wharf; dot 2 px inside (landward of) the outer wall line, on the coping/rail at the edge; figure written over ",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540881,
+     179706
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-540911-179712",
+    "value_ft": 18.87,
+    "raw": "B.M.18·87",
+    "odnMetres": 5.355,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131090_87179",
+    "pixel": [
+     729,
+     165
+    ],
+    "evidence": "south-east end of the Crescent Wharf river wall; pheon against the wall corner; same mark as on m18_131090_87176",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     540911,
+     179712
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541119-179761",
+    "value_ft": 18.57,
+    "raw": "B.M.18·57",
+    "odnMetres": 5.264,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131093_87176",
+    "pixel": [
+     523,
+     815
+    ],
+    "evidence": "Thames river wall of the Colour Works, near its west end; pheon on the wall line; figure written over the foreshore",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541119,
+     179761
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541301-179801",
+    "value_ft": 16.5,
+    "raw": "16·5",
+    "odnMetres": 4.633,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131096_87176",
+    "pixel": [
+     247,
+     721
+    ],
+    "evidence": "Thames river wall, south-east corner of the wharf on the WEST side of the tidal inlet entrance; dot in the wall angle; figure written over w",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541301,
+     179801
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541344-179809",
+    "value_ft": 16.7,
+    "raw": "16·7",
+    "odnMetres": 4.694,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131096_87176",
+    "pixel": [
+     363,
+     703
+    ],
+    "evidence": "Thames river wall, south-west corner of Prince Regent's Wharf on the EAST side of the tidal inlet entrance; dot in the wall angle; figure ov",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541344,
+     179809
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541396-179820",
+    "value_ft": 17.3,
+    "raw": "17·3",
+    "odnMetres": 4.877,
+    "confidence": "medium",
+    "setting": "wall_top",
+    "mosaic": "m18_131096_87176",
+    "pixel": [
+     504,
+     678
+    ],
+    "evidence": "Thames river wall, south-east corner of Prince Regent's Wharf; dot in the wall angle beside a small circle; figure over the foreshore",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541396,
+     179820
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541443-179854",
+    "value_ft": 17.2,
+    "raw": "17·2",
+    "odnMetres": 4.846,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131096_87176",
+    "pixel": [
+     633,
+     590
+    ],
+    "evidence": "Thames river wall of the Chemical Works; dot 1-2 px inside the outer wall line; figure over the foreshore",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541443,
+     179854
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541513-179860",
+    "value_ft": 17.3,
+    "raw": "17·3",
+    "odnMetres": 4.877,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131096_87176",
+    "pixel": [
+     821,
+     578
+    ],
+    "evidence": "Thames river wall, south-east corner of the Chemical Works; dot in the wall angle",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541513,
+     179860
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541615-179955",
+    "value_ft": 16.65,
+    "raw": "B.M.16·65",
+    "odnMetres": 4.679,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131099_87176",
+    "pixel": [
+     334,
+     332
+    ],
+    "evidence": "landward (north-west) corner of the walled inlet; pheon on the wall corner; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541615,
+     179955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541626-179911",
+    "value_ft": 16.5,
+    "raw": "16·5",
+    "odnMetres": 4.633,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131099_87176",
+    "pixel": [
+     359,
+     451
+    ],
+    "evidence": "river end of the inlet west wall, dot on the wall end at the foreshore; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541626,
+     179911
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541629-179958",
+    "value_ft": 16.6,
+    "raw": "16·6",
+    "odnMetres": 4.663,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131099_87176",
+    "pixel": [
+     371,
+     323
+    ],
+    "evidence": "north-east corner of the walled inlet, dot on the wall corner; last digit 6 at 14x and agrees with B.M.16.65 beside it; confirmed at 8x or m",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541629,
+     179958
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541914-179868",
+    "value_ft": 17.8,
+    "raw": "17·8",
+    "odnMetres": 5.029,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131102_87176",
+    "pixel": [
+     362,
+     589
+    ],
+    "evidence": "river wall; dot 2-3 px landward of the wall line, at the coping; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541914,
+     179868
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-541988-179866",
+    "value_ft": 17.6,
+    "raw": "17·6",
+    "odnMetres": 4.968,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131102_87176",
+    "pixel": [
+     560,
+     598
+    ],
+    "evidence": "river wall of the Telegraph Works; dot on the wall line, foreshore immediately south; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     541988,
+     179866
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542053-179898",
+    "value_ft": 17.5,
+    "raw": "17·5",
+    "odnMetres": 4.938,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131102_87176",
+    "pixel": [
+     736,
+     518
+    ],
+    "evidence": "landward north-west corner of the walled dock inlet of the Telegraph Works, dot on the wall corner; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542053,
+     179898
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542113-179859",
+    "value_ft": 17.5,
+    "raw": "17·5",
+    "odnMetres": 4.938,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131102_87176",
+    "pixel": [
+     895,
+     628
+    ],
+    "evidence": "river wall east of the causeway; dot on the wall line, foreshore immediately south; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542113,
+     179859
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542187-179854",
+    "value_ft": 17.8,
+    "raw": "17·8",
+    "odnMetres": 5.029,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131105_87176",
+    "pixel": [
+     325,
+     647
+    ],
+    "evidence": "river wall of the Sugar Refinery quay; dot on the wall edge line; final 8 at 20x; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542187,
+     179854
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542271-179847",
+    "value_ft": 17.7,
+    "raw": "17·7",
+    "odnMetres": 4.999,
+    "confidence": "medium",
+    "setting": "wall_top",
+    "mosaic": "m18_131105_87176",
+    "pixel": [
+     549,
+     670
+    ],
+    "evidence": "river wall of the Sugar Refinery quay; digits clear, but the dot beside M.P. may be the mooring post itself (a fainter dot stands at 556,668",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542271,
+     179847
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542360-179837",
+    "value_ft": 18.2,
+    "raw": "18·2",
+    "odnMetres": 5.151,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131105_87176",
+    "pixel": [
+     789,
+     705
+    ],
+    "evidence": "river wall of the Gas Works quay; dot on the wall edge line; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542360,
+     179837
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542445-179826",
+    "value_ft": 18.1,
+    "raw": "18·1",
+    "odnMetres": 5.121,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131108_87176",
+    "pixel": [
+     247,
+     742
+    ],
+    "evidence": "river wall at the Gas Works / Sewage Works boundary; dot on the wall line at the junction; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542445,
+     179826
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542605-179865",
+    "value_ft": 18.9,
+    "raw": "18·9",
+    "odnMetres": 5.364,
+    "confidence": "high",
+    "setting": "embankment_top",
+    "mosaic": "m18_131108_87176",
+    "pixel": [
+     679,
+     647
+    ],
+    "evidence": "crest of the river bank at the head of the embayment, dot 2-3 px landward of the pitched/hatched face, at the end of a boundary fence; fores",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542605,
+     179865
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "thames-wall-542658-179790",
+    "value_ft": 18.72,
+    "raw": "B.M.18·72",
+    "odnMetres": 5.31,
+    "confidence": "high",
+    "setting": "wall_top",
+    "mosaic": "m18_131108_87176",
+    "pixel": [
+     816,
+     854
+    ],
+    "evidence": "south-west corner of the Wharf river wall, east side of the draw dock; pheon on the wall corner; confirmed at 8x or more",
+    "secondReading": "agrees, coordinator, 23 December 2026"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     542658,
+     179790
+    ]
+   }
+  }
+ ]
+}
