@@ -1,8 +1,8 @@
 """What the river yards share: a hand-read register, the ground drawn up to a layer, and its quays, walls and buildings.
 
 A yard is a separate layer over the drawn ground, like the Royal Docks (build_royal_docks.py). Each one starts from the
-ground that the layers before it leave, and replaces it inside its own envelope. Used by build_thames_ironworks.py and
-build_victoria_wharves.py; build_south_transport.py lays the streets over the result.
+ground that the layers before it leave, and replaces it inside its own envelope. Used by build_thames_ironworks.py,
+build_victoria_wharves.py and build_river_yards.py; build_south_transport.py lays the streets over the result.
 """
 import json
 
@@ -17,7 +17,7 @@ from trace_south_streets import footprints
 
 LEAST = 2.1  # quays stand at least half a metre above ordinary high water, 1.578
 FOOT = -2.6  # foot of the quay walls, below low water
-YARDS = ("thames-ironworks", "victoria-wharves")  # in the order the scene applies them
+YARDS = ("thames-ironworks", "victoria-wharves", "silvertown-wharves", "thames-refinery")  # in the order the scene applies them
 NONE = np.empty((0, 3, 3), "<f4")
 
 

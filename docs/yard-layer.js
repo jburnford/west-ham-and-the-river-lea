@@ -5,7 +5,7 @@ import { roadMaterial } from './infrastructure.js';
 import { createTriangleBatcher, flatSurface } from './lib/geometry.js';
 
 // In the order they are applied; each was cut from the ground the one before it leaves.
-export const YARDS = ['thames-ironworks', 'victoria-wharves'];
+export const YARDS = ['thames-ironworks', 'victoria-wharves', 'silvertown-wharves', 'thames-refinery'];
 
 export async function loadYard(load, name) {
   const data = await load(`./data/${name}.json`);

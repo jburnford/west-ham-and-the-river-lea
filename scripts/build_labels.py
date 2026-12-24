@@ -174,6 +174,13 @@ for name, x, y, z, rank in [("Thames Ironworks", 640, 24, 2275, 1), ("Engineerin
 for key, name, x, y, z, rank in [("odams", "Odams’ manure works", 1070, 22, 2905, 1), ("gibbs", "Gibbs’ manure works", 1075, 18, 2974, 3), ("clyde-wharf", "Clyde Wharf", 1103, 36, 3006, 1),
                                  ("farmer", "Farmer’s manure works", 1160, 18, 3066, 2)]:
     add(name, "works", x, y, z, rank, key)
+# East of John Knight's to Tate's.
+for key, name, x, y, z, rank in [("manhattan-wharf", "Manhattan Wharf", 1462, 14, 3341, 3), ("turner-varnish", "Bloomsbury Varnish Works", 1662, 16, 3245, 2), ("moreland", "Moreland’s bridge works", 1702, 18, 3426, 2),
+                                 ("brunner-mond", "Brunner Mond’s soda works", 1985, 24, 3275, 1), ("minoco-wharf", "Minoco Wharf", 2085, 18, 3285, 2), ("british-alizarine", "British Alizarine dye works", 2262, 18, 3180, 2),
+                                 ("burt-boulton", "Burt, Boulton and Haywood", 2350, 22, 3330, 1), ("spencer-chapman", "Spencer Chapman’s acid works", 2555, 24, 3265, 1),
+                                 ("cws-mill", "Co-operative flour mill", 2845, 36, 3315, 1), ("keiller", "Keiller’s jam factory", 2945, 22, 3180, 1), ("rubber-works", "Silver’s rubber works", 3130, 24, 3225, 1),
+                                 ("rubber-works-institute", "Rubber works Institute", 3045, 18, 3112, 3), ("cable-works", "Telegraph cable works", 3215, 18, 3305, 2), ("henry-tate", "Henry Tate’s sugar refinery", 3325, 32, 3235, 1)]:
+    add(name, "works", x, y, z, rank, key)
 add("Entrance to the Victoria Dock", "place", 985, 8, 2816, 2, "victoria-dock-entrance")
 add("Coal depot", "works", 1462, 10, 2700, 1)
 for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1678, 2), ("Victoria Dock Road", 640, 1960, 1), ("Victoria Dock Road", 1000, 2345, 2),

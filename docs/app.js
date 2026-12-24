@@ -11,7 +11,7 @@ import { loadThamesBarking, applyThamesBarking, thamesBarking } from './thames-b
 import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
 import { YARDS, loadYard, applyYards, yardGround } from './yard-layer.js';
 import { thamesIronworks } from './thames-ironworks.js';
-import { victoriaWharves } from './victoria-wharves.js';
+import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
@@ -230,6 +230,8 @@ function populateDestinations() {
     ['Thames', data.thamesBarking?.views ?? []],
     ['Thames Ironworks', data.yards?.['thames-ironworks'].views ?? []],
     ['Wharves west of Silvertown', data.yards?.['victoria-wharves'].views ?? []],
+    ['Silvertown wharves', data.yards?.['silvertown-wharves'].views ?? []],
+    ['Tate’s, the rubber works and Keiller’s', data.yards?.['thames-refinery'].views ?? []],
     ['Royal Docks', data.royalDocks?.views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
@@ -1261,16 +1263,19 @@ function buildScene() {
     beam,
     lite,
   });
-  mark('victoria-wharves');
-  scene.userData.victoriaWharves = victoriaWharves({
-    THREE,
-    scene,
-    data: data.yards?.['victoria-wharves'],
-    materials,
-    box,
-    cylinder,
-    beam,
-  });
+  scene.userData.riverYards = {};
+  for (const [id, name] of [
+    ['victoria-wharves', 'Victoria wharves'],
+    ['silvertown-wharves', 'Silvertown wharves'],
+    ['thames-refinery', 'Thames refinery'],
+  ]) {
+    mark(id);
+    const yard = data.yards?.[id];
+    if (!yard) continue;
+    scene.userData.riverYards[id] = riverYard({ THREE, scene, data: yard, name, materials, box, cylinder, beam });
+    // Laden lighters off the quays; they rise with the tide like the others.
+    for (const spec of yard.barges ?? []) detail.barge(...spec, data.riverNetwork.tide.low + 0.08);
+  }
   mark('south-transport');
   scene.userData.southTransport = southTransport({ THREE, scene, data: data.southTransport, materials });
   const works = {

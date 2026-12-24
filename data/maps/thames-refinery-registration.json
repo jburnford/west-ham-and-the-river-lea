@@ -1,0 +1,240 @@
+{
+ "schemaVersion": 1,
+ "epoch": "May 1900",
+ "method": "Similarity fit of each sheet to corners shared with the Ordnance Survey five-foot plan; sheet G41 then follows a thin-plate surface through its controls.",
+ "leftOutErrorMetres": {
+  "G41": 2.15
+ },
+ "sheets": [
+  {
+   "sheet": "G40-1",
+   "nativePixelToSceneAffine": [
+    [
+     0.08118325149439949,
+     -0.006562222328334677,
+     2753.1859953758894
+    ],
+    [
+     0.006562222328334677,
+     0.08118325149439949,
+     3037.638556436698
+    ]
+   ],
+   "note": "Few buildings are common to both plans: corners agree to 1 to 4 m"
+  },
+  {
+   "sheet": "G41",
+   "nativePixelToSceneAffine": [
+    [
+     0.07916856689720006,
+     -0.008593192918419628,
+     3234.328992019555
+    ],
+    [
+     0.008593192918419628,
+     0.07916856689720006,
+     3087.775837790893
+    ]
+   ],
+   "note": "",
+   "controls": [
+    {
+     "affineScene": [
+      3441.5,
+      3160
+     ],
+     "osScene": [
+      3441.5,
+      3160
+     ]
+    },
+    {
+     "affineScene": [
+      3411,
+      3211
+     ],
+     "osScene": [
+      3412.5,
+      3211.5
+     ]
+    },
+    {
+     "affineScene": [
+      3434.5,
+      3214.5
+     ],
+     "osScene": [
+      3436,
+      3215.5
+     ]
+    },
+    {
+     "affineScene": [
+      3319.5,
+      3178.5
+     ],
+     "osScene": [
+      3320,
+      3176
+     ]
+    },
+    {
+     "affineScene": [
+      3273.5,
+      3141
+     ],
+     "osScene": [
+      3276.5,
+      3136
+     ]
+    },
+    {
+     "affineScene": [
+      3282,
+      3181
+     ],
+     "osScene": [
+      3283.5,
+      3178.5
+     ]
+    },
+    {
+     "affineScene": [
+      3279.5,
+      3238
+     ],
+     "osScene": [
+      3281,
+      3233.5
+     ]
+    },
+    {
+     "affineScene": [
+      3275.5,
+      3274
+     ],
+     "osScene": [
+      3275,
+      3274
+     ]
+    },
+    {
+     "affineScene": [
+      3316.5,
+      3285.5
+     ],
+     "osScene": [
+      3316.5,
+      3285.5
+     ]
+    },
+    {
+     "affineScene": [
+      3336,
+      3233
+     ],
+     "osScene": [
+      3337.5,
+      3232
+     ]
+    },
+    {
+     "affineScene": [
+      3394,
+      3222
+     ],
+     "osScene": [
+      3393.5,
+      3222.5
+     ]
+    },
+    {
+     "affineScene": [
+      3366,
+      3236
+     ],
+     "osScene": [
+      3365.5,
+      3234
+     ]
+    },
+    {
+     "affineScene": [
+      3355,
+      3262
+     ],
+     "osScene": [
+      3356.5,
+      3261.5
+     ]
+    },
+    {
+     "affineScene": [
+      3377,
+      3296
+     ],
+     "osScene": [
+      3376.5,
+      3295.5
+     ]
+    },
+    {
+     "affineScene": [
+      3380,
+      3339.5
+     ],
+     "osScene": [
+      3379,
+      3339
+     ]
+    },
+    {
+     "affineScene": [
+      3290,
+      3340
+     ],
+     "osScene": [
+      3288.5,
+      3339.5
+     ]
+    },
+    {
+     "affineScene": [
+      3266,
+      3253
+     ],
+     "osScene": [
+      3265,
+      3252
+     ]
+    },
+    {
+     "affineScene": [
+      3416.5,
+      3354
+     ],
+     "osScene": [
+      3416,
+      3354
+     ]
+    }
+   ]
+  },
+  {
+   "sheet": "G43-1",
+   "nativePixelToSceneAffine": [
+    [
+     0.16138265770781537,
+     -0.01973712780766666,
+     2986.1114278181194
+    ],
+    [
+     0.01973712780766666,
+     0.16138265770781537,
+     3031.6187745860975
+    ]
+   ],
+   "note": "Corners agree to about 1.5 m"
+  }
+ ]
+}

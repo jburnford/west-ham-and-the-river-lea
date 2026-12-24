@@ -1,0 +1,556 @@
+{
+ "schemaVersion": 1,
+ "epoch": "May 1900",
+ "method": "Similarity fit of each sheet to corners shared with the Ordnance Survey five-foot plan; sheet G39 then follows a thin-plate surface through its controls.",
+ "leftOutErrorMetres": {
+  "G39": 1.27
+ },
+ "sheets": [
+  {
+   "sheet": "G36-2",
+   "nativePixelToSceneAffine": [
+    [
+     0.06236556253357666,
+     0.04904930574128629,
+     1558.592412043365
+    ],
+    [
+     -0.04904930574128629,
+     0.06236556253357666,
+     3259.606008382799
+    ]
+   ],
+   "note": "Outlines taken from the Ordnance Survey plan"
+  },
+  {
+   "sheet": "G38-1",
+   "nativePixelToSceneAffine": [
+    [
+     0.1621877337227506,
+     0.016035902628545554,
+     1660.2719333864063
+    ],
+    [
+     -0.016035902628545554,
+     0.1621877337227506,
+     2942.585191787372
+    ]
+   ],
+   "note": "Corners agree to about 2 m"
+  },
+  {
+   "sheet": "G38-2",
+   "nativePixelToSceneAffine": [
+    [
+     0.18118795298401588,
+     -0.027715349291757424,
+     1678.6384954241328
+    ],
+    [
+     0.027715349291757424,
+     0.18118795298401588,
+     3299.4477813095273
+    ]
+   ],
+   "note": "Joined to sheet 38-1 along its cut edge and drawn at the same scale"
+  },
+  {
+   "sheet": "G39",
+   "nativePixelToSceneAffine": [
+    [
+     0.16233854149704002,
+     0.0038854880657422366,
+     2161.328180206574
+    ],
+    [
+     -0.0038854880657422366,
+     0.16233854149704002,
+     2854.740681583916
+    ]
+   ],
+   "note": "",
+   "controls": [
+    {
+     "affineScene": [
+      2341.5,
+      3162
+     ],
+     "osScene": [
+      2340,
+      3159
+     ]
+    },
+    {
+     "affineScene": [
+      2299,
+      3121
+     ],
+     "osScene": [
+      2299.5,
+      3117.5
+     ]
+    },
+    {
+     "affineScene": [
+      2302.5,
+      3134.5
+     ],
+     "osScene": [
+      2303.5,
+      3132
+     ]
+    },
+    {
+     "affineScene": [
+      2282,
+      3158
+     ],
+     "osScene": [
+      2282,
+      3154.5
+     ]
+    },
+    {
+     "affineScene": [
+      2252,
+      3198.5
+     ],
+     "osScene": [
+      2252.5,
+      3197
+     ]
+    },
+    {
+     "affineScene": [
+      2186.5,
+      3166.5
+     ],
+     "osScene": [
+      2188.5,
+      3162
+     ]
+    },
+    {
+     "affineScene": [
+      2205.5,
+      3192.5
+     ],
+     "osScene": [
+      2207.5,
+      3190.5
+     ]
+    },
+    {
+     "affineScene": [
+      2276.5,
+      3196
+     ],
+     "osScene": [
+      2277,
+      3193
+     ]
+    },
+    {
+     "affineScene": [
+      2320.5,
+      3201.5
+     ],
+     "osScene": [
+      2320,
+      3199.5
+     ]
+    },
+    {
+     "affineScene": [
+      2324.5,
+      3226
+     ],
+     "osScene": [
+      2323.5,
+      3224
+     ]
+    },
+    {
+     "affineScene": [
+      2216,
+      3216.5
+     ],
+     "osScene": [
+      2216.5,
+      3214
+     ]
+    },
+    {
+     "affineScene": [
+      2261,
+      3262
+     ],
+     "osScene": [
+      2262,
+      3259
+     ]
+    },
+    {
+     "affineScene": [
+      2224.5,
+      3255.5
+     ],
+     "osScene": [
+      2226.5,
+      3254
+     ]
+    },
+    {
+     "affineScene": [
+      2180,
+      3117
+     ],
+     "osScene": [
+      2180,
+      3114
+     ]
+    },
+    {
+     "affineScene": [
+      2334,
+      3119
+     ],
+     "osScene": [
+      2332.5,
+      3117
+     ]
+    },
+    {
+     "affineScene": [
+      2212,
+      3410.5
+     ],
+     "osScene": [
+      2213.8,
+      3410
+     ]
+    },
+    {
+     "affineScene": [
+      2288,
+      3397.5
+     ],
+     "osScene": [
+      2288,
+      3397
+     ]
+    },
+    {
+     "affineScene": [
+      2305,
+      3407.5
+     ],
+     "osScene": [
+      2305.5,
+      3407
+     ]
+    },
+    {
+     "affineScene": [
+      2272.5,
+      3301
+     ],
+     "osScene": [
+      2272,
+      3299.5
+     ]
+    },
+    {
+     "affineScene": [
+      2402.5,
+      3409.5
+     ],
+     "osScene": [
+      2401,
+      3407.5
+     ]
+    },
+    {
+     "affineScene": [
+      2338,
+      3139.5
+     ],
+     "osScene": [
+      2337,
+      3137
+     ]
+    },
+    {
+     "affineScene": [
+      2354.5,
+      3199
+     ],
+     "osScene": [
+      2352.8,
+      3197
+     ]
+    },
+    {
+     "affineScene": [
+      2411,
+      3188
+     ],
+     "osScene": [
+      2407,
+      3186
+     ]
+    },
+    {
+     "affineScene": [
+      2480.5,
+      3106
+     ],
+     "osScene": [
+      2474,
+      3105
+     ]
+    },
+    {
+     "affineScene": [
+      2482.5,
+      3163.5
+     ],
+     "osScene": [
+      2477,
+      3161.5
+     ]
+    },
+    {
+     "affineScene": [
+      2509,
+      3162
+     ],
+     "osScene": [
+      2502.5,
+      3160
+     ]
+    },
+    {
+     "affineScene": [
+      2487,
+      3240
+     ],
+     "osScene": [
+      2483.5,
+      3239
+     ]
+    },
+    {
+     "affineScene": [
+      2445.5,
+      3401
+     ],
+     "osScene": [
+      2443.5,
+      3400
+     ]
+    },
+    {
+     "affineScene": [
+      2420.5,
+      3297
+     ],
+     "osScene": [
+      2418,
+      3296
+     ]
+    },
+    {
+     "affineScene": [
+      2498,
+      3391
+     ],
+     "osScene": [
+      2496,
+      3390
+     ]
+    },
+    {
+     "affineScene": [
+      2571,
+      3068
+     ],
+     "osScene": [
+      2562,
+      3066
+     ]
+    },
+    {
+     "affineScene": [
+      2510,
+      3072.5
+     ],
+     "osScene": [
+      2502,
+      3070
+     ]
+    },
+    {
+     "affineScene": [
+      2533,
+      3177
+     ],
+     "osScene": [
+      2528,
+      3175
+     ]
+    },
+    {
+     "affineScene": [
+      2513.5,
+      3178.5
+     ],
+     "osScene": [
+      2508,
+      3176
+     ]
+    },
+    {
+     "affineScene": [
+      2552.5,
+      3116.5
+     ],
+     "osScene": [
+      2545,
+      3114
+     ]
+    },
+    {
+     "affineScene": [
+      2570,
+      3145.5
+     ],
+     "osScene": [
+      2561.5,
+      3143
+     ]
+    },
+    {
+     "affineScene": [
+      2549,
+      3199.5
+     ],
+     "osScene": [
+      2543,
+      3197
+     ]
+    },
+    {
+     "affineScene": [
+      2563,
+      3199
+     ],
+     "osScene": [
+      2555,
+      3197
+     ]
+    },
+    {
+     "affineScene": [
+      2585,
+      3155
+     ],
+     "osScene": [
+      2577,
+      3153.5
+     ]
+    },
+    {
+     "affineScene": [
+      2561,
+      3090
+     ],
+     "osScene": [
+      2552,
+      3087.5
+     ]
+    },
+    {
+     "affineScene": [
+      2602,
+      3088
+     ],
+     "osScene": [
+      2593,
+      3085.5
+     ]
+    },
+    {
+     "affineScene": [
+      2612,
+      3130
+     ],
+     "osScene": [
+      2603,
+      3127.5
+     ]
+    },
+    {
+     "affineScene": [
+      2597,
+      3339.5
+     ],
+     "osScene": [
+      2592.5,
+      3336.5
+     ]
+    },
+    {
+     "affineScene": [
+      2517.5,
+      3344
+     ],
+     "osScene": [
+      2514.5,
+      3343
+     ]
+    },
+    {
+     "affineScene": [
+      2617.5,
+      3353
+     ],
+     "osScene": [
+      2612,
+      3349
+     ]
+    },
+    {
+     "affineScene": [
+      2501.5,
+      3251.5
+     ],
+     "osScene": [
+      2496.8,
+      3249.5
+     ]
+    },
+    {
+     "affineScene": [
+      2613.5,
+      3268
+     ],
+     "osScene": [
+      2607,
+      3265
+     ]
+    },
+    {
+     "affineScene": [
+      2601,
+      3322.5
+     ],
+     "osScene": [
+      2596,
+      3319.5
+     ]
+    }
+   ]
+  }
+ ]
+}

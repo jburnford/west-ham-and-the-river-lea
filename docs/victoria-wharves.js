@@ -1,22 +1,26 @@
-// The wharves between the entrance lock of the Royal Victoria Dock and Walmsley's: Odams' and Gibbs' manure works,
-// Clyde Wharf and Farmer's at Hall's Wharf, from the insurance plan of May 1900. A separate layer built by
-// scripts/build_victoria_wharves.py, applied after the Thames Ironworks. Sources: scenes/victoria-wharves/SOURCES.md.
+// The river front of Silvertown from the insurance plan of May 1900, drawn the same way for each of its layers:
+//   victoria-wharves    the entrance lock to Walmsley's     scripts/build_victoria_wharves.py
+//   silvertown-wharves  east of John Knight's               scripts/build_river_yards.py
+//   thames-refinery     the CWS mill to Henry Tate's        scripts/build_river_yards.py
+// Sources: SOURCES.md in the folder of each layer under scenes/.
 import { factoryBuildings } from './factory-buildings.js';
 import { wharfCranes } from './wharf-cranes.js';
 import { yardKit } from './yard-layer.js';
+import { yardFittings } from './yard-fittings.js';
 
-export function victoriaWharves({ THREE, scene, data, materials: m, box, cylinder, beam }) {
+export function riverYard({ THREE, scene, data, name, materials: m, box, cylinder, beam }) {
   if (!data) return null;
-  const kit = yardKit({ THREE, scene, materials: m, data, name: 'Victoria wharves' });
+  const kit = yardKit({ THREE, scene, materials: m, data, name });
   const { tint, batch, quad, bar, frame, timber, plank, iron, slate, steel } = kit;
   kit.ground();
+  const fittings = yardFittings({ THREE, scene, materials: m, data, kit, name });
   const { ranges, chimneys } = factoryBuildings({ THREE, scene, materials: m, data, box, cylinder, beam });
   const boards = tint(m.wood, '#7d705d'),
     lead = tint(m.iron, '#8b9093'),
     coal = tint(m.dark, '#232321');
 
   // Iron tanks over the engine houses and the old refinery, as the plan notes.
-  for (const b of data.buildings.filter((q) => q.tankRoof)) {
+  for (const b of data.buildings.filter((q) => q.tankRoof && !q.upper)) {
     const y = b.landscapeLift + b.baseHeight + b.height;
     b.footprint.forEach(([ax, az], i) => {
       const [bx, bz] = b.footprint[(i + 1) % b.footprint.length];
@@ -71,6 +75,7 @@ export function victoriaWharves({ THREE, scene, data, materials: m, box, cylinde
       at = frame([x, z], [Math.cos(t), Math.sin(t)], ground),
       [l, w, h] = size;
     if (kind === 'coal') cylinder(scene, x, ground - 0.1, z, l * 0.12, l / 2, h, coal, 11);
+    else if (fittings.stack(kind, at, size)) continue;
     else if (kind === 'timber')
       for (let i = 0; i < 4; i++) at.block(plank, -l / 2 + (i % 2) * 0.6, l / 2, 0, h * (0.6 + 0.13 * i), (i - 2) * (w / 4), (i - 1.1) * (w / 4)); // prettier-ignore
     // Carboys and casks standing in rows.
@@ -90,6 +95,6 @@ export function victoriaWharves({ THREE, scene, data, materials: m, box, cylinde
     data: { wharfCranes: { cranes: data.cranes, form: data.craneForm, deferred: [] } },
     level: (x, z) => data.cranes.find((c) => c.x === x && c.z === z).ground,
   });
-  batch.build(THREE, scene, { name: 'Victoria wharves — quays, towers and fittings' });
-  return { buildings: ranges, chimneys, towers: data.towers.length };
+  batch.build(THREE, scene, { name: `${name} — quays, towers and fittings` });
+  return { buildings: ranges, chimneys, towers: data.towers.length, tanks: data.tanks?.length ?? 0 };
 }
