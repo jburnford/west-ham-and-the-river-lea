@@ -1,0 +1,59 @@
+{
+ "description": "How Goad's insurance sheets G32 and G33 (May 1900, British Library, public domain via Wikimedia Commons) were laid over the Ordnance Survey five-foot plan of 1893-96. Matching corners, in sheet pixels and scene metres. Outlines in victoria-wharves-1900.txt were read from the sheets after this fit.",
+ "sheets": [
+  {
+   "sheet": "32",
+   "controls": [
+    { "nativePixel": [1569.9, 3019.3], "scene": [986.3, 2920.9] },
+    { "nativePixel": [2479.4, 2928.1], "scene": [1029.8, 2982.0] },
+    { "nativePixel": [1481.8, 2638.9], "scene": [1008.7, 2899.3] },
+    { "nativePixel": [1476.0, 1106.0], "scene": [1112.6, 2837.2] },
+    { "nativePixel": [1572.6, 1089.2], "scene": [1120.0, 2844.0] },
+    { "nativePixel": [1588.5, 925.2], "scene": [1132.6, 2837.6] },
+    { "nativePixel": [1638.8, 794.3], "scene": [1145.2, 2835.2] },
+    { "nativePixel": [1882.8, 395.4], "scene": [1181.3, 2836.3] },
+    { "nativePixel": [2756.1, 1701.4], "scene": [1126.5, 2949.0] },
+    { "nativePixel": [2582.7, 69.6], "scene": [1233.3, 2871.5] },
+    { "nativePixel": [2669.2, 346.7], "scene": [1217.0, 2889.6] },
+    { "nativePixel": [2989.5, 3424.2], "scene": [1017.4, 3035.7] },
+    { "nativePixel": [2790.0, 3343.3], "scene": [1013.0, 3017.6] },
+    { "nativePixel": [1566.8, 3573.2], "scene": [952.2, 2941.1] },
+    { "nativePixel": [2510.4, 3503.7], "scene": [995.7, 3007.4] },
+    { "nativePixel": [2637.1, 2225.3], "scene": [1085.0, 2962.4] },
+    { "nativePixel": [183.6, 2671.0], "scene": [958.3, 2814.6] },
+    { "nativePixel": [526.6, 2677.5], "scene": [971.0, 2836.0] },
+    { "nativePixel": [1138.2, 1126.9], "scene": [1102.4, 2816.0] }
+   ],
+   "affineRmsMetres": 1.9813192036936247,
+   "warpRmsMetres": 1.6009073703228072,
+   "leftOutRmsMetres": 2.227394162036803
+  },
+  {
+   "sheet": "33",
+   "controls": [
+    { "nativePixel": [267.9, 3249.9], "scene": [1035.0, 3033.9] },
+    { "nativePixel": [727.9, 3367.3], "scene": [1056.5, 3063.7] },
+    { "nativePixel": [837.5, 2972.0], "scene": [1085.4, 3050.2] },
+    { "nativePixel": [766.9, 3479.1], "scene": [1053.5, 3072.6] },
+    { "nativePixel": [1067.8, 3558.0], "scene": [1067.4, 3094.1] },
+    { "nativePixel": [1187.2, 3108.7], "scene": [1100.0, 3071.5] },
+    { "nativePixel": [1141.1, 3673.0], "scene": [1067.0, 3105.2] },
+    { "nativePixel": [1164.3, 1841.8], "scene": [1161.3, 2995.2] },
+    { "nativePixel": [1374.6, 1903.5], "scene": [1171.7, 3011.0] },
+    { "nativePixel": [1625.0, 1026.0], "scene": [1236.0, 2968.3] },
+    { "nativePixel": [1655.8, 944.3], "scene": [1242.0, 2963.3] },
+    { "nativePixel": [1290.9, 3197.8], "scene": [1097.4, 3085.0] },
+    { "nativePixel": [1823.5, 3380.4], "scene": [1120.9, 3124.1] },
+    { "nativePixel": [606.6, 1771.9], "scene": [1136.1, 2960.0] },
+    { "nativePixel": [1144.7, 1638.5], "scene": [1176.1, 2980.0] },
+    { "nativePixel": [1077.4, 1909.5], "scene": [1156.7, 2992.6] },
+    { "nativePixel": [372.3, 2717.2], "scene": [1070.4, 3005.2] },
+    { "nativePixel": [855.1, 460.8], "scene": [1221.3, 2893.3] },
+    { "nativePixel": [2766.6, 2883.0], "scene": [1207.0, 3143.0] }
+   ],
+   "affineRmsMetres": 1.9563811403732652,
+   "warpRmsMetres": 1.7977058409845528,
+   "leftOutRmsMetres": 2.377830456583582
+  }
+ ]
+}

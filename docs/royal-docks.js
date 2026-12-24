@@ -50,16 +50,23 @@ export function royalDocks({ THREE, scene, data, coalTraffic, materials, box, cy
     geometry.setAttribute('sediment', new THREE.BufferAttribute(sediment ?? new Uint8Array(count), 1, true));
     geometry.setAttribute('landCover', new THREE.BufferAttribute(new Uint8Array(count * 2), 2, true));
     geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    if (indices) geometry.setIndex(new THREE.BufferAttribute(indices, 1));
+    // Always indexed: the page's batching keeps only plain attributes, and would lose which ground is mud.
+    geometry.setIndex(new THREE.BufferAttribute(indices ?? Uint32Array.from({ length: count }, (_, i) => i), 1));
     geometry.computeVertexNormals();
     const mesh = new THREE.Mesh(geometry, materials.land);
     mesh.name = name;
-    mesh.userData.keepIndexed = Boolean(indices);
+    mesh.userData.keepIndexed = true;
     mesh.receiveShadow = true;
     scene.add(mesh);
   }
   land(data.positions, data.indices, 'Royal Docks — raised quays', data.sediment);
-  land(data.thamesEdges, null, 'Royal Docks — Thames bank beside the locks');
+  const shore = data.thamesEdges;
+  land(
+    shore,
+    null,
+    'Royal Docks — Thames bank beside the locks',
+    Uint8Array.from({ length: shore.length / 3 }, (_, i) => (shore[i * 3 + 1] < 1.7 ? 255 : 0))
+  );
   for (const rings of data.waterPolygons) {
     const shape = new THREE.Shape(rings[0].map(([x, z]) => new THREE.Vector2(x, -z)));
     for (const ring of rings.slice(1)) shape.holes.push(new THREE.Path(ring.map(([x, z]) => new THREE.Vector2(x, -z))));
@@ -174,10 +181,10 @@ export function royalDocks({ THREE, scene, data, coalTraffic, materials, box, cy
       const [ax, az] = gate[i - 1],
         [bx, bz] = gate[i],
         g = new THREE.Group();
-      g.position.set((ax + bx) / 2, data.waterLevel - 1, (az + bz) / 2);
+      g.position.set((ax + bx) / 2, data.wallFoot, (az + bz) / 2);
       g.rotation.y = -Math.atan2(bz - az, bx - ax);
       scene.add(g);
-      box(g, 0, 0, 0, Math.hypot(bx - ax, bz - az), deck - data.waterLevel + 0.7, 0.7, timber);
+      box(g, 0, 0, 0, Math.hypot(bx - ax, bz - az), deck - data.wallFoot - 0.3, 0.7, timber);
     }
   const { heaps, wagons, vessels } = data.coalDepot;
   const coal = materials.dark.clone();

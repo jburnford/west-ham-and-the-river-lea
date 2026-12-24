@@ -23,6 +23,7 @@ E0, N0 = 538900, 183209
 LIVERPOOL, FOOT, DATUM = -1.3, 0.3048, 1.83544  # as data/maps/os-ground-levels.json
 SLOPE = 8.0  # metres from the edge of the raised estate down to the old ground: estimate
 WATER_FT = 12.5  # Trinity High Water, taken as the level held in the docks: estimate
+WHARVES = "data/maps/victoria-wharves-1900.txt"
 FLAT = -0.1  # the plain ground beyond the modelled landscape
 
 level_of = lambda feet: (feet + LIVERPOOL) * FOOT - DATUM
@@ -148,7 +149,15 @@ def build():
     estates.append((level_of(18.2), entrance.buffer(12)))
     raised = raised.union(entrance.buffer(12))
     mouth = locks.union(entrance).buffer(16)
-    envelope = raised.union(water).buffer(SLOPE).difference(banks.difference(mouth)).difference(river)
+    # Outside its gates the entrance lock is open to the tide, and the works beside it have their own ground.
+    inputs.append(WHARVES)
+    works = [shapely.Polygon([[float(v) for v in q.split(",")] for q in line.split("|")[-1].split()]).buffer(0)
+             for line in (ROOT / WHARVES).read_text().splitlines() if line.startswith(("land |", "approach |"))]
+    works = shapely.union_all(works)
+    strip = named["victoria-tidal-basin"].buffer(34).intersection(works.buffer(45)).intersection(box(960, 2770, 1122, 2900))
+    estates.append((level_of(17.2), strip.difference(works)))
+    raised = raised.union(strip)
+    envelope = raised.union(water).buffer(SLOPE).difference(banks.difference(mouth)).difference(river).difference(works)
     envelope = max(shapely.get_parts(envelope.buffer(-0.5).buffer(0.5)), key=lambda g: g.area)
     water = water.intersection(envelope)
     entrance = entrance.intersection(envelope)
@@ -300,6 +309,8 @@ def build():
     cranes = []
     for c in lines["crane"]:
         x, z = scene([c["coordinates"]])[0]
+        if works.contains(Point(x, z)):
+            continue  # drawn with the wharf it stands on
         cranes.append({"id": c["id"], "x": round(x, 2), "z": round(z, 2), "ground": round(float(height(np.array([[x, z]]))[0]), 3), "headingDegrees": c["headingDegrees"]})
     # The coal depot. The plan gives the stages, tracks and yard; the heaps, wagons, cranes and moored ships are illustrative.
     stage = {p["id"]: g for p, g in parts["stage"]}

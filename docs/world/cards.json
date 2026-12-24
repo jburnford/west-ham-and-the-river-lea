@@ -1,5 +1,7 @@
 {
   "sources": {
+    "goad-g32": ["Goad insurance plan, May 1900, sheet G32 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_32_%28BL_152181%29.tiff"],
+    "vch-sugar": ["Victoria County History of Essex, vol. 6: West Ham industries, sugar refining", "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89"],
     "goad-g33": ["Goad insurance plan, May 1900, sheet G33 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_33_%28BL_152183%29.tiff"],
     "goad-g34": ["Goad insurance plan, May 1900, sheet G34 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_34_%28BL_152184%29.tiff"],
     "goad-g35": ["Goad insurance plan, May 1900, sheet G35 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_35_%28BL_152185%29.tiff"],
@@ -40,6 +42,11 @@
     "morley": ["[Henry Morley], “Londoners over the Border,” Household Words, 12 September 1857", "http://www.djo.org.uk/household-words/volume-xvi/page-241.html"]
   },
   "cards": {
+    "odams": { "text": ["James Odams started making fertilizer here in 1855, from the blood of slaughtered cattle. He later opened his own slaughterhouse next door, for animals landed at the Victoria Dock.", "By 1900 the works ground bones and phosphate and made its own acid to treat them. The finished manure was left to mature in the great wooden sheds by the river."], "sources": ["vch", "goad-g32"] },
+    "gibbs": { "text": ["James Gibbs and Company made chemical manure on this narrow strip beside Odams. The insurance plan marks a mill for grinding bones, two acid towers and a chimney 120 feet high."], "sources": ["goad-g32", "vch"] },
+    "clyde-wharf": { "text": ["James Duncan’s firm, from Greenock on the Clyde, built this sugar refinery in the 1860s. The tallest blocks have eight storeys, and the chimney was 250 feet high. Foreign competition bankrupted Duncan and the refinery closed in 1886.", "In 1900 the United Alkali Company made soda in part of it. The insurance plan marks several of the buildings as disused, and says the surveyors were refused entry."], "sources": ["vch-sugar", "goad-g33"] },
+    "farmer": { "text": ["Thomas Farmer and Company made acid and chemical manure at Hall’s Wharf. Trolleys ran along the roof timbers of the sheds, above the heaps of manure left to mature."], "sources": ["goad-g33"] },
+    "victoria-dock-entrance": { "text": ["The way into the Victoria Dock from the Thames. The lock held the water inside the dock near the level of high tide, so that ships could stay afloat at any hour."], "sources": ["os", "goad-g32"] },
     "thames-ironworks": { "text": ["The last great shipyard on the Thames, and one of the largest employers in West Ham. It began at Orchard Place, across the creek, and spread onto the open marsh here in the 1840s. The works football club, started in 1895, became West Ham United.", "The storm surge of 30 December 1904 reached the yard and burst two of its boilers. Naval orders were already failing, which deepened the unemployment of that winter. The yard closed in 1912."], "sources": ["book", "survey-orchard", "goad-g31", "ironworks-fc"] },
     "engineering-department": { "text": ["Boilers and machinery were made behind this front, with electrical fittings upstairs. The two towers were 100 feet high. Photographers climbed them for the best views of the yard."], "sources": ["goad-g31", "engineer-1895"] },
     "mast-house": { "text": ["Masts, spars and pulley blocks were made on the ground floor. On the long, open floor above, the lines of each ship were drawn out full size."], "sources": ["goad-g31", "britain-at-work"] },

@@ -171,6 +171,10 @@ for name, x, y, z, rank in [("Thames Ironworks", 640, 24, 2275, 1), ("Engineerin
                             ("HMS Cornwallis", 571, 27, 2276, 2), ("Platers’ shed", 648, 16, 2288, 3), ("Saw mill", 556, 17, 2117, 3), ("Orchard Yard", 520, 14, 2437, 2),
                             ("Trinity Buoy Wharf", 568, 21, 2532, 2), ("Orchard graving dock", 478, 8, 2490, 3)]:
     add(name, "works", x, y, z, rank, "platers-shed" if name.startswith("Plat") else None)
+for key, name, x, y, z, rank in [("odams", "Odams’ manure works", 1070, 22, 2905, 1), ("gibbs", "Gibbs’ manure works", 1075, 18, 2974, 3), ("clyde-wharf", "Clyde Wharf", 1103, 36, 3006, 1),
+                                 ("farmer", "Farmer’s manure works", 1160, 18, 3066, 2)]:
+    add(name, "works", x, y, z, rank, key)
+add("Entrance to the Victoria Dock", "place", 985, 8, 2816, 2, "victoria-dock-entrance")
 add("Coal depot", "works", 1462, 10, 2700, 1)
 for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1678, 2), ("Victoria Dock Road", 640, 1960, 1), ("Victoria Dock Road", 1000, 2345, 2),
                          ("North Woolwich Road", 1290, 2915, 1), ("North Woolwich Road", 2560, 3075, 1), ("Beckton Road", 1160, 1490, 2), ("Hermit Road", 815, 1150, 2),

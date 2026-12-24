@@ -1,48 +1,10 @@
 // The Thames Ironworks on both banks at the mouth of Bow Creek, as the insurance plan of May 1900 shows it.
 // A separate layer built by scripts/build_thames_ironworks.py, applied after the Royal Docks. The Engineering Department,
 // Mast House, ships and staging follow photographs: scenes/thames-ironworks/SOURCES.md.
-import { retainTriangles } from './thames-barking.js';
 import { factoryBuildings } from './factory-buildings.js';
-import { roadMaterial } from './infrastructure.js';
 import { wharfCranes } from './wharf-cranes.js';
-import { createTriangleBatcher, flatSurface } from './lib/geometry.js';
-
-export async function loadThamesIronworks(load) {
-  const data = await load('./data/thames-ironworks.json');
-  const buffer = async (file, Type) => new Type(await load(`./data/${file}`, 'buffer'));
-  await Promise.all([
-    ...Object.values(data.surfaces).map(async (s) => {
-      [s.positions, s.indices] = await Promise.all([
-        buffer(s.positionFile, Float32Array),
-        buffer(s.indexFile, Uint32Array),
-      ]);
-    }),
-    ...Object.values(data.groundCuts).map(async (cut) => {
-      cut.edges = await buffer(cut.edgeFile, Float32Array);
-    }),
-  ]);
-  return data;
-}
-
-export function applyThamesIronworks(data, works) {
-  if (!data.mainLandscape || !data.royalDocks) return;
-  const { background, thames, system, seam } = works.groundCuts,
-    grids = data.mainLandscape.grids,
-    river = data.riverSystem;
-  grids.groundMesh = retainTriangles(grids.groundMesh, background, 9, background.edges);
-  data.thamesBarking.indices = retainTriangles(data.thamesBarking.indices, thames, 3);
-  data.thamesBarking.systemEdges = retainTriangles(data.thamesBarking.systemEdges, seam, 9, seam.edges);
-  river.indices = retainTriangles(river.indices, system, 3);
-  const removed = system.removedTriangles * 3;
-  river.bankSections.materialGroups = river.bankSections.materialGroups.map((g, i) =>
-    i === 0 ? { ...g, count: g.count - removed } : { ...g, start: g.start - removed }
-  );
-  river.triangles = river.indices.length / 3;
-  river.regionalGround = works.replacementRegionalGround;
-  data.riverNetwork.baseGround = works.replacementBaseGround;
-  data.thamesBarking.regionalWaterGround = works.regionalWaterGround;
-  data.thamesIronworks = works;
-}
+import { yardKit } from './yard-layer.js';
+import { flatSurface } from './lib/geometry.js';
 
 // The hull's half breadth, t from stern to bow and h from keel to deck, as a share of the half beam.
 export function hullBreadth(t, h) {
@@ -54,101 +16,10 @@ export function hullBreadth(t, h) {
 
 export function thamesIronworks({ THREE, scene, data, level, materials: m, box, cylinder, beam, lite }) {
   if (!data) return null;
-  const tint = (material, colour, side = THREE.DoubleSide) => {
-    const c = material.clone();
-    c.color.set(colour);
-    c.side = side;
-    return c;
-  };
-  /* ---------- Ground, water and walls ---------- */
-  function land(positions, indices, material, name, silt) {
-    const g = new THREE.BufferGeometry(),
-      n = positions.length / 3,
-      uv = new Float32Array(n * 2);
-    for (let i = 0; i < n; i++) uv.set([positions[i * 3], positions[i * 3 + 2]], i * 2);
-    g.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    if (silt !== undefined) {
-      g.setAttribute(
-        'sediment',
-        new THREE.BufferAttribute(
-          Uint8Array.from({ length: n }, (_, i) => (silt || positions[i * 3 + 1] < 1.7 ? 255 : 0)),
-          1,
-          true
-        )
-      );
-      g.setAttribute('landCover', new THREE.BufferAttribute(new Uint8Array(n * 2), 2, true));
-    }
-    // Always indexed: the page's batching keeps only plain attributes, and would lose which ground is mud.
-    g.setIndex(new THREE.BufferAttribute(indices ?? Uint32Array.from({ length: n }, (_, i) => i), 1));
-    g.computeVertexNormals();
-    const mesh = new THREE.Mesh(g, material);
-    mesh.name = name;
-    mesh.userData.keepIndexed = true;
-    mesh.receiveShadow = true;
-    scene.add(mesh);
-  }
-  const { yard, bed } = data.surfaces;
-  // Trodden cinders and earth, not paving.
-  const cinder = roadMaterial(THREE, m, 'cinder');
-  cinder.color.set('#9b9a94');
-  land(yard.positions, yard.indices, cinder, 'Thames Ironworks — yards');
-  land(bed.positions, bed.indices, m.land, 'Thames Ironworks — mud and slips', 255);
-  land(data.groundCuts.thames.edges, null, m.land, 'Thames Ironworks — Thames bank beside the yards', 0);
-  land(data.groundCuts.system.edges, null, m.land, 'Thames Ironworks — creek bank beside the yards', 0);
-  const tidal = new THREE.Group();
-  tidal.position.y = data.tideLow;
-  tidal.name = 'Thames Ironworks — tidal water at the quays';
-  flatSurface(THREE, tidal, data.waterPolygons, m.tidalWater, 0);
-  scene.add(tidal);
-
-  const batch = createTriangleBatcher();
-  const stone = tint(m.stone, '#7c786b'),
-    timber = tint(m.wood, '#6f6352'),
-    plank = tint(m.wood, '#a2957d'),
-    brick = tint(m.brick, '#84695a'),
-    red = tint(m.brick, '#8d5f4e'),
-    darkRed = tint(m.brick, '#6b4a3f'),
-    trim = tint(m.stone, '#cfc9b8'),
-    slate = tint(m.roof, '#6c6f72'),
-    glass = tint(m.window, '#4b5654'),
-    iron = tint(m.iron, '#454a49'),
-    steel = tint(m.iron, '#75726b'),
-    plate = tint(m.iron, '#6f4a3d'),
-    dark = tint(m.dark, '#22221f');
-  const quad = (material, a, b, c, d) => batch.quad(material, a, b, c, d);
-  // A square bar between two points: cheaper than a round one, and there are thousands.
-  function bar(material, a, b, r) {
-    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
-      flat = Math.hypot(d[0], d[2]),
-      n = Math.hypot(flat, d[1]);
-    if (n < 1e-6) return;
-    const u = flat > 1e-3 ? [-d[2] / flat, 0, d[0] / flat] : [1, 0, 0],
-      v = [(d[1] * u[2] - d[2] * u[1]) / n, (d[2] * u[0] - d[0] * u[2]) / n, (d[0] * u[1] - d[1] * u[0]) / n];
-    const at = (p, i) => {
-      const s = [r, r, -r, -r][i],
-        t = [r, -r, -r, r][i];
-      return p.map((q, k) => q + u[k] * s + v[k] * t);
-    };
-    for (let i = 0; i < 4; i++) quad(material, at(a, i), at(b, i), at(b, (i + 1) % 4), at(a, (i + 1) % 4));
-  }
-  // Points along a line on plan: a metres along it, y up, d metres to the right of the way it runs.
-  function frame([x, z], [dx, dz], base = 0) {
-    const n = Math.hypot(dx, dz),
-      [ux, uz] = [dx / n, dz / n];
-    const at = (a, y, d = 0) => [x + ux * a - uz * d, base + y, z + uz * a + ux * d];
-    at.block = (material, a0, a1, y0, y1, d0, d1) => {
-      const p = (i, j, k) => at(i ? a1 : a0, j ? y1 : y0, k ? d1 : d0);
-      quad(material, p(0, 0, 1), p(1, 0, 1), p(1, 1, 1), p(0, 1, 1));
-      quad(material, p(0, 0, 0), p(0, 1, 0), p(1, 1, 0), p(1, 0, 0));
-      quad(material, p(0, 0, 0), p(0, 0, 1), p(0, 1, 1), p(0, 1, 0));
-      quad(material, p(1, 0, 0), p(1, 1, 0), p(1, 1, 1), p(1, 0, 1));
-      quad(material, p(0, 1, 0), p(0, 1, 1), p(1, 1, 1), p(1, 1, 0));
-    };
-    return at;
-  }
-  for (const [ax, az, at, bx, bz, bt, foot, quay] of data.walls)
-    quad(quay ? stone : brick, [ax, foot, az], [bx, foot, bz], [bx, bt + 0.12, bz], [ax, at + 0.12, az]);
+  const kit = yardKit({ THREE, scene, materials: m, data, name: 'Thames Ironworks' });
+  const { tint, batch, quad, bar, frame, sign, panel } = kit,
+    { timber, plank, brick, red, darkRed, trim, slate, glass, iron, steel, plate, dark } = kit;
+  kit.ground();
 
   /* ---------- Dry docks ---------- */
   const ringStone = tint(m.stone, '#8f8b7d');
@@ -176,41 +47,6 @@ export function thamesIronworks({ THREE, scene, data, level, materials: m, box, 
 
   /* ---------- Buildings from the plan ---------- */
   const { ranges, chimneys } = factoryBuildings({ THREE, scene, materials: m, data, box, cylinder, beam });
-
-  // Painted names. The lettering is on a panel of its own, like the other signs in the scene.
-  function sign(lines, [w, h], { ground, ink, font = 'Georgia', size = 0.62 }) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = Math.max(32, Math.round((1024 * h) / w));
-    const c = canvas.getContext('2d'),
-      row = canvas.height / lines.length;
-    c.fillStyle = ground;
-    c.fillRect(0, 0, 1024, canvas.height);
-    c.fillStyle = ink;
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    lines.forEach((text, i) => {
-      c.font = `bold ${row * size}px ${font}`;
-      const fit = Math.min(1, 980 / c.measureText(text).width);
-      c.font = `bold ${row * size * fit}px ${font}`;
-      c.fillText(text, 512, row * (i + 0.53));
-    });
-    const map = new THREE.CanvasTexture(canvas);
-    map.colorSpace = THREE.SRGBColorSpace;
-    const material = new THREE.MeshStandardMaterial({ map, roughness: 1, side: THREE.DoubleSide });
-    material.userData.preserveUV = true;
-    return material;
-  }
-  function panel(material, at, a, y, d, w, h, name) {
-    const g = new THREE.BufferGeometry(),
-      p = [at(a, y, d), at(a + w, y, d), at(a + w, y + h, d), at(a, y, d), at(a + w, y + h, d), at(a, y + h, d)];
-    g.setAttribute('position', new THREE.Float32BufferAttribute(p.flat(), 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2));
-    g.computeVertexNormals();
-    const mesh = new THREE.Mesh(g, material);
-    mesh.name = name;
-    scene.add(mesh);
-  }
 
   /* ---------- The Engineering Department: its front, from The Engineer of 1895 ---------- */
   {
@@ -522,22 +358,7 @@ export function thamesIronworks({ THREE, scene, data, level, materials: m, box, 
     }
     for (const d of [-1.1, 1.1]) bar(plank, at(0, 1.1, d), at(n, y(n) + 1, d), 0.05);
   }
-  for (const { route, close } of data.gangways)
-    for (let i = 1; i < route.length; i++) {
-      const [ax, az, ay] = route[i - 1],
-        [bx, bz, by] = route[i],
-        n = Math.hypot(bx - ax, bz - az),
-        at = frame([ax, az], [bx - ax, bz - az]),
-        y = (a) => ay + ((by - ay) * a) / n + 0.1;
-      quad(plank, at(0, y(0), -1.3), at(n, y(n), -1.3), at(n, y(n), 1.3), at(0, y(0), 1.3));
-      for (const d of [-1.3, 1.3]) {
-        quad(timber, at(0, y(0) - 0.35, d), at(n, y(n) - 0.35, d), at(n, y(n), d), at(0, y(0), d));
-        bar(plank, at(0, y(0) + 1.05, d), at(n, y(n) + 1.05, d), 0.05);
-        if (close) quad(timber, at(0, -2.9, d), at(n, -2.9, d), at(n, y(n), d), at(0, y(0), d));
-      }
-      for (let a = 0; a <= n; a += close ? 1.9 : 2.7)
-        for (const d of [-1.35, 1.35]) bar(timber, at(a, -3, d), at(a, y(a) + 1.05, d), 0.15);
-    }
+  kit.gangways();
   for (const [[ax, az, ay], [bx, bz]] of data.footbridges) {
     const n = Math.hypot(bx - ax, bz - az),
       deck = 5.1,
@@ -579,15 +400,7 @@ export function thamesIronworks({ THREE, scene, data, level, materials: m, box, 
   }
 
   /* ---------- Rails, stacks, sheers and the rest ---------- */
-  for (const line of data.rails)
-    for (let i = 1; i < line.length; i++) {
-      const [ax, az, ay] = line[i - 1],
-        [bx, bz, by] = line[i],
-        n = Math.hypot(bx - ax, bz - az),
-        at = frame([ax, az], [bx - ax, bz - az]);
-      if (n < 0.1) continue;
-      for (const d of [-0.76, 0.76]) quad(steel, at(0, ay + 0.09, d - 0.07), at(n, by + 0.09, d - 0.07), at(n, by + 0.09, d + 0.07), at(0, ay + 0.09, d + 0.07)); // prettier-ignore
-    }
+  kit.rails();
   for (const { kind, x, z, ground, heading, size } of data.stacks) {
     const t = (heading * Math.PI) / 180,
       at = frame([x, z], [Math.cos(t), Math.sin(t)], ground),
