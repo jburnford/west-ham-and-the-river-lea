@@ -8,6 +8,7 @@ import json
 
 import numpy as np
 import shapely
+from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 
@@ -21,6 +22,11 @@ REGISTER = "data/maps/silvertown-town-1893.txt"
 # The district: north of North Woolwich Road, the streets beside Knight's, and the houses among the rubber works.
 REGION = shapely.union_all([Polygon([(1290, 2860), (1480, 2860), (1480, 3010), (1440, 2985), (1360, 2942), (1290, 2898)]), box(1480, 2860, 3765, 3182),
                             box(1478, 3090, 1760, 3290), box(3000, 3100, 3110, 3225)])
+# Its edges, where only the ground outside the dock estate and the works is ours: North Woolwich Road up to the swing bridge, the works
+# beside the Tidal Basin, the lock side and Thames Wharf, Connaught Road, the L Warehouse and its neighbours, and the composition works.
+EDGES = shapely.union_all([Polygon([(1165, 2790), (1480, 2790), (1480, 3010), (1390, 3010), (1290, 2935), (1195, 2850)]), box(2940, 2790, 3140, 2860), box(1960, 2322, 2305, 2400), box(2655, 2405, 2765, 2500),
+                           Polygon([(700, 2655), (1000, 2655), (1000, 2745), (940, 2800), (925, 2840), (780, 2840)])])
+DISTRICT = REGION.union(EDGES)
 MODELLED = ("royal-docks", "silvertown-factories", "silvertown-lyle", "silvertown-anglo", "silvertown-walmsley")
 EAVES = 5.5
 
@@ -89,11 +95,13 @@ def build():
     modelled = [Polygon(b["footprint"]).buffer(0) for name in MODELLED for b in inputs.json(f"docs/data/{name}.json")["buildings"]]
     taken = STRtree(modelled)
     dock_water = polygons(ground.docks["waterPolygons"])
-    level = ground.level(REGION)
-    silos = shapely.union_all([Point(points(at)[0]).buffer(6) for at, _ in register["silo"]])
+    level = ground.level(DISTRICT)
+    estate = polygons(ground.docks["envelope"])
+    edge = EDGES.difference(REGION).difference(estate)
+    silos = shapely.union_all([Point(points(at)[0]).buffer(6) for at, *_ in register["silo"]])
     shapes = []
     for g in footprints():
-        if g.area < 3 or silos.intersects(g) or not REGION.contains(g.centroid) or made.contains(g.centroid) or dock_water.intersects(g):
+        if g.area < 3 or silos.intersects(g) or not (REGION.contains(g.centroid) or edge.contains(g.centroid)) or made.contains(g.centroid) or dock_water.intersects(g):
             continue
         near = taken.query(g, predicate="intersects")
         if len(near) and shapely.union_all(np.array(modelled, object)[near]).intersection(g).area > 0.25 * g.area:
@@ -140,7 +148,7 @@ def build():
         if i in used:
             continue
         y = floor(g)
-        house = shape_of(g, turns[i], road) if 20 < g.area < 130 else None
+        house = shape_of(g, turns[i], road) if 20 < g.area < 130 and (touching[i] or not edge.contains(g.centroid)) else None
         if house is None:
             (sheds if g.area < 20 else spare).append((i, g))
             continue
@@ -163,10 +171,10 @@ def build():
         # Close the hairline gaps the squaring-up leaves at party walls.
         house["u"] = [round(house["u"][0] - (0 if side_open[0] else 0.13), 2), round(house["u"][1] + (0 if side_open[1] else 0.13), 2)]
         houses.append(house)
-    land = {"town": REGION.buffer(60)}
+    land = {"town": DISTRICT.buffer(60)}
     for i, g in spare:
         outline = " ".join(f"{x:.2f},{z:.2f}" for x, z in shapely.get_coordinates(g.simplify(0.25).exterior)[:-1])
-        rows.append(["town", "Building", 2 if g.area > 45 else 1, 6 if g.area > 45 else 3, "brick", 1, "-", outline])
+        rows.append(["town", "Building", *((1, 3.4) if edge.contains(g.centroid) else (2, 6) if g.area > 45 else (1, 3)), "brick", 1, "-", outline])
         styles.append("plain")
     ranges = []
     for (b, flags), style, row in zip(buildings(NAME, {"building": rows}, land, Polygon(), level), styles, rows):
@@ -190,8 +198,8 @@ def build():
     built = shapely.union_all([g for i, g in enumerate(shapes) if i != church and not g.intersects(box(3025, 3045, 3056, 3066))] + [Polygon(b["footprint"]) for b in ranges])
     lines = shapely.union_all([t["line"].buffer(1.7 * (t["tracks"] - 1) + 2.4) for t in south_railways.read(ROOT)[0]])
     # The strips between the roads and the railway are bare too.
-    strips = shapely.union_all([lines, road.intersection(REGION.buffer(30))]).buffer(14).buffer(-14)
-    earth = built.buffer(12).buffer(-8.5).union(built.buffer(3)).union(strips).intersection(REGION.buffer(8)).difference(shapely.union_all([road.buffer(-1.5), lines.buffer(-1.4), made, polygons(ground.docks["envelope"])]))
+    strips = shapely.union_all([lines, road.intersection(DISTRICT.buffer(30))]).buffer(14).buffer(-14)
+    earth = built.buffer(12).buffer(-8.5).union(built.buffer(3)).union(strips).intersection(DISTRICT.buffer(8)).difference(shapely.union_all([road.buffer(-1.5), lines.buffer(-1.4), made, polygons(ground.docks["envelope"])]))
     earth = shapely.union_all([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 12]) for p in shapely.get_parts(earth.buffer(-0.3).buffer(0.3)) if p.area > 20])
     earth = shapely.union_all([p for p in shapely.get_parts(earth.difference(shapely.union_all([road.buffer(-1.5), lines.buffer(-1.4)]))) if p.geom_type == "Polygon" and p.area > 5])
     surfaces = {"earth": mesh(NAME, "earth", earth, lambda xz: level(xz) + 0.1, 7)}
@@ -203,6 +211,7 @@ def build():
         ring = shapely.get_coordinates(shapely.segmentize(g, 12).exterior)[:-1]
         platforms.append({"which": which, "ring": np.round(np.column_stack([ring, rail_level(ring)]), 2).tolist()})
     one = lambda t: points(t)[0]
+    silo_box = lambda at, s, t: affinity.rotate(Point(one(at)).buffer(float(s) / 2, cap_style="square"), float(t))
     y_at = lambda p: round(float(rail_level([p])[0]), 2)
     huts = [{"material": m, "height": float(h), "ring": points(o), "y": max(y_at(p) for p in points(o))} for m, h, o in register["hut"]]
     bridges = [{"covered": kind == "covered", "way": [[*p, y_at(p)] for p in points(way)], "stairs": [[[*p, y_at(p)] for p in points(s)] for s in stairs]} for kind, way, *stairs in register["bridge"]]
@@ -213,7 +222,7 @@ def build():
         "houses": [{k: v for k, v in h.items() if k != "index"} for h in houses],
         "sheds": [{"ring": np.round(shapely.get_coordinates(shapely.simplify(g, 0.3).exterior)[:-1], 2).tolist(), "y": round(float(floor(g).min()), 2)} for _, g in sheds],
         "pubs": [{k: v for k, v in p.items() if k != "row"} for p in pubs],
-        "silos": [{"x": one(at)[0], "z": one(at)[1], "side": float(s), "y": round(float(ground.level(Point(one(at)).buffer(10))(np.array([one(at)]))[0]), 2)} for at, s in register["silo"]],
+        "silos": [{"x": one(at)[0], "z": one(at)[1], "side": float(s), "turn": float(t), "faces": faces, "reach": round(float(silo_box(at, s, t).distance(dock_water)), 2), "y": round(float(ground.level(Point(one(at)).buffer(10))(np.array([one(at)]))[0]), 2)} for at, s, t, faces in register["silo"]],
         "church": {"axis": points(axis), "half": float(half), "tower": one(tower), "side": float(side), "apse": one(apse), "radius": float(radius), "ring": np.round(ring, 2).tolist(), "y": round(float(level(ring).max()), 2)},
         "station": {"platforms": platforms, "huts": huts, "bridges": bridges},
         "views": [view("silvertown-station", "Silvertown station", [3120, 22, 3135], [3185, 2, 3096]), view("st-marks", "St Mark’s Church", [2955, 16, 3080], [2992, 9, 3037]),

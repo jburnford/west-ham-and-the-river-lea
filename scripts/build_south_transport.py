@@ -16,7 +16,7 @@ from shapely.strtree import STRtree
 import south_railways
 from trace_south_streets import FOOTPRINTS, footprints, street_polygon
 from build_royal_docks import E0, N0, OUT, ROOT, level_of, polygons, sha
-from build_silvertown_town import REGION
+from build_silvertown_town import DISTRICT
 from yard_layer import YARDS, Ground, Inputs
 
 SPACING = 3.4  # metres between parallel tracks
@@ -164,9 +164,10 @@ def build():
     shapely.prepare(clear)
     plot, moved, inside = [], [], borough.intersection(box(-300, 1180, 3800, 3560).union(box(500, 600, 3800, 1200)))
     shapely.prepare(inside)
+    estate = polygons(docks["envelope"])
     for g in footprints():
-        if g.area < 4 or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid) or REGION.contains(g.centroid):
-            continue  # finished yards, and Silvertown, whose houses stand (build_silvertown_town.py)
+        if g.area < 4 or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid) or DISTRICT.contains(g.centroid) or estate.contains(g.centroid):
+            continue  # finished yards, the dock estate, and Silvertown, whose houses stand (build_silvertown_town.py)
         near = taken.query(g, predicate="intersects")
         if len(near) and shapely.union_all(np.array(modelled, object)[near]).intersection(g).area > 0.25 * g.area:
             continue

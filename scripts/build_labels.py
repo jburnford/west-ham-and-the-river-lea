@@ -185,7 +185,7 @@ for key, name, kind, x, y, z, rank in [("silvertown-gasworks", "Silvertown gas w
                                        ("grain-elevator", "London Grain Elevator", "works", 2083, 34, 2955, 2), ("st-marks", "St Mark’s Church", "place", 2996, 32, 3038, 1),
                                        ("silvertown-station", "Silvertown Station", "place", 3178, 9, 3098, 1), ("railway-hotel", "Railway Hotel", "place", 3176, 15, 3071, 2),
                                        ("royal-arms", "Royal Arms", "place", 3086, 15, 3113, 3), ("graving-dock-tavern", "Graving Dock Tavern", "place", 2458, 15, 3045, 2),
-                                       ("royal-albert", "Royal Albert", "place", 3613, 15, 3149, 3), ("market-place", "Market Place", "street", 2745, 6, 3048, 2),
+                                       ("royal-albert", "Royal Albert", "place", 3613, 15, 3149, 3), ("market-place", "Market Place", "street", 2745, 6, 3048, 2), ("seamens-hospital", "Seamen’s Hospital", "place", 2722, 15, 2455, 2),
                                        ("constance-street", "Constance Street", "street", 3190, 5, 2990, 2)]:
     add(name, kind, x, y, z, rank, key)
 add("Entrance to the Victoria Dock", "place", 985, 8, 2816, 2, "victoria-dock-entrance")

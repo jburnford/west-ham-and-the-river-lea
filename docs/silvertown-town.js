@@ -197,14 +197,21 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     }
 
   /* ---------- The grain elevators: timber silos clad in iron ---------- */
-  for (const { x, z, side, y } of data.silos) {
-    const at = frame([x, z], [1, 0.12], y),
-      r = side / 2;
+  for (const { x, z, side, turn, faces, reach, y } of data.silos) {
+    const a = (turn * Math.PI) / 180,
+      at = frame([x, z], [Math.cos(a), Math.sin(a)], y),
+      r = side / 2,
+      w = faces === 'south' ? 1 : -1, // towards the water
+      out = (d) => w * (r + d);
     at.block(clad, -r, r, -0.5, 24.4, -r, r);
     for (const s of [-1, 1]) quad(slate, at(-r - 0.3, 24.3, s * (r + 0.3)), at(r + 0.3, 24.3, s * (r + 0.3)), at(r + 0.3, 30.5, 0), at(-r - 0.3, 30.5, 0)); // prettier-ignore
     for (const a of [-r, r]) tri(clad, at(a, 24.4, -r), at(a, 24.4, r), at(a, 30.4, 0));
     for (let h = 4; h < 24; h += 4) for (const s of [-1, 1]) bar(iron, at(-r, h, s * (r + 0.04)), at(r, h, s * (r + 0.04)), 0.07); // prettier-ignore
-    at.block(clad, r, r + 2.4, 0, 27, -1.2, 1.2);
+    // The elevator: a tower where the quay has room for one, otherwise hung from the wall, with its arm out over the barges.
+    const depth = reach > 1 ? reach - 0.3 : 0.9;
+    at.block(clad, -1.2, 1.2, reach > 1 ? 0 : 9, 26, Math.min(out(0), out(depth)), Math.max(out(0), out(depth)));
+    for (const s of [-0.5, 0.5]) bar(iron, at(s, 13, out(depth)), at(s, 4, out(reach + 4)), 0.14);
+    bar(iron, at(0, 22, out(depth)), at(0, 4, out(reach + 4)), 0.05);
   }
 
   church(data.church);

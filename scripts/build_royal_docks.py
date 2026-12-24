@@ -194,8 +194,11 @@ def build():
         # Quays always stand clear of the water they hold.
         return np.where(shapely.distance(points, water) < 0.05, np.maximum(y, level_of(15.5)), y)
 
+    # Hard standing: its edge is given to the mesh, so that it ends in a clean line.
+    sheds = shapely.union_all([local(shape(f["geometry"])).buffer(14) for f in outlines["features"] if shape(f["geometry"]).area > 700] + [g.buffer(14) for _, g in parts["building"]])
+    paved = raised.intersection(water.buffer(34).union(sheds)).buffer(6).buffer(-6)
     nodes = []
-    for g, step in [(land, 12), (raised.intersection(land), 12)] + [(g.intersection(land), 12) for _, g in estates]:
+    for g, step in [(land, 12), (raised.intersection(land), 12), (paved.intersection(land), 6)] + [(g.intersection(land), 12) for _, g in estates]:
         for p in shapely.get_parts(g):
             if p.geom_type == "Polygon":
                 for r in [p.exterior, *p.interiors]:
@@ -225,8 +228,7 @@ def build():
     (shapely.distance(shapely.points(vertex), river) < 0.3).astype("u1").__mul__(255).tofile(OUT / "royal-docks.silt")
     # Setts and hard standing along the water and around the warehouses; the rest of the estate stays grass.
     middle = shapely.points(vertex[index].mean(axis=1))
-    sheds = shapely.union_all([local(shape(f["geometry"])).buffer(14) for f in outlines["features"] if shape(f["geometry"]).area > 700] + [g.buffer(14) for _, g in parts["building"]])
-    paving = shapely.contains(raised, middle) & ((shapely.distance(middle, water) < 34) | shapely.contains(sheds, middle))
+    paving = shapely.contains(paved, middle)
 
     cuts = {"background": cut_mesh("background", ground, envelope), "thames": cut_mesh("thames", shore, envelope)}
 
@@ -255,6 +257,24 @@ def build():
     silos = shapely.union_all([Point(*map(float, line.split("|")[1].split(","))).buffer(6) for line in (ROOT / TOWN).read_text().splitlines() if line.startswith("silo |")])
     shapes = [t for t in shapes if not t[2].intersects(silos)]
     shapes += [(p["id"], p["name"], g) for p, g in parts["building"]]
+    # Whatever else the fuller set of outlines has on the estate: offices, huts, stores and sheds. South of z 2860 the town builder has them.
+    from trace_south_streets import FOOTPRINTS, footprints  # it imports this module
+    inputs.append(str(FOOTPRINTS.relative_to(ROOT)))
+    known = [g for _, _, g in shapes]
+    tree, tracks = STRtree(known), shapely.union_all([t["line"].buffer(1.7 * (t["tracks"] - 1) + 1.6) for t in south_railways.read(ROOT)[0]])
+    small = set()
+    for n, g in enumerate(footprints()):
+        c = g.centroid
+        if g.area < 8 or c.y > 2860 or not envelope.contains(c) or works.contains(c) or g.buffer(-0.8).is_empty:
+            continue
+        if 4 * np.pi * g.area / g.length ** 2 > 0.88 and g.area < 60:
+            continue  # round: crane beds and turntables
+        near = tree.query(g, predicate="intersects")
+        if len(near) and shapely.union_all([known[i] for i in near]).intersection(g).area > 0.25 * g.area or tracks.intersection(g).area > 0.1 * g.area:
+            continue
+        g = g.difference(shapely.union_all([known[i] for i in near]).buffer(0.05)) if len(near) else g
+        shapes.append((f"os-small-{n}", "Dock building", g))
+        small.add(f"os-small-{n}")
     buildings = []
     split = 2430  # west of this, the Royal Victoria Dock
 
@@ -296,13 +316,13 @@ def build():
         sides = [(np.hypot(*(frame[i + 1] - frame[i])), frame[i + 1] - frame[i]) for i in range(2)]
         long, short = sorted(sides, key=lambda s: -s[0])
         large = g.area > 700
-        if g.area < 45 or short[0] < 3:
+        if (g.area < 8 or short[0] < 1.6) if key in small else (g.area < 45 or short[0] < 3):
             continue
         centre = np.array([g.centroid.x, g.centroid.y])
         turn = np.arctan2(long[1][1], long[1][0])
         western = centre[0] < split
         storeys = (2 if western else 1) if large else 1
-        eaves = (8.6 if western else 6.8) if large else 3.6
+        eaves = (8.6 if western else 6.8) if large else 3.6 if g.area > 30 else 2.8
         bays = max(1, round(short[0] / 13)) if large else 1
         base = float(height(shapely.get_coordinates(g.exterior)).max())
         building(key, name, g, float(turn), eaves, storeys, bays, min(3.2, short[0] / bays * 0.24), base,

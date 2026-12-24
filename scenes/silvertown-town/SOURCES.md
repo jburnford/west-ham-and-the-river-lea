@@ -20,9 +20,17 @@ the mapped building outlines for the houses. Built by `scripts/build_silvertown_
   steep pyramid roof, stair turret with a cone, semicircular apse. Its heights are estimates.
 - **Station.** Platforms, buildings and both footbridges from the Ordnance Survey and Goad's sheet G43, which tints the bridges and signal box as
   timber. Dates from Wikipedia. The railway through the station was redrawn here: the first tracing lay about 2 m south.
-- **Grain elevator.** Goad sheet G38: four silos, 80 ft to the eaves and 100 ft to the peak, clad in iron, new since 1893. Placed to
-  within several metres. Conveyor galleries and hoppers are left out.
+- **Grain elevator.** Goad sheet G38: four silos, 80 ft to the eaves and 100 ft to the peak, clad in iron, new since 1893. Placed by
+  fitting the piers on Goad's sheet to the Ordnance Survey plan, within about 1.5 m. Silos B and D were moved about 1 m and turned a few degrees to clear the quay edge.
+  Each elevator faces the water as drawn; its form is an estimate. Conveyor galleries and hoppers are left out.
 - **Iron works by the graving dock.** Marked disused in May 1900 on sheet G39.
+
+- **Edges of the district, 24 December 2026.** Every mapped outline with nothing on it was listed and filled: the west end of the North
+  Woolwich Road terrace, the works beside the Tidal Basin (not named on the plan), the lock side, Thames Wharf huts, the L Warehouse, the
+  composition works and Connaught Road. Left empty on purpose: buildings Goad shows as gone by May 1900 (Odams' block beside the lock,
+  parts of Clyde Wharf), huts under 8 square metres on the dock estate, round crane beds, and outlines lying across the tracks.
+- **Seamen's Hospital.** Position from the plan; opened 24 June 1890, about 14 beds: Lost Hospitals of London (ezitis.myzen.co.uk) and
+  Wikipedia. Its look is a type.
 
 ## Estimates and gaps
 

@@ -30,6 +30,14 @@ building | Foundry, Campbell Road, south shop | works | 1 | 6 | brick | 1 | - | 
 building | Composition works | works | 1 | 6 | brick | 1 | - | os 3033,2868
 building | Iron works, disused in May 1900 | works | 1 | 8 | brick | 7 | vent ridge=-4.4,30 | os 2238,3051
 building | Fire engine station | hall | 2 | 6.6 | redbrick | 1 | - | os 2792,3041
+building | Works beside the Tidal Basin | works | 1 | 7 | brick | 3 | iron vent | os 1300,2840
+building | Works beside the Tidal Basin, shed | works | 1 | 6 | brick | 1 | iron | os 1355,2848
+building | Seamen's Hospital | hall | 2 | 8.4 | redbrick | 1 | - | 2720.3,2442.2 2728.8,2443.5 2727.6,2452 2725,2460.5 2723.2,2469.6 2715.8,2468 2717,2453
+building | Seamen's Hospital, ward wing | hall | 2 | 7.6 | redbrick | 1 | - | 2727.8,2451.8 2737.5,2453.5 2736,2462 2725.2,2460.3
+building | L Warehouse | works | 2 | 8.6 | brick | 4 | - | 1972.5,2338 2175.5,2333.8 2176.5,2379 1973.5,2383.5
+building | Dock store north of No. 1 Warehouse | works | 1 | 6.8 | brick | 2 | iron | os 2230,2355
+building | Dock office north of No. 1 Warehouse | works | 1 | 4.6 | brick | 1 | - | 2216,2369.5 2237.5,2369 2237.5,2377.8 2216.3,2378.3
+building | Composition works, north range | works | 1 | 5 | brick | 1 | - | os 3015,2846
 
 # pub | name | storeys | height m | outline.  Names from directories of 1855 to 1911 (pubwiki.co.uk). The Royal Albert is placed by its
 # address in Albert Road and is the only public house marked there in the district; the one in West Silvertown is unnamed.
@@ -46,11 +54,11 @@ shops | 3193,3062 3197,3080 3214,3088
 shops | 3606,3152 3642,3160
 shops | 2470,3052 2486,3051
 
-# silo | London Grain Elevator Company, sheet G38: 80 ft to the eaves, 100 ft to the peak, clad in iron | place | side
-silo | 2057.9,2921 | 12.4
-silo | 2109.2,2918 | 12.4
-silo | 2057.3,2998 | 12.4
-silo | 2100,2983 | 12.4
+# silo | London Grain Elevator Company, sheet G38: 80 ft to the eaves, 100 ft to the peak, clad in iron | centre | side | turn in degrees | the side its elevator faces, over the water
+silo | 2054.2,2927.1 | 12.2 | 0.4 | south
+silo | 2104.4,2924.6 | 11.6 | -3 | south
+silo | 2054.6,3005.1 | 12.8 | -18.3 | north
+silo | 2100.3,2991.7 | 11.2 | -16.5 | north
 
 # church | St Mark's: the nave's west and east ends, half width over the aisles, tower centre and side, apse centre and radius
 church | 2974.4,3032 2999.4,3039.6 | 10.6 | 2996.4,3038.6 | 9 | 3003.6,3041 | 5.4

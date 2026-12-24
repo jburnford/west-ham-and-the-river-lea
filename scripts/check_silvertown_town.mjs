@@ -35,6 +35,24 @@ for (const { id } of town.views)
     world.views.some((v) => v.id === id),
     `${id} is not in the Go to list`
   );
+// The silos stand on the piers, clear of the dock.
+const dock = read('data/royal-docks.json').waterPolygons;
+const inside = (px, pz, ring) => {
+  let odd = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, az] = ring[i], [bx, bz] = ring[j]; // prettier-ignore
+    if (az > pz !== bz > pz && px < ((bx - ax) * (pz - az)) / (bz - az) + ax) odd = !odd;
+  }
+  return odd;
+};
+assert.equal(town.silos.length, 4);
+for (const { x, z, side, turn } of town.silos) {
+  const c = Math.cos((turn * Math.PI) / 180) * (side / 2), s = Math.sin((turn * Math.PI) / 180) * (side / 2); // prettier-ignore
+  for (const u of [-1, -0.5, 0, 0.5, 1])
+    for (const v of [-1, 1])
+      for (const [px, pz] of [[x + u * c - v * s, z + u * s + v * c], [x + v * c - u * s, z + v * s + u * c]]) // prettier-ignore
+        assert.ok(!dock.some(([outer, ...holes]) => inside(px, pz, outer) && !holes.some((h) => inside(px, pz, h))), `a silo at ${x},${z} stands in the dock`); // prettier-ignore
+}
 const at = (x, z) =>
   world.tiles.find((t) => t.level === 0 && t.x === Math.floor(x / 250) && t.z === Math.floor(z / 250));
 assert.ok(at(2996, 3038).box[4] > 28, 'the church tower is missing');

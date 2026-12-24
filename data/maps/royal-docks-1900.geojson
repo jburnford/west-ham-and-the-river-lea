@@ -3171,6 +3171,186 @@
   {
    "type": "Feature",
    "properties": {
+    "id": "warehouse-a",
+    "kind": "building",
+    "name": "A Warehouse",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 17, 24 December 2026; about 1 m. Missing from the 1891-96 building outlines."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       541070.5,
+       180793.5
+      ],
+      [
+       541095.5,
+       180794
+      ],
+      [
+       541097.3,
+       180641
+      ],
+      [
+       541072.5,
+       180640.5
+      ],
+      [
+       541070.5,
+       180793.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "warehouse-i",
+    "kind": "building",
+    "name": "I Warehouse",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 17, 24 December 2026; about 1 m. Missing from the 1891-96 building outlines."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       541173,
+       180782
+      ],
+      [
+       541192.5,
+       180782
+      ],
+      [
+       541192,
+       180669
+      ],
+      [
+       541173.5,
+       180669
+      ],
+      [
+       541173,
+       180782
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "warehouse-k-jetty",
+    "kind": "building",
+    "name": "K Warehouse",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 17, 24 December 2026; about 1 m. Missing from the 1891-96 building outlines."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540967.5,
+       180782
+      ],
+      [
+       540985.5,
+       180782
+      ],
+      [
+       540988,
+       180668
+      ],
+      [
+       540970,
+       180668
+      ],
+      [
+       540967.5,
+       180782
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "warehouse-20",
+    "kind": "building",
+    "name": "No. 20 Warehouse",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 17, 24 December 2026; about 1 m. Missing from the 1891-96 building outlines."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540783.5,
+       180530.5
+      ],
+      [
+       540800.5,
+       180531
+      ],
+      [
+       540805,
+       180465
+      ],
+      [
+       540788,
+       180464
+      ],
+      [
+       540783.5,
+       180530.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "warehouse-21",
+    "kind": "building",
+    "name": "No. 21 Warehouse",
+    "evidence": "Traced on the OS five-foot plan 1893-96, zoom 17, 24 December 2026; about 1 m. Missing from the 1891-96 building outlines."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       540744,
+       180463
+      ],
+      [
+       540775.5,
+       180465
+      ],
+      [
+       540776,
+       180456.5
+      ],
+      [
+       540744.8,
+       180454.2
+      ],
+      [
+       540744,
+       180463
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
     "id": "platform-victoria-west",
     "kind": "platform",
     "value_ft": 18.5,
