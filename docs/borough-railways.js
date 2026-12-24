@@ -26,8 +26,55 @@ export function applyBoroughRailways(data) {
   if (!r || !data.yards) return;
   data.riverNetwork.baseGround = r.replacementBaseGround;
   data.riverSystem.regionalGround = r.replacementRegionalGround;
+  for (const [name, rows] of Object.entries(r.raised))
+    raiseBed(
+      data.infrastructure.railways.find((q) => q.name === name),
+      rows
+    );
   const drop = new Set(r.sewer.drop);
   data.infrastructure.sewerBanks = [...data.infrastructure.sewerBanks.filter((_, i) => !drop.has(i)), ...r.sewer.add];
+}
+
+// Lift a stretch of an older line, bed, bank and bridge decks together, where the ground was drawn over it.
+export function raiseBed(railway, rows) {
+  const key = railway.stations ? 'stations' : 'levelStations',
+    s = railway.stations ? 5 : 3,
+    lift = (d) => {
+      const i = rows.findIndex((q) => q[0] >= d);
+      if (i < 1) return 0;
+      const [a, b] = [rows[i - 1], rows[i]];
+      return b[0] - a[0] > 3.1 ? 0 : a[1] + ((b[1] - a[1]) * (d - a[0])) / (b[0] - a[0]);
+    },
+    old = railway[key],
+    fine = [];
+  // Stations far apart get others between them, so that the bed can rise and fall.
+  old.forEach((q, i) => {
+    if (i) {
+      const p = old[i - 1],
+        n = Math.ceil((q[s] - p[s]) / 9);
+      for (let k = 1; k < n; k++) fine.push(p.map((v, j) => v + ((q[j] - v) * k) / n));
+    }
+    fine.push(q);
+  });
+  const nearest = (x, z) => {
+      let best = [Infinity];
+      for (let i = 1; i < fine.length; i++) {
+        const [a, b] = [fine[i - 1], fine[i]],
+          [dx, dz] = [b[0] - a[0], b[1] - a[1]],
+          t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))),
+          d = Math.hypot(a[0] + dx * t - x, a[1] + dz * t - z);
+        if (d < best[0]) best = [d, a[s] + (b[s] - a[s]) * t, a[2] + (b[2] - a[2]) * t];
+      }
+      return best;
+    },
+    moved = ([x, y, z]) => {
+      const [, d, f] = nearest(x, z),
+        up = lift(d);
+      return up ? [x, y + up * Math.max(0, Math.min(1, (y + 0.1) / (f + 0.1))), z] : [x, y, z];
+    };
+  railway.embankment = railway.embankment.map((t) => t.map(moved));
+  if (railway.retainingEdges) railway.retainingEdges = railway.retainingEdges.map((e) => e.map(moved));
+  railway[key] = (railway.stations ? old : fine).map((q) => q.map((v, j) => (j === 2 ? v + lift(q[s]) : v)));
 }
 
 export function boroughRailways({ THREE, scene, data, materials: m, sewerTop, joined = new Set(), parapets = {} }) {

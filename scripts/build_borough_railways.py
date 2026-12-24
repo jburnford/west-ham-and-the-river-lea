@@ -28,6 +28,8 @@ SLOPE = 1.6  # sides of cuttings and banks, metres out for each metre of height
 JOIN = 130  # metres over which the new ground meets the old
 SPAN = 5.2  # half the length of a bridge beyond the tracks is at least this
 # The ground replaced: east and north of the marsh, and west of Bow above the Limehouse Cut.
+# Older lines the ground covers in places, and the stretch that may be lifted: clear of the pass under the main line.
+RAISED = (("North London / Victoria Park branch connection", 300, 1700), ("Abbey Mills junction curve", 0, 300))
 REGIONS = [box(-1500, -6500, 7200, 1750), box(-6500, -2700, -700, 2600)]
 
 
@@ -190,7 +192,8 @@ def build():
         xz = line.at(s)
         y = line.level(s)
         out = ~inside(xz)
-        floor = np.where(out, np.max([everywhere(line.at(s, o)) for o in (-4, 0, 4)], 0) + 0.2, -9)
+        left, right = line.edges(s)
+        floor = np.where(out, np.max([everywhere(line.at(s + d, left + (right - left) * o)) for o in np.linspace(0, 1, 7) for d in (-4, 0, 4)], 0) + 0.2, -9)
         floor = np.where(floor < y + 2.5, floor, -9)  # not up on to bridges and banks
         lift = np.maximum(0, floor - y)
         spread = np.max(np.maximum(0, lift[None] - np.abs(s[None] - s[:, None]) / 90), 1) if lift.any() else lift
@@ -223,6 +226,7 @@ def build():
         xz = np.asarray(xz, float)
         y = natural(xz)
         tie = smooth(edge.query(xz)[0] / 6)  # the rim itself keeps the old ground
+        bed = np.full(len(xz), np.inf)
         for br in bridges:  # the streets climb to their bridges
             t, n = frame(br, xz)
             beyond = np.maximum(0, np.maximum(br["t0"] - t, t - br["t1"]))
@@ -239,7 +243,9 @@ def build():
             f = line.formation(s) - 0.05
             cut = np.clip(y[near], f - out / SLOPE, f + out / SLOPE)
             y[near] += (cut - y[near]) * tie[near]
-        return y
+            level = near[out == 0]
+            bed[level] = np.minimum(bed[level], f[out == 0])
+        return np.where(np.isfinite(bed), np.minimum(y, y + (bed - y) * tie), y)  # the bank of one line never lies on the next
 
     # The mesh: fine along the lines and their bridges, coarse away from them.
     nodes = [rim]
@@ -270,6 +276,8 @@ def build():
     nodes = np.concatenate(nodes)
     nodes = nodes[inside(nodes) | (shapely.distance(envelope.boundary, shapely.points(nodes)) < 0.02)]
     surfaces = {"ground": drape(envelope, nodes, terrain, "ground")}
+
+    clear_beds(surfaces["ground"], lines, edge)
 
     # The steep sides of cuttings and banks are a surface of their own: rougher and darker than the fields.
     s = surfaces["ground"]
@@ -404,7 +412,7 @@ def build():
         "rails": len(steel), "sleepers": len(ties), "trackMetres": round(length),
         "bridges": [{"name": b["name"], "printed": b["printed"], "foot": b["foot"], "line": b["line"], "centre": np.round(b["centre"], 2).tolist(), "axis": np.round(b["axis"], 5).tolist(), "half": b["half"], "deck": round(b["deck"], 3),
                      "formation": round(b["formation"], 3), "flat": np.round(b["flat"], 2).tolist(), "span": [round(b["t0"], 2), round(b["t1"], 2)], "tracks": np.round(b["tracks"], 2).tolist(), "road": strip} for b, strip in zip(bridges, strips)],
-        "platforms": platforms, "offices": offices, "sewer": sewer,
+        "platforms": platforms, "offices": offices, "sewer": sewer, "raised": raised_beds(ground, infra),
         "views": [seen("upton-park-cutting", "Upton Park — the Tilbury line in its cutting", view(lines[0], 4180, -34, 17), view(lines[0], 4420, 0, 4)),
                   seen("plaistow-station", "Plaistow — the station and the sewer", view(lines[0], 3060, 70, 42), view(lines[0], 2860, -5, 2)),
                   seen("maryland-point", "Maryland Point — the main line to Forest Gate", view(lines[1], 3500, 52, 34), view(lines[1], 3790, 0, 4)),
@@ -423,6 +431,60 @@ def build():
 def view(line, s, o, up):
     p = line.at([float(s)], float(o))[0]
     return [round(float(p[0]), 1), round(float(line.formation(s)) + up, 1), round(float(p[1]), 1)]
+
+
+def clear_beds(s, lines, edge):
+    """Between its points the ground can still cut a corner over a track's bed: lower those points."""
+    v = np.fromfile(OUT / s["positionFile"], "<f4").reshape(-1, 3).astype(float)
+    i = np.fromfile(OUT / s["indexFile"], "<u4").reshape(-1, 3)
+    tree = shapely.STRtree(shapely.polygons(v[i][:, :, [0, 2]]))
+    free = edge.query(v[:, [0, 2]])[0] > 0.05
+    probes = []
+    for line in lines:
+        for offset, a, b in line.tracks():
+            q = np.arange(a, b, 2.0)
+            probes += [np.column_stack([line.at(q, offset(q) + o), line.formation(q)]) for o in (-BED, 0, BED)]
+    probes = np.concatenate(probes)
+    n, t = tree.query(shapely.points(probes[:, :2]), predicate="intersects")
+    a, b, c = (v[i[t, k]][:, [0, 2]] for k in range(3))
+    cross = lambda p, q: p[:, 0] * q[:, 1] - p[:, 1] * q[:, 0]
+    p, whole = probes[n, :2], cross(b - a, c - a)
+    keep = np.abs(whole) > 1e-6
+    w = np.column_stack([cross(b - p, c - p), cross(c - p, a - p), cross(a - p, b - p)])[keep] / whole[keep, None]
+    corner, top = i[t[keep]], probes[n[keep], 2] + 0.02
+    before = v[:, 1].copy()
+    for _ in range(40):
+        over = (w * v[corner, 1]).sum(1) - top
+        bad = over > 0.01
+        if not bad.any():
+            break
+        part = w[bad] * free[corner[bad]]
+        drop = np.zeros(len(v))
+        np.maximum.at(drop, corner[bad].ravel(), (part * (over[bad] / np.maximum((part**2).sum(1), 0.05))[:, None]).ravel())
+        v[:, 1] -= drop
+    print("ground lowered at", int((before - v[:, 1] > 0.01).sum()), "points, most", round(float((before - v[:, 1]).max()), 2), "m; still over a bed at", int(bad.sum()))
+    v.astype("<f4").tofile(OUT / s["positionFile"])
+    s["sha256"] = {**s["sha256"], "positions": sha(OUT / s["positionFile"])} if isinstance(s.get("sha256"), dict) else s.get("sha256")
+
+
+def raised_beds(ground, infra):
+    """How far the older lines are lifted where the drawn ground stands over their beds: distance along, lift."""
+    raised = {}
+    for name, first, last in RAISED:
+        r = next(r for r in infra["railways"] if r["name"] == name)
+        rows = np.array([q[:3] for q in r.get("levelStations") or r["stations"]], float)
+        chain = np.r_[0, np.cumsum(np.hypot(*np.diff(rows[:, :2], axis=0).T))]
+        s = np.arange(0, chain[-1], 3.0)
+        at = lambda q: np.column_stack([np.interp(q, chain, rows[:, k]) for k in (0, 1)])
+        along = at(s + 1) - at(s - 1)
+        side = np.column_stack([-along[:, 1], along[:, 0]]) / np.hypot(*along.T)[:, None]
+        level = ground.level(LineString(rows[:, :2]).buffer(20))
+        over = np.max([level(at(s) + side * o) for o in np.linspace(-4.4, 4.4, 7)], 0) + 0.06 - np.interp(s, chain, rows[:, 2])
+        over = np.where((s > first) & (s < last) & (over > 0.1), over, 0)
+        lift = np.max(np.maximum(0, over[None] - np.abs(s[None] - s[:, None]) / 70), 1)
+        raised[name] = np.round(np.column_stack([s, lift]), 3)[np.convolve(lift, [1, 1, 1], "same") > 0].tolist()
+        print(name, "raised by up to", round(float(lift.max()), 2), "m, from", raised[name][0][0], "to", raised[name][-1][0])
+    return raised
 
 
 def infra_water(inputs):

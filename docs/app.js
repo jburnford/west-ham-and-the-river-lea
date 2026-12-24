@@ -14,6 +14,7 @@ import { thamesIronworks } from './thames-ironworks.js';
 import { loadSilvertownTown, silvertownGround, silvertownTown } from './silvertown-town.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
+import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
 import { applyNorthStreets, loadNorthStreets, northStreets } from './north-streets.js';
 import { applyBoroughRailways, boroughRailways, loadBoroughRailways } from './borough-railways.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
@@ -240,6 +241,7 @@ function populateDestinations() {
     ['Silvertown streets and station', data.silvertownTown?.views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
+    ['Football grounds and Boleyn Castle', data.footballGrounds?.views ?? []],
     ['Stratford to Plaistow streets', data.northStreets?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
@@ -1296,6 +1298,8 @@ function buildScene() {
     parapets: data.northStreets?.parapets,
   });
   scene.userData.northStreets = northStreets({ THREE, scene, data: data.northStreets, materials });
+  mark('football-grounds');
+  scene.userData.footballGrounds = footballGrounds({ THREE, scene, data: data.footballGrounds, materials, lite });
   silvertownGround({ THREE, scene, data: data.silvertownTown, materials });
   mark('silvertown-town');
   scene.userData.silvertownTown = silvertownTown({
@@ -1509,6 +1513,7 @@ try {
     southTransportData,
     boroughRailwaysData,
     northStreetsData,
+    footballGroundsData,
     silvertownTownData,
     pathsData,
   ] = await Promise.all([
@@ -1538,6 +1543,7 @@ try {
     loadSouthTransport(load),
     loadBoroughRailways(load),
     loadNorthStreets(load),
+    loadFootballGrounds(load),
     loadSilvertownTown(load),
     load('./data/paths.json'),
   ]);
@@ -1571,6 +1577,7 @@ try {
   data.boroughRailways = boroughRailwaysData;
   applyBoroughRailways(data);
   data.northStreets = northStreetsData;
+  data.footballGrounds = footballGroundsData;
   applyNorthStreets(data);
   data.silvertownTown = silvertownTownData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
