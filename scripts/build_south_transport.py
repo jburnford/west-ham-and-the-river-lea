@@ -11,6 +11,7 @@ import numpy as np
 import shapely
 from scipy.spatial import Delaunay
 from shapely.geometry import LineString, Polygon, box, shape
+from shapely.ops import substring
 from shapely.strtree import STRtree
 
 import south_railways
@@ -23,6 +24,9 @@ SPACING = 3.4  # metres between parallel tracks
 GRADE = 1 / 26  # how steeply a railway climbs to a bridge or a quay: estimate
 ROAD_GRADE = 1 / 17  # roads: from 20 ft at the station to about 10 ft at Burnham Street on the plan
 BED = 2.1  # half the width of one track's ballast
+BANK = 1.7  # sides of road and railway banks, metres out for each metre of height
+UNDER = ("barking-road-railway", "manor-road-railway")  # road bridges with a railway below
+CROSSINGS = "data/maps/level-crossings-1893.txt"
 
 
 def build():
@@ -38,9 +42,9 @@ def build():
 
     # The ground as drawn, layer upon layer.
     everything = ground.everything()
-    area = box(-300, 600, 3800, 3560)
+    area = box(-300, 600, 5400, 3560)
     lo, hi = everything[:, :, [0, 2]].min(1), everything[:, :, [0, 2]].max(1)
-    everything = everything[(hi[:, 0] > -300) & (lo[:, 0] < 3800) & (hi[:, 1] > 600) & (lo[:, 1] < 3560)]
+    everything = everything[(hi[:, 0] > -300) & (lo[:, 0] < 5400) & (hi[:, 1] > 600) & (lo[:, 1] < 3560)]
     flat = everything[:, :, [0, 2]]
     size = np.abs(np.cross(flat[:, 1] - flat[:, 0], flat[:, 2] - flat[:, 0]))
     everything = everything[size > 1e-4]
@@ -104,23 +108,62 @@ def build():
 
     names = [f["properties"]["id"] for f in lines["features"] if f["properties"]["kind"] == "deck"]
     by_rail = [d for d, n in zip(decks, names) if n in ("lock-swing-bridge", "connaught-swing-bridge")]
-    under = decks[names.index("barking-road-railway")][1]
+    under = shapely.union_all([decks[names.index(n)][1] for n in UNDER])
     # Rails cross a street, or run along it, level with its surface; under the Barking Road they keep their own bed.
     level = road.difference(under)
     bed = whole.difference(water.difference(crossing)).difference(level).buffer(-0.02).buffer(0.02)
     bed = shapely.union_all([g for g in shapely.get_parts(shapely.simplify(bed, 0.1).buffer(0)) if g.area > 3])
 
+    def meet(xz, y, side, grade):
+        """At a level crossing road and railway stand at one level, and each runs to it at its own gradient."""
+        xz = np.asarray(xz, float)
+        low = None
+        for c in crossings:
+            on = shapely.contains_xy(c[side], *xz.T)
+            if on.any():
+                low = old_level(xz) if low is None else low
+                reach = np.maximum(0, shapely.distance(c["place"], shapely.points(xz[on])) - 1) * grade
+                y[on] = np.maximum(low[on], np.clip(y[on], c["level"] - reach, c["level"] + reach))
+        return y
+
     def road_height(xz):
         y = old_level(xz)
         near = shapely.contains_xy(uphill, *np.asarray(xz).T)
-        return np.where(near, np.maximum(y, climb(xz, decks, ROAD_GRADE)), y)
+        y = np.where(near, np.maximum(y, climb(xz, decks, ROAD_GRADE)), y)
+        return meet(xz, y, "ways", ROAD_GRADE)
 
     def rail_height(xz):
         y, points = old_level(xz), np.asarray(xz)
         up = shapely.contains_xy(climbing, *points.T)
         y = np.where(up, np.maximum(y, climb(xz, by_rail + quays)), y)
+        y = meet(xz, y, "rails", GRADE)
         on = shapely.contains_xy(level, *points.T)
-        return np.where(on, np.maximum(y, road_height(points)), y)
+        return np.where(on, np.where(shapely.contains_xy(flush, *points.T), road_height(points), np.maximum(y, road_height(points))), y)
+
+    # Where a street crosses the rails on the level: the place, and the lines and streets that meet there.
+    inputs.paths.append(CROSSINGS)
+    crossings, flush, wanted, abbey = [], shapely.Polygon(), [], None
+    for line in (ROOT / CROSSINGS).read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            name, at, feet, gates = [v.strip() for v in line.split("|")]
+            wanted.append((name, shapely.Point([float(v) for v in at.split(",")]), None if feet == "-" else level_of(float(feet)), gates == "gates"))
+    for name, at, height, gates in wanted:
+        street = [(shapely.distance(LineString(shapely.get_coordinates(local(shape(f["geometry"])))), at), g, local(shape(f["geometry"]))) for f, (_, g) in zip(streets["features"], way)]
+        near, strip, centre = min(street, key=lambda t: t[0])
+        if near > 25:  # north of these streets: the railway and the road are already drawn at one level
+            abbey = (name, at, height, gates)
+            continue
+        here = [t for _, t in tracks if t.distance(at) < 16 and t.crosses(strip)]
+        assert here, f"no track crosses at {name}"
+        place = shapely.union_all([t.buffer(BED + 0.4) for t in here]).intersection(strip.buffer(1.5)).intersection(at.buffer(26))
+        if height is None:
+            p = shapely.get_coordinates(shapely.segmentize(place, 3))
+            height = float(np.median(np.maximum(old_level(p), np.maximum(climb(p, decks, ROAD_GRADE), -9))))
+        touching = shapely.union_all([g for _, g, _ in street if g.distance(at) < 14])
+        crossings.append({"name": name, "level": height, "place": place, "gates": gates, "rails": shapely.union_all([t.buffer(3) for t in here]).intersection(at.buffer(150)), "ways": touching.buffer(3).intersection(at.buffer(150)),
+                          "tracks": here, "strip": strip, "centre": centre, "at": at})
+    flush = shapely.union_all([c["place"] for c in crossings])
+    print("level crossings", [(c["name"], round(c["level"], 2), len(c["tracks"])) for c in crossings])
 
     def mesh(g, height, lift, step, name):
         nodes = [shapely.get_coordinates(shapely.segmentize(g, step))]
@@ -195,20 +238,79 @@ def build():
     plots = {"buildings": len(plot), "areaM2": round(sum(g.area for g in plot)), "conflicts": sorted(moved, reverse=True)}
     print("plots", plots["buildings"], "conflicts", len(moved), plots["conflicts"][:60])
 
-    # Banks under whatever stands above the ground.
-    skirts = []
+    # Banks under whatever stands above the ground: earth sloping to the old surface, a wall where there is no room, a girder on a bridge.
     over = shapely.union_all([g for _, g in decks])
+    stand = shapely.STRtree([g for g in footprints() if g.area > 4] + [g for g in shapely.get_parts(shapely.union_all([road, bed, water])) if g.area > 1])
+    solids = {"earth": [], "girder": [], "brick": []}
+
+    def quad(kind, a, b, c, d):
+        solids[kind] += [a, b, c, a, c, d]
+
     for g, height, lift, clear in [(road, road_height, 0.16, bed.buffer(1)), (bed, rail_height, 0.15, level)]:
         for p in shapely.get_parts(g):
-            for r in [p.exterior, *p.interiors]:
+            for r in [shapely.geometry.polygon.orient(p).exterior, *shapely.geometry.polygon.orient(p).interiors]:
                 c = shapely.get_coordinates(shapely.segmentize(r, 8))
+                step = np.diff(c, axis=0)
+                out = np.column_stack([step[:, 1], -step[:, 0]]) / np.maximum(np.hypot(*step.T), 1e-6)[:, None]  # to the right of an anticlockwise ring: outward
+                corner = out + np.roll(out, 1, axis=0)
+                corner = np.vstack([corner, corner[:1]]) / np.maximum(np.hypot(*np.vstack([corner, corner[:1]]).T), 0.6)[:, None]
                 top, base = height(c) + lift, old_level(c)
+                high = np.maximum(0, top - base)
+                if high.max() < 0.35:
+                    continue
+                want = np.where(high > 0.3, high * BANK, 0)
+                rays = shapely.linestrings(np.stack([c + corner * 0.4, c + corner * np.maximum(want, 0.5)[:, None]], 1))
+                free = want.copy()
+                n, k = stand.query(rays, predicate="intersects")
+                if len(n):
+                    np.minimum.at(free, n, shapely.distance(shapely.points(c[n]), shapely.intersection(rays[n], stand.geometries[k])) - 0.2)
+                free = np.clip(np.minimum(free, np.minimum(np.roll(free, 1), np.roll(free, -1)) + 6), 0, want)
+                foot = c + corner * free[:, None]
+                low = np.minimum(old_level(foot), base) - 0.25
                 middle = shapely.points((c[1:] + c[:-1]) / 2)
                 bridge = shapely.contains(over, middle)
-                for i in np.flatnonzero(((top - base)[1:] + (top - base)[:-1] > 0.7) & ~shapely.contains(clear, middle)):
-                    foot = [top[i] - 1.1, top[i + 1] - 1.1] if bridge[i] else [base[i] - 0.3, base[i + 1] - 0.3]
-                    skirts.append([*c[i], top[i], foot[0], *c[i + 1], top[i + 1], foot[1], float(bridge[i])])
-    np.asarray(skirts, "<f4").tofile(OUT / "south-transport.skirts.f32")
+                skip = shapely.contains(clear, middle) & ~shapely.contains(under, middle)
+                for i in np.flatnonzero((high[1:] + high[:-1] > 0.7) & ~skip):
+                    near, far = [c[i][0], top[i], c[i][1]], [c[i + 1][0], top[i + 1], c[i + 1][1]]
+                    if bridge[i]:
+                        quad("girder", [near[0], near[1] - 1.1, near[2]], [far[0], far[1] - 1.1, far[2]], far, near)
+                    else:
+                        quad("earth", [foot[i][0], low[i], foot[i][1]], [foot[i + 1][0], low[i + 1], foot[i + 1][1]], far, near)
+    # A road bridge over the railway: brick where the road meets it, and the underside of its deck.
+    for n in UNDER:
+        value, g = decks[names.index(n)]
+        c = shapely.get_coordinates(shapely.segmentize(g.exterior, 3))
+        base = old_level(c) - 0.4
+        within = shapely.contains(road.buffer(-1), shapely.points((c[1:] + c[:-1]) / 2))
+        for i in np.flatnonzero(within):
+            quad("brick", [c[i][0], base[i], c[i][1]], [c[i + 1][0], base[i + 1], c[i + 1][1]], [c[i + 1][0], value - 0.1, c[i + 1][1]], [c[i][0], value - 0.1, c[i][1]])
+        for t in shapely.get_parts(shapely.constrained_delaunay_triangles(g.intersection(road))):
+            solids["girder"] += [[x, value - 0.9, z] for x, z in np.asarray(t.exterior.coords)[:3]]
+    skirts = {k: len(v) for k, v in solids.items()}
+    np.asarray(sum(solids.values(), []), "<f4").tofile(OUT / "south-transport.skirts.f32")
+
+    # Each level crossing: boards between and beside the rails, and gates standing across the railway.
+    boards = []
+    for c in crossings:
+        run = [shapely.get_coordinates(q) for t in c["tracks"] for q in shapely.get_parts(t.intersection(c["strip"].buffer(0.8).intersection(c["at"].buffer(24)))) if q.length > 3]
+        ends = np.array([[q[0], q[-1]] for q in run])
+        along = ends[:, 1] - ends[:, 0]
+        along[along @ along[0] < 0] *= -1
+        u = along.sum(0) / np.hypot(*along.sum(0))
+        v = np.array([-u[1], u[0]])
+        s, w = ends.reshape(-1, 2) @ u, ends.reshape(-1, 2) @ v
+        corners = [(a * u + b * v).round(2).tolist() for a, b in ((s.min() - 0.6, w.min() - 2.4), (s.max() + 0.6, w.min() - 2.4), (s.max() + 0.6, w.max() + 2.4), (s.min() - 0.6, w.max() + 2.4))]
+        boards.append({"name": c["name"], "level": round(c["level"] + 0.16, 3), "gates": corners if c["gates"] else None, "tracks": [np.round(q, 2).tolist() for q in run]})
+    if abbey:
+        name, at, height, gates = abbey
+        rail = next(r for r in read(data("infrastructure.json"))["railways"] if r["name"].endswith("Woolwich branch"))
+        line = LineString([q[:2] for q in rail["route"]])
+        m = line.project(at)
+        run = [shapely.get_coordinates(substring(line.offset_curve(o), m - 5.4, m + 5.4)) for o in (-1.8, 1.8)]
+        u = run[0][-1] - run[0][0]
+        u /= np.hypot(*u)
+        v, middle = np.array([-u[1], u[0]]), shapely.get_coordinates(line.interpolate(m))[0]
+        boards.append({"name": name, "level": round(height, 3), "gates": [(middle + a * u + b * v).round(2).tolist() for a, b in ((-6, -4.6), (6, -4.6), (6, 4.6), (-6, 4.6))] if gates else None, "tracks": [np.round(q, 2).tolist() for q in run]})
 
     # Rails and sleepers: along, height, heading.
     dry = water.difference(crossing)
@@ -219,7 +321,7 @@ def build():
                 continue
             length += piece.length
             c = shapely.get_coordinates(shapely.segmentize(piece, 7))
-            y = rail_height(c) + np.where(shapely.contains_xy(level, *c.T), 0.2, 0.33)
+            y = rail_height(c) + np.where(shapely.contains_xy(level, *c.T), 0.24, 0.33)
             for i in range(len(c) - 1):
                 steel.append([*c[i], y[i], *c[i + 1], y[i + 1]])
             at = np.arange(0.5, piece.length, 1.0)
@@ -232,7 +334,7 @@ def build():
     seen = lambda i, n, position, target: {"id": i, "name": n, "position": position, "target": target, "fov": 60}
     (OUT / "south-transport.json").write_text(json.dumps({
         "schemaVersion": 1, "epoch": "1900", "origin": {"easting": E0, "northing": N0}, "crs": "EPSG:27700", "inputHashes": inputs.hashes(),
-        "surfaces": surfaces, "skirts": len(skirts), "plots": plots, "rails": len(steel), "sleepers": len(sleepers), "trackMetres": round(length), "roadAreaM2": round(road.area),
+        "surfaces": surfaces, "skirts": skirts, "crossings": boards, "plots": plots, "rails": len(steel), "sleepers": len(sleepers), "trackMetres": round(length), "roadAreaM2": round(road.area),
         "roadPolygons": [[np.round(shapely.get_coordinates(r), 1).tolist() for r in [g.exterior, *g.interiors]] for g in shapely.get_parts(shapely.simplify(road, 1))],
         "streets": [{"name": p["name"], "printed": p["printed"], "route": np.round(shapely.get_coordinates(local(shape(f["geometry"]))), 1).tolist()} for f in streets["features"] for p in [f["properties"]]],
         "railRoutes": [{"name": p["name"], "route": np.round(shapely.get_coordinates(t), 1).tolist()} for p, t in ((q, q["line"]) for q in routes)],
@@ -242,7 +344,7 @@ def build():
         "limitations": ["Streets are read by eye and fitted between the building footprints of 1891-96; all are drawn as unmade earth, without paved footways, and their gradients are estimates.",
                         "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, signals and the stations other than Silvertown are not modelled.",
                         "Outside Silvertown, buildings not modelled yet are marked on the ground by their footprints of 1891-96."]}, separators=(",", ":")) + "\n")
-    print({k: v["triangles"] for k, v in surfaces.items()}, "skirts", len(skirts), "track km", round(length / 1000, 1), "sleepers", len(sleepers), "road ha", round(road.area / 1e4, 1))
+    print({k: v["triangles"] for k, v in surfaces.items()}, "skirts", skirts, "track km", round(length / 1000, 1), "sleepers", len(sleepers), "road ha", round(road.area / 1e4, 1))
     check()
 
 

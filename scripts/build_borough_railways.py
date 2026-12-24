@@ -1,0 +1,488 @@
+"""Build the railways the detailed layers do not reach, and the ground they run through.
+
+Plaistow and Upton Park, Stratford to Forest Gate, the Cambridge line, and every main line carried on past the borough
+edge until the haze takes it. Read from data/maps/borough-railways-1893.txt. East of Stratford and west of Bow the scene
+had only a flat plain: here it is replaced by ground set from the heights printed on the plans, so that the lines run in
+their cuttings and the streets cross above them. Run after scripts/build_river_yards.py.
+"""
+import argparse
+import json
+
+import numpy as np
+import shapely
+from scipy.spatial import cKDTree
+from shapely.geometry import LineString, Point, Polygon, box, shape
+from shapely.ops import substring
+
+import yard_layer
+from build_royal_docks import E0, N0, OUT, level_of, polygons, rings, sha
+from yard_layer import YARDS, Ground, Inputs, common, points
+
+NAME = "borough-railways"
+REGISTER = "data/maps/borough-railways-1893.txt"
+HEIGHTS = "data/maps/borough-ground-heights-1893.json"
+SURVEY = "docs/maps/data/Rail_1895.geojson"
+FLAT = -0.1
+SPACING, BED = 3.6, 2.3  # metres between two tracks; half the width of one track's ballast
+SLOPE = 1.6  # sides of cuttings and banks, metres out for each metre of height
+JOIN = 130  # metres over which the new ground meets the old
+SPAN = 5.2  # half the length of a bridge beyond the tracks is at least this
+# The ground replaced: east and north of the marsh, and west of Bow above the Limehouse Cut.
+REGIONS = [box(-1500, -6500, 7200, 1750), box(-6500, -2700, -700, 2600)]
+
+
+def register(path):
+    rows = {}
+    for text in path.read_text().splitlines():
+        text = text.split("#")[0].strip()
+        if text:
+            kind, *rest = [t.strip() for t in text.split("|")]
+            rows.setdefault(kind, []).append(rest)
+    return rows
+
+
+def profile(text, convert=float):
+    s, v = zip(*[(float(a), convert(b)) for a, b in (q.split(":") for q in text.split())])
+    return lambda x: np.interp(x, s, v)
+
+
+class Line:
+    def __init__(self, row, ways, rows):
+        self.id, self.name, refs, start, end, levels = row
+        parts = []
+        for ref in refs.split():
+            c = ways[int(ref.strip("-way"))]
+            c = c[::-1] if ref[0] == "-" else c
+            parts.append(c if not parts else c[1:])
+        # Run on from the last: a second way may meet the first part-way along.
+        path = LineString(np.concatenate(parts))
+        if start[0] == "=":
+            at = points(start[1:])[0]
+            first = path.project(Point(at))
+            c = shapely.get_coordinates(substring(path, first + 60, path.length))
+            path = LineString(np.concatenate([[at], c]))
+            start = 0
+        # Rounded corners: the survey line is a chain of straight chords.
+        c = shapely.get_coordinates(shapely.line_interpolate_point(path, np.arange(0, path.length, 10)))
+        for _ in range(6):
+            c[1:-1] = (c[:-2] + 2 * c[1:-1] + c[2:]) / 4
+        self.path, self.xz = LineString(c), c
+        self.chain = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
+        self.start, self.end = float(start), min(float(end), self.path.length)
+        self.level = profile(levels, lambda t: float(t[1:]) if t[0] == "=" else level_of(float(t)) + 0.1)
+        own = lambda kind: [r[1:] for r in rows.get(kind, []) if r[0] == self.id]
+        self.pairs = [profile(t) for t, in own("pair")]
+        self.sidings = []
+        for text, in own("siding"):
+            s = [float(q.split(":")[0]) for q in text.split()]
+            self.sidings.append((profile(text), s[0], s[-1]))
+        self.wides = [[float(v) for v in r] for r in own("wide")]
+        self.bridges = [{"name": r[0].strip("?"), "printed": not r[0].endswith("?"), "s": float(r[1]), "deck": level_of(float(r[2])), "half": float(r[3]) / 2, "lean": float(r[4]) / 10, "foot": r[5] == "foot"} for r in own("bridge")]
+        self.platforms = [(r[0], *map(float, r[1:5]), r[5] == "canopy") for r in own("platform")]
+        self.offices = [(r[0], *map(float, r[1:])) for r in own("office")]
+
+    def at(self, s, o=0.0):
+        """Scene points at distances along the line and offsets to its right."""
+        s = np.asarray(s, float)
+        along = lambda q: np.column_stack([np.interp(q, self.chain, self.xz[:, 0]), np.interp(q, self.chain, self.xz[:, 1])])
+        p, a, b = along(s), along(np.maximum(s - 4, 0)), along(np.minimum(s + 4, self.chain[-1]))
+        t = b - a
+        t /= np.hypot(*t.T)[:, None]
+        return p + np.column_stack([-t[:, 1], t[:, 0]]) * np.broadcast_to(o, s.shape)[:, None]
+
+    def tracks(self):
+        for centre in self.pairs:
+            for side in (-SPACING / 2, SPACING / 2):
+                yield (lambda s, c=centre, d=side: c(s) + d), self.start, self.end
+        for offset, a, b in self.sidings:
+            yield offset, a, b
+
+    def edges(self, s):
+        """The level ground either side: offsets of its left and right edges."""
+        s = np.asarray(s, float)
+        o = np.stack([f(s) for f in self.pairs])
+        left, right = o.min(0) - SPACING / 2 - BED - 0.4, o.max(0) + SPACING / 2 + BED + 0.4
+        for a, b, l, r in self.wides:
+            part = np.clip(np.minimum((s - a) / 25 + 1, (b - s) / 25 + 1), 0, 1)
+            left, right = left - part * np.maximum(0, left + l), right + part * np.maximum(0, r - right)
+        return left, right
+
+    def side(self, xz):
+        """Distance along, offset to the right, for points near the line."""
+        q = shapely.points(xz)
+        s = shapely.line_locate_point(self.path, q)
+        p, n = self.at(s), self.at(s, 1.0)
+        return s, ((np.asarray(xz) - p) * (n - p)).sum(1), shapely.distance(self.path, q)
+
+
+def build():
+    inputs = Inputs(REGISTER)
+    rows = register(yard_layer.ROOT / REGISTER)
+    heights = np.array(inputs.json(HEIGHTS)["heights"])
+    survey = [f for f in inputs.json(SURVEY)["features"] if f["geometry"]]
+    from pyproj import Transformer
+    to_grid = Transformer.from_crs(4326, 27700, always_xy=True)
+    ways = {}
+    for row in rows["line"]:
+        for ref in row[2].split():
+            i = int(ref.strip("-way"))
+            c = shapely.get_coordinates(shape(survey[i]["geometry"]))
+            e, n = to_grid.transform(c[:, 0], c[:, 1])
+            ways[i] = np.column_stack([np.asarray(e) - E0, N0 - np.asarray(n)])
+    lines = [Line(row, ways, rows) for row in rows["line"]]
+    ground = Ground(inputs, YARDS)
+    infra = inputs.json("docs/data/infrastructure.json")
+
+    # What is replaced: the flat plain, wherever no shaped ground already lies over it.
+    planes = shapely.union_all([polygons(ground.last[k]) for k in ("replacementBaseGround", "replacementRegionalGround")]).buffer(0)
+    region = shapely.union_all(REGIONS)
+    keep = shapely.union_all([Polygon(points(r[0])) for r in rows["keep"]])
+    plain = planes.intersection(region)
+    drawn = ground.everything()
+    lo, hi = drawn[:, :, [0, 2]].min(1), drawn[:, :, [0, 2]].max(1)
+    faces = shapely.polygons(drawn[:, :, [0, 2]])
+    a, b = drawn[:, 1] - drawn[:, 0], drawn[:, 2] - drawn[:, 0]
+    real = np.abs(a[:, 0] * b[:, 2] - a[:, 2] * b[:, 0]) > 1e-3
+    shapely.prepare(plain)
+    over = faces[real & shapely.intersects(plain, faces)]
+    covered = shapely.union_all(over, grid_size=0.001)
+    envelope = plain.difference(covered).difference(keep)
+    envelope = shapely.simplify(envelope.buffer(-1.5).buffer(1.5, join_style="mitre", mitre_limit=2).intersection(envelope), 0.01).buffer(0)
+    # The two broad pieces the lines cross; slivers between the drawn grounds stay as they are.
+    envelope = shapely.union_all([g for g in shapely.get_parts(envelope) if g.area > 3e5 and any(l.path.intersects(g) for l in lines)])
+    print("envelope", [(round(g.area / 1e4), [round(v) for v in g.bounds]) for g in shapely.get_parts(envelope)], "ha")
+    old = ground.level(envelope.buffer(60).intersection(box(-7000, -7000, 7500, 3000)))
+
+    # Natural ground: printed heights nearby, meeting the old ground around its edge and sinking to the plain far off.
+    marks = cKDTree(heights[:, :2])
+    borough = shapely.transform(shape(inputs.json("data/maps/west-ham-1911.geojson")["features"][0]["geometry"]), lambda p: np.column_stack([p[:, 0] - E0, N0 - p[:, 1]])).buffer(0)
+
+    def smooth(t):
+        t = np.clip(t, 0, 1)
+        return t * t * (3 - 2 * t)
+
+    def from_marks(xz):
+        d, k = marks.query(xz, 12)
+        w = 1 / (d**2 + 900)
+        y = (w * (level_of(heights[k, 2]))).sum(1) / w.sum(1)
+        away = shapely.distance(borough, shapely.points(xz))
+        return FLAT + (y - FLAT) * (1 - smooth((away - 2600) / 1500))
+
+    rim = np.concatenate([shapely.get_coordinates(shapely.segmentize(r, 12)) for g in shapely.get_parts(envelope) for r in [g.exterior, *g.interiors]])
+    x0, z0, x1, z1 = region.bounds
+    rim = np.unique(np.round(rim, 2), axis=0)
+    seam = old(rim)
+    edge = cKDTree(rim)
+    step = seam - from_marks(rim)
+
+    def natural(xz):
+        y = from_marks(xz)
+        d, k = edge.query(xz, 6)
+        w = 1 / (d**2 + 1e-6)
+        return y + (w * step[k]).sum(1) / w.sum(1) * (1 - smooth(d[:, 0] / JOIN))
+
+    # Over ground already drawn a line cannot be cut in, so it keeps just above it.
+    inside = lambda xz: shapely.contains_xy(envelope, *np.asarray(xz, float).T)
+    shapely.prepare(envelope)
+    everywhere = ground.level(shapely.union_all([l.path for l in lines]).buffer(40))
+    for line in lines:
+        s = np.arange(0, line.path.length, 10)
+        xz = line.at(s)
+        y = line.level(s)
+        out = ~inside(xz)
+        floor = np.where(out, np.max([everywhere(line.at(s, o)) for o in (-4, 0, 4)], 0) + 0.2, -9)
+        floor = np.where(floor < y + 2.5, floor, -9)  # not up on to bridges and banks
+        lift = np.maximum(0, floor - y)
+        spread = np.max(np.maximum(0, lift[None] - np.abs(s[None] - s[:, None]) / 90), 1) if lift.any() else lift
+        spread[s < line.start + 60] = np.minimum(spread[s < line.start + 60], np.maximum(0, (s[s < line.start + 60] - line.start) / 90))
+        line.formation = lambda x, a=s, b=y + spread: np.interp(x, a, b)
+
+    # Bridges: how far each reaches across, and its frame.
+    bridges = []
+    for line in lines:
+        for br in line.bridges:
+            left, right = (float(v[0]) for v in line.edges([br["s"]]))
+            c, n = line.at([br["s"]])[0], line.at([br["s"]], 1.0)[0]
+            across = n - c
+            along = np.array([across[1], -across[0]])  # forward along the line
+            axis = across + along * br["lean"]
+            stretch = np.hypot(*axis)
+            axis = axis / stretch
+            depth = br["deck"] - float(line.formation(br["s"]))
+            reach = max(SPAN, depth * SLOPE * 0.62) + br["half"] * abs(br["lean"])
+            br.update(line=line.id, centre=c, axis=axis, flat=(left * stretch, right * stretch), t0=left * stretch - reach, t1=right * stretch + reach, formation=float(line.formation(br["s"])), stretch=stretch,
+                      run=8 if br["foot"] else 75, tracks=[float(f(br["s"])) * stretch for f, a, b in line.tracks() if a <= br["s"] <= b])
+            if inside(c[None])[0]:
+                bridges.append(br)
+
+    def frame(br, xz):
+        d = np.asarray(xz) - br["centre"]
+        return d @ br["axis"], d @ np.array([-br["axis"][1], br["axis"][0]])
+
+    def terrain(xz):
+        xz = np.asarray(xz, float)
+        y = natural(xz)
+        tie = smooth(edge.query(xz)[0] / 6)  # the rim itself keeps the old ground
+        for br in bridges:  # the streets climb to their bridges
+            t, n = frame(br, xz)
+            beyond = np.maximum(0, np.maximum(br["t0"] - t, t - br["t1"]))
+            aside = np.maximum(0, np.abs(n) - br["half"] - 0.8)
+            y = np.maximum(y, y + (br["deck"] - beyond / 20 - aside / 1.5 - y) * tie)
+        for line in lines:
+            near = np.flatnonzero(shapely.dwithin(line.path, shapely.points(xz), 60))
+            if not len(near):
+                continue
+            s, o, d = line.side(xz[near])
+            left, right = line.edges(s)
+            out = np.hypot(np.maximum(0, np.maximum(left - o, o - right)), np.maximum(0, d - np.abs(o)))
+            out = np.where((s >= line.start - 1) & (s <= line.end + 1), out, out + np.maximum(line.start - s, s - line.end))
+            f = line.formation(s) - 0.05
+            cut = np.clip(y[near], f - out / SLOPE, f + out / SLOPE)
+            y[near] += (cut - y[near]) * tie[near]
+        return y
+
+    # The mesh: fine along the lines and their bridges, coarse away from them.
+    nodes = [rim]
+    for line in lines:
+        s = np.arange(line.start, line.end, 7)
+        left, right = line.edges(s)
+        f, mid = line.formation(s), line.at(s)
+        height = np.abs(natural(mid) - f) * SLOPE
+        for o in (left, right, (left + right) / 2, left - 2.5, right + 2.5, left - height * 0.5, right + height * 0.5, left - height - 0.5, right + height + 0.5, left - height - 9, right + height + 9):
+            nodes.append(line.at(s, o))
+    for br in bridges:
+        side = np.array([-br["axis"][1], br["axis"][0]])
+        t = np.arange(br["t0"] - br["run"], br["t1"] + br["run"] + 1, 6)
+        for n in (-br["half"] - 7, -br["half"] - 0.8, 0, br["half"] + 0.8, br["half"] + 7):
+            nodes.append(br["centre"] + t[:, None] * br["axis"] + n * side)
+        line = next(l for l in lines if l.id == br["line"])
+        s = np.arange(br["s"] - 48, br["s"] + 49, 3.0)
+        left, right = line.edges(s)
+        for o in (left, right, (left + right) / 2, left - 4, right + 4, left - 8, right + 8):
+            nodes.append(line.at(s, o))
+    near = borough.buffer(500)
+    fine = shapely.union_all([l.path for l in lines]).buffer(26)
+    shapely.prepare(fine), shapely.prepare(near)
+    for spacing, where in ((45, near), (120, None)):
+        g = np.stack(np.meshgrid(np.arange(x0, x1, spacing), np.arange(z0, z1, spacing)), -1).reshape(-1, 2) + 7.0
+        close = shapely.contains_xy(near, *g.T)
+        nodes.append(g[(close if where is not None else ~close) & ~shapely.contains_xy(fine, *g.T)])
+    nodes = np.concatenate(nodes)
+    nodes = nodes[inside(nodes) | (shapely.distance(envelope.boundary, shapely.points(nodes)) < 0.02)]
+    surfaces = {"ground": drape(envelope, nodes, terrain, "ground")}
+
+    # The steep sides of cuttings and banks are a surface of their own: rougher and darker than the fields.
+    s = surfaces["ground"]
+    v = np.fromfile(OUT / s["positionFile"], "<f4").reshape(-1, 3)
+    i = np.fromfile(OUT / s["indexFile"], "<u4").reshape(-1, 3)
+    n = np.cross(v[i[:, 1]] - v[i[:, 0]], v[i[:, 2]] - v[i[:, 0]])
+    middle = v[i].mean(1)[:, [0, 2]]
+    steep = (n[:, 1] < 0.95 * np.linalg.norm(n, axis=1)) & shapely.contains_xy(fine.buffer(20), *middle.T)
+    s["steep"] = int(steep.sum())
+    np.concatenate([i[~steep], i[steep]]).ravel().astype("<u4").tofile(OUT / s["indexFile"])  # the steep ones last
+
+    # Beyond that ground, the lines stand on banks over what is drawn.
+    wet = shapely.union_all([polygons(ground.thames["waterPolygons"]), polygons(infra_water(inputs))])
+    beds, banks = [], []
+    for line in lines:
+        s = np.arange(line.start, line.end + 0.1, 8)
+        for offset, a, b in line.tracks():
+            q = s[(s >= a) & (s <= b)]
+            beds.append(LineString(line.at(q, offset(q))).buffer(BED, cap_style="flat"))
+        out = s[~inside(line.at(s))]
+        left, right = line.edges(s)
+        ring = np.concatenate([line.at(s, left - 14), line.at(s, right + 14)[::-1]])
+        banks.append(Polygon(ring).buffer(0))
+    bed = shapely.union_all(beds).buffer(0.7).buffer(-0.7)
+    bank = shapely.union_all(banks).difference(envelope).difference(wet.buffer(1.5))
+
+    def on_line(xz, pick=None):
+        """The line each point belongs to, its formation there and how far outside its level ground it is."""
+        f, best = np.zeros(len(xz)), np.full(len(xz), np.inf)
+        for line in lines:
+            near = np.flatnonzero(shapely.dwithin(line.path, shapely.points(xz), 60))
+            s, o, d = line.side(xz[near])
+            left, right = line.edges(s)
+            out = np.maximum(0, np.maximum(left - o, o - right)) + np.maximum(0, np.maximum(line.start - s, s - line.end)) + 0.001 * d
+            closer = near[out < best[near]]
+            f[closer], best[closer] = line.formation(s)[out < best[near]], out[out < best[near]]
+        return f, best
+
+    def bank_height(xz):
+        f, out = on_line(xz)
+        return np.maximum(f - 0.05 - out / SLOPE, everywhere(xz) - 0.4)
+
+    spare = [line.at(np.arange(line.start, line.end, 9), o) for line in lines for o in (-14, -8, 8, 14)]
+    for line in lines:
+        s = np.arange(line.start, line.end, 9)
+        spare += [line.at(s, line.edges(s)[0]), line.at(s, line.edges(s)[1])]
+    surfaces["banks"] = drape(bank, np.concatenate(spare), bank_height, "banks")
+    middle = np.concatenate([line.at(np.arange(line.start, line.end, 9), f(np.arange(line.start, line.end, 9))) for line in lines for f in line.pairs])
+    surfaces["ballast"] = drape(bed, middle, lambda xz: on_line(xz)[0] + 0.12, "ballast")
+
+    # Roads over the bridges, and a short way along their street.
+    roads = [shapely.empty(1)[0]]
+    for br in bridges:
+        side = np.array([-br["axis"][1], br["axis"][0]])
+        w = br["half"] - (0.35 if not br["foot"] else 0.15)
+        ends = [br["centre"] + t * br["axis"] + n * side for t, n in ((br["t0"] - br["run"], -w), (br["t1"] + br["run"], -w), (br["t1"] + br["run"], w), (br["t0"] - br["run"], w))]
+        br["road"] = Polygon(ends)
+
+    strips = []
+    for br in bridges:
+        side = np.array([-br["axis"][1], br["axis"][0]])
+        w = br["half"] - (0.35 if not br["foot"] else 0.15)
+        t = np.unique(np.round(np.concatenate([np.arange(br["t0"] - br["run"], br["t0"], 3), [br["t0"], br["t1"]], np.arange(br["t1"], br["t1"] + br["run"], 3)]), 3))
+        row = []
+        for q in t:
+            on = br["t0"] <= q <= br["t1"]
+            pts = np.array([br["centre"] + q * br["axis"] + n * side for n in (-w, 0, w)])
+            y = np.full(3, br["deck"]) if on else np.maximum(terrain(pts), -9) + 0.1
+            row.append(np.round(np.column_stack([pts[:, 0], y + 0.02, pts[:, 1]]), 3).tolist())
+        strips.append(row)
+
+    # The sewer's bank opens where the Tilbury line goes under it.
+    tilbury = lines[0]
+    passage = LineString(tilbury.at(np.arange(2600, 2760, 5), tilbury.pairs[0](np.arange(2600, 2760, 5)))).buffer(5.2, cap_style="flat")
+    sewer_banks = np.array(infra["sewerBanks"], float)
+    plan = shapely.polygons(sewer_banks[:, :, [0, 2]])
+    hit = np.flatnonzero(shapely.intersects(passage, plan))
+    assert len(hit), "the line passes under the sewer"
+    kept = []
+    for i in hit:
+        t = sewer_banks[i]
+        for p in shapely.get_parts(shapely.difference(plan[i], passage)):
+            if p.geom_type == "Polygon" and p.area > 1e-4:
+                m = np.linalg.solve(np.column_stack([t[:, 0], t[:, 2], np.ones(3)]), t[:, 1])
+                for q in shapely.get_parts(shapely.constrained_delaunay_triangles(p)):
+                    c = np.asarray(q.exterior.coords)[:3]
+                    if np.cross(c[1] - c[0], c[2] - c[0]) > 0:
+                        c = c[::-1]
+                    kept.append([[round(float(x), 3), round(float(m @ [x, z, 1]), 3), round(float(z), 3)] for x, z in c])
+    opening = passage.intersection(shapely.union_all(plan[hit]))
+    s = tilbury.side(shapely.get_coordinates(opening))[0]
+    sewer = {"drop": hit.tolist(), "add": kept, "walls": []}
+    q = np.arange(s.min(), s.max(), 1.5)
+    for o in (-5.2, 5.2):
+        p = tilbury.at(q, tilbury.pairs[0](q) + o)
+        part = shapely.intersects(shapely.buffer(opening, 0.4), shapely.points(p))
+        sewer["walls"].append([[round(float(x), 2), round(float(z), 2), round(float(y), 2)] for (x, z), y in zip(p[part], tilbury.formation(q[part]) - 0.6)])
+
+    # Rails and sleepers; the sleepers are left out where the haze would hide them.
+    steel, ties, length = [], [], 0
+    clear = borough.buffer(700)
+    shapely.prepare(clear)
+    decks = [Polygon([br["centre"] + t * br["axis"] + n * np.array([-br["axis"][1], br["axis"][0]]) for t, n in ((br["t0"], -1), (br["t1"], -1), (br["t1"], 1), (br["t0"], 1))]) for br in bridges]
+    for line in lines:
+        for offset, a, b in line.tracks():
+            s = np.append(np.arange(a, b - 3, 9), b)
+            p, y = line.at(s, offset(s)), line.formation(s) + 0.36
+            length += b - a
+            steel += np.column_stack([p[:-1], y[:-1], p[1:], y[1:]]).tolist()
+            s = np.arange(a + 0.5, b, 1.0)
+            p = line.at(s, offset(s))
+            near = shapely.contains_xy(clear, *p.T)
+            s, p = s[near], p[near]
+            if len(s):
+                n = line.at(s + 0.4, offset(s + 0.4)) - p
+                ties += np.column_stack([p, line.formation(s) + 0.2, np.arctan2(n[:, 1], n[:, 0])]).tolist()
+    np.asarray(steel, "<f4").tofile(OUT / f"{NAME}.rails.f32")
+    np.asarray(ties, "<f4").tofile(OUT / f"{NAME}.sleepers.f32")
+
+    ribbon = lambda line, s0, s1, a, b: [np.round(np.column_stack([line.at(s, a), line.at(s, b), line.formation(s) + 0.36]), 2).tolist() for s in [np.append(np.arange(s0, s1 - 2, 8), s1)]][0]
+    platforms = [{"station": p[0], "canopy": p[5], "rows": ribbon(line, *p[1:5])} for line in lines for p in line.platforms]
+    offices = []
+    for line in lines:
+        for name, s0, s1, a, b, floor, tall in line.offices:
+            c = np.concatenate([line.at([s0, s1], a), line.at([s1, s0], b)])
+            offices.append({"station": name, "corners": np.round(c, 2).tolist(), "floor": round(level_of(floor), 2), "foot": round(float(min(line.formation(s0) - 0.5, terrain(c).min() - 0.3)), 2), "height": tall})
+    seen = lambda i, name, position, target: {"id": i, "name": name, "position": position, "target": target, "fov": 60}
+    result = {
+        **common(ground, inputs), "surfaces": surfaces, "envelope": rings(envelope),
+        **{k: rings(polygons(ground.last[k]).difference(envelope)) for k in ("replacementBaseGround", "replacementRegionalGround")},
+        "lines": [{"id": l.id, "name": l.name, "route": np.round(np.column_stack([l.at(s), l.formation(s)]), 2).tolist()} for l in lines for s in [np.append(np.arange(l.start, l.end, 40), l.end)]],
+        "rails": len(steel), "sleepers": len(ties), "trackMetres": round(length),
+        "bridges": [{"name": b["name"], "printed": b["printed"], "foot": b["foot"], "line": b["line"], "centre": np.round(b["centre"], 2).tolist(), "axis": np.round(b["axis"], 5).tolist(), "half": b["half"], "deck": round(b["deck"], 3),
+                     "formation": round(b["formation"], 3), "flat": np.round(b["flat"], 2).tolist(), "span": [round(b["t0"], 2), round(b["t1"], 2)], "tracks": np.round(b["tracks"], 2).tolist(), "road": strip} for b, strip in zip(bridges, strips)],
+        "platforms": platforms, "offices": offices, "sewer": sewer,
+        "views": [seen("upton-park-cutting", "Upton Park — the Tilbury line in its cutting", view(lines[0], 4180, -34, 17), view(lines[0], 4420, 0, 4)),
+                  seen("plaistow-station", "Plaistow — the station and the sewer", view(lines[0], 3060, 70, 42), view(lines[0], 2860, -5, 2)),
+                  seen("maryland-point", "Maryland Point — the main line to Forest Gate", view(lines[1], 3500, 52, 34), view(lines[1], 3790, 0, 4)),
+                  seen("forest-gate", "Forest Gate — the main line and Woodgrange Road", view(lines[1], 5250, 55, 36), view(lines[1], 5040, 0, 6))],
+        "limitations": ["The ground between the printed heights is a smooth estimate, and it dips to meet the older ground of the marsh edge and the houses at Stratford.",
+                        "Rail levels between the printed readings, the bridges' construction, platforms, canopies and booking offices are estimates; the sidings and works at Stratford and Plaistow are mostly left out.",
+                        "The main line at Stratford is drawn eleven feet higher than the plan's levels, and comes down to them by Angel Lane.",
+                        "Beyond the borough the lines are carried on without their stations, bridges and viaducts. The Tottenham and Forest Gate viaduct is not drawn."]}
+    (OUT / f"{NAME}.json").write_text(json.dumps(result, separators=(",", ":")) + "\n")
+    print({k: v["triangles"] for k, v in surfaces.items()}, "bridges", len(bridges), "track km", round(length / 1000, 1), "sleepers", len(ties), "ground", round(float(terrain(nodes).min()), 1), round(float(terrain(nodes).max()), 1))
+    for br in bridges:
+        print(f"{br['name']:32s} deck {br['deck']:.1f} rail {br['formation']:.1f} clear {br['deck'] - br['formation'] - 1.0:.1f} span {br['t1'] - br['t0']:.0f}")
+    check()
+
+
+def view(line, s, o, up):
+    p = line.at([float(s)], float(o))[0]
+    return [round(float(p[0]), 1), round(float(line.formation(s)) + up, 1), round(float(p[1]), 1)]
+
+
+def infra_water(inputs):
+    return inputs.json("docs/data/river-system-1900.json").get("waterPolygons", [])
+
+
+def drape(area, nodes, level, stem):
+    """Triangles over an area from given nodes, each corner set at its level."""
+    from scipy.spatial import Delaunay
+
+    nodes = np.unique(np.round(np.concatenate([nodes, shapely.get_coordinates(shapely.segmentize(area, 12))]), 2), axis=0)
+    # Nodes nearly on top of one another make slivers.
+    tree = cKDTree(nodes)
+    drop = np.zeros(len(nodes), bool)
+    for i, j in tree.query_pairs(0.6):
+        if not drop[i]:
+            drop[j] = True
+    corners = shapely.get_coordinates(shapely.segmentize(area, 12))
+    nodes = np.unique(np.concatenate([nodes[~drop], np.round(corners, 2)]), axis=0)
+    faces = shapely.polygons(nodes[Delaunay(nodes).simplices])
+    shapely.prepare(area)
+    whole, touch = shapely.covers(area, faces), shapely.intersects(area, faces)
+    xz = [shapely.get_coordinates(faces[whole]).reshape(-1, 4, 2)[:, :3].reshape(-1, 2)]
+    for p in shapely.get_parts(shapely.intersection(faces[touch & ~whole], area)):
+        for q in shapely.get_parts(p):
+            if q.geom_type == "Polygon" and q.area > 0.01:
+                xz += [np.asarray(t.exterior.coords)[:3] for t in shapely.get_parts(shapely.constrained_delaunay_triangles(q))]
+    vertex, index = np.unique(np.round(np.concatenate(xz), 2), axis=0, return_inverse=True)
+    index = index.reshape(-1, 3)
+    c = vertex.astype("<f4")[index].astype(float)
+    turn = np.cross(c[:, 1] - c[:, 0], c[:, 2] - c[:, 0])
+    index[turn > 0] = index[turn > 0][:, [0, 2, 1]]
+    index = index[np.abs(turn) > 0.004]
+    np.column_stack([vertex[:, 0], level(vertex), vertex[:, 1]]).astype("<f4").tofile(OUT / f"{NAME}.{stem}.f32")
+    index.ravel().astype("<u4").tofile(OUT / f"{NAME}.{stem}.u32.bin")
+    return {"positionFile": f"{NAME}.{stem}.f32", "indexFile": f"{NAME}.{stem}.u32.bin", "vertices": len(vertex), "triangles": len(index)}
+
+
+def check():
+    d = json.loads((OUT / f"{NAME}.json").read_text())
+    for path, digest in d["inputHashes"].items():
+        assert sha(path) == digest, f"{path} changed: rebuild the borough railways"
+    for k, s in d["surfaces"].items():
+        p = np.fromfile(OUT / s["positionFile"], "<f4").reshape(-1, 3)
+        t = p[np.fromfile(OUT / s["indexFile"], "<u4").reshape(-1, 3)].astype(float)
+        assert len(p) == s["vertices"] and np.isfinite(p).all() and p[:, 1].min() > -5 and p[:, 1].max() < 20, (k, p.min(0), p.max(0))
+        up = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 1]
+        assert (up > 0).all(), f"{k} faces up"
+        if k == "ground":
+            assert abs(up.sum() / 2 - polygons(d["envelope"]).area) < 400, "holes in the ground"
+    for b in d["bridges"]:
+        assert b["deck"] - b["formation"] - 0.8 > 4, f"{b['name']}: no headroom"
+    for l in d["lines"]:
+        r = np.array(l["route"])
+        grade = np.abs(np.diff(r[:, 2])) / np.hypot(*np.diff(r[:, :2], axis=0).T)
+        assert grade.max() < 1 / 45, (l["id"], grade.max())
+    print("borough railways ok")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    check() if parser.parse_args().check else build()

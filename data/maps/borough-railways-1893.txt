@@ -1,0 +1,70 @@
+# Railways of West Ham that the detailed layers do not reach, and every main line carried on past the borough edge.
+# Read by eye from the OS five-foot plan (1893-96) unrolled along the 1895 survey lines (docs/maps/data/Rail_1895.geojson), 24 December 2026.
+# s = metres along the survey line; o = metres to the right of travel; ft = feet above Ordnance Datum (Liverpool), as printed.
+# line | id | name | survey ways: the number of the feature in that file, each run on from the last ("-" reversed) | from s, or "=" a point it starts beside | to s | levels s:ft ("=" marks a scene level held to the line it joins)
+# pair | id | centre of two tracks, s:o
+# wide | id | from s | to s | left m | right m : level railway land beside the tracks
+# siding | id | one track, s:o
+# keep | outline left on the flat ground
+# bridge | id | name ("?" the plan prints none) | s | deck ft | width m | lean: metres forward along the line for each 10 m to the right | road or foot
+# platform | id | station | from s | to s | from o | to o | canopy
+# office | id | station | from s | to s | from o | to o | floor ft | height m
+line | tilbury-east | London, Tilbury and Southend Railway, Plaistow and Upton Park | -way127 | 2180 | 6846 | 2180:=3.834 2246:17.3 2326:14.5 2367:13.2 2407:11.9 2487:9.5 2568:6.4 2640:4.8 2700:4.6 2800:8.6 2900:8.9 3130:10 3440:11.8 3807:15 4250:17.5 4426:18 4735:19.6 5080:20 5607:19.6 6200:19.6 6846:19.6
+pair | tilbury-east | 2180:0 2230:-5 3440:-5 3800:-4 4000:-2.5 4430:-2.3 4600:-1 6846:0
+wide | tilbury-east | 2730 | 3120 | 22 | 14
+wide | tilbury-east | 4200 | 4420 | 16 | 12
+bridge | tilbury-east | Plaistow Road | 3132 | 27.6 | 10 | 8.8 | road
+bridge | tilbury-east | Footbridge, Grafton Road? | 3291 | 30 | 2.6 | 0 | foot
+bridge | tilbury-east | Pelly Road | 3438 | 29 | 9 | -4.5 | road
+bridge | tilbury-east | Queen's Road | 3807 | 32.6 | 8.5 | 0 | road
+bridge | tilbury-east | Green Street | 4426 | 35.7 | 14 | -1 | road
+bridge | tilbury-east | Footbridge, Park Road? | 4556 | 36 | 2.6 | 0 | foot
+bridge | tilbury-east | Plashet Road | 4735 | 37.5 | 9 | 10.5 | road
+bridge | tilbury-east | Katherine Road? | 5080 | 38 | 9 | 4.2 | road
+bridge | tilbury-east | High Street North | 5607 | 37.5 | 12 | 0 | road
+platform | tilbury-east | Plaistow | 2968 | 3108 | -13 | -8.2 | canopy
+platform | tilbury-east | Plaistow | 2968 | 3108 | -1.8 | 3.6 | canopy
+office | tilbury-east | Plaistow | 3111 | 3125 | 9 | 19 | 27.6 | 5
+platform | tilbury-east | Upton Park | 4258 | 4408 | -13.5 | -5.8 | canopy
+platform | tilbury-east | Upton Park | 4258 | 4408 | 1.2 | 8.5 | canopy
+office | tilbury-east | Upton Park | 4402 | 4416 | 11 | 21 | 35 | 5
+# The main line as already drawn stands 11 feet above the plan's levels at Stratford (35 ft against 24); it is brought down to them by Angel Lane.
+line | great-eastern-east | Great Eastern Railway, main line, Stratford to Forest Gate | way131 | 2949 | 9000 | 2949:=8.5 3240:21.5 3600:18.5 3790:17.2 4200:21 4640:22.4 5080:23.2 5770:25 6600:27.5 9000:30
+pair | great-eastern-east | 2949:-3.6 3480:-4 3545:-6.5 3630:-11.5 3770:-11 3850:-4 4880:-4 9000:-4
+pair | great-eastern-east | 2949:3.6 3480:4 3630:5.5 3770:5.5 3850:4 9000:4
+wide | great-eastern-east | 3270 | 3560 | 12 | 27
+wide | great-eastern-east | 3600 | 3790 | 26 | 12
+wide | great-eastern-east | 4870 | 5075 | 16 | 14
+siding | great-eastern-east | 3280:11.5 3300:12 3500:12 3520:11.5
+siding | great-eastern-east | 3280:13 3310:16 3470:16 3490:15
+siding | great-eastern-east | 3280:15 3330:21 3450:21
+bridge | great-eastern-east | Angel Lane Bridge | 3252 | 38.7 | 14 | -5.6 | road
+bridge | great-eastern-east | Leytonstone Road | 3600 | 36 | 14 | -1.8 | road
+bridge | great-eastern-east | Water Lane Bridge | 3791 | 34.6 | 8 | 1 | road
+bridge | great-eastern-east | Forest Lane bridge? | 4200 | 38.6 | 9.5 | 0 | road
+bridge | great-eastern-east | Footbridge, Forest Lane? | 4643 | 40 | 2.6 | 0 | foot
+bridge | great-eastern-east | Woodgrange Road | 5078 | 40.8 | 12 | -3.5 | road
+bridge | great-eastern-east | Bridge east of Forest Gate? | 5773 | 42.5 | 11 | 0 | road
+bridge | great-eastern-east | Manor Park | 6628 | 45 | 10 | 0 | road
+platform | great-eastern-east | Maryland Point | 3627 | 3765 | -22 | -15 | canopy
+platform | great-eastern-east | Maryland Point | 3627 | 3765 | -7.6 | 2 | canopy
+office | great-eastern-east | Maryland Point | 3612 | 3626 | -23 | -12 | 35.5 | 4.5
+platform | great-eastern-east | Forest Gate | 4895 | 5058 | -14 | -7.8 | canopy
+platform | great-eastern-east | Forest Gate | 4895 | 5058 | 7.8 | 13 | canopy
+office | great-eastern-east | Forest Gate | 5045 | 5060 | -27 | -17 | 39 | 5
+line | cambridge | Great Eastern Railway, Cambridge main line | way390 | 75 | 5200 | 75:=8.5 440:20.1 600:18 757:17.4 995:16.5 1180:15.2 1300:17 1900:16 2600:17 5200:20
+pair | cambridge | 75:0 5200:0
+bridge | cambridge | Temple Mill Lane | 994 | 36 | 8 | 0 | road
+line | forest-gate-curve | Tilbury line, Forest Gate to Barking | way125 | 8 | 3300 | 8:25.2 180:25.8 400:26.5 1200:25 2200:19.6 3300:16
+pair | forest-gate-curve | 8:5.5 150:0 3300:0
+# Westward, into London
+line | great-eastern-west | Great Eastern Railway, main line, Bow to Bethnal Green | -way131 way132 | =-1483.6,-26 | 3400 | 0:=8.5 1300:36 3400:40
+pair | great-eastern-west | 0:-3.6 3400:-3.6
+pair | great-eastern-west | 0:3.6 3400:3.6
+line | tilbury-west | London, Tilbury and Southend Railway, Bromley to Stepney | way127 -way113 | =-834,690.9 | 2300 | 0:=7.092 90:30.6 570:33 990:34 2300:36
+pair | tilbury-west | 0:0 2300:0
+bridge | tilbury-west | St Leonard's Street | 12 | 47.3 | 12 | 0 | road
+line | north-london-west | North London Railway, Victoria Park | -way87 -way299 | =-1700,-1376.1 | 3000 | 0:=5.5 500:28 1200:35 3000:42
+pair | north-london-west | 0:0 3000:0
+# Buildings that stand on the flat ground until Stratford's own turn comes: it is left as it is.
+keep | -345,-960 -290,-1090 -120,-1010 40,-900 320,-620 640,-470 650,-120 480,60 300,0 60,-300 -150,-640

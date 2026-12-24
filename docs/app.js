@@ -14,6 +14,7 @@ import { thamesIronworks } from './thames-ironworks.js';
 import { loadSilvertownTown, silvertownGround, silvertownTown } from './silvertown-town.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
+import { applyBoroughRailways, boroughRailways, loadBoroughRailways } from './borough-railways.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
 import { regionalFootprints } from './regional-footprints.js';
@@ -237,6 +238,7 @@ function populateDestinations() {
     ['Royal Docks', data.royalDocks?.views ?? []],
     ['Silvertown streets and station', data.silvertownTown?.views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
+    ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
   ]) {
@@ -1282,6 +1284,13 @@ function buildScene() {
   }
   mark('south-transport');
   scene.userData.southTransport = southTransport({ THREE, scene, data: data.southTransport, materials });
+  scene.userData.boroughRailways = boroughRailways({
+    THREE,
+    scene,
+    data: data.boroughRailways,
+    materials,
+    sewerTop: cover,
+  });
   silvertownGround({ THREE, scene, data: data.silvertownTown, materials });
   mark('silvertown-town');
   scene.userData.silvertownTown = silvertownTown({
@@ -1493,6 +1502,7 @@ try {
     royalDocksData,
     yardsData,
     southTransportData,
+    boroughRailwaysData,
     silvertownTownData,
     pathsData,
   ] = await Promise.all([
@@ -1520,6 +1530,7 @@ try {
     loadRoyalDocks(load),
     Promise.all(YARDS.map((name) => loadYard(load, name))),
     loadSouthTransport(load),
+    loadBoroughRailways(load),
     loadSilvertownTown(load),
     load('./data/paths.json'),
   ]);
@@ -1550,6 +1561,8 @@ try {
   applyRoyalDocks(data, royalDocksData);
   applyYards(data, yardsData);
   data.southTransport = southTransportData;
+  data.boroughRailways = boroughRailwaysData;
+  applyBoroughRailways(data);
   data.silvertownTown = silvertownTownData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
@@ -1563,6 +1576,7 @@ try {
     data.royalDocks && { positions: data.royalDocks.positions, indices: data.royalDocks.indices },
     data.royalDocks && { positions: data.royalDocks.thamesEdges },
     ...yardGround(data.yards),
+    data.boroughRailways && data.boroughRailways.surfaces.ground,
   ]);
   data.neighbourhood.terraces = housing.rows.filter((r) => r.group === 'district');
   data.southwest.rows = housing.rows.filter((r) => r.group === 'southwest');
