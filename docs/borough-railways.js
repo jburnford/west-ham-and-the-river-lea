@@ -30,7 +30,7 @@ export function applyBoroughRailways(data) {
   data.infrastructure.sewerBanks = [...data.infrastructure.sewerBanks.filter((_, i) => !drop.has(i)), ...r.sewer.add];
 }
 
-export function boroughRailways({ THREE, scene, data, materials: m, sewerTop }) {
+export function boroughRailways({ THREE, scene, data, materials: m, sewerTop, joined = new Set(), parapets = {} }) {
   if (!data) return null;
   const mesh = plainMesh(THREE, scene),
     tint = (material, colour) => {
@@ -114,12 +114,24 @@ export function boroughRailways({ THREE, scene, data, materials: m, sewerTop }) 
         for (let t = t0; t <= t1 + 0.01; t += (t1 - t0) / 12)
           block(iron, plan(t - 0.05, t + 0.05, s * w - 0.05, s * w + 0.05), b.deck, b.deck + 1.1);
         // Steps down to the ground at each end.
-      } else block(brick, plan(t0 - 1.5, t1 + 1.5, s * w - 0.2, s * w + 0.2), b.deck - 0.8, b.deck + 1.3);
+      } else {
+        const [from, to] = parapets[b.name] ?? [t0 - 1.5, t1 + 1.5];
+        block(brick, plan(from, to, s * w - 0.2, s * w + 0.2), b.deck - 0.8, b.deck + 1.3);
+      }
     }
     if (b.foot) for (const t of [t0, t1]) block(timber, plan(t - 0.3, t + 0.3, -w, w), foot, b.deck - 0.35);
-    for (let i = 1; i < b.road.length; i++)
+    // The street lies on the deck and runs down from it; where it is one of the northern streets, they carry it on.
+    const along = ([x, , z]) => (x - cx) * ux + (z - cz) * uz,
+      rows = b.road.map((row) =>
+        row.map((q) => {
+          const t = along(q);
+          return [q[0], Math.max(q[1], b.deck + 0.04 - Math.max(0, t0 - t, t - t1) / 17), q[2]];
+        })
+      ),
+      laid = joined.has(b.name) ? rows.filter((row) => along(row[1]) > t0 - 0.2 && along(row[1]) < t1 + 0.2) : rows;
+    for (let i = 1; i < laid.length; i++)
       for (const k of [0, 1]) {
-        const [q, r] = [b.road[i - 1], b.road[i]];
+        const [q, r] = [laid[i - 1], laid[i]];
         roads.push(...q[k], ...q[k + 1], ...r[k + 1], ...q[k], ...r[k + 1], ...r[k]);
       }
   }

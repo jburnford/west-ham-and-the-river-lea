@@ -40,7 +40,7 @@ for (const { id, text, kind, at, rank } of labels) {
   } else if (works.includes(id)) {
     assert.equal(kind, 'works');
     assert.ok(x > 1100 && x < 1500 && z > 2950 && z < 3450, text);
-  } else assert.ok(Math.abs(x) < 1600 && Math.abs(z) < 1600, text);
+  } else assert.ok(x > -1600 && x < 2750 && z > -2900 && z < 1600, text); // the borough north of Canning Town
 }
 assert.equal(new Set(labels.map((l) => l.text + l.at)).size, labels.length);
 for (const name of ['Abbey Mill', 'Abbey Mills Pumping Station', 'Howards and Sons', 'River Lea', 'Channelsea River'])

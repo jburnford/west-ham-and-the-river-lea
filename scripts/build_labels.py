@@ -205,6 +205,19 @@ for name, x, y, z, rank in [("Canning Town", 880, 18, 1600, 1), ("Tate Institute
                             ("West Silvertown", 1610, 16, 2965, 1), ("Silvertown", 3120, 16, 2950, 1), ("Custom House Station", 1848, 10, 2276, 2)]:
     add(name, "place", x, y, z, rank)
 
+# The chief streets north of Canning Town, each at a point along its fitted line.
+north = {}
+for street in load("data/north-streets.json")["streets"]:
+    north.setdefault(street["name"], []).append(LineString(street["route"]))
+for name, rank, *parts in [("Romford Road", 1, 0.2, 0.6, 0.92), ("Forest Lane", 1, 0.5), ("Queen's Road", 2, 0.5), ("Manor Road", 2, 0.6), ("Portway", 1, 0.4), ("Leytonstone Road", 1, 0.5), ("Green Street", 1, 0.5),
+                           ("Woodgrange Road", 1, 0.4), ("Plashet Road", 2, 0.5), ("Plaistow Road", 1, 0.5), ("Upton Lane", 1, 0.5), ("Barking Road", 1, 0.6), ("Vicarage Lane", 2, 0.5), ("Leyton Road", 2, 0.5),
+                           ("West Ham Lane", 1, 0.5), ("Upper Road", 2, 0.5), ("Balaam Street", 2, 0.4), ("Greengate Street", 2, 0.5), ("Angel Lane", 2, 0.4),
+                           ("Dames Road", 2, 0.5), ("Capel Road", 2, 0.4), ("Earlham Grove", 2, 0.5)]:
+    line = max(north[name], key=lambda l: l.length)
+    for part in parts:
+        at = line.interpolate(part, normalized=True)
+        add(name.replace("'", "\u2019"), "street", at.x, 12, at.y, rank)
+
 # Follow the main Thames channel only. Keep the core search and its existing
 # river names unchanged. The widest low-water crossing avoids the creek arms.
 thames = load("data/thames-barking.json")

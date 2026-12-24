@@ -23,15 +23,17 @@ ROOT = Path(__file__).resolve().parents[1]
 FOOTPRINTS = ROOT / "reference/historic-building-footprints-2026-09-28/west-ham-buffer-buildings-bng.geojson.gz"
 E0, N0 = 538900, 183209
 AREA = (-300, 560, 3800, 3540)
+STREETS = "south-streets-1893"
 CELL = 0.25
 SIDE = np.arange(-18, 18.01, CELL)  # metres across the street
 REACH = 6
 LEAST = 4.5
 GAP = 0.3  # clear of the house fronts
+LINK = 0  # metres of open ground an end is carried across to the street it points at
 
 
 def register():
-    for line in (ROOT / "data/maps/south-streets-1893.txt").read_text().splitlines():
+    for line in (ROOT / f"data/maps/{STREETS}.txt").read_text().splitlines():
         if line.strip() and not line.startswith("#"):
             name, width, route = [v.strip() for v in line.split("|")]
             yield {"name": name.strip("^%?"), "crosses": name.startswith("%"), "printed": not name.endswith("?"), "climb": name.startswith("^"), "fixed": width.startswith("="),
@@ -155,9 +157,20 @@ def street_polygon(line, widths):
     return shapely.union_all([g.buffer(0) for g in quads + joints])
 
 
-def main():
+def link(q, u, others, tree):
+    """The place on another street that an end points at, or the end of a street coming the other way, if the way is open."""
+    ray = LineString([q, q + u * LINK])
+    ends = [np.asarray(t.coords[k]) for t in others for k in (0, -1)]
+    found = [*shapely.get_coordinates(shapely.intersection(ray, shapely.MultiLineString(others)))]
+    found += [e for e in ends if 0 < np.hypot(*(e - q)) < LINK and (e - q) @ u > 0.8 * np.hypot(*(e - q))]
+    for p in sorted(found, key=lambda p: np.hypot(*(p - q))):
+        if not len(tree.query(LineString([q, p]).buffer(2), predicate="intersects")):
+            return np.asarray(p)
+
+
+def main(tracks, fences):
     streets, buildings = list(register()), list(footprints())
-    grid = plan(buildings, *south_railways.read(ROOT))
+    grid = plan(buildings, tracks, fences)
     for s in streets:
         s["read"] = s["line"]
         if "bridge" in s["name"]:
@@ -165,7 +178,7 @@ def main():
         else:
             s["line"], s["widths"], s["width"] = fit(grid, s["line"], s["width"], s["fixed"])
     # Meet the neighbour: carry an end on to the centreline it stops short of, or trim it back if it runs past.
-    lines = [LineString(s["line"]) for s in streets]
+    lines, tree = [LineString(s["line"]) for s in streets], shapely.STRtree(buildings)
     for i, s in enumerate(streets):
         s["ends"] = []
         for end in (0, -1):
@@ -173,9 +186,14 @@ def main():
             before = shapely.get_coordinates(lines[i].interpolate(min(12, lines[i].length / 2) if end == 0 else lines[i].length - min(12, lines[i].length / 2)))[0]
             gap, j = min((lines[j].distance(Point(q)) - t["width"] / 2, j) for j, t in enumerate(streets) if j != i)
             s["ends"].append(streets[j]["name"] if gap < 6 else None)
-            if gap >= 6:
-                continue
             u = (q - before) / np.hypot(*(q - before))
+            if gap >= 6:
+                far = link(q, u, [t for n, t in enumerate(lines) if n != i], tree) if LINK else None
+                if far is not None:
+                    order = (lambda a, b: np.concatenate([b, a])) if end == 0 else (lambda a, b: np.concatenate([a, b]))
+                    s["line"], s["widths"] = order(s["line"], far[None]), order(s["widths"], s["widths"][:1] if end == 0 else s["widths"][-1:])
+                    lines[i] = LineString(s["line"])
+                continue
             hit = shapely.get_coordinates(LineString([before, q + u * 22]).intersection(lines[j]))
             target = hit[np.argmin(np.hypot(*(hit - q).T))] if len(hit) else shapely.get_coordinates(lines[j].interpolate(lines[j].project(Point(q))))[0]
             # Drop any points beyond the meeting place, then go straight to it.
@@ -191,7 +209,7 @@ def main():
             order = (lambda a, b: np.concatenate([b, a])) if end == 0 else (lambda a, b: np.concatenate([a, b]))
             s["line"], s["widths"] = order(line, target[None]), order(widths, widths[:1] if end == 0 else widths[-1:])
         lines[i] = LineString(s["line"])
-    tree, worst, total = shapely.STRtree(buildings), [], 0
+    worst, total = [], 0
     for s in streets:
         strip = street_polygon(s["line"], s["widths"])
         hit = tree.query(strip, predicate="intersects")
@@ -201,16 +219,16 @@ def main():
                 worst.append((round(g.area), s["name"], *np.round(g.centroid.coords[0]).astype(int).tolist()))
     features = [{"type": "Feature", "properties": {"name": s["name"], "printed": s["printed"], "width": round(s["width"], 2), "widths": np.round(s["widths"], 2).tolist(), "climb": s["climb"], "crosses": s["crosses"], "meets": s["ends"]},
                  "geometry": {"type": "LineString", "coordinates": [[round(E0 + x, 2), round(N0 - z, 2)] for x, z in s["line"]]}} for s in streets]
-    (ROOT / "data/maps/south-streets-1893.geojson").write_text(json.dumps({
-        "type": "FeatureCollection", "name": "south-streets-1893", "crs": {"type": "name", "properties": {"name": "EPSG:27700"}},
+    (ROOT / f"data/maps/{STREETS}.geojson").write_text(json.dumps({
+        "type": "FeatureCollection", "name": STREETS, "crs": {"type": "name", "properties": {"name": "EPSG:27700"}},
         "evidence": "Streets read by eye from the OS five-foot plan, 1893-96, and fitted between the building footprints of 1891-96; about 1 m, or 2 to 3 m where nothing was built. "
                     "Tiles: National Library of Scotland.",
         "features": features}, separators=(",", ":")) + "\n")
     print(len(streets), "streets;", round(sum(l.length for l in lines) / 1000, 1), "km;", len(buildings), "buildings; streets over buildings:", round(total), "m2")
     for w in sorted(worst, reverse=True):
         print(*w)
-    assert total < 400, "a street runs through houses: check the register"
+    assert total < 400 * len(streets) / 300, "a street runs through houses: check the register"
 
 
 if __name__ == "__main__":
-    main()
+    main(*south_railways.read(ROOT))
