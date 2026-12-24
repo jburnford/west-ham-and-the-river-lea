@@ -24,6 +24,7 @@ LIVERPOOL, FOOT, DATUM = -1.3, 0.3048, 1.83544  # as data/maps/os-ground-levels.
 SLOPE = 8.0  # metres from the edge of the raised estate down to the old ground: estimate
 WATER_FT = 12.5  # Trinity High Water, taken as the level held in the docks: estimate
 WHARVES = "data/maps/victoria-wharves-1900.txt"
+ROOF_LINES = {"os-784": 70}  # the engine works sheds by the dry docks: the way the plan divides them, in degrees
 TOWN = "data/maps/silvertown-town-1893.txt"  # its grain silos of 1900 replaced a shed on the plan of 1893-96
 FLAT = -0.1  # the plain ground beyond the modelled landscape
 
@@ -262,10 +263,13 @@ def build():
     inputs.append(str(FOOTPRINTS.relative_to(ROOT)))
     known = [g for _, _, g in shapes]
     tree, tracks = STRtree(known), shapely.union_all([t["line"].buffer(1.7 * (t["tracks"] - 1) + 1.6) for t in south_railways.read(ROOT)[0]])
+    # Buildings the town's register outlines by hand; the join between two sheets cuts slices off some of them.
+    town = shapely.union_all([Polygon([[float(v) for v in q.split(",")] for q in line.split("|")[-1].split()]).buffer(0) for line in (ROOT / TOWN).read_text().splitlines()
+                              if line.startswith("building |") and "| os " not in line])
     small = set()
     for n, g in enumerate(footprints()):
         c = g.centroid
-        if g.area < 8 or c.y > 2860 or not envelope.contains(c) or works.contains(c) or g.buffer(-0.8).is_empty:
+        if g.area < 8 or c.y > 2860 or not envelope.contains(c) or works.contains(c) or g.buffer(-0.8).is_empty or town.intersection(g).area > 0.3 * g.area:
             continue
         if 4 * np.pi * g.area / g.length ** 2 > 0.88 and g.area < 60:
             continue  # round: crane beds and turntables
@@ -320,6 +324,10 @@ def build():
             continue
         centre = np.array([g.centroid.x, g.centroid.y])
         turn = np.arctan2(long[1][1], long[1][0])
+        if key in ROOF_LINES:
+            turn = np.radians(ROOF_LINES[key])
+            across = shapely.get_coordinates(g) @ [-np.sin(turn), np.cos(turn)]
+            short = (float(np.ptp(across)),)
         western = centre[0] < split
         storeys = (2 if western else 1) if large else 1
         eaves = (8.6 if western else 6.8) if large else 3.6 if g.area > 30 else 2.8

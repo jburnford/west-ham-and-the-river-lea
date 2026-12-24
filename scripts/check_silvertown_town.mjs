@@ -53,6 +53,18 @@ for (const { x, z, side, turn } of town.silos) {
       for (const [px, pz] of [[x + u * c - v * s, z + u * s + v * c], [x + v * c - u * s, z + v * s + u * c]]) // prettier-ignore
         assert.ok(!dock.some(([outer, ...holes]) => inside(px, pz, outer) && !holes.some((h) => inside(px, pz, h))), `a silo at ${x},${z} stands in the dock`); // prettier-ignore
 }
+// The roofs of the big sheds run square to their walls.
+for (const b of town.buildings) {
+  let long = 0, area = 0, skew = 0; // prettier-ignore
+  b.footprint.forEach(([ax, az], i) => {
+    const [bx, bz] = b.footprint[(i + 1) % b.footprint.length], n = Math.hypot(bx - ax, bz - az); // prettier-ignore
+    const off = (((Math.atan2(bz - az, bx - ax) * 180) / Math.PI - b.rotation + 45) % 90 + 90) % 90 - 45; // prettier-ignore
+    long += n;
+    area += (ax * bz - bx * az) / 2;
+    if (Math.abs(off) > 6) skew += n;
+  });
+  assert.ok(Math.abs(area) < 700 || skew / long < 0.3, `the roof of ${b.name} runs across its walls`);
+}
 const at = (x, z) =>
   world.tiles.find((t) => t.level === 0 && t.x === Math.floor(x / 250) && t.z === Math.floor(z / 250));
 assert.ok(at(2996, 3038).box[4] > 28, 'the church tower is missing');

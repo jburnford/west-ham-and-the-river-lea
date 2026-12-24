@@ -27,6 +27,7 @@ REGION = shapely.union_all([Polygon([(1290, 2860), (1480, 2860), (1480, 3010), (
 EDGES = shapely.union_all([Polygon([(1165, 2790), (1480, 2790), (1480, 3010), (1390, 3010), (1290, 2935), (1195, 2850)]), box(2940, 2790, 3140, 2860), box(1960, 2322, 2305, 2400), box(2655, 2405, 2765, 2500),
                            Polygon([(700, 2655), (1000, 2655), (1000, 2745), (940, 2800), (925, 2840), (780, 2840)])])
 DISTRICT = REGION.union(EDGES)
+WORKS_YARD = Polygon([(1262, 2816), (1268, 2832), (1284, 2843), (1311, 2857), (1352, 2880), (1383, 2880), (1383, 2816)])  # fenced, on the plan
 MODELLED = ("royal-docks", "silvertown-factories", "silvertown-lyle", "silvertown-anglo", "silvertown-walmsley")
 EAVES = 5.5
 
@@ -199,7 +200,7 @@ def build():
     lines = shapely.union_all([t["line"].buffer(1.7 * (t["tracks"] - 1) + 2.4) for t in south_railways.read(ROOT)[0]])
     # The strips between the roads and the railway are bare too.
     strips = shapely.union_all([lines, road.intersection(DISTRICT.buffer(30))]).buffer(14).buffer(-14)
-    earth = built.buffer(12).buffer(-8.5).union(built.buffer(3)).union(strips).intersection(DISTRICT.buffer(8)).difference(shapely.union_all([road.buffer(-1.5), lines.buffer(-1.4), made, polygons(ground.docks["envelope"])]))
+    earth = built.buffer(12).buffer(-8.5).union(built.buffer(3)).union(strips).union(WORKS_YARD).intersection(DISTRICT.buffer(8)).difference(shapely.union_all([road.buffer(-1.5), lines.buffer(-1.4), made, polygons(ground.docks["envelope"])]))
     earth = shapely.union_all([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 12]) for p in shapely.get_parts(earth.buffer(-0.3).buffer(0.3)) if p.area > 20])
     earth = shapely.union_all([p for p in shapely.get_parts(earth.difference(shapely.union_all([road.buffer(-1.5), lines.buffer(-1.4)]))) if p.geom_type == "Polygon" and p.area > 5])
     surfaces = {"earth": mesh(NAME, "earth", earth, lambda xz: level(xz) + 0.1, 7)}
