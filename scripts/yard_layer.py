@@ -17,7 +17,7 @@ from trace_south_streets import footprints
 
 LEAST = 2.1  # quays stand at least half a metre above ordinary high water, 1.578
 FOOT = -2.6  # foot of the quay walls, below low water
-YARDS = ("thames-ironworks", "victoria-wharves", "silvertown-wharves", "thames-refinery")  # in the order the scene applies them
+YARDS = ("thames-ironworks", "victoria-wharves", "silvertown-wharves", "thames-refinery", "silvertown-gasworks")  # in the order the scene applies them
 NONE = np.empty((0, 3, 3), "<f4")
 
 
@@ -108,9 +108,11 @@ class Ground:
 
         def level(xz):
             y = np.full(len(xz), -np.inf)
-            for n, t in tree.query(shapely.points(xz), predicate="intersects").T:
+            n, t = tree.query(shapely.points(xz), predicate="intersects")
+            if len(n):
                 a = old[t]
-                y[n] = max(y[n], np.linalg.solve(np.column_stack([a[:, 0], a[:, 2], np.ones(3)]), a[:, 1]) @ [*xz[n], 1])
+                plane = np.linalg.solve(np.stack([a[:, :, 0], a[:, :, 2], np.ones(a.shape[:2])], -1), a[:, :, 1, None])[..., 0]
+                np.maximum.at(y, n, (plane * np.column_stack([np.asarray(xz, float)[n], np.ones(len(n))])).sum(1))
             return np.where(np.isfinite(y), y, -0.1)
 
         return level
@@ -180,10 +182,11 @@ def buildings(name, register, land, pits, level):
     """Each building of the register, the first keeping its whole outline; returns them with their options."""
     wanted = {tuple(points(t[-1][3:])[0]) for t in register["building"] if t[-1].startswith("os ")}
     found = {}
-    for g in footprints():
-        for at in wanted - found.keys():
-            if g.buffer(1.5).contains(Point(at)) and g.area > 12:
-                found[at] = g
+    if wanted:
+        mapped = [g for g in footprints() if g.area > 12]
+        order = sorted(wanted)
+        for n, i in sorted(STRtree(mapped).query(shapely.points(order), predicate="dwithin", distance=1.5).T.tolist(), reverse=True):
+            found[order[n]] = mapped[i]  # the first in the source wins
     assert not wanted - found.keys(), f"no mapped building at {wanted - found.keys()}"
     taken, out = Polygon(), []
     for n, (site, title, storeys, height, material, bays, options, outline) in enumerate(register["building"]):

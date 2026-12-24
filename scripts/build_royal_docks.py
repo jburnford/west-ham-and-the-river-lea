@@ -24,6 +24,7 @@ LIVERPOOL, FOOT, DATUM = -1.3, 0.3048, 1.83544  # as data/maps/os-ground-levels.
 SLOPE = 8.0  # metres from the edge of the raised estate down to the old ground: estimate
 WATER_FT = 12.5  # Trinity High Water, taken as the level held in the docks: estimate
 WHARVES = "data/maps/victoria-wharves-1900.txt"
+TOWN = "data/maps/silvertown-town-1893.txt"  # its grain silos of 1900 replaced a shed on the plan of 1893-96
 FLAT = -0.1  # the plain ground beyond the modelled landscape
 
 level_of = lambda feet: (feet + LIVERPOOL) * FOOT - DATUM
@@ -250,6 +251,9 @@ def build():
 
     # Buildings: mapped outlines, with sizes estimated from their type.
     shapes = [(f"os-{f['properties']['sourceFid']}", "Dock building", local(shape(f["geometry"]))) for f in outlines["features"]]
+    inputs.append(TOWN)
+    silos = shapely.union_all([Point(*map(float, line.split("|")[1].split(","))).buffer(6) for line in (ROOT / TOWN).read_text().splitlines() if line.startswith("silo |")])
+    shapes = [t for t in shapes if not t[2].intersects(silos)]
     shapes += [(p["id"], p["name"], g) for p, g in parts["building"]]
     buildings = []
     split = 2430  # west of this, the Royal Victoria Dock

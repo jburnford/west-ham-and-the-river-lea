@@ -2,6 +2,12 @@
 // Built by scripts/build_south_transport.py from the OS five-foot plan.
 import { roadMaterial } from './infrastructure.js';
 
+export function dirtMaterial(THREE, m) {
+  const dirt = roadMaterial(THREE, m, 'dirt');
+  dirt.color.set('#a09c92');
+  return dirt;
+}
+
 export async function loadSouthTransport(load) {
   const data = await load('./data/south-transport.json');
   const buffer = async (file, Type) => new Type(await load(`./data/${file}`, 'buffer'));
@@ -34,16 +40,12 @@ export function southTransport({ THREE, scene, data, materials: m }) {
     o.receiveShadow = true;
     scene.add(o);
   };
-  const pavement = m.stone.clone();
-  pavement.color.set('#c2bdaf');
-  pavement.roughness = 0.96;
   const ballast = roadMaterial(THREE, m, 'cinder');
   ballast.color.set('#8d877b');
-  const { road, pavement: footway, ballast: bed, plots } = data.surfaces;
-  const macadam = roadMaterial(THREE, m, 'macadam');
-  macadam.color.set('#97948a');
-  mesh(road.positions, macadam, 'Southern streets — carriageways', road.indices);
-  mesh(footway.positions, pavement, 'Southern streets — footways', footway.indices);
+  const { road, ballast: bed, plots } = data.surfaces;
+  // Unmade roads: bare earth from one house front to the other, with no paved footway.
+  const dirt = dirtMaterial(THREE, m);
+  mesh(road.positions, dirt, 'Southern streets — roadways', road.indices);
   mesh(bed.positions, ballast, 'Southern railways — ballast', bed.indices);
 
   // The footprints of buildings that are still to be modelled.
@@ -106,6 +108,6 @@ export function southTransport({ THREE, scene, data, materials: m }) {
   return {
     roadAreaM2: data.roadAreaM2,
     trackMetres: data.trackMetres,
-    triangles: road.triangles + footway.triangles + bed.triangles,
+    triangles: road.triangles + bed.triangles,
   };
 }

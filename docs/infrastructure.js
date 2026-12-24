@@ -12,7 +12,8 @@ export function roadMaterial(THREE, m, kind) {
   canvas.width = canvas.height = 512;
   const ctx = canvas.getContext('2d');
   const rnd = createRandom(kind === 'setts' ? 479 : kind === 'macadam' ? 871 : 316);
-  ctx.fillStyle = kind === 'setts' ? '#777970' : kind === 'macadam' ? '#aaa292' : '#938775';
+  ctx.fillStyle =
+    kind === 'setts' ? '#777970' : kind === 'macadam' ? '#aaa292' : kind === 'dirt' ? '#877d6d' : '#938775';
   ctx.fillRect(0, 0, 512, 512);
   if (kind === 'setts')
     for (let row = 0; row < 16; row++)
@@ -23,8 +24,11 @@ export function roadMaterial(THREE, m, kind) {
       }
   for (let i = 0; i < 40000; i++) {
     const value = kind === 'cinder' ? 45 + rnd() * 120 : 80 + rnd() * 125;
-    ctx.fillStyle = `rgba(${value},${value},${value - 8},${0.05 + rnd() * 0.2})`;
-    const size = kind === 'cinder' ? 1 + rnd() * 3 : 1 + rnd();
+    ctx.fillStyle =
+      kind === 'dirt'
+        ? `rgba(${value},${value * 0.94},${value * 0.84},${0.05 + rnd() * 0.2})`
+        : `rgba(${value},${value},${value - 8},${0.05 + rnd() * 0.2})`;
+    const size = kind === 'cinder' || kind === 'dirt' ? 1 + rnd() * 3 : 1 + rnd();
     ctx.fillRect(rnd() * 512, rnd() * 512, size, size);
   }
   const texture = new THREE.CanvasTexture(canvas);
@@ -39,7 +43,7 @@ export function roadMaterial(THREE, m, kind) {
   material.color.set('#b6af9f');
   material.map = texture;
   material.bumpMap = bump;
-  material.bumpScale = kind === 'setts' ? 0.018 : kind === 'cinder' ? 0.024 : 0.009;
+  material.bumpScale = kind === 'setts' ? 0.018 : kind === 'cinder' || kind === 'dirt' ? 0.024 : 0.009;
   material.roughness = 0.96;
   return material;
 }

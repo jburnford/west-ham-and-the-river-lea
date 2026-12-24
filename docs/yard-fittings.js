@@ -10,6 +10,7 @@ export function yardFittings({ THREE, scene, materials: m, data, kit, name }) {
     tarred = tint(m.dark, '#33302b'),
     creosoted = tint(m.wood, '#4b3f33'),
     fresh = tint(m.wood, '#94826a'),
+    plateIron = tint(m.iron, '#5d3f36'),
     ironClad = tint(m.iron, '#54544f'),
     pane = tint(m.window, '#8f9a97');
 
@@ -72,6 +73,26 @@ export function yardFittings({ THREE, scene, materials: m, data, kit, name }) {
           bar(iron, [x + Math.cos(a) * r, ground + y, z + Math.sin(a) * r], [x + Math.cos(b) * r, ground + y, z + Math.sin(b) * r], 0.03); // prettier-ignore
         }
     }
+  }
+  // Gas holders: an iron bell in its brick tank, between cast-iron guide columns tied by a ring of girders.
+  for (const { x, z, radius, height, columns, ground } of data.gasHolders ?? []) {
+    drum(red, red, x, z, radius + 1, ground - 0.3, ground + 0.8, 0, 36);
+    drum(plateIron, tankTop, x, z, radius - 0.6, ground + 0.4, ground + height * 0.8, radius * 0.06, 36);
+    for (let y = 2.4; y < height * 0.8; y += 2.4) ring(iron, x, z, radius - 0.57, ground + y, 0.05, 36);
+    const top = ground + height + 1.2;
+    for (let i = 0; i < columns; i++) {
+      const t = (i / columns) * Math.PI * 2,
+        p = [x + Math.cos(t) * (radius + 0.5), z + Math.sin(t) * (radius + 0.5)];
+      bar(ironClad, [p[0], ground, p[1]], [p[0], top, p[1]], 0.26);
+      bar(ironClad, [p[0], ground, p[1]], [p[0], ground + 1.1, p[1]], 0.5);
+      bar(ironClad, [p[0], top, p[1]], [p[0], top + 0.7, p[1]], 0.16);
+    }
+    ring(ironClad, x, z, radius + 0.5, top - 0.2, 0.13, columns);
+    ring(ironClad, x, z, radius + 0.5, top - 1.1, 0.1, columns);
+  }
+  function ring(material, x, z, r, y, thick, sides) {
+    const p = (i) => [x + Math.cos((i / sides) * Math.PI * 2) * r, y, z + Math.sin((i / sides) * Math.PI * 2) * r];
+    for (let i = 0; i < sides; i++) bar(material, p(i), p(i + 1), thick);
   }
   // Tar stills: an iron pot set in brickwork over its fire, with a swan neck.
   for (const { x, z, radius, ground } of data.stills ?? []) {

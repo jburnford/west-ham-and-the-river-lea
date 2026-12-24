@@ -8,6 +8,7 @@ Writes data/maps/south-streets-1893.geojson (EPSG:27700 centrelines, with the wi
 """
 import gzip
 import json
+import pickle
 from pathlib import Path
 
 import cv2
@@ -37,8 +38,24 @@ def register():
                    "width": float(width.strip("=")), "line": np.array([[float(v) for v in p.split(",")] for p in route.split()])}
 
 
+CACHE = ROOT / ".world-bake/south-footprints.pickle"
+
+
 def footprints():
-    """The buildings of the area, read as a stream: the whole file does not fit comfortably in memory."""
+    """The buildings of the area. Reading the source takes a minute, so the result is kept until the source changes."""
+    stamp = (FOOTPRINTS.stat().st_mtime_ns, FOOTPRINTS.stat().st_size, tuple(AREA))
+    if CACHE.exists():
+        kept, buildings = pickle.loads(CACHE.read_bytes())
+        if kept == stamp:
+            return iter(buildings)
+    buildings = list(read_footprints())
+    CACHE.parent.mkdir(exist_ok=True)
+    CACHE.write_bytes(pickle.dumps((stamp, buildings)))
+    return iter(buildings)
+
+
+def read_footprints():
+    """Read the source as a stream: the whole file does not fit comfortably in memory."""
     a, b, d, e, x, z = BNG_TO_SCENE
     decoder, mark, buffer = json.JSONDecoder(), '{"type":"Feature",', ""
 

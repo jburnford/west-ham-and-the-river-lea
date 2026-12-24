@@ -16,12 +16,12 @@ from shapely.strtree import STRtree
 import south_railways
 from trace_south_streets import FOOTPRINTS, footprints, street_polygon
 from build_royal_docks import E0, N0, OUT, ROOT, level_of, polygons, sha
+from build_silvertown_town import REGION
 from yard_layer import YARDS, Ground, Inputs
 
 SPACING = 3.4  # metres between parallel tracks
 GRADE = 1 / 26  # how steeply a railway climbs to a bridge or a quay: estimate
 ROAD_GRADE = 1 / 17  # roads: from 20 ft at the station to about 10 ft at Burnham Street on the plan
-FOOTWAY = 1.9
 BED = 2.1  # half the width of one track's ballast
 
 
@@ -150,12 +150,9 @@ def build():
         index.ravel().astype("<u4").tofile(OUT / f"south-transport.{name}.u32.bin")
         return {"positionFile": f"south-transport.{name}.f32", "indexFile": f"south-transport.{name}.u32.bin", "vertices": len(vertex), "triangles": len(index)}
 
-    carriageway = road.buffer(-FOOTWAY, quad_segs=2)
-    carriageway = shapely.union_all([g for g in shapely.get_parts(carriageway) if g.area > 40])
-    carriageway = carriageway.union(level.intersection(whole.buffer(0.6)))
-    pavement = road.difference(carriageway)
-    surfaces = {"road": mesh(carriageway, road_height, 0.16, 9, "road"),
-                "pavement": mesh(shapely.simplify(pavement, 0.1).buffer(0), road_height, 0.25, 9, "pavement"),
+    # Unmade earth from front to front: one surface, with no paved footway.
+    roadway = road.union(level.intersection(whole.buffer(0.6)))
+    surfaces = {"road": mesh(shapely.simplify(roadway, 0.05).buffer(0), road_height, 0.16, 9, "road"),
                 "ballast": mesh(bed, rail_height, 0.15, 9, "ballast")}
 
     # Plots: every building footprint not already modelled or inside a finished yard, cleared of streets, tracks and water, ready for houses.
@@ -168,8 +165,8 @@ def build():
     plot, moved, inside = [], [], borough.intersection(box(-300, 1180, 3800, 3560).union(box(500, 600, 3800, 1200)))
     shapely.prepare(inside)
     for g in footprints():
-        if g.area < 4 or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid):
-            continue
+        if g.area < 4 or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid) or REGION.contains(g.centroid):
+            continue  # finished yards, and Silvertown, whose houses stand (build_silvertown_town.py)
         near = taken.query(g, predicate="intersects")
         if len(near) and shapely.union_all(np.array(modelled, object)[near]).intersection(g).area > 0.25 * g.area:
             continue
@@ -241,9 +238,9 @@ def build():
         "views": [seen("canning-town", "Canning Town — Barking Road and the station", [330, 130, 1900], [520, 0, 1620]),
                   seen("thames-wharf-sidings", "Thames Wharf — railway sidings", [980, 110, 2760], [880, 0, 2560]),
                   seen("silvertown-streets", "Silvertown — North Woolwich Road", [2560, 120, 3330], [2820, 0, 3060])],
-        "limitations": ["Streets are read by eye and fitted between the building footprints of 1891-96; paving, footway width and gradients are estimates.",
-                        "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, stations and signals are not modelled.",
-                        "Buildings not modelled yet are marked on the ground by their footprints of 1891-96."]}, separators=(",", ":")) + "\n")
+        "limitations": ["Streets are read by eye and fitted between the building footprints of 1891-96; all are drawn as unmade earth, without paved footways, and their gradients are estimates.",
+                        "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, signals and the stations other than Silvertown are not modelled.",
+                        "Outside Silvertown, buildings not modelled yet are marked on the ground by their footprints of 1891-96."]}, separators=(",", ":")) + "\n")
     print({k: v["triangles"] for k, v in surfaces.items()}, "skirts", len(skirts), "track km", round(length / 1000, 1), "sleepers", len(sleepers), "road ha", round(road.area / 1e4, 1))
     check()
 

@@ -1,15 +1,17 @@
-"""Build the river front of Silvertown east of John Knight's in two layers, each from its hand-read register.
+"""Build the river front of Silvertown east of John Knight's in layers, each from its hand-read register.
 
   silvertown-wharves  Manhattan Wharf to Spencer Chapman and Messel, with Brunner Mond, Minoco and Burt Boulton
   thames-refinery     the CWS flour mill, Keiller's, Silver's rubber works and Henry Tate's
+  silvertown-gasworks the gas works and the West Ham sewage works, up to the borough boundary
 
-Run after build_victoria_wharves.py, with the layer's name or without one for both; build_south_transport.py comes after.
+Run after build_victoria_wharves.py, with the layer's name or without one for all; build_south_transport.py comes after.
 yard_layer.py holds what every yard shares. The borough's flood data do not change.
 Kinds of line first used in these registers:
   quay   the river front               pond      metres down to the water, or "dry" and metres of depth | outline
   tank   place | radius | height       stills    number | radius | from and to
   bed    pitch cooling on the ground   gantry    height | one rail | the other
   piles  timber facing of a quay       sign      words | from | to | height above ground | size | ground colour | ink
+  holder  name | place | radius | height | guide columns
   quaycrane  place | heading           barge     place | heading | laden
 """
 import sys
@@ -37,7 +39,10 @@ VIEWS = {
         ("tate-yard", "Tate’s refinery from the east", [3470, 85, 3330], [3330, 5, 3240]),
         ("rubber-works", "Silver’s India rubber works from the river", [3055, 75, 3480], [3125, 0, 3230]),
         ("keiller-tay-wharf", "Keiller’s jam factory, Tay Wharf", [2985, 60, 3370], [2930, 5, 3190]),
-        ("cws-mill", "Co-operative Wholesale Society flour mill", [2775, 40, 3430], [2838, 14, 3315])])}
+        ("cws-mill", "Co-operative Wholesale Society flour mill", [2775, 40, 3430], [2838, 14, 3315])]),
+    "silvertown-gasworks": ("Gas works and sewage works", [
+        ("silvertown-gasworks", "Silvertown gas works", [3575, 55, 3400], [3495, 4, 3230]),
+        ("silvertown-sewage-works", "West Ham’s sewage works at Silvertown", [3690, 45, 3390], [3610, 2, 3270])])}
 
 
 def build(name):
@@ -150,6 +155,7 @@ def build(name):
     for words, a, b, y, size, paint, ink in rows("sign"):
         (a, b) = points(a)[0], points(b)[0]
         signs.append({"words": words, "from": a, "to": b, "y": round(max(ground_at(*a), ground_at(*b)) + float(y), 2), "size": float(size), "ground": "#" + paint, "ink": "#" + ink})
+    holders = [{"name": title, **place(at), "radius": float(r), "height": float(h), "columns": int(n), "ground": ground_at(*points(at)[0])} for title, at, r, h, n in rows("holder")]
     crane = lambda kind: [{"id": f"{name}-{kind}-{n}", **place(at), "ground": ground_at(*points(at)[0]), "headingDegrees": float(heading)} for n, (at, heading) in enumerate(rows(kind))]
     label, views = VIEWS[name]
     write(name, {
@@ -160,7 +166,7 @@ def build(name):
         "gangways": [{"close": kind == "close", "route": [[*p, 3.2] for p in points(line)]} for kind, line in rows("gangway")],
         "trestles": [[[*p, ground_at(*p)] for p in points(line)] for (line,) in rows("trestle")],
         "cranes": crane("crane"), "quayCranes": crane("quaycrane"), "craneForm": docks["craneForm"],
-        "ponds": pools, "tanks": tanks, "stills": stills, "signs": signs, "pitchBeds": [[[*p, ground_at(*p)] for p in points(line)] for (line,) in rows("bed")],
+        "gasHolders": holders, "ponds": pools, "tanks": tanks, "stills": stills, "signs": signs, "pitchBeds": [[[*p, ground_at(*p)] for p in points(line)] for (line,) in rows("bed")],
         "gantries": [{"height": float(h), "rails": [[[*p, ground_at(*p) if whole.contains(Point(p)) else 2.9] for p in points(line)] for line in (a, b)]} for h, a, b in rows("gantry")],
         "piles": [[[*p, 3.1] for p in points(line)] for (line,) in rows("piles")],
         "barges": [[*points(at)[0], float(heading), laden == "1"] for at, heading, laden in rows("barge")],

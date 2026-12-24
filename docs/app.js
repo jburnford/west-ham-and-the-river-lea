@@ -11,6 +11,7 @@ import { loadThamesBarking, applyThamesBarking, thamesBarking } from './thames-b
 import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
 import { YARDS, loadYard, applyYards, yardGround } from './yard-layer.js';
 import { thamesIronworks } from './thames-ironworks.js';
+import { loadSilvertownTown, silvertownGround, silvertownTown } from './silvertown-town.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
@@ -232,7 +233,9 @@ function populateDestinations() {
     ['Wharves west of Silvertown', data.yards?.['victoria-wharves'].views ?? []],
     ['Silvertown wharves', data.yards?.['silvertown-wharves'].views ?? []],
     ['Tate’s, the rubber works and Keiller’s', data.yards?.['thames-refinery'].views ?? []],
+    ['Gas works and sewage works', data.yards?.['silvertown-gasworks'].views ?? []],
     ['Royal Docks', data.royalDocks?.views ?? []],
+    ['Silvertown streets and station', data.silvertownTown?.views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
@@ -1268,6 +1271,7 @@ function buildScene() {
     ['victoria-wharves', 'Victoria wharves'],
     ['silvertown-wharves', 'Silvertown wharves'],
     ['thames-refinery', 'Thames refinery'],
+    ['silvertown-gasworks', 'Gas and sewage works'],
   ]) {
     mark(id);
     const yard = data.yards?.[id];
@@ -1278,6 +1282,18 @@ function buildScene() {
   }
   mark('south-transport');
   scene.userData.southTransport = southTransport({ THREE, scene, data: data.southTransport, materials });
+  silvertownGround({ THREE, scene, data: data.silvertownTown, materials });
+  mark('silvertown-town');
+  scene.userData.silvertownTown = silvertownTown({
+    THREE,
+    scene,
+    data: data.silvertownTown,
+    materials,
+    box,
+    cylinder,
+    beam,
+    lite,
+  });
   const works = {
     THREE,
     scene,
@@ -1477,6 +1493,7 @@ try {
     royalDocksData,
     yardsData,
     southTransportData,
+    silvertownTownData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1503,6 +1520,7 @@ try {
     loadRoyalDocks(load),
     Promise.all(YARDS.map((name) => loadYard(load, name))),
     loadSouthTransport(load),
+    loadSilvertownTown(load),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1532,6 +1550,7 @@ try {
   applyRoyalDocks(data, royalDocksData);
   applyYards(data, yardsData);
   data.southTransport = southTransportData;
+  data.silvertownTown = silvertownTownData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([

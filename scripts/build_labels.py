@@ -181,6 +181,13 @@ for key, name, x, y, z, rank in [("manhattan-wharf", "Manhattan Wharf", 1462, 14
                                  ("cws-mill", "Co-operative flour mill", 2845, 36, 3315, 1), ("keiller", "Keiller’s jam factory", 2945, 22, 3180, 1), ("rubber-works", "Silver’s rubber works", 3130, 24, 3225, 1),
                                  ("rubber-works-institute", "Rubber works Institute", 3045, 18, 3112, 3), ("cable-works", "Telegraph cable works", 3215, 18, 3305, 2), ("henry-tate", "Henry Tate’s sugar refinery", 3325, 32, 3235, 1)]:
     add(name, "works", x, y, z, rank, key)
+for key, name, kind, x, y, z, rank in [("silvertown-gasworks", "Silvertown gas works", "works", 3516, 20, 3198, 1), ("silvertown-sewage-works", "West Ham sewage works", "works", 3612, 12, 3270, 2),
+                                       ("grain-elevator", "London Grain Elevator", "works", 2083, 34, 2955, 2), ("st-marks", "St Mark’s Church", "place", 2996, 32, 3038, 1),
+                                       ("silvertown-station", "Silvertown Station", "place", 3178, 9, 3098, 1), ("railway-hotel", "Railway Hotel", "place", 3176, 15, 3071, 2),
+                                       ("royal-arms", "Royal Arms", "place", 3086, 15, 3113, 3), ("graving-dock-tavern", "Graving Dock Tavern", "place", 2458, 15, 3045, 2),
+                                       ("royal-albert", "Royal Albert", "place", 3613, 15, 3149, 3), ("market-place", "Market Place", "street", 2745, 6, 3048, 2),
+                                       ("constance-street", "Constance Street", "street", 3190, 5, 2990, 2)]:
+    add(name, kind, x, y, z, rank, key)
 add("Entrance to the Victoria Dock", "place", 985, 8, 2816, 2, "victoria-dock-entrance")
 add("Coal depot", "works", 1462, 10, 2700, 1)
 for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1678, 2), ("Victoria Dock Road", 640, 1960, 1), ("Victoria Dock Road", 1000, 2345, 2),

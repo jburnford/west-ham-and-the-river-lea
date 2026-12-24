@@ -1,0 +1,66 @@
+# The Silvertown gas works and the West Ham sewage works, May 1900: the last sites on the river front inside the borough.
+# Read by hand from Goad's insurance plan of May 1900, sheet G43 (British Library, public domain), and the Ordnance Survey
+# five-foot plan of 1893-96, which agree. Positions are scene metres: x = easting - 538900, z = 183209 - northing.
+# For the form of the lines see silvertown-wharves-1900.txt. holder: name | place | radius | height | guide columns
+# land | site | outline of the works
+land | front | 3443.6,3160.6 3449.8,3161.2 3580,3181 3613.9,3186.4 3684.8,3198.4 3692.3,3280.6 3703.4,3336 3690,3341 3668,3349 3640,3353 3612,3354 3600,3343 3584,3352 3576,3364 3573.6,3379 3573,3388.4 3545.6,3384.4 3414.6,3367 3428.6,3292 3432.2,3262 3438.6,3216 3440.2,3190
+
+# quay | the river front; mud lies outside it
+quay | 3573.6,3379 3573,3388.4 3545.6,3384.4 3414.6,3367
+
+# pond | metres down to the water | outline: the two precipitation tanks
+pond | 1 | 3596.6,3253.6 3608,3255.2 3598.2,3321.4 3587,3318.4
+pond | 1 | 3609.4,3255.6 3620.8,3257.2 3610,3323.4 3599.6,3321.8
+
+# --- Gas Light and Coke Company, Silvertown works (sheet G43) ---
+holder | Silvertown gas works, large holder | 3515.8,3198 | 19.4 | 13 | 14
+holder | Silvertown gas works, small holder | 3556,3198 | 12.6 | 10 | 8
+building | front | Gas works, office and manager's house | 2 | 6.6 | brick | 1 | - | os 3482,3178
+building | front | Gas works, meter house and laboratory | 1 | 6 | brick | 2 | - | os 3487,3225
+building | front | Gas works, stores, smithy and mess room | 1 | 4.6 | brick | 2 | - | os 3459,3257
+building | front | Gas works, experimenting room and engine house | 1 | 6 | brick | 1 | iron | 3475.4,3247 3488.2,3248.6 3484.6,3274 3470.8,3272.2
+building | front | Gas works, retort house | 2 | 9 | brick | 1 | iron vent | 3459.8,3271.2 3496.8,3276.8 3493.6,3293.2 3457.4,3287.6
+building | front | Gas works, lime store | 2 | 8 | brick | 1 | iron | os 3510,3287
+building | front | Gas works, coal shed | 1 | 6 | wood | 1 | open=4 | os 3470,3302
+building | front | Gas works, wharf building | 1 | 5 | brick | 1 | iron | 3544,3360.6 3548.4,3361.4 3547,3369.8 3542.6,3369
+building | front | Gas works, summer house | 1 | 3 | wood | 1 | - | os 3583,3205
+building | front | Gas works, sheds on Factory Road | 1 | 3 | wood | 1 | - | os 3603,3186
+chimney | Gas works, retort house | 34 | 3476.4,3282 | square
+tank | 3504.4,3356.2 | 2.6 | 8
+stack | vat | 3501.2,3254 | 98 | 19,6,2.2
+stack | vat | 3514.8,3252.8 | 98 | 24,7,2.2
+stack | vat | 3483,3241.4 | 8 | 9,4,2
+stack | coal | 3447.6,3270 | 98 | 9,9,3
+stack | coal | 3444.6,3287 | 98 | 9,9,3
+stack | coal | 3478,3312.6 | 0 | 7,7,2.4
+trestle | 3508.6,3297 3503,3332 3497.4,3368
+crane | 3457,3368 | 100
+crane | 3507,3376 | 100
+rail | 3472.4,3309 3467,3340 3464.6,3358 3466,3364 3471,3367.4 3483,3369.6
+rail | 3440,3367.4 3480,3372.6 3524,3379
+rail | 3452,3162 3456.6,3172 3456,3186 3451,3206 3446,3226 3443.4,3250 3441,3282
+
+# --- West Ham Corporation, sewage works (sheet G43) ---
+building | front | Sewage pumping station | 1 | 7.5 | brick | 2 | - | os 3619,3225
+chimney | Sewage pumping station, 120 ft | 36.6 | 3614.4,3238 | square
+stack | vat | 3616,3246 | 98 | 9,2,1
+
+# height | feet above Ordnance Datum printed on the plans
+height | 3460,3165 | 7
+height | 3540,3178 | 7.4
+height | 3615,3190 | 8
+height | 3680,3202 | 9
+height | 3515,3200 | 8
+height | 3480,3230 | 8
+height | 3480,3285 | 9.5
+height | 3478,3312 | 10
+height | 3510,3310 | 12
+height | 3460,3368 | 18.2
+height | 3545,3383 | 18.1
+height | 3577,3338 | 18.5
+height | 3634,3343 | 18.4
+height | 3698,3335 | 18.6
+height | 3618,3332 | 15.5
+height | 3620,3230 | 10
+height | 3650,3270 | 12
+height | 3560,3270 | 12
