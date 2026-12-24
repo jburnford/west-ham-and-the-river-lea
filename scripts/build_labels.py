@@ -166,6 +166,11 @@ add("Millennium Mills", "works", mill[0], 38, mill[2], 1)
 
 place = next(v for v in world["views"] if v["id"] == "premier-mills")["target"]
 add("Premier Mills", "works", place[0], 28, place[2], 1)
+# The Thames Ironworks and its neighbours across the creek.
+for name, x, y, z, rank in [("Thames Ironworks", 640, 24, 2275, 1), ("Engineering Department", 758, 27, 2510, 2), ("Mast House", 731, 17, 2398, 3), ("HMS Duncan", 711, 27, 2352, 2),
+                            ("HMS Cornwallis", 571, 27, 2276, 2), ("Platers’ shed", 648, 16, 2288, 3), ("Saw mill", 556, 17, 2117, 3), ("Orchard Yard", 520, 14, 2437, 2),
+                            ("Trinity Buoy Wharf", 568, 21, 2532, 2), ("Orchard graving dock", 478, 8, 2490, 3)]:
+    add(name, "works", x, y, z, rank, "platers-shed" if name.startswith("Plat") else None)
 add("Coal depot", "works", 1462, 10, 2700, 1)
 for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1678, 2), ("Victoria Dock Road", 640, 1960, 1), ("Victoria Dock Road", 1000, 2345, 2),
                          ("North Woolwich Road", 1290, 2915, 1), ("North Woolwich Road", 2560, 3075, 1), ("Beckton Road", 1160, 1490, 2), ("Hermit Road", 815, 1150, 2),

@@ -432,7 +432,8 @@ function writeTile(level, name, pieces) {
     const pick = (from, bytes) => {
       const out = new Uint8Array(used * bytes);
       for (let i = 0; i < unique; i++)
-        if (remap[i] !== 0xffffffff)
+        // Not just unused ones: the map stops short when the last vertices belong only to dropped slivers.
+        if (remap[i] < used)
           out.set(packed.subarray(i * stride + from, i * stride + from + bytes), remap[i] * bytes);
       return out;
     };

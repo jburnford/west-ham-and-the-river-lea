@@ -58,7 +58,7 @@ def applied(tris, cut, edges):
     return np.concatenate([tris[keep], edges])
 
 
-def cut_mesh(name, tris, envelope):
+def cut_mesh(name, tris, envelope, layer="royal-docks"):
     """Which triangles the raised estate replaces, and the pieces of them that stay."""
     x0, z0, x1, z1 = envelope.bounds
     flat = tris[:, :, [0, 2]]
@@ -79,7 +79,7 @@ def cut_mesh(name, tris, envelope):
             for q in shapely.get_parts(shapely.constrained_delaunay_triangles(part)):
                 xz = upward(q.exterior.coords)
                 edge.extend(np.column_stack([xz[:, 0], np.column_stack([xz, np.ones(3)]) @ plane, xz[:, 1]]))
-    file = f"royal-docks.{name}-edges.f32"
+    file = f"{layer}.{name}-edges.f32"
     np.asarray(edge, "<f4").reshape(-1, 3).tofile(OUT / file)
     return {"sourceTriangles": len(tris), "dropTriangleRanges": segments(near), "removedTriangles": len(near),
             "edgeFile": file, "edgeVertices": len(edge)}

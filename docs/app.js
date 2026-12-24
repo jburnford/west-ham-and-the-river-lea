@@ -9,6 +9,7 @@ import { angloFactories } from './silvertown-anglo.js';
 import { walmsleyFactories } from './silvertown-walmsley.js';
 import { loadThamesBarking, applyThamesBarking, thamesBarking } from './thames-barking.js';
 import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
+import { loadThamesIronworks, applyThamesIronworks, thamesIronworks } from './thames-ironworks.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
@@ -225,6 +226,7 @@ function populateDestinations() {
       })),
     ],
     ['Thames', data.thamesBarking?.views ?? []],
+    ['Thames Ironworks', data.thamesIronworks?.views ?? []],
     ['Royal Docks', data.royalDocks?.views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
@@ -1244,6 +1246,18 @@ function buildScene() {
     beam,
     lite,
   });
+  mark('thames-ironworks');
+  scene.userData.thamesIronworks = thamesIronworks({
+    THREE,
+    scene,
+    data: data.thamesIronworks,
+    level: terrain.level,
+    materials,
+    box,
+    cylinder,
+    beam,
+    lite,
+  });
   mark('south-transport');
   scene.userData.southTransport = southTransport({ THREE, scene, data: data.southTransport, materials });
   const works = {
@@ -1443,6 +1457,7 @@ try {
     silvertown,
     thamesBarkingData,
     royalDocksData,
+    thamesIronworksData,
     southTransportData,
     pathsData,
   ] = await Promise.all([
@@ -1468,6 +1483,7 @@ try {
     Promise.all(['factories', 'lyle', 'anglo', 'walmsley'].map((file) => load(`./data/silvertown-${file}.json`))),
     loadThamesBarking(load),
     loadRoyalDocks(load),
+    loadThamesIronworks(load),
     loadSouthTransport(load),
     load('./data/paths.json'),
   ]);
@@ -1496,6 +1512,7 @@ try {
   applyMainLandscape(data, mainLandscape);
   applyThamesBarking(data, thamesBarkingData);
   applyRoyalDocks(data, royalDocksData);
+  applyThamesIronworks(data, thamesIronworksData);
   data.southTransport = southTransportData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
@@ -1508,6 +1525,13 @@ try {
     data.thamesBarking && { positions: data.thamesBarking.systemEdges },
     data.royalDocks && { positions: data.royalDocks.positions, indices: data.royalDocks.indices },
     data.royalDocks && { positions: data.royalDocks.thamesEdges },
+    ...(data.thamesIronworks
+      ? [
+          ...Object.values(data.thamesIronworks.surfaces),
+          { positions: data.thamesIronworks.groundCuts.thames.edges },
+          { positions: data.thamesIronworks.groundCuts.system.edges },
+        ]
+      : []),
   ]);
   data.neighbourhood.terraces = housing.rows.filter((r) => r.group === 'district');
   data.southwest.rows = housing.rows.filter((r) => r.group === 'southwest');

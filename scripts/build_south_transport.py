@@ -1,7 +1,7 @@
 """Build the streets and railways of Canning Town, Custom House and Silvertown.
 
-Laid over whatever ground is drawn: run after build_thames_barking.py and build_royal_docks.py, and again after any new
-ground. Sources: data/maps/south-streets-1893.geojson (scripts/trace_south_streets.py), south-railways-1893.txt, the
+Laid over whatever ground is drawn: run after build_thames_barking.py, build_royal_docks.py and
+build_thames_ironworks.py, and again after any new ground. Sources: data/maps/south-streets-1893.geojson (scripts/trace_south_streets.py), south-railways-1893.txt, the
 bridge decks in south-transport-1893.geojson and the building footprints of 1891-96, laid out as plots for later houses.
 """
 import argparse
@@ -40,6 +40,7 @@ def build():
     borough_file = read("data/maps/west-ham-1911.geojson")
     main, system = read(data("main-landscape-1900.json")), read(data("river-system-1900.json"))
     thames, docks = read(data("thames-barking.json")), read(data("royal-docks.json"))
+    works = read(data("thames-ironworks.json"))
     local = lambda g: shapely.transform(g, lambda p: np.column_stack([p[:, 0] - E0, N0 - p[:, 1]]))
     borough = local(shape(borough_file["features"][0]["geometry"])).buffer(0)
 
@@ -48,11 +49,16 @@ def build():
     indexed = lambda p, i: raw(data(p)).reshape(-1, 3)[raw(data(i), "<u4").reshape(-1, 3)]
     ground = applied(tri(main["files"]["groundMesh"]), thames["groundCuts"]["background"], tri(thames["groundCuts"]["background"]["edgeFile"]))
     ground = applied(ground, docks["groundCuts"]["background"], tri(docks["groundCuts"]["background"]["edgeFile"]))
+    ground = applied(ground, works["groundCuts"]["background"], tri(works["groundCuts"]["background"]["edgeFile"]))
     shore = applied(indexed(thames["positionFile"], thames["indexFile"]), docks["groundCuts"]["thames"], tri(docks["groundCuts"]["thames"]["edgeFile"]))
+    shore = applied(shore[:len(shore) - docks["groundCuts"]["thames"]["edgeVertices"] // 3], works["groundCuts"]["thames"], tri(works["groundCuts"]["thames"]["edgeFile"]))
     sp = raw(data(system["positionFile"])).reshape(-1, 3).copy()
     sp[:, 1] = raw(data(main["files"]["system"]))
-    river = applied(sp[raw(data(system["indexFile"]), "<u4").reshape(-1, 3)], thames["groundCuts"]["system"], tri(thames["groundCuts"]["system"]["edgeFile"]))
-    everything = np.concatenate([ground, shore, river, indexed(docks["positionFile"], docks["indexFile"])]).astype(float)
+    none = np.empty((0, 3, 3), "<f4")
+    river = applied(applied(sp[raw(data(system["indexFile"]), "<u4").reshape(-1, 3)], thames["groundCuts"]["system"], none), works["groundCuts"]["system"], tri(works["groundCuts"]["system"]["edgeFile"]))
+    seam = applied(tri(thames["groundCuts"]["system"]["edgeFile"]), works["groundCuts"]["seam"], tri(works["groundCuts"]["seam"]["edgeFile"]))
+    yards = [indexed(s["positionFile"], s["indexFile"]) for s in works["surfaces"].values()]
+    everything = np.concatenate([ground, shore, tri(docks["groundCuts"]["thames"]["edgeFile"]), river, seam, *yards, indexed(docks["positionFile"], docks["indexFile"])]).astype(float)
     area = box(-300, 600, 3800, 3560)
     lo, hi = everything[:, :, [0, 2]].min(1), everything[:, :, [0, 2]].max(1)
     everything = everything[(hi[:, 0] > -300) & (lo[:, 0] < 3800) & (hi[:, 1] > 600) & (lo[:, 1] < 3560)]
@@ -85,7 +91,7 @@ def build():
 
     estate = shapely.union_all([q for _, q in quays])
     iron_bridge = local(shape(next(f for f in lines["features"] if f["properties"]["id"] == "iron-bridge")["geometry"])).buffer(110)
-    water = shapely.union_all([polygons(docks["waterPolygons"]), polygons(docks["dryDocks"]), polygons(thames["waterPolygons"])])
+    water = shapely.union_all([polygons(docks["waterPolygons"]), polygons(docks["dryDocks"]), polygons(thames["waterPolygons"]), polygons(works["envelope"])])
     crossing = shapely.union_all([g.buffer(3) for _, g in decks])
     # Each track on its own line, then its ballast.
     inputs.append(south_railways.PATH)
@@ -181,8 +187,9 @@ def build():
     shapely.prepare(clear)
     plot, moved, inside = [], [], borough.intersection(box(-300, 1180, 3800, 3560).union(box(500, 600, 3800, 1200)))
     shapely.prepare(inside)
+    ironworks = polygons(works["envelope"])  # its buildings stand already, some of them later than this plan
     for g in footprints():
-        if g.area < 4 or g.buffer(-0.6).is_empty or not inside.contains(g.centroid):
+        if g.area < 4 or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or ironworks.contains(g.centroid):
             continue
         near = taken.query(g, predicate="intersects")
         if len(near) and shapely.union_all(np.array(modelled, object)[near]).intersection(g).area > 0.25 * g.area:
