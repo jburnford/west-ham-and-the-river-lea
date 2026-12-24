@@ -5,8 +5,10 @@ import { factoryBuildings } from './factory-buildings.js';
 import { yardKit } from './yard-layer.js';
 import { dirtMaterial } from './south-transport.js';
 
-export async function loadSilvertownTown(load) {
-  const data = await load('./data/silvertown-town.json');
+// The same drawing serves Canning Town (docs/data/canning-town.json from scripts/build_canning_town.py): older houses with
+// flat fronts, round-arched doors and party walls standing above the slates.
+export async function loadSilvertownTown(load, file = 'silvertown-town') {
+  const data = await load(`./data/${file}.json`);
   const { earth } = data.surfaces;
   earth.positions = new Float32Array(await load(`./data/${earth.positionFile}`, 'buffer'));
   earth.indices = new Uint32Array(await load(`./data/${earth.indexFile}`, 'buffer'));
@@ -25,14 +27,14 @@ export function silvertownGround({ THREE, scene, data, materials: m }) {
   g.setIndex(new THREE.BufferAttribute(indices, 1));
   g.computeVertexNormals();
   const mesh = new THREE.Mesh(g, dirtMaterial(THREE, m));
-  mesh.name = 'Silvertown — bare earth around the houses';
+  mesh.name = `${data.sites[0].name} — bare earth around the houses`;
   mesh.receiveShadow = true;
   scene.add(mesh);
 }
 
 export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder, beam, lite }) {
   if (!data) return null;
-  const name = 'Silvertown streets';
+  const name = `${data.sites[0].name} streets`;
   const kit = yardKit({ THREE, scene, materials: m, data, name });
   const { tint, batch, quad, bar, frame, timber, plank, slate, iron, red, trim, glass, dark, steel } = kit;
   const stock = ['#9a8a70', '#8f7f68', '#a19077'].map((c) => tint(m.brick, c)),
@@ -76,6 +78,23 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     const o = 0.22;
     for (const e of [f - o, b + o]) quad(slate, at(u0, eaves - 0.1, e), at(u1, eaves - 0.1, e), at(u1, ridge, mid), at(u0, ridge, mid)); // prettier-ignore
 
+    if (data.partyWalls && !h.bay && !lite)
+      for (const [k, u] of [u0, u1].entries()) {
+        if (k && !h.open[1]) continue; // each house builds the wall on its left, the last its right too
+        const [p, q] = [u - 0.12, u + 0.12];
+        for (const e of [f - o, b + o]) {
+          for (const v of [p, q]) quad(wall, at(v, eaves - 0.15, e), at(v, ridge - 0.05, mid), at(v, ridge + 0.32, mid), at(v, eaves + 0.22, e)); // prettier-ignore
+          quad(
+            trim,
+            at(p, eaves + 0.22, e),
+            at(q, eaves + 0.22, e),
+            at(q, ridge + 0.32, mid),
+            at(p, ridge + 0.32, mid)
+          );
+          quad(wall, at(p, eaves - 0.15, e), at(q, eaves - 0.15, e), at(q, eaves + 0.22, e), at(p, eaves + 0.22, e));
+        }
+      }
+
     // The chimney stands on the party wall over the back addition, its other half built by the neighbour.
     const back = h.rear ? (h.rear[0] + h.rear[1]) / 2 : n % 2 ? 1 : -1,
       side = back > (u0 + u1) / 2 ? 1 : -1,
@@ -99,7 +118,16 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     } else {
       pane(doors[n % 4], door - 0.43, door + 0.43, 0.05, 2.15, f, -1);
       pane(glass, door - 0.43, door + 0.43, 2.2, 2.55, f, -1);
-      if (!lite) pane(red, door - 0.52, door + 0.52, 2.58, 2.74, f, -1);
+      if (data.partyWalls && !h.bay) {
+        // A round arch of brick over the door, its fanlight inside it.
+        const arch = (q, y, k, a) => at(door + Math.cos(a) * q, y + Math.sin(a) * q, f - 0.04 * k);
+        const steps = lite ? 0 : 6;
+        for (let i = 0; i < steps; i++) {
+          const [p, q] = [(i * Math.PI) / steps, ((i + 1) * Math.PI) / steps];
+          tri(glass, at(door, 2.54, f - 0.04), arch(0.43, 2.54, 1, p), arch(0.43, 2.54, 1, q));
+          quad(red, arch(0.45, 2.54, 1.6, p), arch(0.62, 2.54, 1.6, p), arch(0.62, 2.54, 1.6, q), arch(0.45, 2.54, 1.6, q)); // prettier-ignore
+        }
+      } else if (!lite) pane(red, door - 0.52, door + 0.52, 2.58, 2.74, f, -1);
       if (h.bay) {
         const [a, z, front] = h.bay,
           depth = Math.max(front, f - 1),
@@ -197,7 +225,7 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     }
 
   /* ---------- The grain elevators: timber silos clad in iron ---------- */
-  for (const { x, z, side, turn, faces, reach, y } of data.silos) {
+  for (const { x, z, side, turn, faces, reach, y } of data.silos ?? []) {
     const a = (turn * Math.PI) / 180,
       at = frame([x, z], [Math.cos(a), Math.sin(a)], y),
       r = side / 2,
@@ -214,8 +242,8 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     bar(iron, at(0, 22, out(depth)), at(0, 4, out(reach + 4)), 0.05);
   }
 
-  church(data.church);
-  station(data.station);
+  if (data.church) church(data.church);
+  for (const s of data.stations ?? [{ name: 'Silvertown', ...data.station }]) station(s);
 
   // St Mark's, 1862, by S. S. Teulon: buff terracotta in bands, tall clerestory, a heavy tower with a pyramid roof over the
   // chancel, and a round apse.
@@ -311,9 +339,9 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     for (const s of [-1, 1]) quad(banded, at(n, 7.9, s * (radius + 0.3)), at(e, 7.9, s * (radius + 0.3)), at(e, 12.5, 0), at(n, 12.5, 0)); // prettier-ignore
   }
 
-  function station({ platforms, huts, bridges }) {
+  function station({ name: place, platforms, huts, bridges }) {
     const high = 0.95;
-    for (const { ring, which } of platforms) {
+    for (const { ring, which, board } of platforms) {
       const y = Math.max(...ring.map((p) => p[2])) + 0;
       // A platform follows the ground along its length.
       const top = ring.map(([x, z, g]) => [x, g + high, z]);
@@ -347,14 +375,13 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
         near = long[long.length - 6] ?? long[0];
       const u = [far[0] - near[0], far[1] - near[1]],
         l = Math.hypot(...u) || 1,
-        s = frame([far[0] - (u[0] / l) * 8, far[1] - (u[1] / l) * 8], u, far[2] + high);
+        s = board ? frame(board.slice(0, 2), board.slice(2, 4), board[4] + high) : frame([far[0] - (u[0] / l) * 8, far[1] - (u[1] / l) * 8], u, far[2] + high); // prettier-ignore
       const shift = which === 'up' ? 0.4 : -0.4;
       for (const a of [0, 4.4]) bar(timber, s(a, 0, shift), s(a, 2.5, shift), 0.07);
-      kit.panel(kit.sign(['SILVERTOWN'], [4.4, 0.8], { ground: '#e8e2d0', ink: '#24303f', font: 'Arial' }), s, 0, 1.6, shift, 4.4, 0.8, `${name} — station name`); // prettier-ignore
+      kit.panel(kit.sign([place.toUpperCase()], [4.4, 0.8], { ground: '#e8e2d0', ink: '#24303f', font: 'Arial' }), s, 0, 1.6, shift, 4.4, 0.8, `${name} — station name`); // prettier-ignore
     }
-    for (const { ring, material, height, y } of huts) {
+    for (const { ring, material, height, y, raised = ring.some(([x]) => x > 3150) && height < 5 ? high : 0 } of huts) {
       const wall = material === 'brick' ? red : timber,
-        raised = ring.some(([x]) => x > 3150) && height < 5 ? high : 0,
         base = y + raised,
         at = frame(ring[0], [ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]], base),
         n = Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]),

@@ -1,0 +1,151 @@
+# Canning Town, Hallsville and the Tidal Basin: landmarks read by eye on the Ordnance Survey five-foot plan of 1893-96.
+# Points are scene metres (x east, z south). "os x,z" is the mapped building at that point.
+# building | name | style | storeys | height | material | roof bays | options | outline
+building | St Gabriel's Church | church | 1 | 7 | redbrick | 1 | ridge=24,-13.5 | 216.7,1333 247,1319.5 250.5,1329.7 220.7,1345.7
+building | St Gabriel's vicarage | house | 2 | 7 | brick | 2 | - | os 201,1354
+building | Sunday School, Wellington Street | school | 1 | 5.5 | redbrick | 1 | - | os 193,1335
+building | Holy Trinity Church | church | 1 | 8.5 | brick | 1 | - | os 914,1325
+building | Holy Trinity vicarage | house | 2 | 7.4 | brick | 2 | - | os 878,1321
+building | St Luke's Church | church | 1 | 9 | redbrick | 1 | - | os 928,2065
+building | St Luke's vicarage | house | 2 | 7.4 | brick | 2 | - | os 941,2005
+building | Mission Church, Columbia Road | chapel | 1 | 6 | redbrick | 1 | - | os 947,1138
+building | Roman Catholic Chapel | chapel | 1 | 8 | redbrick | 1 | - | os 600,1563
+building | School beside the Roman Catholic Chapel | school | 1 | 5.5 | redbrick | 1 | - | os 601,1526
+building | Wesleyan Methodist Church | chapel | 1 | 9 | brick | 1 | - | os 683,1469
+building | School beside the Wesleyan Methodist Church | school | 1 | 6 | redbrick | 1 | - | os 678,1495
+building | Primitive Methodist Chapel | chapel | 1 | 9 | brick | 1 | - | os 810,1485
+building | Congregational Chapel, Barking Road | chapel | 1 | 9 | brick | 1 | - | os 537,1607
+building | Congregational Chapel, Swanscombe Street | chapel | 1 | 7 | brick | 1 | - | os 709,1608
+building | Congregational Chapel, Victoria Dock Road | chapel | 1 | 8 | brick | 1 | - | os 991,2350
+building | Presbyterian Chapel, Victoria Dock Road | chapel | 1 | 8 | brick | 1 | - | os 1144,2337
+building | Lecture Hall | hall | 1 | 7 | brick | 1 | - | os 1142,2318
+building | United Free Methodist Chapel | chapel | 1 | 6.5 | brick | 1 | - | os 827,1903
+building | Sunday School, Shirley Street | school | 1 | 6 | redbrick | 1 | - | os 832,1920
+building | Baptist Chapel, Shirley Street | chapel | 1 | 5 | brick | 1 | - | 835.5,2044 848.6,2046.6 847.6,2055 834.3,2052.6
+building | Baptist Chapel, Tabernacle Avenue | chapel | 1 | 7 | brick | 1 | - | 1319,985.5 1328,980.4 1345.5,1001 1336.4,1009.6
+building | Chapel, Church Street | chapel | 1 | 6 | brick | 1 | - | os 897,1239
+building | Zion Gospel Hall | chapel | 1 | 6 | brick | 1 | - | os 1033,1242
+building | Mission Hall, Bidder Street | hall | 1 | 4.6 | brick | 1 | - | os 163,1411
+building | Sunday School, Avondale Road | school | 1 | 5.5 | redbrick | 1 | - | os 574,1288
+building | School, New Road, boys | school | 1 | 6 | redbrick | 1 | - | os 143,1176
+building | School, New Road, girls | school | 1 | 6 | redbrick | 1 | - | os 143,1211
+building | School, New Road, infants | school | 1 | 6 | redbrick | 1 | - | os 151,1195
+building | Board school west of Hermit Road | school | 3 | 12.5 | redbrick | 2 | - | 703,896 709.5,895.4 710,891.6 723.5,892.4 724,895 731.4,894.4 731.8,891 750.5,891 752,908.6 713,911.8 712.6,913.6 704.6,914.4
+building | Board school by the railway | school | 3 | 12.5 | redbrick | 2 | - | os 422,1063
+building | Board school, Pritchard Street | school | 3 | 12.5 | redbrick | 2 | - | os 1325,1527
+building | Holy Trinity Schools, boys | school | 1 | 6.5 | redbrick | 1 | - | os 958,1375
+building | Holy Trinity Schools, girls | school | 1 | 6.5 | redbrick | 1 | - | os 958,1364
+building | Holy Trinity Schools, infants | school | 1 | 6 | redbrick | 1 | - | os 973,1387
+building | School, Clarkson Street, boys | school | 2 | 8.6 | redbrick | 1 | - | os 687,1690
+building | School, Clarkson Street, girls | school | 2 | 8.6 | redbrick | 1 | - | os 711,1677
+building | School, Clarkson Street, infants | school | 1 | 6 | redbrick | 1 | - | os 728,1700
+building | School, Burnham Street | school | 2 | 9 | redbrick | 2 | - | os 535,1743
+building | School north of Agate Street, boys | school | 2 | 9 | redbrick | 1 | - | os 1225,1954
+building | School north of Agate Street, infants | school | 1 | 6 | redbrick | 1 | - | os 1277,1993
+building | St Luke's School, boys | school | 1 | 6.5 | redbrick | 1 | - | os 906,2122
+building | St Luke's School, girls | school | 1 | 6.5 | redbrick | 1 | - | os 925,2121
+building | St Luke's School, infants | school | 1 | 6 | redbrick | 1 | - | os 925,2142
+building | Public Library | hall | 2 | 9 | redbrick | 2 | - | os 733,1465
+building | Public Hall | hall | 2 | 10.5 | redbrick | 1 | - | os 749,1442
+building | Bank, Barking Road | house | 3 | 9.5 | redbrick | 1 | - | os 717,1481
+building | Royal Albert Music Hall | hall | 2 | 9.5 | brick | 1 | ridge=20,-11 | os 528,1724
+building | Boyd Working Men's Institute | hall | 2 | 7.5 | redbrick | 1 | - | os 967,2080
+building | Police Station | hall | 3 | 10 | redbrick | 1 | - | os 1134,2087
+building | Fire Engine Station | hall | 1 | 4.5 | redbrick | 1 | - | os 517,1628
+building | Post Office, Victoria Dock Road | hall | 2 | 8 | redbrick | 1 | - | os 970,2415
+building | Canning Town Station | hall | 1 | 9.4 | brick | 1 | - | 443.3,1685 455.7,1675.1 461.1,1683.6 449.6,1692.9
+building | Goods shed, Canning Town | works | 1 | 7 | brick | 1 | - | os 459,1638
+building | Glass Bottle Works, Star Lane | works | 1 | 7 | brick | 2 | iron | os 1179,1653
+building | Glass Bottle Works | works | 1 | 7 | brick | 2 | iron | os 1206,1822
+building | Paragon Printing Works | works | 1 | 7 | redbrick | 4 | - | os 1292,1815
+building | Talbot Works | works | 1 | 5 | brick | 1 | - | os 300,1517
+building | Crown Saw Mills | works | 1 | 7 | brick | 2 | iron | os 263,1616
+
+# Public houses marked P.H. A name is given only where one public house in the directories fits the place without doubt.
+pub | Anchor | 3 | 10 | os 1163,1194
+pub | Beckton Arms | 3 | 10.5 | os 946,1435
+pub | Bridge House Hotel | 3 | 10.5 | os 384,1720
+pub | Victoria Tavern and Railway Hotel | 3 | 10.5 | os 481,1705
+pub | Woodstock Arms | 3 | 10 | os 612,1707
+pub | Red Tape Tavern | 2 | 7.4 | os 1084,1927
+pub | Vincent | 2 | 7.4 | os 1033,1688
+pub | Bell and Anchor | 3 | 10 | os 1070,2658
+pub | - | 2 | 7.4 | os 886,617
+pub | - | 2 | 7.4 | os 825,1018
+pub | - | 3 | 10 | os 1302,1034
+pub | - | 2 | 7.4 | os 169,1217
+pub | - | 2 | 7.4 | os 266,1390
+pub | - | 3 | 10 | os 1022,1305
+pub | - | 2 | 7.4 | os 212,1433
+pub | - | 2 | 7.4 | os 261,1589
+pub | - | 2 | 7.4 | os 331,1544
+pub | - | 3 | 10 | os 752,1506
+pub | - | 2 | 7.4 | os 764,1582
+pub | - | 3 | 10 | os 518,1679
+pub | - | 2 | 7.4 | os 545,1678
+pub | - | 2 | 7.4 | os 558,1647
+pub | - | 2 | 7.4 | os 769,1653
+pub | - | 2 | 7.4 | os 885,1648
+pub | - | 2 | 7.4 | os 761,1777
+pub | - | 2 | 7.4 | os 788,1756
+pub | - | 2 | 7.4 | os 889,1757
+pub | - | 2 | 7.4 | os 581,1847
+pub | - | 2 | 7.4 | os 593,1868
+pub | - | 2 | 7.4 | os 655,1858
+pub | - | 2 | 7.4 | os 917,1865
+pub | - | 2 | 7.4 | os 1079,1840
+pub | - | 2 | 7.4 | os 631,1924
+pub | - | 2 | 7.4 | os 735,1983
+pub | - | 3 | 10 | os 792,1912
+pub | - | 2 | 7.4 | os 835,1952
+pub | - | 3 | 10 | os 674,1997
+pub | - | 2 | 7.4 | os 693,2066
+pub | - | 2 | 7.4 | os 704,2097
+pub | - | 2 | 7.4 | os 801,2088
+pub | - | 2 | 7.4 | os 715,2122
+pub | - | 2 | 7.4 | os 720,2145
+pub | - | 2 | 7.4 | os 741,2189
+pub | - | 2 | 7.4 | os 807,2115
+pub | - | 2 | 7.4 | os 951,2142
+pub | - | 2 | 7.4 | os 784,2243
+pub | - | 2 | 7.4 | os 792,2256
+pub | - | 2 | 7.4 | os 833,2292
+pub | - | 2 | 7.4 | os 883,2205
+pub | - | 2 | 7.4 | os 966,2239
+pub | - | 3 | 10 | os 814,2356
+pub | - | 2 | 7.4 | os 865,2317
+pub | - | 2 | 7.4 | os 887,2328
+pub | - | 2 | 7.4 | os 899,2390
+pub | - | 2 | 7.4 | os 929,2344
+pub | - | 3 | 10 | os 1014,2354
+pub | - | 2 | 7.4 | os 1067,2358
+pub | - | 2 | 7.4 | os 1275,2305
+pub | - | 2 | 7.4 | os 850,2413
+pub | - | 2 | 7.4 | os 913,2494
+pub | - | 2 | 7.4 | os 1018,2426
+pub | - | 2 | 7.4 | os 1112,2461
+pub | - | 2 | 7.4 | os 1013,2613
+
+# Shopping streets: a house without a bay window that fronts one of these is drawn as a shop (street | reach from its middle, metres).
+shopstreet | Barking Road | 15
+shopstreet | Victoria Dock Road | 14
+shopstreet | Rathbone Street | 10
+
+# Stations: platforms, wooden or brick rooms (lift: how far the floor stands above the ground), footbridges with their stairs.
+platform | Canning Town | up | 385,1597 390.5,1600.5 400,1612 419,1648 423.5,1660 420.5,1662 398,1622
+platform | Canning Town | down | 408,1616 414.5,1614 440,1657 441,1661 431,1665.5 420,1644
+platform | Tidal Basin | up | 1036,2388.8 1075,2386 1110,2381 1147,2371 1149,2373.5 1112,2384.6 1080,2391 1077,2393 1076,2396 1042,2396.6 1042,2391.6
+platform | Tidal Basin | down | 1034,2379 1072,2376.6 1097,2372 1118,2368.6 1140,2363.6 1140.5,2366.2 1100,2376.4 1070,2380 1034,2381.8
+hut | Canning Town | brick | 3.4 | 0.95 | 425.5,1628 429.5,1625.8 441.5,1656 437,1658.6
+hut | Canning Town | wood | 3.2 | 0.95 | 389.5,1602.5 393,1601 402.5,1624 399.5,1625.6
+hut | Tidal Basin | brick | 3.4 | 0.95 | 1042,2392.2 1074,2389.6 1074.4,2394 1042.3,2396.6
+hut | Tidal Basin | brick | 3.2 | 0.95 | 1072.4,2376.7 1097,2372.2 1097.5,2375 1072.8,2379.5
+hut | Tidal Basin | wood | 5.6 | 0 | 1054.6,2402.2 1061.2,2401.6 1061.6,2405.6 1055,2406.2
+bridge | Canning Town | covered | 424.5,1668.8 439.6,1661.4 | 424.3,1668.4 419.6,1659.8 | 439.4,1661.6 434.6,1652.6
+bridge | Canning Town | covered | 439.6,1661.4 450,1677.4
+bridge | Tidal Basin | covered | 1029,2378.6 1029,2393 | 1029.8,2380.3 1040.5,2379.8 | 1029.8,2391 1041,2390.2
+
+# Outlines left out: platforms and bridges drawn from the rows above.
+clear | 383,1592 392,1592 426,1650 440,1652 454,1674 441,1686 420,1668 383,1612
+clear | 408,1612 416,1612 443,1656 441,1666 430,1667
+clear | 1018,2378 1034,2378 1100,2370 1142,2362 1150,2374 1112,2386 1076,2398 1018,2394

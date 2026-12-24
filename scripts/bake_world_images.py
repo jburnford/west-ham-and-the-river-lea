@@ -39,7 +39,9 @@ write('bed', bed.resize((size[0] // 2, size[1] // 2), Image.BOX).convert('RGB'),
 
 mud = Image.open(DOCS / 'assets/textures/tidal-mud-v1.png').convert('RGB')
 write('mud', mud.resize((1024, 1024), Image.LANCZOS), quality=88)
-for path in sorted(source.glob('image*.png')):
+tiers = [source.parent / tier for tier in ('full', 'lite')]
+used = {m[k]['file']: tier for tier in tiers for m in json.loads((tier / 'scene.json').read_text())['materials'] for k in ('map', 'bump') if m.get(k) and 'file' in m[k]}
+for path in sorted(tier / file for file, tier in used.items()):
     image = Image.open(path)
     write(path.stem, image if image.getextrema()[-1][0] < 255 else image.convert('RGB'), quality=90)
 (target / 'images.json').write_text(json.dumps(names))

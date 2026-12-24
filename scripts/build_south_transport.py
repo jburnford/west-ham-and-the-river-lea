@@ -17,6 +17,7 @@ from shapely.strtree import STRtree
 import south_railways
 from trace_south_streets import FOOTPRINTS, footprints, street_polygon
 from build_royal_docks import E0, N0, OUT, ROOT, level_of, polygons, sha
+from build_canning_town import outlines as canning_town
 from build_silvertown_town import DISTRICT
 from yard_layer import YARDS, Ground, Inputs
 
@@ -208,8 +209,9 @@ def build():
     plot, moved, inside = [], [], borough.intersection(box(-300, 1180, 3800, 3560).union(box(500, 600, 3800, 1200)))
     shapely.prepare(inside)
     estate = polygons(docks["envelope"])
+    housed = {g.wkb for g in canning_town()}  # Canning Town, whose houses stand (build_canning_town.py)
     for g in footprints():
-        if g.area < 4 or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid) or DISTRICT.contains(g.centroid) or estate.contains(g.centroid):
+        if g.area < 4 or g.wkb in housed or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid) or DISTRICT.contains(g.centroid) or estate.contains(g.centroid):
             continue  # finished yards, the dock estate, and Silvertown, whose houses stand (build_silvertown_town.py)
         near = taken.query(g, predicate="intersects")
         if len(near) and shapely.union_all(np.array(modelled, object)[near]).intersection(g).area > 0.25 * g.area:
@@ -342,8 +344,8 @@ def build():
                   seen("thames-wharf-sidings", "Thames Wharf — railway sidings", [980, 110, 2760], [880, 0, 2560]),
                   seen("silvertown-streets", "Silvertown — North Woolwich Road", [2560, 120, 3330], [2820, 0, 3060])],
         "limitations": ["Streets are read by eye and fitted between the building footprints of 1891-96; all are drawn as unmade earth, without paved footways, and their gradients are estimates.",
-                        "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, signals and the stations other than Silvertown are not modelled.",
-                        "Outside Silvertown, buildings not modelled yet are marked on the ground by their footprints of 1891-96."]}, separators=(",", ":")) + "\n")
+                        "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, signals and Custom House station are not modelled.",
+                        "Outside Canning Town and Silvertown, buildings not modelled yet are marked on the ground by their footprints of 1891-96."]}, separators=(",", ":")) + "\n")
     print({k: v["triangles"] for k, v in surfaces.items()}, "skirts", skirts, "track km", round(length / 1000, 1), "sleepers", len(sleepers), "road ha", round(road.area / 1e4, 1))
     check()
 

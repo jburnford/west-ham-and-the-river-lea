@@ -208,6 +208,15 @@ for name, x, y, z, rank in [("Canning Town", 880, 18, 1600, 1), ("Tate Institute
                             ("West Silvertown", 1610, 16, 2965, 1), ("Silvertown", 3120, 16, 2950, 1), ("Custom House Station", 1848, 10, 2276, 2)]:
     add(name, "place", x, y, z, rank)
 
+# Canning Town: churches, chapels, public buildings and the public houses whose names are sure (build_canning_town.py).
+for name, x, y, z, rank in [("St Gabriel’s Church", 234, 16, 1332, 2), ("Holy Trinity Church", 914, 20, 1325, 2), ("St Luke’s Church", 928, 21, 2065, 1), ("Roman Catholic Chapel", 600, 16, 1563, 3),
+                            ("Wesleyan Methodist Church", 683, 17, 1469, 3), ("Primitive Methodist Chapel", 810, 17, 1485, 3), ("Congregational Chapel", 537, 17, 1607, 3), ("Presbyterian Chapel", 1144, 16, 2337, 3),
+                            ("Royal Albert Music Hall", 524, 17, 1727, 2), ("Boyd Working Men’s Institute", 967, 14, 2080, 2), ("Canning Town Police Station", 1138, 16, 2087, 3),
+                            ("Canning Town Station", 430, 12, 1656, 1), ("Tidal Basin Station", 1058, 12, 2386, 1), ("Paragon Printing Works", 1292, 15, 1815, 2), ("Crown Saw Mills", 263, 14, 1616, 2), ("Glass Bottle Works", 1206, 14, 1822, 3),
+                            ("Anchor", 1163, 15, 1194, 3), ("Beckton Arms", 946, 16, 1435, 2), ("Bridge House Hotel", 384, 16, 1720, 2), ("Victoria Tavern and Railway Hotel", 482, 17, 1705, 2), ("Woodstock Arms", 612, 15, 1707, 3),
+                            ("Red Tape Tavern", 1084, 13, 1927, 3), ("Vincent", 1033, 13, 1688, 3), ("Bell and Anchor", 1069, 16, 2658, 2)]:
+    add(name, "place", x, y, z, rank)
+
 # The chief streets north of Canning Town, each at a point along its fitted line.
 north = {}
 for street in load("data/north-streets.json")["streets"]:

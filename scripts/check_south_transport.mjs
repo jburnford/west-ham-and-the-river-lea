@@ -40,7 +40,7 @@ for (const [name, x, z] of [
 // Each street is drawn, unbroken, along its whole centreline.
 assert.ok(data.streets.length > 280, `only ${data.streets.length} streets`);
 const broken = [];
-assert.ok(data.plots.buildings > 8000, 'the footprints of buildings to come');
+assert.ok(data.plots.buildings > 3000, 'the footprints of buildings to come');
 for (const { name, route } of data.streets)
   for (let i = 1; i < route.length; i++) {
     const [[ax, az], [bx, bz]] = [route[i - 1], route[i]],

@@ -70,7 +70,7 @@ def shape_of(g, turn, road):
     q = shapely.transform(g, lambda p: np.column_stack([(p - c) @ u, (p - c) @ v]))
     u0, v0, u1, v1 = q.bounds
     at = np.arange(v0 + 0.1, v1, 0.2)
-    width = np.array([q.intersection(LineString([(u0 - 1, y), (u1 + 1, y)])).length for y in at])
+    width = shapely.length(shapely.intersection(q, shapely.linestrings(np.stack([np.column_stack([np.full(len(at), u), at]) for u in (u0 - 1, u1 + 1)], 1))))
     full = width > 0.8 * width.max()
     first = int(np.argmax(full))
     last = first + int(np.argmin(np.append(full[first:], False))) - 1
@@ -84,6 +84,39 @@ def shape_of(g, turn, road):
     r = lambda t: [round(float(k), 2) for k in t]
     return {"at": r(c), "turn": round(float(np.arctan2(u[1], u[0])), 4), "u": r([body[0], body[2]]), "v": r([front, back]), "street": round(float(min(gap)), 1),
             "bay": r([bay.bounds[0], bay.bounds[2], bay.bounds[1]]) if bay is not None else None, "rear": r([rear.bounds[0], rear.bounds[2], rear.bounds[3]]) if rear is not None else None}
+
+
+def raise_houses(shapes, used, turns, touching, tree, road, floor, is_shop, lone=lambda g: False):
+    """The plain houses among the outlines, each with its street front, yard and forecourt; then the sheds and whatever is left."""
+    houses, sheds, spare = [], [], []
+    for i, g in enumerate(shapes):
+        if i in used:
+            continue
+        y = floor(g)
+        house = shape_of(g, turns[i], road) if 20 < g.area < 130 and (touching[i] or not lone(g)) else None
+        if house is None:
+            (sheds if g.area < 20 else spare).append((i, g))
+            continue
+        u, v = np.array([np.cos(house["turn"]), np.sin(house["turn"])]), np.array([-np.sin(house["turn"]), np.cos(house["turn"])])
+        c, mid = np.array(house["at"]), sum(house["v"]) / 2
+        world = lambda a, b: c + u * a + v * b
+        side_open = [not any(shapes[j].contains(Point(world(house["u"][k] + (0.7 if k else -0.7), mid + d))) for j in touching[i] for d in (-1, 1)) for k in (0, 1)]
+        front = Point(world(sum(house["u"]) / 2, house["v"][0]))
+        house.update(open=side_open, y=round(float(y.max()) + 0.12, 2), foot=round(float(y.min()) - 0.4, 2), shop=is_shop(front), index=i)
+        # The yard runs back halfway to whatever stands behind.
+        behind = LineString([world(sum(house["u"]) / 2, house["v"][1] + 0.5), world(sum(house["u"]) / 2, house["v"][1] + 28)])
+        stops = [behind.intersection(shapes[j]).distance(Point(behind.coords[0])) for j in tree.query(behind, predicate="intersects") if j != i and shapes[j].area > 25]
+        street = behind.intersection(road)
+        if not street.is_empty:
+            stops.append(2 * street.distance(Point(behind.coords[0])) - 1)
+        house["yard"] = round(float(np.clip(min(stops, default=18) / 2, 0, 12)), 1)
+        # A forecourt behind a low wall where the street leaves room for one.
+        room = min(LineString([world(a, house["v"][0]), world(a, house["v"][0] - 6)]).intersection(road).distance(Point(world(a, house["v"][0]))) if LineString([world(a, house["v"][0]), world(a, house["v"][0] - 6)]).intersects(road) else 6 for a in house["u"])
+        house["forecourt"] = round(float(min(room - 0.15, 2.4)), 2) if house["bay"] and room > 1.1 else 0
+        # Close the hairline gaps the squaring-up leaves at party walls.
+        house["u"] = [round(house["u"][0] - (0 if side_open[0] else 0.13), 2), round(house["u"][1] + (0 if side_open[1] else 0.13), 2)]
+        houses.append(house)
+    return houses, sheds, spare
 
 
 def build():
@@ -144,34 +177,7 @@ def build():
     floor = lambda g: level(shapely.get_coordinates(g.exterior)[:-1])
     turns, touching = frames(shapes, tree)
     line = [LineString(points(t)).buffer(9, cap_style="flat") for (t,) in register["shops"]]
-    houses, sheds, spare = [], [], []
-    for i, g in enumerate(shapes):
-        if i in used:
-            continue
-        y = floor(g)
-        house = shape_of(g, turns[i], road) if 20 < g.area < 130 and (touching[i] or not edge.contains(g.centroid)) else None
-        if house is None:
-            (sheds if g.area < 20 else spare).append((i, g))
-            continue
-        u, v = np.array([np.cos(house["turn"]), np.sin(house["turn"])]), np.array([-np.sin(house["turn"]), np.cos(house["turn"])])
-        c, mid = np.array(house["at"]), sum(house["v"]) / 2
-        world = lambda a, b: c + u * a + v * b
-        side_open = [not any(shapes[j].contains(Point(world(house["u"][k] + (0.7 if k else -0.7), mid + d))) for j in touching[i] for d in (-1, 1)) for k in (0, 1)]
-        front = Point(world(sum(house["u"]) / 2, house["v"][0]))
-        house.update(open=side_open, y=round(float(y.max()) + 0.12, 2), foot=round(float(y.min()) - 0.4, 2), shop=any(b.contains(front) for b in line), index=i)
-        # The yard runs back halfway to whatever stands behind.
-        behind = LineString([world(sum(house["u"]) / 2, house["v"][1] + 0.5), world(sum(house["u"]) / 2, house["v"][1] + 28)])
-        stops = [behind.intersection(shapes[j]).distance(Point(behind.coords[0])) for j in tree.query(behind, predicate="intersects") if j != i and shapes[j].area > 25]
-        street = behind.intersection(road)
-        if not street.is_empty:
-            stops.append(2 * street.distance(Point(behind.coords[0])) - 1)
-        house["yard"] = round(float(np.clip(min(stops, default=18) / 2, 0, 12)), 1)
-        # A forecourt behind a low wall where the street leaves room for one.
-        room = min(LineString([world(a, house["v"][0]), world(a, house["v"][0] - 6)]).intersection(road).distance(Point(world(a, house["v"][0]))) if LineString([world(a, house["v"][0]), world(a, house["v"][0] - 6)]).intersects(road) else 6 for a in house["u"])
-        house["forecourt"] = round(float(min(room - 0.15, 2.4)), 2) if house["bay"] and room > 1.1 else 0
-        # Close the hairline gaps the squaring-up leaves at party walls.
-        house["u"] = [round(house["u"][0] - (0 if side_open[0] else 0.13), 2), round(house["u"][1] + (0 if side_open[1] else 0.13), 2)]
-        houses.append(house)
+    houses, sheds, spare = raise_houses(shapes, used, turns, touching, tree, road, floor, lambda front: any(b.contains(front) for b in line), lambda g: edge.contains(g.centroid))
     land = {"town": DISTRICT.buffer(60)}
     for i, g in spare:
         outline = " ".join(f"{x:.2f},{z:.2f}" for x, z in shapely.get_coordinates(g.simplify(0.25).exterior)[:-1])

@@ -93,16 +93,19 @@ export function installSceneExport({ THREE, scene, origin, revision, surfaces, d
       if (known) return { ...settings, kind: known };
       if (!images.has(texture.image)) {
         const { image } = texture,
-          name = `image${images.size}.png`,
           canvas = document.createElement('canvas');
-        images.set(image, name);
         canvas.width = image.width;
         canvas.height = image.height;
         const ctx = canvas.getContext('2d');
         if (image.data)
           ctx.putImageData(new ImageData(new Uint8ClampedArray(image.data), image.width, image.height), 0, 0);
         else ctx.drawImage(image, 0, 0);
-        await post(name, await new Promise((resolve) => canvas.toBlob(resolve, 'image/png')));
+        // Named by content: the full and the light scene number their images differently, and copies are kept once.
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png')),
+          digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())),
+          name = `picture-${Array.from(digest.slice(0, 6), (v) => v.toString(16).padStart(2, '0')).join('')}.png`;
+        images.set(image, name);
+        await post(name, blob);
       }
       return { ...settings, file: images.get(texture.image), flipY: texture.flipY };
     };

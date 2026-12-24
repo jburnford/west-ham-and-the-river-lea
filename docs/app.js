@@ -239,6 +239,7 @@ function populateDestinations() {
     ['Gas works and sewage works', data.yards?.['silvertown-gasworks'].views ?? []],
     ['Royal Docks', data.royalDocks?.views ?? []],
     ['Silvertown streets and station', data.silvertownTown?.views ?? []],
+    ['Canning Town streets and stations', data.canningTown?.views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
     ['Football grounds and Boleyn Castle', data.footballGrounds?.views ?? []],
@@ -1312,6 +1313,18 @@ function buildScene() {
     beam,
     lite,
   });
+  mark('canning-town');
+  silvertownGround({ THREE, scene, data: data.canningTown, materials });
+  scene.userData.canningTown = silvertownTown({
+    THREE,
+    scene,
+    data: data.canningTown,
+    materials,
+    box,
+    cylinder,
+    beam,
+    lite,
+  });
   const works = {
     THREE,
     scene,
@@ -1515,6 +1528,7 @@ try {
     northStreetsData,
     footballGroundsData,
     silvertownTownData,
+    canningTownData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1545,6 +1559,7 @@ try {
     loadNorthStreets(load),
     loadFootballGrounds(load),
     loadSilvertownTown(load),
+    loadSilvertownTown(load, 'canning-town'),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1580,6 +1595,7 @@ try {
   data.footballGrounds = footballGroundsData;
   applyNorthStreets(data);
   data.silvertownTown = silvertownTownData;
+  data.canningTown = canningTownData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([
