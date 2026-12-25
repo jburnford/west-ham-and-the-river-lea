@@ -302,6 +302,46 @@ for key, name, kind, x, y, z, rank in [("stratford-works", "Stratford Works", "w
                                        ("fork-junction", "Fork Junction", "place", -418, 13, -1258, 3), ("central-junction", "Central Junction", "place", -422, 17, -1141, 2), ("high-meads-loop", "High Meads Loop", "street", -700, 10, -1792, 2),
                                        ("stratford-goods-station", "Stratford Goods Station", "works", -118, 20, -1435, 2), ("temple-mills", "Temple Mills Sidings", "works", -930, 18, -2645, 1)]:
     add(name, kind, x, y, z, rank, key)
+# The London bank, Hackney Wick to Blackwall (build_lea_west.py, build_canning_town.py).
+for key, name, kind, x, y, z, rank in [
+    ("hackney-wick", "Hackney Wick", "place", -1960, 30, -1420, 1),
+    ("old-ford-district", "Old Ford", "place", -1700, 34, -430, 1),
+    ("bow-district", "Bow", "place", -1330, 32, 150, 1),
+    ("bromley-district", "Bromley", "place", -960, 32, 1010, 1),
+    ("poplar-district", "Poplar", "place", -700, 34, 2050, 1),
+    ("blackwall", "Blackwall", "place", -380, 26, 2480, 1),
+    ("east-india-import-dock", "East India Import Dock", "place", -200, 14, 2190, 1),
+    ("east-india-export-dock", "East India Export Dock", "place", -50, 14, 2410, 2),
+    ("east-india-dock-basin", "East India Dock Basin", "place", 190, 14, 2370, 2),
+    ("dock-gate", "East India Dock gate", "place", -516, 30, 2160, 1),
+    ("brunswick-hotel", "Brunswick Hotel", "place", -113, 24, 2560, 2),
+    ("blackwall-station", "Blackwall Station", "place", 37, 20, 2493, 2),
+    ("poplar-dock", "Poplar Dock", "place", -600, 14, 2770, 2),
+    ("poplar-gas-works", "Poplar Gas Works", "works", -200, 50, 1650, 1),
+    ("all-saints-poplar", "All Saints Church, Poplar", "place", -825, 66, 2266, 1),
+    ("all-hallows-east-india-docks", "All Hallows Church", "place", -83, 28, 1965, 2),
+    ("poplar-hospital", "Poplar Hospital", "place", -507, 20, 2120, 2),
+    ("poplar-town-hall", "Poplar Town Hall", "place", -867, 20, 2347, 2),
+    ("poplar-baths", "Poplar Public Baths", "place", -983, 20, 2250, 2),
+    ("queens-poplar", "Queen’s Theatre", "place", -612, 24, 2419, 2),
+    ("st-michael-poplar", "St Michael and All Angels", "place", -837, 34, 1623, 2),
+    ("sick-asylum", "Poplar and Stepney Sick Asylum", "place", -970, 30, 765, 1),
+    ("stepney-workhouse", "Stepney Union Workhouse", "place", -1000, 24, 670, 2),
+    ("st-mary-bromley", "St Mary’s Church, Bromley", "place", -926, 28, 279, 2),
+    ("bow-church", "Bow Church", "place", -1224, 34, 247, 1),
+    ("bow-station", "Bow Station", "place", -1507, 26, 309, 1),
+    ("bow-works", "Bow Railway Works", "works", -1381, 24, 585, 1),
+    ("match-factory", "Fairfield Works, matches", "works", -1550, 28, -60, 1),
+    ("bromley-vestry-hall", "Bromley Vestry Hall", "place", -1416, 22, 345, 3),
+    ("grove-hall", "Grove Hall Asylum", "place", -1370, 24, 30, 2),
+    ("old-ford-station", "Old Ford Station", "place", -1850, 20, -535, 3),
+    ("wick-lane-rubber", "Wick Lane Rubber Works", "works", -1679, 24, -788, 2),
+    ("clarnico", "Hackney Wick sweet works", "works", -1712, 22, -1402, 2),
+    ("devons-road-engine-sheds", "Devons Road engine sheds", "works", -1070, 20, 1215, 2),
+    ("south-bromley-station", "South Bromley Station", "place", -1055, 18, 1595, 3),
+    ("hertford-union-canal", "Hertford Union Canal", "water", -1725, 8, -1108, 2),
+    ("orchard-place", "Orchard Place", "place", 400, 24, 2180, 1)]:
+    add(name, kind, x, y, z, rank, key)
 found = set()
 
 

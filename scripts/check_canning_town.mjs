@@ -19,7 +19,7 @@ for (const [file, houses, shops, pubs, stations, places, highest = 7] of [
   // prettier-ignore
   ['custom-house', 2300, 80, 10, 1, [[1613, 1898], [1800, 2170], [2480, 2100], [1540, 1030], [1920, 678]]],
   // prettier-ignore
-  ['plaistow', 5200, 350, 15, 0, [[1480, 60], [2050, 240], [430, -300], [1150, -420]], 9],
+  ['plaistow', 5200, 350, 16, 0, [[1480, 60], [2050, 240], [430, -300], [1150, -420]], 9],
   // prettier-ignore
   ['upton', 2700, 60, 5, 0, [[1600, -1150], [2050, -1000], [1450, -800]], 11],
   // prettier-ignore
@@ -28,6 +28,14 @@ for (const [file, houses, shops, pubs, stations, places, highest = 7] of [
   ['stratford-new-town', 2700, 200, 14, 0, [[-180, -2050], [200, -1600], [330, -1880]], 12],
   // prettier-ignore
   ['forest-gate', 5200, 250, 15, 0, [[1600, -2050], [2200, -2090], [1230, -1950], [1080, -2300]], 14],
+  // prettier-ignore
+  ['hackney-wick', 2000, 90, 11, 0, [[-1900, -1480], [-1720, -1050], [-1700, -720]], 12],
+  // prettier-ignore
+  ['bow', 1500, 200, 17, 0, [[-1250, 480], [-1130, 260], [-880, 400]], 14],
+  // prettier-ignore
+  ['bromley', 2500, 250, 13, 0, [[-1000, 1400], [-800, 900], [-1350, 900]], 14],
+  // prettier-ignore
+  ['poplar', 3500, 350, 39, 0, [[-600, 1850], [-650, 2250], [-450, 2700], [350, 2130]], 9],
 ]) {
   const town = read(`data/${file}.json`);
   assert.ok(town.houses.length > houses && town.houses.filter((h) => h.shop).length > shops);

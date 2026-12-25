@@ -59,14 +59,29 @@ wide | cambridge | 940 | 1050 | 22 | 22
 bridge | cambridge | Temple Mill Lane | 994 | 36 | 8 | 0 | road
 line | forest-gate-curve | Tilbury line, Forest Gate to Barking | way125 | 8 | 3300 | 8:25.2 180:25.8 400:26.5 1200:25 2200:19.6 3300:16
 pair | forest-gate-curve | 8:5.5 150:0 3300:0
+# under | id | name ("?" the plan prints none) | from x,z | to x,z along the road, through the bank | width : a road passing under the line. Railways of the west bank (lea-west-1893.txt) that pass under are opened by themselves.
+# viaduct | id | from s | to s : brick sides in place of a bank
 # Westward, into London
-line | great-eastern-west | Great Eastern Railway, main line, Bow to Bethnal Green | -way131 way132 | =-1483.6,-26 | 3400 | 0:=8.5 1300:36 3400:40
+line | great-eastern-west | Great Eastern Railway, main line, Bow to Bethnal Green | -way131 way132 | =-1483.6,-26 | 3400 | 0:=8.5 110:37.3 1300:38 3400:42
 pair | great-eastern-west | 0:-3.6 3400:-3.6
 pair | great-eastern-west | 0:3.6 3400:3.6
-line | tilbury-west | London, Tilbury and Southend Railway, Bromley to Stepney | way127 -way113 | =-834,690.9 | 2300 | 0:=7.092 90:30.6 570:33 990:34 2300:36
+line | tilbury-west | London, Tilbury and Southend Railway, Bromley to Stepney | way127 -way113 | =-834,690.9 | 2300 | 0:=7.092 30:31 275:44 566:49 700:49 900:47 2300:47
 pair | tilbury-west | 0:0 2300:0
 bridge | tilbury-west | St Leonard's Street | 12 | 47.3 | 12 | 0 | road
-line | north-london-west | North London Railway, Victoria Park | -way87 -way299 | =-1700,-1376.1 | 3000 | 0:=5.5 500:28 1200:35 3000:42
+line | north-london-west | North London Railway, Victoria Park | -way87 -way299 | =-1700,-1376.1 | 3000 | 0:=5.5 440:45 700:47 3000:50
 pair | north-london-west | 0:0 3000:0
 # Buildings that stand on the flat ground until Stratford's own turn comes: it is left as it is.
 keep | -345,-960 -290,-1090 -120,-1010 40,-900 320,-620 640,-470 650,-120 480,60 300,0 60,-300 -150,-640
+line | bow-extension | London and Blackwall Railway, Bow Extension | way143 | 0 | 879 | 0:47 200:50 440:52.3 480:52.3 687:44.5 774:41 879:=8.55
+pair | bow-extension | 0:0 879:0
+viaduct | bow-extension | 0 | 879
+line | blackwall-west | London and Blackwall Railway, Poplar to Stepney | way44 | =-1010,2626 | 1700 | 0:=0.45 300:14 700:26 1400:36 1700:38
+pair | blackwall-west | 0:0 1700:0
+under | north-london-west | Chapman Road | -2048,-1395 | -2033,-1350 | 11
+under | north-london-west | Wallis Road | -1893,-1385 | -1888,-1335 | 10
+under | great-eastern-west | Fairfield Road | -1605,25 | -1578,80 | 11
+under | tilbury-west | Campbell Road | -1410,695 | -1388,765 | 10
+under | tilbury-west | Burdett Street? | -1302,700 | -1300,755 | 9
+under | tilbury-west | Devons Road | -1113,700 | -1096,752 | 11
+under | bow-extension | Bow Road | -1690,392 | -1620,370 | 18
+under | bow-extension | Fairfield Road | -1592,54 | -1562,101 | 11

@@ -12,6 +12,7 @@ import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
 import { YARDS, loadYard, applyYards, cutGround, yardGround } from './yard-layer.js';
 import { thamesIronworks } from './thames-ironworks.js';
 import { loadSilvertownTown, silvertownGround, silvertownTown } from './silvertown-town.js';
+import { leaWest, loadLeaWest } from './lea-west.js';
 import { loadMarshDitches, marshDitches } from './marsh-ditches.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
@@ -248,7 +249,12 @@ function populateDestinations() {
     ['Stratford and West Ham village', data.stratford?.views ?? []],
     ['Stratford New Town and Maryland', data.newTown?.views ?? []],
     ['Forest Gate', data.forestGate?.views ?? []],
+    ['Hackney Wick and Old Ford', data.hackneyWick?.views ?? []],
+    ['Bow', data.bow?.views ?? []],
+    ['Bromley', data.bromley?.views ?? []],
+    ['Poplar and Blackwall', data.poplar?.views ?? []],
     ['Marsh ditches', data.yards?.['marsh-ditches'].views ?? []],
+    ['Railways and docks of the west bank', data.yards?.['lea-west'].views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Stratford Works and Temple Mills', data.stratfordWorks?.views ?? []],
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
@@ -1031,15 +1037,6 @@ function buildScene() {
     cylinder,
     beam,
   });
-  scene.userData.highStreetFrontages = factoryBuildings({
-    THREE,
-    scene,
-    materials,
-    data: data.highStreetFrontages,
-    box,
-    cylinder,
-    beam,
-  });
   scene.userData.wallRiverVista = wallRiverVista({
     THREE,
     scene,
@@ -1321,6 +1318,18 @@ function buildScene() {
     cylinder,
     beam,
   });
+  mark('lea-west');
+  scene.userData.leaWest = leaWest({
+    THREE,
+    scene,
+    data: data.yards?.['lea-west'],
+    materials,
+    box,
+    cylinder,
+    beam,
+    joined: new Set(data.northStreets?.bridgesJoined),
+    parapets: data.northStreets?.parapets,
+  });
   mark('football-grounds');
   scene.userData.footballGrounds = footballGrounds({ THREE, scene, data: data.footballGrounds, materials, lite });
   silvertownGround({ THREE, scene, data: data.silvertownTown, materials });
@@ -1343,6 +1352,10 @@ function buildScene() {
     ['stratford', 'stratford'],
     ['stratford-new-town', 'newTown'],
     ['forest-gate', 'forestGate'],
+    ['hackney-wick', 'hackneyWick'],
+    ['bow', 'bow'],
+    ['bromley', 'bromley'],
+    ['poplar', 'poplar'],
   ]) {
     mark(id);
     silvertownGround({ THREE, scene, data: data[town], materials });
@@ -1568,6 +1581,10 @@ try {
     stratfordData,
     newTownData,
     forestGateData,
+    hackneyWickData,
+    bowData,
+    bromleyData,
+    poplarData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1595,6 +1612,7 @@ try {
     Promise.all(
       YARDS.map(async (name) => {
         const yard = await loadYard(load, name);
+        if (name === 'lea-west') return loadLeaWest(load, yard);
         return yard.water ? loadMarshDitches(load, yard) : yard;
       })
     ),
@@ -1611,6 +1629,10 @@ try {
     loadSilvertownTown(load, 'stratford'),
     loadSilvertownTown(load, 'stratford-new-town'),
     loadSilvertownTown(load, 'forest-gate'),
+    loadSilvertownTown(load, 'hackney-wick'),
+    loadSilvertownTown(load, 'bow'),
+    loadSilvertownTown(load, 'bromley'),
+    loadSilvertownTown(load, 'poplar'),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1655,6 +1677,10 @@ try {
   data.stratford = stratfordData;
   data.newTown = newTownData;
   data.forestGate = forestGateData;
+  data.hackneyWick = hackneyWickData;
+  data.bow = bowData;
+  data.bromley = bromleyData;
+  data.poplar = poplarData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([

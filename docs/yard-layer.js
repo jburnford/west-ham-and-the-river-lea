@@ -12,6 +12,7 @@ export const YARDS = [
   'thames-refinery',
   'silvertown-gasworks',
   'marsh-ditches',
+  'lea-west',
 ];
 
 export async function loadYard(load, name) {
@@ -41,9 +42,10 @@ export function cutGround(data, { background, thames, system, seam, dockshore })
   if (dockshore)
     data.royalDocks.thamesEdges = retainTriangles(data.royalDocks.thamesEdges, dockshore, 9, dockshore.edges);
   river.indices = retainTriangles(river.indices, system, 3);
-  const removed = system.removedTriangles * 3;
+  const copings = (system.removedCopings ?? 0) * 3,
+    earth = system.removedTriangles * 3 - copings;
   river.bankSections.materialGroups = river.bankSections.materialGroups.map((g, i) =>
-    i === 0 ? { ...g, count: g.count - removed } : { ...g, start: g.start - removed }
+    i === 0 ? { ...g, count: g.count - earth } : { ...g, start: g.start - earth, count: g.count - copings }
   );
   river.triangles = river.indices.length / 3;
 }

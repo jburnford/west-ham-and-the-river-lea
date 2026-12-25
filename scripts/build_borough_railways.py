@@ -17,6 +17,7 @@ from shapely.ops import substring
 import stratford_yard
 import yard_layer
 from build_royal_docks import E0, N0, OUT, level_of, polygons, rings, sha
+from lea_west import West
 from yard_layer import YARDS, Ground, Inputs, common, points
 
 NAME = "borough-railways"
@@ -309,6 +310,7 @@ def build():
     # Beyond that ground, the lines stand on banks over what is drawn.
     wet = shapely.union_all([polygons(ground.thames["waterPolygons"]), polygons(infra_water(inputs))])
     beds, banks = [], []
+    built = {r[0]: (float(r[1]), float(r[2])) for r in rows.get("viaduct", [])}
     for line in lines:
         s = np.arange(line.start, line.end + 0.1, 8)
         for offset, a, b in line.tracks():
@@ -316,7 +318,8 @@ def build():
             beds.append(LineString(line.at(q, offset(q))).buffer(BED, cap_style="flat"))
         out = s[~inside(line.at(s))]
         left, right = line.edges(s)
-        ring = np.concatenate([line.at(s, left - 14), line.at(s, right + 14)[::-1]])
+        shoulder = np.where((s >= built[line.id][0]) & (s <= built[line.id][1]), 0.3, 14) if line.id in built else 14
+        ring = np.concatenate([line.at(s, left - shoulder), line.at(s, right + shoulder)[::-1]])
         banks.append(Polygon(ring).buffer(0))
     bed = shapely.union_all(beds).buffer(0.7).buffer(-0.7)
     bank = shapely.union_all(banks).difference(envelope).difference(wet.buffer(1.5))
@@ -341,6 +344,7 @@ def build():
     for line in lines:
         s = np.arange(line.start, line.end, 9)
         spare += [line.at(s, line.edges(s)[0]), line.at(s, line.edges(s)[1])]
+    openings, bank = under_the_lines(inputs, lines, rows, bank, built, bank_height, everywhere)
     surfaces["banks"] = drape(bank, np.concatenate(spare), bank_height, "banks")
     middle = np.concatenate([line.at(np.arange(line.start, line.end, 9), f(np.arange(line.start, line.end, 9))) for line in lines for f in line.pairs])
     surfaces["ballast"] = drape(bed, middle, lambda xz: on_line(xz)[0] + 0.12, "ballast")
@@ -436,7 +440,7 @@ def build():
         "rails": len(steel), "sleepers": len(ties), "trackMetres": round(length),
         "bridges": [{"name": b["name"], "printed": b["printed"], "foot": b["foot"], "line": b["line"], "centre": np.round(b["centre"], 2).tolist(), "axis": np.round(b["axis"], 5).tolist(), "half": b["half"], "deck": round(b["deck"], 3),
                      "formation": round(b["formation"], 3), "flat": np.round(b["flat"], 2).tolist(), "span": [round(b["t0"], 2), round(b["t1"], 2)], "tracks": np.round(b["tracks"], 2).tolist(), "road": strip} for b, strip in zip(bridges, strips)],
-        "platforms": platforms, "offices": offices, "sewer": sewer, **dict(zip(("raised", "replaced"), raised_beds(ground, infra, works))),
+        "openings": openings, "platforms": platforms, "offices": offices, "sewer": sewer, **dict(zip(("raised", "replaced"), raised_beds(ground, infra, works))),
         "views": [seen("upton-park-cutting", "Upton Park — the Tilbury line in its cutting", view(lines[0], 4180, -34, 17), view(lines[0], 4420, 0, 4)),
                   seen("plaistow-station", "Plaistow — the station and the sewer", view(lines[0], 3060, 70, 42), view(lines[0], 2860, -5, 2)),
                   seen("maryland-point", "Maryland Point — the main line to Forest Gate", view(lines[1], 3500, 52, 34), view(lines[1], 3790, 0, 4)),
@@ -449,6 +453,63 @@ def build():
     for br in bridges:
         print(f"{br['name']:32s} deck {br['deck']:.1f} rail {br['formation']:.1f} clear {br['deck'] - br['formation'] - 1.0:.1f} span {br['t1'] - br['t0']:.0f}")
     check()
+
+
+def under_the_lines(inputs, lines, rows, bank, built, top, ground):
+    """Openings in the banks for streets and for the North London Railway: decks, brick sides and columns."""
+    west = West(inputs)
+    steel = inputs.raw("docs/data/lea-west.rails.f32").reshape(-1, 6)
+    below = shapely.union_all(shapely.linestrings(steel[:, [0, 1, 3, 4]].reshape(-1, 2, 2))).buffer(1.9)
+    found = []
+    for line in lines:
+        for _, name, a, b, width in [r for r in rows.get("under", []) if r[0] == line.id]:
+            found.append((line, name, LineString([points(a)[0], points(b)[0]]).buffer(float(width) / 2, cap_style="flat")))
+        for name, kind, _, g in west.zones:
+            for part in shapely.get_parts(line.path.intersection(g)) if kind == "rail" else ():
+                middle = shapely.get_coordinates(part.centroid)
+                if part.length > 5 and float(line.formation(line.path.project(part.centroid))) - west.railway(middle)[0] > 3.2:
+                    found.append((line, "North London Railway", shapely.union_all([q for q in shapely.get_parts(g.buffer(0.8).intersection(line.path.buffer(24, cap_style="flat"))) if q.distance(part) < 1])))
+    gaps, spans, walls, columns = shapely.union_all([g for *_, g in found]), [], [], []
+    for line, name, g in found:
+        s = np.arange(line.start, line.end + 0.1, 2)
+        left, right = line.edges(s)
+        strip = Polygon(np.concatenate([line.at(s, left - 0.3), line.at(s, right + 0.3)[::-1]])).buffer(0)
+        for part in shapely.get_parts(g.intersection(strip)):
+            if part.geom_type != "Polygon" or part.area < 15:
+                continue
+            ring = shapely.get_coordinates(shapely.segmentize(shapely.simplify(part.exterior, 0.05), 8))[:-1]
+            q, o, _ = line.side(ring)
+            edge = strip.boundary.buffer(0.2)
+            side = [bool(edge.contains(LineString([a, b]).centroid)) for a, b in zip(ring, np.roll(ring, -1, 0))]
+            y = line.formation(q)
+            low = float(np.median(ground(shapely.get_coordinates(shapely.segmentize(part.buffer(-1), 5)))))
+            depth = 1.1 if name == "North London Railway" else 0.8
+            spans.append({"name": name.strip("?"), "line": line.id, "ring": np.round(np.column_stack([ring, y]), 2).tolist(), "side": side, "depth": depth})
+            print(f"under {line.id:20s} {name:22s} rail {y.mean():.1f} ground {low:.1f} clear {y.mean() - depth - low:.1f}")
+            for t in np.arange(q.min() + 11, q.max() - 7, 11):
+                l, r = (float(v[0]) for v in line.edges([t]))
+                for off in np.linspace(l + 0.6, r - 0.6, 3):
+                    spots = line.at(t + np.array([0, -1, 1, -2, 2, -3, 3]), np.full(7, off))
+                    clear = [p for p in spots if part.contains(Point(p)) and not below.contains(Point(p))]
+                    if clear:
+                        columns.append([*np.round(clear[0], 2).tolist(), round(float(ground(clear[0][None])[0]) - 0.3, 2), round(float(line.formation(t)) - depth, 2)])
+    inner = bank.buffer(-0.05)
+    faces = [(g.exterior if g.geom_type == "Polygon" else None) for g in shapely.get_parts(shapely.union_all([gaps]))]
+    left = bank.difference(gaps)
+    for line in lines:
+        if line.id in built:
+            s = np.arange(*built[line.id], 6)
+            l, r = line.edges(s)
+            faces += [LineString(line.at(s, l - 0.3)).intersection(left.buffer(0.05)), LineString(line.at(s, r + 0.3)).intersection(left.buffer(0.05))]
+    for face in faces:
+        for part in shapely.get_parts(face) if face is not None else ():
+            c = shapely.get_coordinates(shapely.segmentize(part, 3))
+            middle = shapely.points((c[1:] + c[:-1]) / 2)
+            own = part.geom_type != "LinearRing"
+            hit = np.ones(len(middle), bool) if own else shapely.contains(inner, middle)
+            y0, y1 = top(c) + 0.05, ground(c) - 0.5
+            walls += [[*np.round(c[i], 2).tolist(), round(float(y1[i]), 2), round(float(y0[i]), 2), *np.round(c[i + 1], 2).tolist(), round(float(y1[i + 1]), 2), round(float(y0[i + 1]), 2)] for i in np.flatnonzero(hit)]
+    return {"spans": spans, "walls": walls, "columns": columns}, left
 
 
 def on_the_plan(p):

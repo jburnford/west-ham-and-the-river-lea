@@ -14,7 +14,7 @@ const path = (f) => new URL(`../docs/data/${f}`, import.meta.url),
   rails = read('borough-railways.json'),
   before = housingDetail.rows.length;
 applyNorthStreets({ northStreets, infrastructure, housingDetail });
-assert(housingDetail.rows.length >= 21, 'the rows west of the Lea are kept');
+assert.equal(housingDetail.rows.length, 0, 'the districts have replaced every early row of houses');
 assert(infrastructure.roadTriangles.length > 2000, 'the High Street and the mill lanes stay');
 for (const list of Object.values(infrastructure.roadSurfaces)) for (const t of list) assert.equal(t.length, 3);
 

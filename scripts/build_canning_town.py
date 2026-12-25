@@ -2,7 +2,8 @@
 
 The houses are made as in Silvertown (build_silvertown_town.py); landmarks come from the hand-read registers
 data/maps/canning-town-1893.txt and custom-house-1893.txt, which takes in Plaistow south of the sewer, and west-ham-north-1893.txt
-for the five districts north of it, whose houses come in several types (north_houses.py). Give one name to build one. Run after build_south_transport.py and build_north_streets.py, whose streets it needs.
+for the five districts north of it, whose houses come in several types (north_houses.py). Four more stand on the London side of
+the Lea, from lea-west-town-1893.txt. Give one name to build one. Run after build_south_transport.py and build_north_streets.py, whose streets it needs.
 """
 import functools
 import importlib
@@ -20,11 +21,14 @@ import south_railways
 import trace_south_streets
 from build_royal_docks import OUT, ROOT, polygons, sha
 from build_silvertown_town import DISTRICT as SILVERTOWN, MODELLED, frames, raise_houses
+from lea_west import REGISTER as WEST_GROUND, land_of, poly
 from trace_south_streets import E0, N0, footprints
-from yard_layer import YARDS, Ground, Inputs, buildings, common, mesh, points, read, write
+from yard_layer import YARDS, Ground, Inputs, buildings, chimneys, common, mesh, points, read, write
 
+OLD_LANES = ("Stratford High Street", "Sugar House Lane", "Marshgate Lane", "Cook’s Road", "River Street", "Bridge Street", "Bridge Court")
 HOUSE = 4.6  # metres of street to a house, where a whole row is mapped as one
 BOROUGH = "data/maps/west-ham-1911.geojson"
+WEST_MISSING = "data/maps/west-missing-buildings-1893.json"
 SOUTH = {k: getattr(trace_south_streets, k) for k in ("AREA", "CACHE", "STREETS", "LINK")}
 view = lambda i, n, p, t: {"id": i, "name": n, "position": p, "target": t, "fov": 60}
 
@@ -39,8 +43,9 @@ class District:
     views: list
     shops: str
     north: bool = False
+    west: bool = False
 
-    register = property(lambda self: "data/maps/west-ham-north-1893.txt" if self.north else f"data/maps/{next(k for k, v in DISTRICTS.items() if v is self)}-1893.txt")
+    register = property(lambda self: "data/maps/lea-west-town-1893.txt" if self.west else "data/maps/west-ham-north-1893.txt" if self.north else f"data/maps/{next(k for k, v in DISTRICTS.items() if v is self)}-1893.txt")
 
 
 DISTRICTS = {
@@ -59,7 +64,7 @@ DISTRICTS = {
          view("recreation-ground", "Recreation ground, Beckton Road", [1690, 45, 1420], [1860, 0, 1530])],
         "Barking Road, Victoria Dock Road and Freemasons Road"),
     "plaistow": District(
-        "Plaistow", box(-1500, -480, 2800, 575), 5200, 15, 0,
+        "Plaistow", box(-1500, -480, 2800, 575), 5200, 16, 0,
         [view("plaistow-shops", "High Street, Plaistow — the shops", [1530, 6, 60], [1500, 3, -10]), view("plaistow-from-above", "Plaistow from above", [1500, 120, 420], [1560, 0, 150]),
          view("balaam-street", "Balaam Street", [1596, 5, 330], [1604, 3, 240]), view("abbey-road-streets", "Streets behind Abbey Mills", [420, 90, -60], [520, 0, -260])],
         "High Street, Barking Road and Balaam Street", True),
@@ -87,19 +92,48 @@ DISTRICTS = {
         "Woodgrange Road, Forest Lane, Upton Lane and Romford Road", True),
 }
 
+WEST = shapely.union_all([land_of(read(WEST_GROUND)), *[poly(t) for (t,) in read(WEST_GROUND)["keep"]]])
+DISTRICTS.update({
+    "hackney-wick": District(
+        "Hackney Wick and Old Ford", WEST.intersection(box(-3000, -2000, 0, -200)), 2000, 11, 0,
+        [view("white-post-lane", "White Post Lane, Hackney Wick", [-1800, 6, -1321], [-1872, 4, -1307]), view("hackney-wick", "Hackney Wick and the Lea from above", [-1560, 140, -1040], [-1800, 0, -1250]),
+         view("old-ford", "Old Ford and the outfall sewer", [-1600, 90, -480], [-1760, 0, -640])],
+        "White Post Lane, Wallis Road and Old Ford Road", True, True),
+    "bow": District(
+        "Bow", WEST.intersection(box(-3000, -200, 0, 600)), 1500, 17, 0,
+        [view("bow-church", "Bow Church", [-1290, 7, 290], [-1232, 6, 249]), view("bow-road", "Bow Road and the station", [-1395, 14, 318], [-1500, 4, 330]),
+         view("match-factory", "The match factory, Fairfield Works", [-1660, 45, 40], [-1550, 4, -50])],
+        "Bow Road and High Street, Bromley", True, True),
+    "bromley": District(
+        "Bromley", WEST.intersection(box(-3000, 600, 0, 1650)), 2500, 13, 0,
+        [view("sick-asylum", "Poplar and Stepney Sick Asylum", [-990, 45, 860], [-970, 5, 760]), view("st-leonards-road", "St Leonard’s Road, Bromley", [-790, 7, 1240], [-770, 4, 1130]),
+         view("poplar-gas-works", "Poplar Gas Works", [-330, 75, 1840], [-190, 5, 1620]), view("bromley-from-above", "Bromley from above", [-560, 150, 1280], [-800, 0, 1080])],
+        "St Leonard’s Road and Devons Road", True, True),
+    "poplar": District(
+        "Poplar and Blackwall", WEST.intersection(box(-3000, 1650, 1000, 3000)), 3500, 39, 0,
+        [view("dock-gate", "The East India Dock gate", [-575, 9, 2158], [-516, 8, 2160]), view("poplar-high-street", "High Street, Poplar", [-700, 5, 2458], [-790, 3, 2456]),
+         view("all-saints-poplar", "All Saints Church, Poplar", [-890, 24, 2215], [-835, 14, 2266]), view("orchard-place", "Orchard Place and Bow Creek", [560, 60, 2330], [420, 0, 2140]),
+         view("brunswick-wharf", "Brunswick Wharf, Blackwall", [-20, 22, 2640], [-90, 4, 2555]),
+         view("poplar-streets", "Poplar from above", [-420, 170, 2060], [-680, 0, 1920])],
+        "High Street, St Leonard’s Road, Brunswick Road and East India Dock Road", True, True),
+})
+
 
 @functools.cache
 def outlines(name):
     """The mapped outlines of the district: whole terraces, taken by the middle of each run of touching buildings."""
-    region, north = DISTRICTS[name].region, DISTRICTS[name].north
-    if north:
+    region, north, west = DISTRICTS[name].region, DISTRICTS[name].north, DISTRICTS[name].west
+    if west:
+        importlib.reload(importlib.import_module("trace_west_streets"))
+    elif north:
         importlib.reload(importlib.import_module("trace_north_streets"))  # points footprints() at the northern half
     else:
         trace_south_streets.__dict__.update(SOUTH)
     near = region.buffer(260)
+    missing = [Polygon(r).buffer(0) for r in json.loads((ROOT / WEST_MISSING).read_text())["rings"]] if west else north_houses.missing() if north else []
     borough = shapely.transform(shape(json.loads((ROOT / BOROUGH).read_text())["features"][0]["geometry"]), lambda p: np.column_stack([p[:, 0] - E0, N0 - p[:, 1]])).buffer(0)
     shapely.prepare(borough)
-    shapes = [g for g in [*footprints(), *(north_houses.missing() if north else [])] if g.area >= 3 and not g.buffer(-0.3).is_empty and near.intersects(g) and borough.contains(g.centroid) and not SILVERTOWN.contains(g.centroid)]
+    shapes = [g for g in [*footprints(), *missing] if g.area >= 3 and not g.buffer(-0.3).is_empty and near.intersects(g) and borough.contains(g.centroid) != west and not SILVERTOWN.contains(g.centroid)]
     lead = list(range(len(shapes)))
 
     def top(i):
@@ -173,32 +207,47 @@ def garden(h):
 def build(NAME):
     place = DISTRICTS[NAME]
     REGION = place.region
-    inputs, register = Inputs(place.register, BOROUGH, south_railways.PATH, *([north_houses.MISSING, north_houses.MODELLED] if place.north else [])), read(place.register)
-    for kind in ("clear", "platform", "hut", "bridge", "yard", "wall", "pub", "shopstreet", "tower", "avenue"):
+    inputs, register = Inputs(place.register, BOROUGH, south_railways.PATH, *([WEST_MISSING, WEST_GROUND] if place.west else []), *([north_houses.MISSING, north_houses.MODELLED] if place.north else [])), read(place.register)
+    for kind in ("clear", "platform", "hut", "bridge", "yard", "wall", "pub", "shopstreet", "tower", "avenue", "flats", "chimney", "gasholder", "tank", "dockwall", "gate"):
         register.setdefault(kind, [])
     ground = Ground(inputs, YARDS, east=True)
     south, north = inputs.json("docs/data/south-transport.json"), inputs.json("docs/data/north-streets.json")
     streets = [(s["name"], LineString(s["route"]), s.get("width")) for s in south["streets"] + north["streets"] if len(s["route"]) > 1]
+    if place.north and not place.west:  # the High Street and the lanes among its works were drawn before these registers
+        streets += [(r["name"], LineString([q[:2] for q in r["route"]]), r["width"]) for r in inputs.json("docs/data/infrastructure.json")["roads"] if r["name"] in OLD_LANES]
     near = REGION.buffer(120)
     road = shapely.union_all([*[g for g in shapely.get_parts(polygons(south["roadPolygons"])) if g.intersects(near)], *[l.buffer(w / 2, cap_style="flat") for _, l, w in streets if w and l.intersects(near)]])
     shapely.prepare(road)
     known = {n.split(",")[0] for n, _, _ in streets}
     if place.north:
         streets = [(n, l, w) for n, l, w in streets if l.intersects(near)]
+    if place.west:  # Windsor Road and others share a name with a better street of West Ham
+        streets = [(f"{n}, west" if n not in north_houses.RESIDENTS else f"{n} (west)", l, w) for n, l, w in streets]
     kerb = surface(inputs, REGION, "south-transport", "north-streets")
-    made = shapely.union_all([polygons(y["envelope"]) for y in ground.yards] + [polygons(ground.docks["envelope"])])
+    made = shapely.union_all([polygons(y["envelope"]) for name, y in zip(YARDS, ground.yards) if not (place.west and name == "lea-west")] + [polygons(ground.docks["envelope"])])
+    running_lines = Polygon()
+    if place.west:
+        bank = inputs.json("docs/data/lea-west.json")
+        made = made.union(shapely.union_all([polygons(b["rings"]) for b in bank["basins"]]))
+        rail = np.fromfile(OUT / "lea-west.rails.f32", "<f4").reshape(-1, 6).astype(float)
+        running_lines = shapely.union_all(shapely.buffer(shapely.linestrings(rail[:, [0, 1, 3, 4]].reshape(-1, 2, 2)), 1.5))
+        shapely.prepare(running_lines)
     shapely.prepare(made)
     boxes = [b["footprint"] for name in (*MODELLED, "factory-buildings", "silvertown-town", "thames-ironworks") for b in inputs.json(f"docs/data/{name}.json")["buildings"] if len(b.get("footprint", [])) > 2]
     if place.north:
-        boxes += [b["footprint"] for name in ("high-street-frontages", "football-grounds", "stratford-works") for b in inputs.json(f"docs/data/{name}.json").get("buildings", []) if len(b.get("footprint", [])) > 2]
+        boxes += [b["footprint"] for name in ("football-grounds", "stratford-works") for b in inputs.json(f"docs/data/{name}.json").get("buildings", []) if len(b.get("footprint", [])) > 2]
         rail = inputs.json("docs/data/borough-railways.json")
         boxes += [o["corners"] for o in rail["offices"]]
+    if place.west:
+        boxes += [b["footprint"] for b in bank["buildings"]]
     housing = north["housing"]
     boxes += [housing["rows"].get(r["id"], r)["footprint"] for r in inputs.json("docs/data/housing-detail.json")["rows"] if r["id"] not in housing["gone"]]
     modelled = np.array([Polygon(b).buffer(0) for b in boxes], object)
     taken = STRtree(modelled)
-    clear = shapely.union_all([Polygon(points(t)) for (t,) in register["clear"]])
+    clear = shapely.union_all([Polygon(points(t)) for (t,) in register["clear"]] + [Point(points(at)[0]).buffer(float(d) / 2 + 2) for _, at, d, *_ in register["gasholder"]] + [Point(points(at)[0]).buffer(float(a)) for at, a, _ in register["tank"]])
     done = shapely.multipoints(json.loads((ROOT / north_houses.MODELLED).read_text())["points"]).buffer(1) if place.north else Polygon()
+    if place.north and not place.west:  # its first frontages were plain boxes; the mapped buildings take their place
+        done = done.difference(shapely.union_all([l.buffer(55) for n, l, _ in streets if n == "Stratford High Street"]))
     level = ground.level(REGION.buffer(160))
     floors = {}
 
@@ -217,6 +266,8 @@ def build(NAME):
         if len(hit) and shapely.union_all(modelled[hit]).intersection(g).area > 0.25 * g.area:
             continue
         if road.intersection(g).area > 0.5 * g.area or floor(g).min() < -1.2:  # stairs, bridges and jetties
+            continue
+        if g.area < 400 and running_lines.intersection(g).area > 0.12 * g.area:  # footbridges and platform ends across the tracks
             continue
         shapes.append(g)
     tree = STRtree(shapes)
@@ -257,6 +308,15 @@ def build(NAME):
         rows.append(["town", name if name != "-" else "Public house", storeys, height, "brick", 1, "-", outline])
         styles.append("pub")
 
+    for storeys, height, outline in register["flats"]:
+        area = Polygon(points(outline))
+        for i in tree.query(area, predicate="contains"):
+            if int(i) not in used and shapes[i].area > 20:
+                used.add(int(i))
+                rows.append(["town", "Block of dwellings", storeys, height, "brick", 1, "-", ring_of(shapes[i])])
+                styles.append("school")
+    named = len(rows)
+
     turns, touching = frames(shapes, tree)
     rowed = {i: parts for i, g in enumerate(shapes) if i not in used and g.area > 45 and (parts := split(g, turns[i], 4 if place.north else 2))}
     print("rows mapped as one outline:", len(rowed), "into", sum(map(len, rowed.values())), sorted((len(v), *[round(k) for k in shapes[i].centroid.coords[0]]) for i, v in rowed.items())[-40:])
@@ -271,10 +331,13 @@ def build(NAME):
     is_shop = lambda p: any(l.distance(p) < reach for l, reach, _ in shopping)
     low = []
     if place.north:
-        houses, sheds, spare, low = north_houses.raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, [Point(points(p[3][3:] if p[3].startswith("os ") else p[3])[0]) for p in register["pub"]], streets)
+        houses, sheds, spare, low = north_houses.raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, [Point(points(p[3][3:] if p[3].startswith("os ") else p[3])[0]) for p in register["pub"]], streets, 1 if place.west else 3)
     else:
         houses, sheds, spare = raise_houses(shapes, used, turns, touching, tree, road, floor, is_shop)
+    high = shapely.union_all([l for n, l, _ in streets if n == "Stratford High Street"]) if place.north and not place.west else Polygon()
     for h in houses:
+        if high.distance(Point(h["at"])) < 26:  # the fronts there open on the footway
+            h["forecourt"] = 0
         h["shop"] = h["shop"] and (place.north or not h["bay"])
         v = np.array([-np.sin(h["turn"]), np.cos(h["turn"])])
         # A street on a bank carries its doorsteps with it.
@@ -289,12 +352,12 @@ def build(NAME):
         side = shapely.get_coordinates(shapely.minimum_rotated_rectangle(g))
         across = min(np.hypot(*(side[1] - side[0])), np.hypot(*(side[2] - side[1])))
         size = (1, 6.5) if g.area > 220 else (2, 6) if g.area > 45 else (1, 3)
-        rows.append(["town", "Works" if g.area > 220 else "Building", *size, "brick", max(1, round(across / 13)), "iron" if g.area > 220 and g.centroid.x < 330 else "-", ring])
+        rows.append(["town", "Works" if g.area > 220 else "Building", *size, "brick", max(1, round(across / 13)), "iron" if g.area > (600 if place.west else 220) and g.centroid.x < 330 else "-", ring])
         styles.append("works" if g.area > 220 else "plain")
     for i, g in low:  # washhouses, stables and workshops behind the rows
         rows.append(["town", "Outbuilding", 1, 2.9, "brick", 1, "-", " ".join(f"{x:.2f},{z:.2f}" for x, z in shapely.get_coordinates(g.simplify(0.25).exterior)[:-1])])
         styles.append("plain")
-    ranges, land, marks = [], {"town": REGION.buffer(200)}, len(register["building"]) + len(pubs)
+    ranges, land, marks = [], {"town": REGION.buffer(200)}, named
     for a, b in [(0, marks), *((k, k + 150) for k in range(marks, len(rows), 150))]:  # in parts: the outlines do not overlap
         for r, _ in buildings(NAME, {"building": rows[a:b]}, land, Polygon(), level):
             r.update(id=f"{NAME}-{len(ranges)}", style=styles[len(ranges)])
@@ -327,11 +390,39 @@ def build(NAME):
     lines = shapely.union_all([l.buffer(1.7 * (n - 1) + 2.4) for _, l, n in tracks])
     town = shapely.simplify(shapely.union_all(shapely.buffer(shapes, 0.05)), 0.2)
     cut = shapely.union_all([road.buffer(-1.5), lines.buffer(-1.4), made])
+    if place.west:  # the railways and the dock quays have a surface of their own
+        cut = cut.union(shapely.union_all([polygons(bank["yards"]), *[poly(row[3]) for row in read(WEST_GROUND)["zone"] if row[1] in ("quay", "bank")]]))
     if place.north:  # deep front gardens are green, not trodden
         cut = cut.union(shapely.union_all([Polygon(garden(h)) for h in houses if h["forecourt"] > 3]))
+    if place.north and not place.west:  # the High Street has footways of its own
+        old = [l for n, l, _ in streets if n in OLD_LANES]
+        infra = inputs.json("docs/data/infrastructure.json")
+        flags = [Polygon([q[:2] for q in t]) for t in infra["shoulderTriangles"] + infra["pathTriangles"]]
+        flags = [flags[i] for i in np.unique(STRtree(flags).query(old, predicate="dwithin", distance=14)[1])] if old else []
+        cut = cut.union(shapely.union_all(shapely.buffer(flags, 0.02)))
+    snap = lambda g: shapely.set_precision(g, 0.001)
+    town, cut = snap(town), snap(cut)
     earth = town.buffer(12, quad_segs=3).buffer(-8.5, quad_segs=3).union(town.buffer(3, quad_segs=3)).intersection(REGION.buffer(60)).difference(cut).buffer(-0.3).buffer(0.3)
-    earth = shapely.union_all([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 12]) for p in shapely.get_parts(earth) if p.area > 20]).difference(cut)
+    earth = shapely.union_all([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 12]) for p in shapely.get_parts(earth) if p.area > 20])
+    earth = snap(earth).difference(cut)
     school = shapely.union_all([Polygon(points(t)).buffer(0) for (t,) in register["yard"]]).difference(cut)
+    if place.west:  # works stand in yards, and the paving of a street runs up to its fronts
+        works = shapely.union_all([Polygon(b["footprint"]).buffer(0) for b in ranges if b["style"] == "works"])
+        verge = shapely.union_all([town, road]).buffer(7, quad_segs=2).buffer(-7.3, quad_segs=2)
+        land = polygons(bank["envelope"]).union(shapely.union_all([poly(t) for (t,) in read(WEST_GROUND)["keep"]]))
+        school = school.union(works.buffer(24, quad_segs=2).buffer(-15, quad_segs=2)).union(verge).intersection(REGION).intersection(land.buffer(-1)).difference(cut)
+    # The older works of the Lea stand in worked ground too, up to the kerbs of their streets.
+    order = ("stratford", "plaistow", "bromley", "bow", "hackney-wick")
+    if NAME in order:
+        earlier = [DISTRICTS[n].region for n in order[:order.index(NAME)]]
+        old = [p for b in inputs.json("docs/data/factory-buildings.json")["buildings"] if REGION.contains(p := Polygon(b["footprint"]).buffer(0)) and not any(r.contains(p) for r in earlier)]
+        river = inputs.json("docs/data/river-system-1900.json")
+        wet = shapely.union_all([polygons(river[k]) for k in ("waterPolygons", "tidalWaterPolygons")]).buffer(1.5)
+        old = shapely.union_all(old)
+        fill = shapely.union_all([old.buffer(24, quad_segs=2).buffer(-16, quad_segs=2), shapely.union_all([old, road.intersection(old.buffer(40))]).buffer(8, quad_segs=2).buffer(-8.3, quad_segs=2)])
+        fill, wet, cut = snap(fill), snap(wet), snap(cut)
+        banks = shapely.union_all([p for p in shapely.get_parts(fill.difference(wet)) if p.intersects(old)])
+        earth = snap(earth).union(banks.intersection(REGION).difference(cut))
     earth = earth.union(school)
     earth = shapely.simplify(shapely.union_all([p for p in shapely.get_parts(earth) if p.geom_type == "Polygon" and p.area > 5]), 0.15).buffer(0)
     surfaces = {"earth": mesh(NAME, "earth", earth, lambda xz: level(xz) + 0.1, 9)}
@@ -388,17 +479,29 @@ def build(NAME):
             p = np.round(shapely.get_coordinates(line.interpolate(s))[0] + 0.7 * np.array([np.sin(s * 7), np.cos(s * 5)]), 2)
             if not cut.contains(Point(p)) and all(np.hypot(p[0] - x, p[1] - z) > 5 for x, z, _ in trees):
                 trees.append([*p.tolist(), y_at(p)])
+    extra = {}
+    if place.west:  # drawn by docs/blackwall-landmarks.js
+        here = lambda t: points(t)[0]
+        for kind in ("chimney", "gasholder", "tank", "gate"):
+            register[kind] = [row for row in register[kind] if REGION.contains(Point(here(next(f for f in row if "," in f and f.replace(",", "").replace(".", "").replace("-", "").isdigit()))))]
+        extra = {
+            "gasHolders": [{"name": n, "x": here(at)[0], "z": here(at)[1], "radius": float(d) / 2, "height": float(h), "columns": int(k), "ground": y_at(here(at))} for n, at, d, h, k in register["gasholder"]],
+            "tanks": [{"x": here(at)[0], "z": here(at)[1], "radius": float(a), "height": float(h), "ground": y_at(here(at))} for at, a, h in register["tank"]],
+            "dockWalls": [{"height": float(h), "line": [[*np.round(c, 2).tolist(), y_at(c)] for c in shapely.get_coordinates(shapely.segmentize(piece, 8))]} for h, line in register["dockwall"] if REGION.contains(LineString(points(line)).centroid)
+                          for piece in shapely.get_parts(LineString(points(line)).difference(shapely.union_all([Polygon(b["footprint"]) for b in ranges if len(b["footprint"]) > 2]).buffer(0.2))) if piece.length > 1],
+            "gates": [{"at": here(at), "heading": float(t), "width": float(w), "depth": float(d), "y": y_at(here(at))} for at, t, w, d in register["gate"]]}
     write(NAME, {
-        **common(ground, inputs), "buildings": ranges, "structures": [], "holders": [], "sites": [{"id": NAME, "name": place.title}], "leastWall": 0.05, "partyWalls": True, "surfaces": surfaces,
+        **common(ground, inputs), "buildings": ranges, "structures": chimneys(NAME, register, lambda x, z: y_at((x, z))), **extra, "holders": [], "sites": [{"id": NAME, "name": place.title}], "leastWall": 0.05, "partyWalls": True, "surfaces": surfaces,
         "houses": [{k: v for k, v in h.items() if k != "index"} for h in houses],
         "sheds": [{"ring": np.round(shapely.get_coordinates(shapely.simplify(g, 0.3).exterior)[:-1], 2).tolist(), "y": round(float(floor(g).min()), 2)} for _, g in sheds],
         "pubs": [{k: v for k, v in p.items() if k != "row"} for p in pubs], "stations": list(stations.values()),
         "schoolWalls": walls, "trees": trees, **({"towers": towers, "limes": limes} if place.north else {}), "views": [stand(v, level) for v in place.views] if place.north else place.views,
         "limitations": [
             "Outlines are the mapped buildings of 1893-96, squared up. Streets built between then and 1900 are missing.",
+            *(["The Blackwall Tunnel of 1897, its gatehouse and its shafts are not drawn: the plan was surveyed while it was being dug."] if NAME == "poplar" else []),
             "Fronts, windows, doors and heights are types. Bay windows are drawn only where the plan draws them; yard fences are placed by rule.",
             f"Houses without bays on {place.shops} are drawn as shops; the plan does not mark shops one by one.",
-            "Public houses are marked P.H. on the plan. " + ("Names come from the directory of 1896, by street and house number." if place.north else "Only those that fit one directory address without doubt are named."),
+            "Public houses are marked P.H. on the plan. " + ("No directory of this side of the river has been read, so none is named, and the number of shops is an estimate." if place.west else "Names come from the directory of 1896, by street and house number." if place.north else "Only those that fit one directory address without doubt are named."),
             "Churches, chapels, schools, works and stations are plain shapes on their mapped outlines.",
         ],
     })

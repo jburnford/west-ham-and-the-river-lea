@@ -7,6 +7,7 @@ import { createRandom } from './lib/prng.js';
 import { foliage } from './mapped-trees.js';
 import { dirtMaterial } from './south-transport.js';
 import { houseTypes } from './house-types.js';
+import { blackwallLandmarks } from './blackwall-landmarks.js';
 
 // The same drawing serves Canning Town and Custom House (scripts/build_canning_town.py): older houses with
 // flat fronts, round-arched doors and party walls standing above the slates.
@@ -258,6 +259,7 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
       at.block(trim, 0, n, 1.9, 2, -0.17, 0.17);
     }
   for (const t of data.towers ?? []) north.tower(t);
+  if (data.dockWalls) blackwallLandmarks({ THREE, scene, materials: m, data, kit, name });
   if (data.trees?.length) trees(data.trees);
   if (data.limes?.length) trees(data.limes, 'street limes');
 

@@ -14,8 +14,6 @@ export function buildingPlinths({ THREE, scene, data, materials }) {
       b.id,
       (b.renderPolygons ?? []).flatMap((p) => [p.outer, ...(p.holes ?? [])])
     );
-  for (const b of data.highStreetFrontages?.buildings ?? [])
-    add(b.id, b.renderPolygons ? b.renderPolygons.flatMap((p) => [p.outer, ...(p.holes ?? [])]) : [b.footprint]);
   for (const r of data.housingDetail?.rows ?? []) add(r.id, [r.footprint]);
   const positions = [],
     uvs = [];

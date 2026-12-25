@@ -78,6 +78,8 @@ def build():
     made = shapely.union_all([polygons(yard["envelope"]) for yard in ground.yards])
     water = shapely.union_all([polygons(docks["waterPolygons"]), polygons(docks["dryDocks"]), polygons(thames["waterPolygons"]), made])
     crossing = shapely.union_all([g.buffer(3) for _, g in decks])
+    # The road down from the Iron Bridge to Poplar lies on the London bank's ground, but climbs with the bridge.
+    crossing = crossing.union(shapely.union_all([local(shape(f["geometry"])).buffer(12) for f in streets["features"] if f["properties"]["name"] == "Barking Road, bridge"]))
     # Each track on its own line, then its ballast.
     inputs.paths.append(south_railways.PATH)
     routes, fences = south_railways.read(ROOT)

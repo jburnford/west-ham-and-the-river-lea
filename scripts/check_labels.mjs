@@ -16,6 +16,17 @@ const inRing = (x, z, ring) => {
   }
   return inside;
 };
+const west = readFileSync(new URL('../data/maps/lea-west-1893.txt', import.meta.url), 'utf8')
+  .split('\n')
+  .filter((l) => /^(region|keep) \|/.test(l))
+  .map((l) =>
+    l
+      .split(' | ')[1]
+      .trim()
+      .split(' ')
+      .map((p) => p.split(',').map(Number))
+  );
+const inWest = (x, z) => west.some((ring) => inRing(x, z, ring));
 assert.ok(labels.length > 100);
 for (const { id, text, kind, at, rank } of labels) {
   assert.ok(id, `${text} has no id`);
@@ -39,6 +50,8 @@ for (const { id, text, kind, at, rank } of labels) {
       ditches.envelope.some(([outer]) => inRing(x, z, outer)),
       `${text} is not over its water`
     );
+  } else if (id === 'hertford-union-canal' || (kind !== 'water' && x < 420 && inWest(x, z))) {
+    continue; // the London bank
   } else if (kind !== 'water' && z > 1180 && !works.includes(id) && id !== 'millennium-mills') {
     assert.ok(x > 150 && x < 3700 && z < 3500, text);
   } else if (id === 'millennium-mills') {

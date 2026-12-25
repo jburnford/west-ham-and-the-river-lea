@@ -1,0 +1,316 @@
+# The London side of the Lea, from Hackney Wick to Blackwall: landmarks read by eye on the Ordnance Survey five-foot plan of 1893-96,
+# 25 December 2026. Points are scene metres (x east, z south); "os x,z" is the mapped building at that point.
+# scripts/build_canning_town.py gives each row to the district its building stands in. Rows are as in west-ham-north-1893.txt, and also:
+# flats | storeys | height | outline: every mapped building inside is a block of dwellings
+# chimney | name | height | x,z | section
+# gasholder | name | x,z | diameter | height | columns
+# tank | x,z | radius | height
+# dockwall | height | line
+# gate | middle | heading | width | depth
+# The last five kinds are drawn by docs/blackwall-landmarks.js. Trinity Buoy Wharf and the yards beside it are in thames-ironworks-1900.txt.
+# building | name | style | storeys | height | material | roof bays | options | outline
+# Heights are estimates unless scenes/lea-west-bank/BUILDINGS_RESEARCH.md gives one. The plan prints no names for public houses here.
+
+
+# --- Hackney Wick and Old Ford
+building | Methodist Chapel, Hackney Wick | chapel | 1 | 7 | brick | 1 | - | os -2130,-1658
+building | Chapel, Hackney Wick | chapel | 1 | 6.5 | brick | 1 | - | os -2097,-1583
+building | Mission Room, White Post Lane | hall | 1 | 5 | brick | 1 | - | os -2044,-1326
+building | Mission Room, Wallis Road | hall | 1 | 5 | brick | 1 | - | os -1767,-1282
+building | Victoria Park Station | hall | 2 | 8 | brick | 1 | - | os -2159,-1406
+building | Primitive Methodist Chapel, Monier Road | chapel | 1 | 6.5 | brick | 1 | - | os -1743,-881
+building | Park Hall | hall | 2 | 8 | brick | 1 | - | os -1822,-819
+building | Board school, Smeed Road | school | 3 | 13 | brick | 1 | - | os -1766,-831
+building | Christ Church Sunday School | school | 1 | 6.5 | redbrick | 1 | - | os -1769,-533
+building | Board school, Old Ford | school | 3 | 13 | brick | 2 | - | os -1707,-485
+building | Wick Lane Rubber Works | works | 4 | 14 | brick | 2 | - | os -1679,-788
+building | Mission Room, Old Ford | hall | 1 | 5 | brick | 1 | - | os -1807,-185
+
+# --- Bow
+building | Fairfield Works, the match factory, north | works | 3 | 11.5 | brick | 2 | - | os -1555,-125
+building | Fairfield Works, the match factory | works | 3 | 11.5 | brick | 3 | - | os -1565,-95
+building | Fairfield Works, the match factory, middle | works | 2 | 8.5 | brick | 2 | - | os -1564,-59
+building | Fairfield Works, the match factory, south | works | 2 | 8.5 | brick | 2 | - | os -1548,-39
+building | Fairfield Works, the match factory, east | works | 2 | 8.5 | brick | 3 | - | os -1509,-43
+building | Board school, Denbigh Road | school | 3 | 13 | brick | 1 | - | os -1526,237
+building | Grove Hall Asylum | school | 3 | 11 | brick | 1 | - | os -1387,-8
+building | Grove Hall Asylum, south | school | 3 | 11 | brick | 1 | - | os -1355,50
+building | Roman Catholic Church, Bow | church | 1 | 9 | stone | 1 | - | os -1328,254
+building | St Catherine's Convent | school | 2 | 9 | brick | 1 | - | os -1300,225
+building | St Mary's Church, Bow | church | 1 | 8.5 | flint | 1 | - | os -1224,247
+building | Bow Station | hall | 3 | 13.5 | brick | 1 | - | os -1507,309
+building | Bow Vestry Hall | hall | 2 | 10 | stone | 1 | - | os -1433,287
+building | Bromley Vestry Hall | hall | 2 | 10 | stone | 1 | - | os -1416,345
+building | Police Station, Bow | hall | 3 | 10.5 | brick | 1 | - | os -1393,340
+building | Fire Station, Bow | hall | 3 | 10.5 | redbrick | 1 | - | os -1361,365
+building | Bank, Bow Road | hall | 3 | 11 | stone | 1 | - | os -1545,378
+building | Coborn School for girls | school | 2 | 9 | brick | 1 | - | os -1563,401
+building | Eastern Empire Music Hall | theatre | 2 | 11 | brick | 1 | - | -1270,310 -1250,310.6 -1236,335 -1253,345
+building | Mission Church, Bow Road | chapel | 1 | 6.5 | brick | 1 | - | os -1353,404
+building | Baptist Chapel, Bow | chapel | 1 | 8 | brick | 1 | - | os -1300,425
+building | Vicarage, Bow | house | 2 | 7.4 | brick | 1 | - | os -1045,275
+building | Bow Brewery | works | 4 | 14 | brick | 2 | - | os -1052,222
+building | Board school, High Street, Bromley | school | 3 | 13 | brick | 1 | - | os -1267,393
+building | Board school, High Street, Bromley, south | school | 1 | 6.5 | redbrick | 1 | - | os -1226,476
+building | Board school, High Street, Bromley, infants | school | 1 | 6.5 | redbrick | 1 | - | os -1209,470
+
+# --- Bromley
+building | St Mary's Church, Bromley | church | 1 | 9 | brick | 1 | - | os -926,279
+building | Board school, Priory Street, boys | school | 2 | 10 | brick | 1 | - | os -939,313
+building | Congregational Chapel, Bromley | chapel | 1 | 8.5 | brick | 1 | - | os -981,425
+building | Congregational Sunday School | school | 1 | 6 | brick | 1 | - | os -993,431
+building | Methodist Chapel, Bruce Road | chapel | 1 | 8.5 | brick | 1 | - | os -1166,513
+building | Methodist Chapel, Powis Road | chapel | 1 | 7 | brick | 1 | - | os -1060,482
+building | Starch Works | works | 3 | 11 | brick | 1 | - | os -977,557
+building | St Leonard's School, girls | school | 1 | 7 | redbrick | 1 | - | os -908,594
+building | St Leonard's School, infants | school | 1 | 6 | redbrick | 1 | - | os -883,584
+building | Bromley Station | hall | 2 | 8 | brick | 1 | - | os -835,689
+building | Stepney Union Workhouse | school | 3 | 11 | brick | 1 | - | os -969,659
+building | Stepney Union Workhouse, infirmary | school | 3 | 11 | brick | 1 | - | os -1083,662
+building | Poplar and Stepney Sick Asylum | school | 3 | 12 | brick | 1 | - | -1054,760.5 -1049.5,760 -1045.3,766 -1041.5,784 -1038.5,801 -1035,803.5 -1050,806.5 -1050,803.5 -1046.5,803 -1053,770
+building | Poplar and Stepney Sick Asylum, corridor | school | 1 | 4 | brick | 1 | - | -1048.6,764.2 -1027.8,759.5 -1027,762.3 -1045.6,766.4
+building | Poplar and Stepney Sick Asylum, second pavilion | school | 3 | 12 | brick | 1 | - | -1028,754.5 -1022,751.5 -1014.5,751 -1012,755.5 -1011,764 -1004.5,794.5 -1002,795 -1002,798.5 -1020,802 -1020,798.5 -1018.5,798 -1026.5,762
+building | Poplar and Stepney Sick Asylum, second corridor | school | 1 | 4 | brick | 1 | - | -1011.7,755.6 -998.2,752.2 -992.2,754.6 -1011.4,758.6
+building | Poplar and Stepney Sick Asylum, centre | school | 3 | 12.5 | brick | 1 | - | -998,748 -990,745 -974,742 -962,740 -961,744 -965,748 -960.5,765 -958.5,772.5 -964,775 -965.5,779 -978,782 -988,779.5 -992,754.5 -998,752
+building | Poplar and Stepney Sick Asylum, third corridor | school | 1 | 4 | brick | 1 | - | -960.8,743.7 -946.4,740.6 -945.8,743.8 -964.4,747.7
+building | Poplar and Stepney Sick Asylum, fourth pavilion | school | 3 | 12 | brick | 1 | - | -946.2,736 -940,733 -933,732.5 -930.5,737 -930,745 -924,776 -921,777 -921,780 -938.5,783.5 -939,780 -937,779 -946,742
+building | Poplar and Stepney Sick Asylum, fourth corridor | school | 1 | 4 | brick | 1 | - | -930.2,736.7 -910.3,732.2 -910,735.9 -929.8,740
+building | Poplar and Stepney Sick Asylum, fifth pavilion | school | 3 | 12 | brick | 1 | - | -910.2,728 -906,726.5 -904.5,734 -902,734.5 -901.5,737.5 -903.5,738 -896,768.5 -892,768 -891.5,771 -907,774 -907,771 -903,770 -910,738
+building | Poplar and Stepney Sick Asylum, east block | school | 3 | 12 | brick | 1 | - | os -879,740
+building | St Andrew's Church, Bromley | church | 1 | 10 | brick | 1 | - | os -1044,926
+building | Board school, St Leonard's Road | school | 3 | 13 | brick | 1 | - | os -794,1134
+building | Board school, Violet Road, boys | school | 1 | 7 | redbrick | 1 | - | os -1287,1251
+building | Board school, Violet Road, girls | school | 1 | 7 | redbrick | 1 | - | os -1281,1266
+building | Board school, Violet Road, infants | school | 1 | 6 | redbrick | 1 | - | os -1276,1280
+building | Poplar and Bromley Tabernacle | chapel | 1 | 9 | brick | 1 | - | os -739,1458
+building | Board school, Leven Road | school | 3 | 13 | brick | 2 | - | -627,1508 -600,1505.5 -599.5,1509 -593.5,1508.5 -593,1519 -595.5,1519.5 -595.5,1523.5 -605,1524 -605,1528 -618,1529 -618,1526 -628,1526 -629,1516 -631,1516 -631,1513 -627,1512.5
+building | Poplar Gas Works, retort house | works | 1 | 11 | brick | 2 | iron | os -200,1523
+building | Poplar Gas Works, second retort house | works | 1 | 11 | brick | 2 | iron | os -107,1590
+building | Poplar Gas Works, purifier house | works | 1 | 8 | brick | 1 | iron | os -276,1513
+building | Poplar Gas Works, stores | works | 1 | 8 | brick | 1 | iron | os -297,1563
+building | South Bromley Station | hall | 1 | 6 | brick | 1 | - | os -1062,1598
+building | St Gabriel's Church | church | 1 | 10 | brick | 1 | - | os -1162,1586
+building | St Gabriel's School, infants | school | 1 | 6.5 | redbrick | 1 | - | os -1149,1605
+building | St Gabriel's School, girls | school | 1 | 6.5 | redbrick | 1 | - | os -1155,1618
+building | St Michael and All Angels | church | 1 | 10 | brick | 1 | - | -853,1617 -840,1615.5 -840,1610 -827,1609 -823,1613 -821,1617.5 -818.5,1617 -817.5,1628 -822,1632 -826,1638 -836,1639 -836,1634.5 -852,1635 -856,1622
+building | St Michael's Vicarage | house | 3 | 10 | brick | 1 | - | os -827,1649
+
+# --- Poplar
+building | Institute, St Leonard's Road | hall | 2 | 9 | redbrick | 1 | - | os -681,1655
+building | Board school, Oban Street | school | 3 | 13 | brick | 2 | - | os 17,1722
+building | Board school, Bright Street | school | 3 | 13 | brick | 1 | - | os -924,1731
+building | Board school, Bright Street, west | school | 1 | 6.5 | redbrick | 1 | - | os -939,1734
+building | All Hallows Church | church | 1 | 9.5 | flint | 1 | - | os -83,1965
+building | All Hallows parish room | hall | 1 | 5.5 | brick | 1 | - | os -65,1953
+building | Mission Hall, East India Dock Road | hall | 1 | 6 | brick | 1 | - | os -203,2000
+building | Tramway Depot | works | 1 | 7 | brick | 3 | iron | os -333,1994
+building | Brunswick Hall | hall | 2 | 8 | brick | 1 | - | os -529,2041
+building | Poplar Hospital | school | 3 | 12 | brick | 1 | - | os -507,2120
+building | Mission Room, St Leonard's Road | hall | 1 | 6 | brick | 1 | - | os -721,2080
+building | St Frideswide's Church | church | 1 | 11 | redbrick | 1 | - | os -695,2107
+building | School, East India Dock Road | school | 2 | 9 | brick | 1 | - | os -546,2141
+building | Police Station, Poplar | hall | 3 | 10.5 | brick | 1 | - | os -873,2177
+building | Poplar Station | hall | 2 | 8 | brick | 1 | - | os -933,2213
+building | United Methodist Free Church | chapel | 1 | 8.5 | brick | 1 | - | -1046,2224 -1021,2220 -1017,2236 -1045,2240
+building | Poplar Public Baths | hall | 2 | 9.5 | brick | 2 | - | os -983,2250
+building | All Saints Church, Poplar | church | 1 | 11 | pale | 1 | - | os -825,2266
+building | All Saints Rectory | house | 3 | 10 | brick | 1 | - | os -887,2275
+building | All Saints School | school | 2 | 8.5 | brick | 1 | - | os -873,2335
+building | Poplar Town Hall | hall | 2 | 11 | brick | 1 | - | os -867,2347
+building | Board school, Woolmore Street | school | 3 | 13 | brick | 1 | - | os -647,2272
+building | Board school, Woolmore Street, infants | school | 1 | 7 | redbrick | 1 | - | os -615,2258
+building | Board school, Bow Lane | school | 3 | 13 | brick | 1 | - | os -755,2313
+building | Baptist Chapel, Cotton Street | chapel | 1 | 8.5 | brick | 1 | - | os -712,2310
+building | Baptist Chapel, High Street | chapel | 1 | 7 | brick | 1 | - | os -935,2444
+building | Queen's Music Hall | theatre | 2 | 13 | brick | 1 | - | os -612,2419
+building | Poplar Station, Blackwall Railway | hall | 1 | 5.5 | brick | 1 | - | os -455,2533
+building | London and North Western Railway goods depot | works | 2 | 10 | brick | 2 | - | os -616,2632
+building | Great Western Railway goods depot | works | 2 | 10 | brick | 2 | - | os -774,2756
+building | Great Northern Railway goods shed | works | 1 | 7 | brick | 1 | - | os -318,2449
+building | Midland Railway warehouse | works | 3 | 13 | brick | 3 | - | os -397,2779
+building | Midland Railway warehouse, east | works | 2 | 10 | brick | 2 | - | os -368,2760
+
+# --- The East India Docks and Blackwall
+building | Jute warehouse, North Quay | works | 1 | 6.5 | brick | 2 | iron | os -418,2133
+building | Jute shed, North Quay | works | 1 | 5 | brick | 1 | iron | os -406,2156
+building | Jute warehouse, North Quay, second | works | 1 | 6.5 | brick | 2 | iron | os -338,2107
+building | Jute shed, North Quay, second | works | 1 | 5 | brick | 1 | iron | os -324,2125
+building | Jute warehouse, North Quay, third | works | 1 | 6.5 | brick | 2 | iron | os -259,2081
+building | Jute shed, North Quay, third | works | 1 | 5 | brick | 1 | iron | os -191,2058
+building | Warehouse, North Quay | works | 1 | 6.5 | brick | 1 | iron | os -152,2045
+building | Shed, North Quay | works | 1 | 5 | brick | 1 | iron | os -143,2066
+building | Warehouse, North Quay, east | works | 1 | 6.5 | brick | 1 | iron | os -75,2011
+building | Warehouses, West Quay | works | 3 | 12 | brick | 4 | - | os -442,2294
+building | Warehouses, South Quay | works | 2 | 9 | brick | 4 | - | os -209,2305
+building | Warehouses, South Quay, east | works | 3 | 12 | brick | 3 | - | os -51,2311
+building | Shed, West Quay of the Export Dock | works | 1 | 5 | brick | 1 | iron | os -182,2437
+building | Shed, East Quay of the Export Dock | works | 1 | 5 | brick | 1 | iron | os 82,2392
+building | Shed, South Quay of the Export Dock | works | 1 | 5 | brick | 1 | iron | os 53,2470
+building | Warehouse, North Quay of the Basin | works | 3 | 13 | brick | 1 | - | os 206,2277
+building | Warehouses, East Quay of the Basin | works | 3 | 13 | brick | 2 | - | os 303,2337
+building | Warehouse, East Quay of the Basin | works | 3 | 13 | brick | 1 | - | os 285,2400
+building | Fire Engine House, East India Docks | hall | 2 | 8 | brick | 1 | - | os 25,2297
+building | Granary, Great Eastern Railway | works | 3 | 12 | brick | 2 | - | os 93,2052
+building | Warehouse, Great Eastern Railway | works | 1 | 7 | brick | 1 | - | os 46,2062
+building | Warehouse, Great Eastern Railway, west | works | 1 | 7 | brick | 1 | - | os 1,2039
+building | Warehouse, Great Eastern Railway, north | works | 1 | 7 | brick | 1 | - | os 19,1981
+building | Blackwall Station | hall | 2 | 8.5 | brick | 1 | - | os 37,2493
+building | Brunswick Hotel | hall | 3 | 12 | pale | 1 | - | os -113,2560
+building | Warehouse, Brunswick Wharf | works | 2 | 8.5 | brick | 1 | - | os -53,2548
+
+# --- Orchard Place
+building | Oil Refinery | works | 2 | 9 | brick | 3 | - | os 371,2033
+building | Sugar Refinery, Glasshouse Wharf | works | 2 | 9 | brick | 2 | - | os 452,1998
+building | Sack and Bag Works | works | 2 | 8 | brick | 1 | - | os 460,1985
+building | Galvanized Iron Works | works | 1 | 8 | brick | 5 | iron | os 438,2045
+building | Iron Works, Orchard Place | works | 1 | 7 | iron | 1 | iron | os 424,2092
+building | Oil Mills | works | 4 | 14 | brick | 3 | - | os 427,2131
+building | Bow Creek School | school | 1 | 6 | redbrick | 1 | - | os 352,2175
+building | Mission Hall, Orchard Place | hall | 1 | 5.5 | brick | 1 | - | os 303,2235
+building | Workshops, Orchard Place | works | 1 | 6 | brick | 1 | - | os 352,2235
+building | Storehouses, Orchard Place | works | 2 | 8 | brick | 1 | - | os 342,2310
+
+# --- Public houses
+pub | - | 2 | 7.4 | os -2191,-1542
+pub | - | 3 | 9.6 | os -1863,-1329
+pub | - | 3 | 9.6 | os -2099,-1229
+pub | - | 2 | 7.4 | os -1724,-1260
+pub | - | 3 | 9.6 | os -1985,-932
+pub | - | 3 | 9.6 | os -1734,-590
+pub | - | 2 | 7.4 | os -1939,-464
+pub | - | 3 | 9.6 | os -1926,-325
+pub | - | 3 | 9.6 | os -1617,-471
+pub | - | 2 | 7.4 | os -1591,-392
+pub | - | 3 | 9.6 | os -1608,-218
+pub | - | 3 | 9.6 | os -1683,-109
+pub | - | 2 | 7.4 | os -1546,136
+pub | - | 3 | 9.6 | os -1363,286
+pub | - | 3 | 9.6 | os -1292,306
+pub | - | 2 | 7.4 | os -1359,328
+pub | - | 3 | 9.6 | os -1435,348
+pub | - | 3 | 9.6 | os -1296,383
+pub | - | 2 | 7.4 | os -1280,239
+pub | - | 3 | 9.6 | os -1144,224
+pub | - | 3 | 9.6 | os -1126,321
+pub | - | 2 | 7.4 | os -1454,589
+pub | - | 3 | 9.6 | os -1093,151
+pub | - | 3 | 9.6 | os -1114,166
+pub | - | 2 | 7.4 | os -1070,167
+pub | - | 3 | 9.6 | os -1030,311
+pub | - | 3 | 9.6 | os -955,410
+pub | - | 2 | 7.4 | os -792,425
+pub | - | 3 | 9.6 | os -888,564
+pub | - | 3 | 9.6 | os -1119,773
+pub | - | 2 | 7.4 | os -912,836
+pub | - | 3 | 9.6 | os -1130,651
+pub | - | 3 | 9.6 | os -1366,875
+pub | - | 2 | 7.4 | os -1300,975
+pub | - | 3 | 9.6 | os -1630,959
+pub | - | 3 | 9.6 | os -967,968
+pub | - | 2 | 7.4 | os -1061,1346
+pub | - | 3 | 9.6 | os -1003,1491
+pub | - | 3 | 9.6 | os -1155,1658
+pub | - | 2 | 7.4 | os -801,1677
+pub | - | 3 | 9.6 | os -760,1115
+pub | - | 3 | 9.6 | os -756,1170
+pub | - | 2 | 7.4 | os -727,1485
+pub | - | 3 | 9.6 | os -672,1732
+pub | - | 3 | 9.6 | os -974,1773
+pub | - | 2 | 7.4 | os -831,1816
+pub | - | 3 | 9.6 | os -864,1922
+pub | - | 3 | 9.6 | os -716,1924
+pub | - | 2 | 7.4 | os -771,2014
+pub | - | 3 | 9.6 | os -1031,1927
+pub | - | 3 | 9.6 | os -1077,1777
+pub | - | 2 | 7.4 | os -1074,2072
+pub | - | 3 | 9.6 | os -625,2092
+pub | - | 3 | 9.6 | os -576,1936
+pub | - | 2 | 7.4 | os -573,2136
+pub | - | 3 | 9.6 | os -355,2053
+pub | - | 3 | 9.6 | os -638,2147
+pub | - | 2 | 7.4 | os -49,1968
+pub | - | 3 | 9.6 | os -968,2145
+pub | - | 3 | 9.6 | os -808,2128
+pub | - | 2 | 7.4 | os -759,2201
+pub | - | 3 | 9.6 | os -665,2246
+pub | - | 3 | 9.6 | os -645,2300
+pub | - | 2 | 7.4 | os -768,2379
+pub | - | 3 | 9.6 | os -706,2405
+pub | - | 3 | 9.6 | os -691,2439
+pub | - | 2 | 7.4 | os -785,2451
+pub | - | 3 | 9.6 | os -997,2444
+pub | - | 3 | 9.6 | os -884,2446
+pub | - | 2 | 7.4 | os -897,2466
+pub | - | 3 | 9.6 | os -570,2468
+pub | - | 3 | 9.6 | os -693,2474
+pub | - | 2 | 7.4 | os -1021,2242
+pub | - | 3 | 9.6 | os -465,2410
+pub | - | 3 | 9.6 | os -367,2418
+pub | - | 2 | 7.4 | os -403,2425
+pub | - | 3 | 9.6 | os -532,2426
+pub | - | 3 | 9.6 | os -546,2455
+pub | - | 2 | 7.4 | os 350,2195
+pub | - | 3 | 9.6 | os 334,2380
+pub | - | 3 | 9.6 | os 375,2408
+pub | - | 2 | 7.4 | os -541,2615
+pub | - | 3 | 9.6 | os -443,2749
+
+# --- Streets with shops: street | metres either side | how many. No directory of the London side has been read, so the numbers are estimates.
+shopstreet | Bow Road | 20 | 60
+shopstreet | High Street | 11 | 70
+shopstreet | St Leonard Street | 9 | 35
+shopstreet | St Leonard's Road | 10 | 150
+shopstreet | East India Dock Road | 17 | 60
+shopstreet | Brunswick Road | 10 | 50
+shopstreet | High Street | 10 | 90
+shopstreet | Devons Road | 10 | 60
+shopstreet | Old Ford Road | 10 | 60
+shopstreet | Cotton Street | 9 | 25
+shopstreet | White Post Lane | 9 | 25
+shopstreet | Wallis Road | 9 | 25
+shopstreet | Fairfield Road | 9 | 20
+shopstreet | Abbott Road | 9 | 30
+shopstreet | Robin Hood Lane | 9 | 20
+shopstreet | Grundy Street | 9 | 25
+shopstreet | Bruce Road | 9 | 25
+shopstreet | Preston's Road | 9 | 8
+shopstreet | Leven Road | 9 | 12
+
+flats | 5 | 16 | -690,2340 -545,2308 -531,2310 -531,2352 -546,2362 -690,2392
+flats | 5 | 16 | -604,2376 -545,2362 -545,2388 -560,2394 -604,2396
+
+# Towers, spires and turrets: kind | middle | width | height of the walls | height of the roof or spire | material
+# All Saints, Poplar, is about 190 ft high (Survey of London). The others are estimates.
+tower | battlements | -1239.5,250 | 6 | 19 | 1.2 | flint
+tower | spire | -837,2267 | 8 | 37 | 21 | pale
+tower | pyramid | -96,1972 | 6 | 17 | 4 | flint
+tower | pyramid | -823.5,1630.5 | 5.5 | 19 | 4 | brick
+tower | lantern | -976,760 | 4 | 22 | 5 | brick
+
+# --- Works chimneys, gasholders and oil tanks
+chimney | Turner Blewitt's oil and tar distillery | 76.2 | 384,2062
+chimney | Blackwall Galvanized Iron Company | 36.6 | 447,2078
+chimney | Bow Creek Oil Mills | 30.5 | 417.3,2121
+chimney | Axle-box works | 18.3 | 402,2088
+gasholder | Poplar Gas Works, No. 1 | -334,1690.5 | 52.5 | 22 | 19
+gasholder | Poplar Gas Works, No. 2 | -129,1765 | 67 | 42 | 22
+tank | -662.1,1289.7 | 5.3 | 7
+tank | -643.8,1288.2 | 6.5 | 7
+tank | -653.5,1298.2 | 6.2 | 7
+tank | -633.2,1296.2 | 6.2 | 7
+tank | -621.5,1305.0 | 6.2 | 7
+tank | -640.0,1307.1 | 6.5 | 7
+tank | -657.1,1313.8 | 8.2 | 7
+tank | -631.2,1315.3 | 6.5 | 7
+tank | -610.3,1315.9 | 6.2 | 7
+tank | -620.0,1324.1 | 6.5 | 7
+tank | -599.1,1321.5 | 6.5 | 7
+tank | -642.9,1324.7 | 7.9 | 7
+
+# --- The East India Dock: walls nearly 20 ft high, and the gate of 1805-7
+dockwall | 6 | -512.5,2149.5 -497,2145.5 -480,2140 -452,2131 -400,2112 -314,2083.5 -231,2051.5 -175,2035
+dockwall | 6 | -516.5,2169.5 -514.5,2176 -500,2221 -489,2262 -470,2330 -456,2375 -445,2391
+gate | -516.5,2159.5 | 90 | 18 | 7.5
+
+# --- Works yards: cinders and trodden earth, not grass
+yard | -374,1707 -300,1738 -225,1767 -107,1815 -50,1676 -16,1591 -52,1566 -110,1524 -170,1483 -210,1456 -250,1450 -275,1480 -300,1530 -325,1590

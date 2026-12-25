@@ -22,6 +22,7 @@ from yard_layer import ROOT, YARDS, Ground, Inputs, common, sampler
 
 NAME = "north-streets"
 STREETS = "data/maps/north-streets-1893.geojson"
+WEST = "data/maps/west-streets-1893.geojson"  # the London side of the Lea (scripts/trace_west_streets.py)
 LEVELS = "data/maps/north-street-levels-1893.txt"
 LIFT = 0.16
 GRADE = 1 / 17  # up to a bridge or over the sewer
@@ -59,8 +60,8 @@ def write(stem, triangles):
 
 
 def retire(detail, housing):
-    """The rows first drawn round Stratford give way to houses raised one by one on the plan (build_canning_town.py). Those west of the Lea stay."""
-    lost = {r["id"] for r in detail["rows"] if r["group"] == "district"}
+    """The rows first drawn round Stratford and in Bromley give way to houses raised one by one on the plan (build_canning_town.py)."""
+    lost = {r["id"] for r in detail["rows"]}
     housing["gone"] = sorted(lost | set(housing["gone"]))
     housing["rows"] = {k: v for k, v in housing["rows"].items() if k not in lost}
     yards = []
@@ -84,10 +85,11 @@ def build():
     inputs = Inputs(LEVELS)
     ground, rails, infra = Ground(inputs, YARDS), inputs.json("docs/data/borough-railways.json"), inputs.json("docs/data/infrastructure.json")
     local = lambda p: np.column_stack([p[:, 0] - E0, N0 - p[:, 1]])
-    streets = [(f["properties"], local(shapely.get_coordinates(shape(f["geometry"])))) for f in inputs.json(STREETS)["features"]]
+    streets = [({**f["properties"], "key": f["properties"]["name"] + tail, "west": bool(tail)}, local(shapely.get_coordinates(shape(f["geometry"])))) for path, tail in ((STREETS, ""), (WEST, " (west)")) for f in inputs.json(path)["features"]]
+    west = inputs.json("docs/data/lea-west.json")
     strips = {}
-    for p, q in streets:
-        strips.setdefault(p["name"], []).append(street_polygon(q, p["widths"]))
+    for p, q in streets:  # a name found on both sides of the Lea is two streets
+        strips.setdefault(p["key"], []).append(street_polygon(q, p["widths"]))
     strips = {k: shapely.union_all(v) for k, v in strips.items()}
     area = shapely.union_all(list(strips.values()))
 
@@ -95,8 +97,9 @@ def build():
     x0, z0, x1, z1 = area.buffer(30).bounds
     near = lambda t: t[(t[:, :, 0].max(1) > x0) & (t[:, :, 0].min(1) < x1) & (t[:, :, 2].max(1) > z0) & (t[:, :, 2].min(1) < z1)]
     new = near(inputs.indexed(rails["surfaces"]["ground"]["positionFile"], rails["surfaces"]["ground"]["indexFile"]).astype(float))
+    new = np.concatenate([new, near(inputs.indexed(west["surfaces"]["ground"]["positionFile"], west["surfaces"]["ground"]["indexFile"]).astype(float))])
     old, fresh = sampler(near(ground.everything())), sampler(new)
-    envelope = polygons(rails["envelope"])
+    envelope = polygons(rails["envelope"]).union(polygons(west["envelope"]))
     shapely.prepare(envelope)
     banks = np.array(infra["sewerBanks"], float)
     drop = set(rails["sewer"]["drop"])
@@ -110,7 +113,7 @@ def build():
 
     # Bridges: the deck is the railway layer's; the street reaches it squarely at both ends.
     decks, approaches, ramps, openings, joined = [], [], [], [], []
-    for b in rails["bridges"]:
+    for b in rails["bridges"] + west["bridges"]:
         c, a = np.array(b["centre"]), np.array(b["axis"])
         side, (t0, t1), w = np.array([-a[1], a[0]]), b["span"], b["half"] - (0.15 if b["foot"] else 0.35)
         plan = lambda u, v, n: Polygon([c + u * a - n * side, c + v * a - n * side, c + v * a + n * side, c + u * a + n * side])
@@ -121,13 +124,15 @@ def build():
             joined.append(b["name"])
             approaches += ends
             ramps.append((shapely.union_all(ends).buffer(0.1), c, a, t0, t1, b["deck"]))
-        openings.append(plan(t0, t1, w + (1 if b["foot"] else 24)))
+        openings.append(plan(t0, t1, w + (1 if b["foot"] or b["line"] == "lea-west" else 24)))
     corridors = []
     for line in rails["lines"]:
         corridors.append(LineString(np.array(line["route"])[:, :2]).buffer(8.5))
     for line in infra["railways"]:
         corridors.append(LineString([p[:2] for p in line["route"]]).buffer(4.6 if line["tracks"] < 4 else 8.4))
-    corridor = shapely.union_all(corridors)
+    # West of the Lea the railways' own ground is known, and so are the openings through which streets pass under them.
+    beneath = shapely.union_all([Polygon([q[:2] for q in s["ring"]]) for s in rails["openings"]["spans"] + west["spans"]]).buffer(1.2)
+    corridor = shapely.union_all([*corridors, polygons(west["yards"])]).difference(beneath)
 
     # Streets that climb, from their printed heights.
     climbs = {}
@@ -179,7 +184,7 @@ def build():
     # The rows of houses first drawn round Stratford move on to their footprints, out of the streets.
     fixed = [Polygon(b["footprint"]).buffer(0) for b in inputs.json("docs/data/factory-buildings.json")["buildings"] if len(b.get("footprint", [])) > 2]
     fixed += [Polygon(b["footprint"]).buffer(0) for b in inputs.json("docs/data/silvertown-town.json").get("buildings", []) if len(b.get("footprint", [])) > 2]
-    footprints = [g for g in (g.buffer(0) for g in pickle.loads((ROOT / ".world-bake/north-footprints.pickle").read_bytes())[1]) if g.area > 0]
+    footprints = [g for name in ("north", "west") for g in (g.buffer(0) for g in pickle.loads((ROOT / f".world-bake/{name}-footprints.pickle").read_bytes())[1]) if g.area > 0]
     print("bridges joined:", joined)
     detail = inputs.json("docs/data/housing-detail.json")
     bounds = shapely.union_all([kept, rivers, corridor, steep, sewer, *fixed])
@@ -191,7 +196,7 @@ def build():
         move["seat"] = round(float(np.median(ground_level(np.vstack([q, g.centroid.coords[0]])))) + 0.1, 3)
     moved = [r["movedM"] for r in housing["rows"].values()]
     left = {k: (round(p.intersection(road).area), *[round(v) for v in p.centroid.coords[0]]) for k, p in plans.items() if p.intersection(road).area > 6}
-    print("rows moved:", len(moved), "by", np.percentile(moved, [50, 90, 100]).round(1), "m; not drawn:", housing["gone"], "; still in a street, m2:", left)
+    print("rows moved:", len(moved), "by", np.percentile(moved or [0], [50, 90, 100]).round(1), "m; not drawn:", housing["gone"], "; still in a street, m2:", left)
     houses = fixed + [p for k, p in plans.items() if k not in housing["gone"]]
     built = shapely.union_all([houses[i] for i in STRtree(houses).query(road, predicate="intersects")])
     road = road.difference(shapely.union_all(decks).union(shut).union(steep).union(kept).union(rivers.buffer(0.4)).union(built.buffer(0.1)).union(southern))
@@ -305,7 +310,7 @@ def check():
         assert len(p) == s["vertices"] and np.isfinite(p).all() and p[:, 1].min() > -3 and p[:, 1].max() < 16, (k, p.min(0), p.max(0))
         up = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 1]
         assert (up > -1e-3).all(), f"{k} faces up"
-    assert len(d["streets"]) > 560 and d["roadAreaM2"] > 700000, (len(d["streets"]), d["roadAreaM2"])
+    assert len(d["streets"]) > 770 and d["roadAreaM2"] > 1000000, (len(d["streets"]), d["roadAreaM2"])
     print("northern streets ok")
 
 

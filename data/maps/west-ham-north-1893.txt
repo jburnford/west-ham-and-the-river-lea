@@ -297,6 +297,7 @@ pub | - | 2 | 7.4 | os 602,-639
 shopstreet | The Broadway | 24
 shopstreet | Broadway | 24
 shopstreet | High Street | 13 | 270
+shopstreet | Stratford High Street | 17
 shopstreet | The Grove | 14 | 70
 shopstreet | Angel Lane | 10 | 95
 shopstreet | Martin Street | 9 | 45
@@ -367,3 +368,7 @@ avenue | Windsor Road | 14
 avenue | Osborne Road | 14
 avenue | Romford Road | 22
 avenue | Capel Road | 16
+
+# --- Stratford High Street from Bow Bridge to St Michael's Bridge. The plan marks this public house P.H. without a name.
+pub | - | 3 | 9.6 | os -836,-74
+building | School, Stratford High Street | school | 2 | 9 | brick | 1 | - | os -598,-297

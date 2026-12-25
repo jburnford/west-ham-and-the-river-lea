@@ -30,14 +30,14 @@ def missing():
     return [Polygon(r).buffer(0) for r in json.loads((ROOT / MISSING).read_text())["rings"]]
 
 
-def shape_of(g, turn, road, row=0):
+def shape_of(g, turn, road, row=0, least=3):
     """A house in its own frame: u along the street, v back from it, with every projection of its front."""
     c = np.array(g.centroid.coords[0])
     u, v = np.array([np.cos(turn), np.sin(turn)]), np.array([-np.sin(turn), np.cos(turn)])
     reach = [LineString([c, c + s * v * 48]).intersection(road) for s in (1, -1)]
     gap = [r.distance(Point(c)) if not r.is_empty else 99 for r in reach]
     if min(gap) == 99:
-        if row < 3:
+        if row < least:
             return None
         # A terrace on a street that is not traced (just over the borough's edge): the front is the straighter side.
         t = (shapely.get_coordinates(g) - c) @ v
@@ -71,7 +71,7 @@ def shape_of(g, turn, road, row=0):
             "bay": bays[0] if bays else None, "rear": r([rear.bounds[0], rear.bounds[2], rear.bounds[3]]) if rear is not None else None, "lie": r(lie)}
 
 
-def raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, pubs, streets):
+def raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, pubs, streets, least=3):
     """As build_silvertown_town.raise_houses, with larger houses let in and outbuildings behind the rows kept low."""
     lines = STRtree([l for _, l, _ in streets])
     big = [g.area > 16 for g in shapes]
@@ -81,7 +81,7 @@ def raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, pub
             continue
         house, tries = None, []
         if 20 < g.area < 260:
-            tries = [shape_of(g, turns[i], road, len(touching[i])), shape_of(g, turns[i] + np.pi / 2, road)]
+            tries = [shape_of(g, turns[i], road, len(touching[i]), least), shape_of(g, turns[i] + np.pi / 2, road)]
         for k, house in enumerate(tries):
             if not house:
                 continue

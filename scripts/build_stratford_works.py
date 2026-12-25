@@ -27,17 +27,18 @@ SIDE = 1.6  # banks: metres out for each metre down
 STREETS = ("data/maps/south-streets-1893.geojson", "data/maps/north-streets-1893.geojson")
 # Lengths over buffers, metres: wagons from the 15 ft body of the standard open wagon, carriages from the 27 ft suburban
 # four-wheelers and 34 ft six-wheelers, engines from the published dimensions of each class.
-LENGTHS = {"open": 5.5, "coal": 5.5, "van": 5.7, "four": 8.9, "six": 11.3, "Y14": 14.4, "T19": 14.7, "M15": 10.6, "R24": 8.4}
+LENGTHS = {"open": 5.5, "coal": 5.5, "van": 5.7, "four": 8.9, "six": 11.3, "Y14": 14.4, "T19": 14.7, "M15": 10.6, "R24": 8.4, "N44": 10.4, "N60": 9.0}
+NORTH_LONDON = (["N44", "N60"], [0.6, 0.4])
 KINDS = {"wagons": (["open", "coal", "van"], [0.42, 0.36, 0.22]), "carriages": (["four", "six"], [0.6, 0.4]), "engines": (["Y14", "T19", "M15", "R24"], [0.36, 0.18, 0.26, 0.2])}
 
 
-def tracks_on(yard, rows):
+def tracks_on(yard, rows, followed=None):
     """The followed tracks that lie on railway ground, each stretch once."""
-    raw = [LineString(t) for t in json.loads((ROOT / stratford_yard.TRACKS).read_text())["tracks"]]
-    false = shapely.points([p for (t,) in rows["drop"] for p in points(t)])
+    raw = [LineString(t) for t in followed or json.loads((ROOT / stratford_yard.TRACKS).read_text())["tracks"]]
+    false = shapely.points(np.array([p for (t,) in rows.get("drop", []) for p in points(t)]).reshape(-1, 2))
     wrong = set(STRtree(raw).query(false, predicate="dwithin", distance=2.5)[1].tolist())
     inner = yard.land.buffer(-1.4)
-    pass_lines = shapely.union_all([LineString(points(t)) for k, t in rows["track"] if k == "low"]).buffer(1.1)
+    pass_lines = shapely.union_all([LineString(points(t)) for k, t in rows.get("track", []) if k == "low"]).buffer(1.1)
     pieces = []
     for i, line in enumerate(raw):
         if i in wrong:
@@ -258,9 +259,9 @@ def main():
     check()
 
 
-def drape(area, nodes, level, stem):
+def drape(area, nodes, level, stem, layer=NAME):
     import build_borough_railways as b
-    name, b.NAME = b.NAME, NAME
+    name, b.NAME = b.NAME, layer
     try:
         return borough_drape(area, nodes, level, stem)
     finally:
@@ -277,7 +278,7 @@ def split_steep(s):
     np.concatenate([i[~steep], i[steep]]).ravel().astype("<u4").tofile(OUT / s["indexFile"])
 
 
-def place_stock(rows, lines, yard, shapes, platforms):
+def place_stock(rows, lines, yard, shapes, platforms, kinds=KINDS):
     """Rakes of vehicles on the sidings: a share of the track in each area, clear of points, buildings and one another."""
     tree = STRtree([LineString(c) for c in lines])
     solid = STRtree(shapes)
@@ -285,7 +286,7 @@ def place_stock(rows, lines, yard, shapes, platforms):
     out, taken = [], []
     for n, (kind, share, area) in enumerate(rows["stock"]):
         rng = np.random.default_rng(zlib.crc32(f"{kind}{n}".encode()))
-        ground, (names, odds) = Polygon(points(area)).buffer(0), KINDS[kind]
+        ground, (names, odds) = Polygon(points(area)).buffer(0), kinds[kind]
         for i in sorted(tree.query(ground, predicate="intersects").tolist()):
             line = tree.geometries[i]
             for part in shapely.get_parts(line.intersection(ground)):

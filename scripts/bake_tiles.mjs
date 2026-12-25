@@ -27,6 +27,7 @@ const GROUND_ERROR = { 1: 0.15, 2: 1.0 };
 // so that it does not come through them.
 const LAID = {
   'south-transport': { 1: 0.12, 2: 0.7 },
+  infrastructure: { 1: 0.1, 2: 0.6 },
   // The still water of the marsh ditches, a few metres wide, would sink into the simplified banks.
   'marsh-ditches': { 1: 0.2, 2: 1.7 },
 };

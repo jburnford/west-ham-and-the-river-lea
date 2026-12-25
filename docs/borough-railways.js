@@ -125,80 +125,10 @@ export function boroughRailways({ THREE, scene, data, materials: m, sewerTop, jo
   mesh(ballast.positions, cinder, 'Main lines — ballast', ballast.indices);
   railMeshes(THREE, m, mesh, 'Main lines', data.railsData, data.sleepersData);
 
-  const brick = tint(m.brick, '#a08775'),
-    iron = tint(m.iron, '#4c524f'),
-    stone = tint(m.stone, '#a29a8b'),
-    timber = tint(m.wood, '#7a7060'),
-    slate = tint(m.roof ?? m.iron, '#6b6f70'),
-    out = new Map();
-  // A block on any four-cornered plan between two heights, or from four feet to four tops.
-  const block = (material, corners, low, high) => {
-    if (!out.has(material)) out.set(material, []);
-    const v = out.get(material),
-      at = (h, i) => (Array.isArray(h) ? h[i] : h),
-      a = corners.map(([x, z], i) => [x, at(low, i), z]),
-      b = corners.map(([x, z], i) => [x, at(high, i), z]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      v.push(...a[i], ...a[j], ...b[j], ...a[i], ...b[j], ...b[i]);
-    }
-    v.push(...b[0], ...b[1], ...b[2], ...b[0], ...b[2], ...b[3], ...a[0], ...a[2], ...a[1], ...a[0], ...a[3], ...a[2]);
-  };
-
-  /* ---------- Bridges ---------- */
-  const roads = [];
-  for (const b of data.bridges) {
-    const [cx, cz] = b.centre,
-      [ux, uz] = b.axis,
-      p = (t, n) => [cx + ux * t - uz * n, cz + uz * t + ux * n],
-      plan = (t0, t1, n0, n1) => [p(t0, n0), p(t1, n0), p(t1, n1), p(t0, n1)],
-      [t0, t1] = b.span,
-      [left, right] = b.flat,
-      w = b.half,
-      foot = b.formation - 0.6;
-    block(b.foot ? timber : iron, plan(t0, t1, -w, w), b.deck - (b.foot ? 0.35 : 0.8), b.deck - 0.08);
-    // Brick from the foot of the cutting to the street, and one pier where the opening is wide.
-    if (!b.foot) {
-      block(brick, plan(t0, left - 0.3, -w - 0.2, w + 0.2), foot, b.deck - 0.8);
-      block(brick, plan(right + 0.3, t1, -w - 0.2, w + 0.2), foot, b.deck - 0.8);
-    }
-    const tracks = [...b.tracks].sort((x, y) => x - y);
-    let gap = [0, 0];
-    for (let i = 1; i < tracks.length; i++) {
-      const g = tracks[i] - tracks[i - 1];
-      if (g > 4.6 && g > gap[0]) gap = [g, (tracks[i] + tracks[i - 1]) / 2];
-    }
-    if (gap[0]) block(brick, plan(gap[1] - 0.4, gap[1] + 0.4, -w, w), foot, b.deck - (b.foot ? 0.35 : 0.8));
-    for (const s of [-1, 1]) {
-      if (b.foot) {
-        block(iron, plan(t0, t1, s * w - 0.06, s * w + 0.06), b.deck + 1.05, b.deck + 1.15);
-        for (let t = t0; t <= t1 + 0.01; t += (t1 - t0) / 12)
-          block(iron, plan(t - 0.05, t + 0.05, s * w - 0.05, s * w + 0.05), b.deck, b.deck + 1.1);
-        // Steps down to the ground at each end.
-      } else {
-        const [from, to] = parapets[b.name] ?? [t0 - 1.5, t1 + 1.5];
-        block(brick, plan(from, to, s * w - 0.2, s * w + 0.2), b.deck - 0.8, b.deck + 1.3);
-      }
-    }
-    if (b.foot) for (const t of [t0, t1]) block(timber, plan(t - 0.3, t + 0.3, -w, w), foot, b.deck - 0.35);
-    // The street lies on the deck and runs down from it; where it is one of the northern streets, they carry it on.
-    const along = ([x, , z]) => (x - cx) * ux + (z - cz) * uz,
-      rows = b.road.map((row) =>
-        row.map((q) => {
-          const t = along(q);
-          return [q[0], Math.max(q[1], b.deck + 0.04 - Math.max(0, t0 - t, t - t1) / 17), q[2]];
-        })
-      ),
-      laid = joined.has(b.name) ? rows.filter((row) => along(row[1]) > t0 - 0.2 && along(row[1]) < t1 + 0.2) : rows;
-    for (let i = 1; i < laid.length; i++)
-      for (const k of [0, 1]) {
-        const [q, r] = [laid[i - 1], laid[i]];
-        roads.push(...q[k], ...q[k + 1], ...r[k + 1], ...q[k], ...r[k + 1], ...r[k]);
-      }
-  }
-  const dirt = dirtMaterial(THREE, m);
-  dirt.side = THREE.DoubleSide;
-  mesh(new Float32Array(roads), dirt, 'Main lines — streets over the railway');
+  const kit = bridgeKit({ THREE, mesh, materials: m }),
+    { out, block, brick, iron, stone, timber, slate } = kit;
+  kit.roadBridges(data.bridges, 'Main lines — streets over the railway', joined, parapets);
+  kit.railBridges(data.openings);
 
   /* ---------- Stations ---------- */
   for (const { rows, canopy } of data.platforms) {
@@ -295,4 +225,122 @@ export function boroughRailways({ THREE, scene, data, materials: m, sewerTop, jo
       }
   for (const [material, v] of out) mesh(new Float32Array(v), material, 'Main lines — bridges and stations');
   return { trackMetres: data.trackMetres, bridges: data.bridges.length, platforms: data.platforms.length };
+}
+
+// Streets over a railway and railways over a street, for every layer that has them.
+export function bridgeKit({ THREE, mesh, materials: m }) {
+  const tint = (material, colour) => {
+    const c = material.clone();
+    c.color.set(colour);
+    c.side = THREE.DoubleSide;
+    return c;
+  };
+  const brick = tint(m.brick, '#a08775'),
+    iron = tint(m.iron, '#4c524f'),
+    stone = tint(m.stone, '#a29a8b'),
+    timber = tint(m.wood, '#7a7060'),
+    slate = tint(m.roof ?? m.iron, '#6b6f70'),
+    out = new Map();
+  // A block on any four-cornered plan between two heights, or from four feet to four tops.
+  const block = (material, corners, low, high) => {
+    if (!out.has(material)) out.set(material, []);
+    const v = out.get(material),
+      at = (h, i) => (Array.isArray(h) ? h[i] : h),
+      a = corners.map(([x, z], i) => [x, at(low, i), z]),
+      b = corners.map(([x, z], i) => [x, at(high, i), z]);
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4;
+      v.push(...a[i], ...a[j], ...b[j], ...a[i], ...b[j], ...b[i]);
+    }
+    v.push(...b[0], ...b[1], ...b[2], ...b[0], ...b[2], ...b[3], ...a[0], ...a[2], ...a[1], ...a[0], ...a[3], ...a[2]);
+  };
+
+  function roadBridges(bridges, name, joined = new Set(), parapets = {}) {
+    const roads = [];
+    for (const b of bridges) {
+      const [cx, cz] = b.centre,
+        [ux, uz] = b.axis,
+        p = (t, n) => [cx + ux * t - uz * n, cz + uz * t + ux * n],
+        plan = (t0, t1, n0, n1) => [p(t0, n0), p(t1, n0), p(t1, n1), p(t0, n1)],
+        [t0, t1] = b.span,
+        [left, right] = b.flat,
+        w = b.half,
+        foot = b.formation - 0.6;
+      block(b.foot ? timber : iron, plan(t0, t1, -w, w), b.deck - (b.foot ? 0.35 : 0.8), b.deck - 0.08);
+      // Brick from the foot of the cutting to the street, and one pier where the opening is wide.
+      if (!b.foot) {
+        block(brick, plan(t0, left - 0.3, -w - 0.2, w + 0.2), foot, b.deck - 0.8);
+        block(brick, plan(right + 0.3, t1, -w - 0.2, w + 0.2), foot, b.deck - 0.8);
+      }
+      const tracks = [...b.tracks].sort((x, y) => x - y);
+      let gap = [0, 0];
+      for (let i = 1; i < tracks.length; i++) {
+        const g = tracks[i] - tracks[i - 1];
+        if (g > 4.6 && g > gap[0]) gap = [g, (tracks[i] + tracks[i - 1]) / 2];
+      }
+      if (gap[0]) block(brick, plan(gap[1] - 0.4, gap[1] + 0.4, -w, w), foot, b.deck - (b.foot ? 0.35 : 0.8));
+      for (const s of [-1, 1]) {
+        if (b.foot) {
+          block(iron, plan(t0, t1, s * w - 0.06, s * w + 0.06), b.deck + 1.05, b.deck + 1.15);
+          for (let t = t0; t <= t1 + 0.01; t += (t1 - t0) / 12)
+            block(iron, plan(t - 0.05, t + 0.05, s * w - 0.05, s * w + 0.05), b.deck, b.deck + 1.1);
+          // Steps down to the ground at each end.
+        } else {
+          const [from, to] = parapets[b.name] ?? [t0 - 1.5, t1 + 1.5];
+          block(brick, plan(from, to, s * w - 0.2, s * w + 0.2), b.deck - 0.8, b.deck + 1.3);
+        }
+      }
+      if (b.foot) for (const t of [t0, t1]) block(timber, plan(t - 0.3, t + 0.3, -w, w), foot, b.deck - 0.35);
+      // The street lies on the deck and runs down from it; where it is one of the northern streets, they carry it on.
+      const along = ([x, , z]) => (x - cx) * ux + (z - cz) * uz,
+        rows = b.road.map((row) =>
+          row.map((q) => {
+            const t = along(q);
+            return [q[0], Math.max(q[1], b.deck + 0.04 - Math.max(0, t0 - t, t - t1) / 17), q[2]];
+          })
+        ),
+        laid = joined.has(b.name) ? rows.filter((row) => along(row[1]) > t0 - 0.2 && along(row[1]) < t1 + 0.2) : rows;
+      for (let i = 1; i < laid.length; i++)
+        for (const k of [0, 1]) {
+          const [q, r] = [laid[i - 1], laid[i]];
+          roads.push(...q[k], ...q[k + 1], ...r[k + 1], ...q[k], ...r[k + 1], ...r[k]);
+        }
+    }
+    const dirt = dirtMaterial(THREE, m);
+    dirt.side = THREE.DoubleSide;
+    mesh(new Float32Array(roads), dirt, name);
+  }
+
+  // The deck over each opening in a bank, with plate girders at its sides; the brick faces of the bank; and columns.
+  function railBridges({ spans, walls = [], columns = [] }) {
+    const push = (material, ...points) => {
+      if (!out.has(material)) out.set(material, []);
+      for (const p of points) out.get(material).push(...p);
+    };
+    for (const { ring, side, depth } of spans) {
+      const cover = THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), []); // prettier-ignore
+      for (const t of cover) {
+        push(iron, ...t.map((i) => [ring[i][0], ring[i][2] - depth, ring[i][1]]));
+        push(stone, ...t.map((i) => [ring[i][0], ring[i][2] + 0.02, ring[i][1]]));
+      }
+      ring.forEach(([ax, az, ay], i) => {
+        const [bx, bz, by] = ring[(i + 1) % ring.length],
+          up = side[i] ? 0.95 : 0,
+          p = [ax, ay - depth, az],
+          q = [bx, by - depth, bz],
+          r = [bx, by + up, bz],
+          s = [ax, ay + up, az];
+        push(iron, p, q, r, p, r, s);
+      });
+    }
+    for (const [ax, az, a0, a1, bx, bz, b0, b1] of walls)
+      push(brick, [ax, a0, az], [bx, b0, bz], [bx, b1, bz], [ax, a0, az], [bx, b1, bz], [ax, a1, az]);
+    for (const [x, z, y0, y1] of columns) {
+      const at = (r) => [[x - r, z - r], [x + r, z - r], [x + r, z + r], [x - r, z + r]]; // prettier-ignore
+      block(iron, at(0.24), y0, y1);
+      block(iron, at(0.45), y1 - 0.35, y1);
+      block(brick, at(0.5), y0, y0 + 0.7);
+    }
+  }
+  return { out, block, brick, iron, stone, timber, slate, roadBridges, railBridges };
 }

@@ -7,6 +7,7 @@ apart (gauged). The hand-read register
 data/maps/stratford-yards-1893.txt then says what is not a track, and adds what the follower missed.
 
     python3 scripts/trace_stratford_yards.py            # about a minute
+    python3 scripts/trace_stratford_yards.py west       # the lines and goods yards from Hackney Wick to Poplar
 """
 import json
 import sys
@@ -21,10 +22,12 @@ from scipy.ndimage import map_coordinates, median_filter
 import factory_map_sources as F
 
 ROOT = Path(__file__).resolve().parents[1]
-BOX = (-1900, -3260, -60, -850)  # x0, z0, x1, z1
+BOXES = {"stratford": (-1900, -3260, -60, -850), "west": (-2250, -1500, -350, 2960), "blackwall": (-380, 2330, 100, 2960)}  # x0, z0, x1, z1
+PLACE = sys.argv[1] if len(sys.argv) > 1 else "stratford"
+BOX = BOXES[PLACE]
 PX = 0.25  # metres to a sample
 HALF = 0.72  # from the middle of a track to its rails
-OUT = ROOT / "data/maps/stratford-yard-tracks.json"
+OUT = ROOT / f"data/maps/{PLACE}-yard-tracks.json"
 TURNS = 90
 WIDEST = 1.68  # metres between the drawn rails of a track, centre to centre; the space between tracks measures 1.75 to 2.2
 
@@ -133,7 +136,7 @@ def main():
             i, j = round((b[1] - z0) / PX), round((b[0] - x0) / PX)
             for whole, part in zip((im, best, turn), parts):
                 whole[i:i + part.shape[0], j:j + part.shape[1]] = part
-    np.savez(ROOT / ".perf/yard-ink.npz", im=im, best=best, turn=turn)
+    np.savez(ROOT / f".perf/yard-ink-{PLACE}.npz", im=im, best=best, turn=turn)
     tracks = [q for t in trace(im, best, turn) for q in gauged(im, t)]
     OUT.write_text(json.dumps({"box": BOX, "tracks": tracks}))
     print(len(tracks), "tracks", round(sum(np.hypot(*np.diff(np.array(t), axis=0).T).sum() for t in tracks) / 1000, 1), "km")

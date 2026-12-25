@@ -359,7 +359,82 @@
     "ger-transition": [
       "Wagon building at Temple Mills (Great Eastern Railway Society)",
       "https://www.gersociety.org.uk/rolling-stock/wagons/transition"
-    ]
+    ],
+    "sol-docks": [
+      "The East India Docks: buildings (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp585-592"
+    ],
+    "sol-docks-history": [
+      "The East India Docks: the docks (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp582-585"
+    ],
+    "sol-brunswick": [
+      "Brunswick Wharf (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp593-600"
+    ],
+    "sol-yards": [
+      "Blackwall Yard (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp565-574"
+    ],
+    "sol-road": [
+      "East India Dock Road, north side (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp147-153"
+    ],
+    "sol-baths": [
+      "East India Dock Road: public buildings (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp153-170"
+    ],
+    "sol-allsaints": [
+      "All Saints’ Church, Poplar (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp176-180"
+    ],
+    "sol-newby": [
+      "Newby Place area (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp180-188"
+    ],
+    "sol-highst": [
+      "Poplar High Street (Survey of London, vols 43-44)",
+      "https://www.british-history.ac.uk/survey-london/vols43-4/pp61-77"
+    ],
+    "sol-bromley": [
+      "St Mary’s Church, Bromley (Survey of London, vol. 1)",
+      "https://www.british-history.ac.uk/survey-london/vol1/pp3-13"
+    ],
+    "gas-report": [
+      "Poplar Gasworks: historical report (Archaeology Data Service)",
+      "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-480-1/dissemination/pdf/archaeol6-226949_1.pdf"
+    ],
+    "fish-island": [
+      "Fish Island and White Post Lane conservation area appraisal",
+      "https://www.queenelizabetholympicpark.co.uk/sites/default/files/attachments/Fish%20Island%20and%20White%20Post%20Lane%20Conservation%20Area%20Appraisal%20V2.pdf"
+    ],
+    "clarnico": [
+      "Clarke, Nickolls and Coombs (Let’s Look Again)",
+      "https://letslookagain.com/2016/04/clarke-nickolls-coombs/"
+    ],
+    "bryant-wiki": ["Bryant and May (Wikipedia)", "https://en.wikipedia.org/wiki/Bryant_%26_May"],
+    "bow-works-wiki": ["Bow railway works (Wikipedia)", "https://en.wikipedia.org/wiki/Bow_railway_works"],
+    "bow-station-wiki": ["Bow railway station (Wikipedia)", "https://en.wikipedia.org/wiki/Bow_railway_station"],
+    "bow-church-wiki": ["St Mary’s Church, Bow (Wikipedia)", "https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Bow"],
+    "bow-hall-list": [
+      "Bromley Public Hall (British Listed Buildings)",
+      "https://britishlistedbuildings.co.uk/101251500-bromley-public-hall-bromley-north-ward"
+    ],
+    "ezitis": ["St Andrew’s Hospital, Bow (Lost Hospitals of London)", "https://ezitis.myzen.co.uk/standrewsbow.html"],
+    "michael-list": [
+      "Church of St Michael and All Angels (British Listed Buildings)",
+      "https://britishlistedbuildings.co.uk/101065049-church-of-st-michael-and-all-angels-lansbury-ward"
+    ],
+    "devons-shed": [
+      "Broad Street and the North London Railway (Subterranea Britannica)",
+      "https://www.subbrit.org.uk/sb-sites/stations/b/broad_street/"
+    ],
+    "south-bromley": [
+      "South Bromley station (Subterranea Britannica)",
+      "https://www.subbrit.org.uk/sb-sites/stations/s/south_bromley/"
+    ],
+    "old-ford-wiki": ["Old Ford railway station (Wikipedia)", "https://en.wikipedia.org/wiki/Old_Ford_railway_station"],
+    "canal-wiki": ["Hertford Union Canal (Wikipedia)", "https://en.wikipedia.org/wiki/Hertford_Union_Canal"]
   },
   "cards": {
     "odams": {
@@ -2446,6 +2521,229 @@
         "Goods wagons were sorted here into trains. The sidings were first laid in the early 1870s. Wagons were repaired here by 1884, and built here from 1896."
       ],
       "sources": ["ger-transition", "os"]
+    },
+    "hackney-wick": {
+      "text": [
+        "A corner of factories and new terraces between the River Lea and the North London Railway. Its works made sweets, dyes, rubber, chemicals and wallpaper."
+      ],
+      "sources": ["fish-island", "os"]
+    },
+    "old-ford-district": {
+      "text": [
+        "Old Ford takes its name from a crossing of the River Lea. By the 1890s railway goods yards, dye works and rows of small houses had covered the fields around it."
+      ],
+      "sources": ["fish-island", "os"]
+    },
+    "bow-district": {
+      "text": [
+        "Bow stands on the main road from London to Essex, on the west bank of the Lea. The river was the boundary: Bow was in London, and Stratford and West Ham were not."
+      ],
+      "sources": ["os", "bow-church-wiki"]
+    },
+    "bromley-district": {
+      "text": [
+        "Bromley, often called Bromley-by-Bow, lay between Bow and Poplar. A workhouse, a hospital for the poor, gas works and mills stood here among streets of small houses."
+      ],
+      "sources": ["os", "ezitis"]
+    },
+    "poplar-district": {
+      "text": [
+        "Many people in Poplar worked in the docks, the shipyards and the railway depots. Its houses filled the ground between the East India Dock Road and the River Lea."
+      ],
+      "sources": ["os", "sol-road"]
+    },
+    "blackwall": {
+      "text": [
+        "Ships were built and repaired at Blackwall for some three hundred years. The two dry docks of Blackwall Yard still opened to the Thames in the 1890s."
+      ],
+      "sources": ["sol-yards", "os"]
+    },
+    "east-india-import-dock": {
+      "text": [
+        "Built for the East India Company, whose ships brought tea, silk and spices from Asia. A brick wall nearly 20 feet high kept thieves out.",
+        "By the 1890s the company was gone and the long sheds on the north quay held jute from Bengal, to be spun into sacking."
+      ],
+      "sources": ["sol-docks", "sol-docks-history"]
+    },
+    "east-india-export-dock": {
+      "text": [
+        "Ships loaded here after they had been emptied in the larger dock beside it. In 1897 a new cut joined it straight to the basin."
+      ],
+      "sources": ["sol-docks-history", "sol-docks"]
+    },
+    "east-india-dock-basin": {
+      "text": [
+        "Ships waited here between the docks and the locks to the Thames. The larger lock, opened in 1879, was 65 feet wide. Mail steamers of the Castle Line left from this basin for South Africa."
+      ],
+      "sources": ["sol-docks", "sol-docks-history"]
+    },
+    "dock-gate": {
+      "text": [
+        "The main gate of the docks, built in 1805 to 1807 and nearly 70 feet high. It closed the view along the East India Dock Road.",
+        "Trade unionists held open-air meetings in the space in front of it. The gate was taken down in 1912."
+      ],
+      "sources": ["sol-docks"]
+    },
+    "brunswick-hotel": {
+      "text": [
+        "Opened in the 1830s so that visitors could dine beside the Thames. From 1874 it was a depot for emigrants, who waited here for ships to New Zealand."
+      ],
+      "sources": ["sol-brunswick"]
+    },
+    "blackwall-station": {
+      "text": [
+        "The end of the London and Blackwall Railway, opened in 1840. Passengers stepped from the trains to the river steamers at Brunswick Wharf."
+      ],
+      "sources": ["sol-brunswick", "os"]
+    },
+    "poplar-dock": {
+      "text": [
+        "A dock for the railways. Coal and goods passed here between ships, barges and the wagons of several railway companies, each with its own depot on the quay."
+      ],
+      "sources": ["os", "sol-yards"]
+    },
+    "poplar-gas-works": {
+      "text": [
+        "The Commercial Gas Company made gas here from coal, brought up Bow Creek by barge. Gas from this works was first sold in November 1878.",
+        "The larger gasholder, finished in 1882, was 67 metres wide. Its iron frame stood 42 metres high."
+      ],
+      "sources": ["gas-report"]
+    },
+    "all-saints-poplar": {
+      "text": [
+        "Built from 1821 to 1823, when Poplar was growing rich from the docks. The spire is about 190 feet high and could be seen by sailors on the Thames."
+      ],
+      "sources": ["sol-allsaints"]
+    },
+    "all-hallows-east-india-docks": {
+      "text": [
+        "Built in 1879 and 1880 of rough grey ragstone, for the families living beside the East India Docks. It was pulled down in 1952."
+      ],
+      "sources": ["sol-road"]
+    },
+    "poplar-hospital": {
+      "text": [
+        "A hospital for people hurt in accidents. Work in the docks, on ships and in the railway yards was dangerous, and the dock gate was just across the road."
+      ],
+      "sources": ["sol-road"]
+    },
+    "poplar-town-hall": {
+      "text": [
+        "Built in 1870 and 1871 in yellow brick with granite columns. Six stone women hold up the front of its upper floor."
+      ],
+      "sources": ["sol-newby"]
+    },
+    "poplar-baths": {
+      "text": [
+        "Opened in 1852. Most houses in Poplar had no bathroom, so people paid a small sum to wash themselves and their clothes here."
+      ],
+      "sources": ["sol-baths"]
+    },
+    "queens-poplar": {
+      "text": [
+        "A music hall on Poplar High Street, rebuilt in 1873 with iron columns in a Moorish style. It could hold 3,100 people."
+      ],
+      "sources": ["sol-highst"]
+    },
+    "st-michael-poplar": {
+      "text": [
+        "Built in 1864 and 1865 in yellow brick with bands of red and black. The tower has a clock on each side."
+      ],
+      "sources": ["michael-list"]
+    },
+    "sick-asylum": {
+      "text": [
+        "A hospital for poor people from the workhouses, opened in 1871 with 572 beds. Its long wards stood apart so that air and light could reach both sides."
+      ],
+      "sources": ["ezitis"]
+    },
+    "stepney-workhouse": {
+      "text": [
+        "People with no money and nowhere to live could be given a bed and food here, but the rules were strict and the adults had to work."
+      ],
+      "sources": ["os"]
+    },
+    "st-mary-bromley": {
+      "text": [
+        "Rebuilt in 1842 and 1843 on the site of a medieval priory, St Leonard’s, that gave its name to the street. Bombs destroyed the church in the Second World War."
+      ],
+      "sources": ["sol-bromley", "os"]
+    },
+    "bow-church": {
+      "text": [
+        "St Mary’s stands on an island in the middle of Bow Road. Its tower was built in the fifteenth century. Part of the roof fell in 1896 and was repaired."
+      ],
+      "sources": ["bow-church-wiki"]
+    },
+    "bow-station": {
+      "text": [
+        "The grandest station on the North London Railway, finished in 1870. Trains ran below the street, and above the booking hall was a concert hall."
+      ],
+      "sources": ["bow-station-wiki"]
+    },
+    "bow-works": {
+      "text": [
+        "The North London Railway built and repaired its own engines and carriages here. At its busiest the works employed 750 people."
+      ],
+      "sources": ["bow-works-wiki"]
+    },
+    "match-factory": {
+      "text": [
+        "Bryant and May made matches here. In 1888 about 1,400 women and girls stopped work over fines, low pay and the danger of white phosphorus, which rotted the jaw. They won, and formed a trade union."
+      ],
+      "sources": ["bryant-wiki"]
+    },
+    "bromley-vestry-hall": {
+      "text": [
+        "The offices of the parish of Bromley, built about 1880 with a stone front. The parish looked after the streets, drains and lamps."
+      ],
+      "sources": ["bow-hall-list"]
+    },
+    "grove-hall": {
+      "text": [
+        "A private hospital for people with mental illness. Its gardens filled much of the ground between Fairfield Road and the River Lea."
+      ],
+      "sources": ["os"]
+    },
+    "old-ford-station": {
+      "text": [
+        "Opened in 1867 on the North London Railway. The station building stood over the tracks, beside the road bridge."
+      ],
+      "sources": ["old-ford-wiki", "os"]
+    },
+    "wick-lane-rubber": {
+      "text": [
+        "A four-storey rubber works built in the 1880s. Rubber from the tropics became waterproof cloth, hoses and parts for machines."
+      ],
+      "sources": ["fish-island"]
+    },
+    "clarnico": {
+      "text": [
+        "Clarke, Nickolls and Coombs made sweets, jam and chocolate at Hackney Wick. By 1896 the works covered five acres and about 1,500 people worked there."
+      ],
+      "sources": ["clarnico"]
+    },
+    "devons-road-engine-sheds": {
+      "text": [
+        "Sheds for the engines of the North London Railway, opened in 1882. Each of the two had ten tracks inside."
+      ],
+      "sources": ["devons-shed"]
+    },
+    "south-bromley-station": {
+      "text": ["Opened in 1884. Its one platform lay between the tracks, with the station building above them."],
+      "sources": ["south-bromley"]
+    },
+    "hertford-union-canal": {
+      "text": [
+        "A short canal of 1830 that joins the Regent’s Canal to the River Lea. It let barges pass between them without going down to the Thames."
+      ],
+      "sources": ["canal-wiki"]
+    },
+    "orchard-place": {
+      "text": [
+        "A narrow tongue of land almost circled by Bow Creek. A few rows of cottages stood among an oil refinery, iron works, a sugar refinery and oil mills."
+      ],
+      "sources": ["survey-orchard", "os"]
     }
   }
 }

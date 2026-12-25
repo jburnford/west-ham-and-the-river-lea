@@ -314,7 +314,9 @@ const drawnPlinths = buildingPlinths({
   data,
   materials: { brick: new THREE.MeshStandardMaterial() },
 });
-assert.equal(drawnPlinths.plinths, Object.keys(plinthRecords).length, 'every plinth drawn');
+// The first High Street frontages are no longer drawn: the mapped houses that replaced them carry their own footings.
+const standing = Object.keys(plinthRecords).filter((id) => !id.startsWith('high-street-'));
+assert.equal(drawnPlinths.plinths, standing.length, 'every plinth drawn');
 console.log(
   JSON.stringify(
     {

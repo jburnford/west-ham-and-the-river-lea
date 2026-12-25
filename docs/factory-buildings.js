@@ -1,6 +1,7 @@
 // Individually registered period-map envelopes. Elevations remain reconstructions.
 // Batched surfaces keep the several hundred ranges inexpensive to draw.
 import { createRandom } from './lib/prng.js';
+import { isWorks, worksFronts } from './works-fronts.js';
 // Every works uses the same corrugated sheet, including in the scene dump.
 const sheets = new WeakMap();
 function corrugatedSheet(THREE) {
@@ -76,6 +77,25 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
     tri(material, a, b, c);
     tri(material, a, c, d);
   }
+  // A picture stretched once over a four-cornered panel.
+  function panel(material, a, b, c, d) {
+    if (!batches.has(material)) batches.set(material, { positions: [], uv: [] });
+    const batch = batches.get(material);
+    batch.positions.push(...a, ...b, ...c, ...a, ...c, ...d);
+    batch.uv.push(0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0);
+  }
+  const works = data.buildings.some(isWorks)
+    ? worksFronts({
+        THREE,
+        materials: m,
+        buildings: data.buildings,
+        walls: { brick: stock, redbrick, dark: m.window },
+        roofs: { slate: m.roof, iron: ironRoof },
+        tri,
+        quad,
+        panel,
+      })
+    : null;
   // Clip each roof plane to its own footprint, including adjoining-range cutouts.
   function clip(poly, axis, value, greater) {
     const result = [];
@@ -116,8 +136,10 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
     const world = ([u, v], y) => [b.x + u * c - v * s, y + (b.landscapeLift ?? 0), b.z + u * s + v * c];
     const base = b.baseHeight ?? 0.12,
       h = b.height,
-      wall = b.finish === 'pale' ? pale : walls[b.material] || stock;
-    const roofMaterial = b.roofMaterial === 'iron' ? ironRoof : m.roof;
+      plain = works && isWorks(b),
+      look = plain ? works.look(b) : {},
+      wall = look.wall ?? (b.finish === 'pale' ? pale : walls[b.material] || stock);
+    const roofMaterial = look.roof ?? (b.roofMaterial === 'iron' ? ironRoof : m.roof);
     const axis = b.roofAxis === 'x' ? 1 : 0;
     const lo = b.localBounds[0][axis],
       hi = b.localBounds[1][axis],
@@ -137,6 +159,7 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
           0
         );
       if (signedArea(local) < 0) local.reverse();
+      if (plain) counts.windows += works.dress(b, local, { world, base, h, wall, roofHeight, axis, lo, bay, signed: signedArea(local) }); // prettier-ignore
       // Interior walls face into the opening, including mapped chimney wells.
       for (const hole of holes) if (signedArea(hole) > 0) hole.reverse();
       for (const ring of [local, ...holes])
@@ -174,7 +197,9 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
             }
           }
           // Fenestration is an explicit typological estimate; no random apparatus.
-          if (length < (b.lancets ? 4 : 5)) continue;
+          if (plain) continue;
+          // The stepped fronts of halls and banks are glazed on their short walls too.
+          if (length < (b.style === 'hall' ? 2 : b.lancets ? 4 : 5)) continue;
           const normal = [((z[1] - a[1]) / length) * 0.035, (-(z[0] - a[0]) / length) * 0.035];
           const bays = b.facadeBays || Math.max(1, Math.floor(length / 4.1));
           if (b.facadeBays)

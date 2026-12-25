@@ -29,6 +29,7 @@ SIDE = np.arange(-18, 18.01, CELL)  # metres across the street
 REACH = 6
 LEAST = 4.5
 GAP = 0.3  # clear of the house fronts
+ALLOWED = 4 / 3  # square metres of street over the mapped buildings, for each street
 LINK = 0  # metres of open ground an end is carried across to the street it points at
 
 
@@ -227,7 +228,7 @@ def main(tracks, fences):
     print(len(streets), "streets;", round(sum(l.length for l in lines) / 1000, 1), "km;", len(buildings), "buildings; streets over buildings:", round(total), "m2")
     for w in sorted(worst, reverse=True):
         print(*w)
-    assert total < 400 * len(streets) / 300, "a street runs through houses: check the register"
+    assert total < ALLOWED * len(streets), "a street runs through houses: check the register"
 
 
 if __name__ == "__main__":

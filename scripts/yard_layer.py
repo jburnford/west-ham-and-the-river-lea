@@ -17,7 +17,7 @@ from trace_south_streets import footprints
 
 LEAST = 2.1  # quays stand at least half a metre above ordinary high water, 1.578
 FOOT = -2.6  # foot of the quay walls, below low water
-YARDS = ("thames-ironworks", "victoria-wharves", "silvertown-wharves", "thames-refinery", "silvertown-gasworks", "marsh-ditches")  # in the order the scene applies them
+YARDS = ("thames-ironworks", "victoria-wharves", "silvertown-wharves", "thames-refinery", "silvertown-gasworks", "marsh-ditches", "lea-west")  # in the order the scene applies them
 NONE = np.empty((0, 3, 3), "<f4")
 
 
@@ -109,7 +109,8 @@ class Ground:
                 self.parts[name] = kept
                 if name in ("thames", "system"):
                     self.surfaces.append(edges)
-            self.removed += yard["groundCuts"]["system"]["removedTriangles"]
+            system = yard["groundCuts"]["system"]
+            self.removed += system["removedTriangles"] - system.get("removedCopings", 0)
             self.surfaces += [inputs.indexed(s["positionFile"], s["indexFile"]) for s in yard["surfaces"].values()]
         if east:  # the ground the borough railways laid over the plain, north-east of Plaistow (build_borough_railways.py)
             s = data("borough-railways")["surfaces"]["ground"]
@@ -144,7 +145,10 @@ class Ground:
         """Take an envelope out of the ground; returns the record the scene needs to do the same."""
         cuts = {k: cut_mesh(k, self.parts[k], envelope, name) for k in sources}
         first = self.system["bankSections"]["materialGroups"][0]
-        assert all(3 * (s + n) <= first["count"] - 3 * self.removed for s, n in cuts["system"]["dropTriangleRanges"]), "the cut leaves the ground group"
+        earth = first["count"] // 3 - self.removed  # the triangles after these are the copings of the river walls, another material
+        copings = sum(max(0, s + n - max(s, earth)) for s, n in cuts["system"]["dropTriangleRanges"])
+        if copings:
+            cuts["system"]["removedCopings"] = copings
         return cuts
 
     def planes(self, envelope):

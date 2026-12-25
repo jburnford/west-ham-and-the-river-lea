@@ -26,10 +26,10 @@ export async function loadStratfordWorks(load) {
   return data;
 }
 
-export function stratfordWorks({ THREE, scene, data, materials: m, box, cylinder, beam }) {
+// Also draws the sheds, platforms, signal boxes and vehicles of the west bank (lea-west.js), which has its own ground.
+export function stratfordWorks({ THREE, scene, data, materials: m, box, cylinder, beam, name = 'Stratford works' }) {
   if (!data) return null;
-  const name = 'Stratford works',
-    kit = yardKit({ THREE, scene, materials: m, data, name }),
+  const kit = yardKit({ THREE, scene, materials: m, data, name }),
     { tint, batch, quad, bar, frame, stone, timber, plank, trim, slate, glass, iron, dark } = kit,
     mesh = plainMesh(THREE, scene),
     stock = tint(m.brick, '#8f8272'),
@@ -41,20 +41,22 @@ export function stratfordWorks({ THREE, scene, data, materials: m, box, cylinder
   /* ---------- Ground, walls and tracks ---------- */
   const cinder = roadMaterial(THREE, m, 'cinder');
   cinder.color.set('#8a929c');
-  const { yard, passage, banks } = data.surfaces,
-    flat = yard.indices.length - yard.steep * 3;
-  mesh(yard.positions, cinder, `${name} — railway ground`, yard.indices.slice(0, flat));
-  mesh(yard.positions.slice(), soot, `${name} — walls of the pass`, yard.indices.slice(flat));
-  mesh(passage.positions, cinder, `${name} — floor of the pass`, passage.indices);
-  kit.land(banks.positions, banks.indices, m.land, `${name} — banks`, null);
-  for (const k of ['thames', 'system'])
-    if (data.groundCuts[k].edges.length) kit.land(data.groundCuts[k].edges, null, m.land, `${name} — ground beside it, ${k}`, null); // prettier-ignore
-  for (const [ax, az, ay, bx, bz, by, foot] of data.skirts)
-    quad(soot, [ax, foot, az], [bx, foot, bz], [bx, by + 0.02, bz], [ax, ay + 0.02, az]);
+  if (data.surfaces.yard) {
+    const { yard, passage, banks } = data.surfaces,
+      flat = yard.indices.length - yard.steep * 3;
+    mesh(yard.positions, cinder, `${name} — railway ground`, yard.indices.slice(0, flat));
+    mesh(yard.positions.slice(), soot, `${name} — walls of the pass`, yard.indices.slice(flat));
+    mesh(passage.positions, cinder, `${name} — floor of the pass`, passage.indices);
+    kit.land(banks.positions, banks.indices, m.land, `${name} — banks`, null);
+    for (const k of ['thames', 'system'])
+      if (data.groundCuts[k].edges.length) kit.land(data.groundCuts[k].edges, null, m.land, `${name} — ground beside it, ${k}`, null); // prettier-ignore
+    for (const [ax, az, ay, bx, bz, by, foot] of data.skirts)
+      quad(soot, [ax, foot, az], [bx, foot, bz], [bx, by + 0.02, bz], [ax, ay + 0.02, az]);
+  }
   railMeshes(THREE, m, mesh, name, data.railsData, data.sleepersData);
 
   // The pass under the main line: walls, girders and a parapet over each mouth.
-  {
+  if (data.passage) {
     const { corners: c, top, bed } = data.passage,
       at = (i, y) => [c[i][0], y, c[i][1]];
     quad(cinder, at(0, top[0]), at(1, top[1]), at(2, top[2]), at(3, top[3]));
@@ -227,7 +229,7 @@ export function stratfordWorks({ THREE, scene, data, materials: m, box, cylinder
       for (let k = 0; k <= n; k++) f.block(kit.darkRed, (l * k) / n - 0.3, (l * k) / n + 0.3, -0.4, b.height + 1.2, ...d(0, 0.18)); // prettier-ignore
     });
   }
-  {
+  if (data.buildings.some((b) => b.front)) {
     const y = data.buildings.find((b) => b.front).landscapeLift + 0.3,
       f = frame([-311.9, -1502.3], [0.0716, 0.997], y),
       s = f(0, 0, 1)[0] < f(0, 0, 0)[0] ? 1 : -1,
@@ -531,6 +533,9 @@ export function stratfordWorks({ THREE, scene, data, materials: m, box, cylinder
     Y14: (at) => engine(at, 'black', { front: 6.8, back: -1.3, smoke: 5, fire: 1.3, cab: 0, wheels: [[4.7, 0.75], [2.45, 0.75], [0.1, 0.75]], tender: [-7, -2] }), // prettier-ignore
     T19: (at) => engine(at, 'blue', { front: 7, back: -1.4, smoke: 5.1, fire: 1.2, cab: -0.1, wheels: [[5.6, 0.61], [3.1, 1.07], [0.4, 1.07]], tender: [-7.1, -2.1] }), // prettier-ignore
     M15: (at) => engine(at, 'blue', { front: 4.95, back: -4.95, smoke: 3.1, fire: -0.4, cab: -1.4, tanks: 1.4, wheels: [[3.6, 0.57], [1.2, 0.81], [-1.2, 0.81], [-3.7, 0.57]] }), // prettier-ignore
+    // North London Railway tanks: black; the passenger class with a bogie in front, the goods class on six wheels.
+    N44: (at) => engine(at, 'black', { front: 4.9, back: -4.7, smoke: 2.9, fire: -0.5, cab: -1.5, tanks: 1.3, wheels: [[3.9, 0.42], [2.2, 0.42], [-0.2, 0.84], [-2.9, 0.84]] }), // prettier-ignore
+    N60: (at) => engine(at, 'black', { front: 4.1, back: -4.1, smoke: 2.4, fire: -0.6, cab: -1.7, tanks: 1.6, wheels: [[2.4, 0.66], [0, 0.66], [-2.3, 0.66]] }), // prettier-ignore
     R24: (at) => engine(at, 'blue', { front: 3.85, back: -3.85, smoke: 2.3, fire: -0.6, cab: -1.6, tanks: 1.2, wheels: [[2.2, 0.61], [0, 0.61], [-2.1, 0.61]] }), // prettier-ignore
   };
   for (const [kind, x, z, y, turn, n] of data.stock) vehicles[kind](frame([x, z], [Math.cos(turn), Math.sin(turn)], y), n); // prettier-ignore

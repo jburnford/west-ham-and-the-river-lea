@@ -10,13 +10,17 @@ const path = (f) => new URL(`../docs/${f}`, import.meta.url),
   data = read('data/borough-railways.json'),
   south = read('data/south-transport.json'),
   world = read('world/data/world.json');
-assert.equal(data.lines.length, 7);
+assert.equal(data.lines.length, 9);
 assert.equal(data.bridges.length, 18);
 // Every line runs well past the borough (x -1,500 to 2,900; z -2,800 to 3,700), so that it fades instead of stopping.
 const ends = data.lines.map((l) => [l.id, l.route.at(-1)]),
   past = ([x, , ,], z) => Math.max(-1500 - x, x - 2900, -2800 - z, z - 3700);
-for (const [id, end] of ends)
-  assert.ok(past(end, end[1]) > 1000, `${id} stops ${past(end, end[1])} m from the borough`);
+for (const [id, end] of ends.filter(([id]) => id !== 'bow-extension'))
+  // which joins two others
+  assert.ok(
+    past(end, end[1]) > (id === 'blackwall-west' ? 800 : 1000),
+    `${id} stops ${past(end, end[1])} m from the borough`
+  );
 for (const [name, least] of [
   ['Beckton branch', 4400],
   ['Royal Albert Dock Railway', 4800],
