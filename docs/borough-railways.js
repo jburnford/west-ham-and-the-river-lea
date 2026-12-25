@@ -33,6 +33,10 @@ export function applyBoroughRailways(data) {
     );
   const drop = new Set(r.sewer.drop);
   data.infrastructure.sewerBanks = [...data.infrastructure.sewerBanks.filter((_, i) => !drop.has(i)), ...r.sewer.add];
+  // Its crest, line and railings follow the plan too (on_the_plan, scripts/build_borough_railways.py).
+  data.infrastructure.sewerCrestTriangles = r.sewer.crest;
+  data.infrastructure.sewerRailEdges = r.sewer.railEdges;
+  data.neighbourhood.sewer.route = r.sewer.route;
 }
 
 // Lift a stretch of an older line, bed, bank and bridge decks together, where the ground was drawn over it.

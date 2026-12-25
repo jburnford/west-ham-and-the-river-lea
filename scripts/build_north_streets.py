@@ -58,6 +58,28 @@ def write(stem, triangles):
     return {"positionFile": f"{NAME}.{stem}.f32", "indexFile": f"{NAME}.{stem}.u32.bin", "vertices": len(vertex), "triangles": len(index.ravel()) // 3}
 
 
+def retire(detail, housing):
+    """The rows first drawn round Stratford give way to houses raised one by one on the plan (build_canning_town.py). Those west of the Lea stay."""
+    lost = {r["id"] for r in detail["rows"] if r["group"] == "district"}
+    housing["gone"] = sorted(lost | set(housing["gone"]))
+    housing["rows"] = {k: v for k, v in housing["rows"].items() if k not in lost}
+    yards = []
+    for i, p in enumerate(detail["plots"]):
+        if p["rowId"] in lost:
+            housing["plots"].pop(str(i), None)
+        else:
+            yards += [Polygon(rings[0]).buffer(0.4) for rings in housing["plots"].get(str(i), p["polygons"])]
+    for i, p in enumerate(detail["forecourts"]):
+        if p["rowId"] in lost:
+            housing["forecourts"].pop(str(i), None)
+    keep = shapely.union_all(yards)
+    shapely.prepare(keep)
+    for i, w in enumerate(detail["walls"]):
+        w = housing["walls"].get(str(i), w)
+        if w and not keep.contains(LineString(w).centroid):
+            housing["walls"][str(i)] = None
+
+
 def build():
     inputs = Inputs(LEVELS)
     ground, rails, infra = Ground(inputs, YARDS), inputs.json("docs/data/borough-railways.json"), inputs.json("docs/data/infrastructure.json")
@@ -162,6 +184,7 @@ def build():
     detail = inputs.json("docs/data/housing-detail.json")
     bounds = shapely.union_all([kept, rivers, corridor, steep, sewer, *fixed])
     housing, plans = refit(detail, footprints, road, bounds)
+    retire(detail, housing)
     for key, move in housing["rows"].items():  # each stands on the ground as drawn under it
         g = Polygon(move["footprint"])
         q = shapely.get_coordinates(shapely.segmentize(g.exterior, 4))

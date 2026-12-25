@@ -242,6 +242,11 @@ function populateDestinations() {
     ['Silvertown streets and station', data.silvertownTown?.views ?? []],
     ['Canning Town streets and stations', data.canningTown?.views ?? []],
     ['Custom House and south Plaistow', data.customHouse?.views ?? []],
+    ['Plaistow', data.plaistow?.views ?? []],
+    ['Upton and Upton Park', data.upton?.views ?? []],
+    ['Stratford and West Ham village', data.stratford?.views ?? []],
+    ['Stratford New Town and Maryland', data.newTown?.views ?? []],
+    ['Forest Gate', data.forestGate?.views ?? []],
     ['Marsh ditches', data.yards?.['marsh-ditches'].views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
@@ -1226,7 +1231,7 @@ function buildScene() {
       // Enclosed cover remains below the carriageway at High Street.
       group.position.y = (ha + hb) / 2;
       group.rotation.z = Math.atan2(hb - ha, length);
-      box(group, 0, -0.5, 0, length, 0.48, sewer.crestWidth, materials.stone);
+      box(group, 0, -0.5, 0, length, 0.48, a[0] > 1100 ? 8.4 : sewer.crestWidth, materials.stone);
     }
   }
   // Join the parapets at bends so walking closer does not reveal gaps between segments.
@@ -1321,6 +1326,11 @@ function buildScene() {
   for (const [id, town] of [
     ['canning-town', 'canningTown'],
     ['custom-house', 'customHouse'],
+    ['plaistow', 'plaistow'],
+    ['upton', 'upton'],
+    ['stratford', 'stratford'],
+    ['stratford-new-town', 'newTown'],
+    ['forest-gate', 'forestGate'],
   ]) {
     mark(id);
     silvertownGround({ THREE, scene, data: data[town], materials });
@@ -1540,6 +1550,11 @@ try {
     silvertownTownData,
     canningTownData,
     customHouseData,
+    plaistowData,
+    uptonData,
+    stratfordData,
+    newTownData,
+    forestGateData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1577,6 +1592,11 @@ try {
     loadSilvertownTown(load),
     loadSilvertownTown(load, 'canning-town'),
     loadSilvertownTown(load, 'custom-house'),
+    loadSilvertownTown(load, 'plaistow'),
+    loadSilvertownTown(load, 'upton'),
+    loadSilvertownTown(load, 'stratford'),
+    loadSilvertownTown(load, 'stratford-new-town'),
+    loadSilvertownTown(load, 'forest-gate'),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1614,6 +1634,11 @@ try {
   data.silvertownTown = silvertownTownData;
   data.canningTown = canningTownData;
   data.customHouse = customHouseData;
+  data.plaistow = plaistowData;
+  data.upton = uptonData;
+  data.stratford = stratfordData;
+  data.newTown = newTownData;
+  data.forestGate = forestGateData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([

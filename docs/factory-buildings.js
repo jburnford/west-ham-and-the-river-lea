@@ -49,7 +49,15 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
   ironRoof.bumpMap.needsUpdate = true;
   ironRoof.bumpScale = 0.012;
   ironRoof.userData.surface = 'roof';
-  const walls = { brick: stock, redbrick, wood: m.wood, metal: m.iron, pale };
+  const facing = (colour) => {
+    const c = m.stone.clone();
+    c.color.set(colour);
+    return c;
+  };
+  const stone = facing('#8f8b7e'),
+    flint = facing('#6f6e6a'),
+    dressed = facing('#cfc9b8');
+  const walls = { brick: stock, redbrick, wood: m.wood, metal: m.iron, pale, stone, flint };
   function tri(material, a, b, c) {
     if (!batches.has(material)) batches.set(material, { positions: [], uv: [] });
     const batch = batches.get(material);
@@ -166,7 +174,7 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
             }
           }
           // Fenestration is an explicit typological estimate; no random apparatus.
-          if (length < 5) continue;
+          if (length < (b.lancets ? 4 : 5)) continue;
           const normal = [((z[1] - a[1]) / length) * 0.035, (-(z[0] - a[0]) / length) * 0.035];
           const bays = b.facadeBays || Math.max(1, Math.floor(length / 4.1));
           if (b.facadeBays)
@@ -204,6 +212,40 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
                   world(v, base + bottom)
                 );
               }
+            }
+          if (b.lancets) {
+            // Churches: pointed windows along the sides, and a group of three in a gable.
+            const gable = Math.abs(z[axis] - a[axis]) > 0.8 * length && length > 5.5,
+              many = gable ? 3 : Math.max(1, Math.floor(length / 3.9));
+            for (let k = 0; k < many; k++) {
+              const wide = gable ? Math.min(0.9, length * 0.075) : 0.55,
+                t = gable ? 0.5 + (k - 1) * ((wide * 2.5) / length) : (k + 0.5) / many,
+                y0 = base + (gable ? h * 0.42 : h * 0.24),
+                y1 = base + h * (gable ? (k === 1 ? 1.02 : 0.9) : 0.74);
+              const point = (q, y, out) => world(at(t + q / length).map((v, j) => v + normal[j] * out), y); // prettier-ignore
+              for (const [grow, out, material] of [
+                [0.16, 1, dressed],
+                [0, 1.6, m.window],
+              ]) {
+                // prettier-ignore
+                const e = wide / 2 + grow;
+                quad(
+                  material,
+                  point(-e, y0 - grow, out),
+                  point(-e, y1, out),
+                  point(e, y1, out),
+                  point(e, y0 - grow, out)
+                );
+                tri(material, point(-e, y1, out), point(0, y1 + e * 1.7, out), point(e, y1, out));
+              }
+            }
+            continue;
+          }
+          if (b.bands)
+            for (let floor = 1; floor <= b.storeys; floor++) {
+              const y = base + Math.min(h - 0.3, floor * 3.1 + 0.55),
+                [p, q] = [a, z].map((v) => v.map((c, j) => c + normal[j]));
+              quad(b.material === 'redbrick' ? dressed : redbrick, world(p, y), world(p, y + 0.3), world(q, y + 0.3), world(q, y)); // prettier-ignore
             }
           for (let floor = 0; floor < Math.max(1, Math.floor(b.storeys)); floor++)
             for (let k = 0; k < bays; k++) {

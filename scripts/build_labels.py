@@ -239,6 +239,93 @@ for name, rank, *parts in [("Romford Road", 1, 0.2, 0.6, 0.92), ("Forest Lane", 
         at = line.interpolate(part, normalized=True)
         add(name.replace("'", "\u2019"), "street", at.x, 12, at.y, rank)
 
+# The northern districts: every named building and public house of data/maps/west-ham-north-1893.txt, straight from the models.
+for name, x, y, z, rank in [("Stratford", 60, 34, -1260, 1), ("Stratford New Town", -160, 26, -2050, 1), ("Maryland Point", 330, 24, -1745, 2), ("Forest Gate", 1560, 28, -2130, 1), ("Woodgrange Estate", 2110, 22, -2110, 2),
+                            ("Upton", 1500, 24, -1190, 1), ("Upton Park", 2080, 22, -720, 1), ("West Ham", 480, 28, -620, 1), ("Plaistow", 1590, 24, 40, 1), ("West Ham Park", 1220, 12, -1000, 1)]:
+    add(name, "place", x, y, z, rank)
+# Only buildings with something to tell in docs/world/cards.json are named.
+NAMED = {"Town Hall": ("Town Hall", 1),
+         "Court House, West Ham Lane": ("West Ham Court House", 2),
+         "St John's Church, Stratford": ("St John’s Church, Stratford", 1),
+         "Theatre Royal": ("Theatre Royal", 2),
+         "Borough Theatre": ("Borough Theatre", 1),
+         "Technical Institute": ("Technical Institute", 1),
+         "Technical Institute of the Carpenters' Company": ("Carpenters’ Company Institute", 3),
+         "West Ham Hospital": ("West Ham Hospital", 2),
+         "Conference Hall, West Ham Lane": ("Conference Hall", 3),
+         "Police Station, West Ham Lane": ("West Ham Police Station", 3),
+         "Stratford Station": ("Stratford Station", 2),
+         "Stratford Market Station, booking office": ("Stratford Market Station", 3),
+         "Roman Catholic Chapel, High Street": ("Roman Catholic Chapel, High Street", 3),
+         "All Saints Church, West Ham": ("All Saints Church, West Ham", 1),
+         "Christ Church, High Street": ("Christ Church", 2),
+         "Congregational Church, the Grove": ("Congregational Church, The Grove", 2),
+         "Wesleyan Chapel, the Grove": ("Wesleyan Chapel, The Grove", 3),
+         "St Francis' Roman Catholic Church": ("St Francis’ Roman Catholic Church", 2),
+         "St Paul's Church": ("St Paul’s Church, New Town", 2),
+         "Baptist Chapel, Major Road": ("Baptist Chapel, Major Road", 3),
+         "Mechanics' Institute": ("Mechanics’ Institute", 3),
+         "Presbyterian Church, Maryland Point": ("Presbyterian Church, Maryland Point", 2),
+         "Board school, Leytonstone Road": ("Maryland Point School", 3),
+         "Board school, Carpenters Road": ("Carpenters Road School", 3),
+         "Board school, Salway Place": ("Salway Place School", 3),
+         "St Thomas's Church": ("St Thomas’s Church", 3),
+         "Board school, Odessa Road, boys": ("Odessa Road School", 3),
+         "Board school, Ham Park Road": ("Park School", 3),
+         "Board school, Upton Cross": ("Upton Cross School", 3),
+         "Board school, Upton Lane": ("Upton Lane School", 3),
+         "Board school, Cave Road": ("Cave Road School", 3),
+         "Forest Gate District School": ("Forest Gate District School", 2),
+         "St James's Church, Forest Lane": ("St James’s Church", 2),
+         "St Saviour's Church": ("St Saviour’s Church", 2),
+         "Emmanuel Church": ("Emmanuel Church", 2),
+         "Emmanuel Institute": ("Emmanuel Institute", 3),
+         "Baptist Chapel, Romford Road": ("Woodgrange Baptist Chapel", 2),
+         "Congregational Chapel, Romford Road": ("Congregational Church, Romford Road", 2),
+         "Wesleyan Chapel, Woodgrange Road": ("Wesleyan Chapel, Woodgrange Road", 2),
+         "Congregational Church, Sebert Road": ("Congregational Church, Sebert Road", 2),
+         "West Ham Cemetery, Nonconformist chapel": ("West Ham Cemetery", 2),
+         "St Antony's Roman Catholic Church": ("St Antony’s Church", 2),
+         "Ursuline Convent": ("Ursuline Convent", 3),
+         "St Peter's Church, Upton": ("St Peter’s Church, Upton", 2),
+         "Upton House, St Peter's Vicarage": ("Upton House", 3),
+         "St Mary's Church, Plaistow, nave": ("St Mary’s Church, Plaistow", 2),
+         "Plaistow Hospital": ("Plaistow Hospital", 3),
+         "Union Congregational Church, Balaam Street": ("Congregational Church, Balaam Street", 3),
+         "Balaam Street School, boys": ("Balaam Street School", 3),
+         "Chesterton House": ("Chesterton House", 3),
+         "Wesleyan Chapel, High Street, Plaistow": ("Wesleyan Chapel, Plaistow", 3),
+         "East London Cemetery, Nonconformist chapel": ("East London Cemetery", 2)}
+found = set()
+
+
+def add_pub(p, district):
+    """A pub's name over its door; pubs that share a name take their district into the id."""
+    text = p["name"].split(", ")[0]
+    key = re.sub(r"[^a-z]+", "-", text.lower()).strip("-")
+    add(text, "place", p["centre"][0], round(p["y"] + 14), p["centre"][1], 3, f"{key}-{district}" if any(l["id"] == key for l in labels) else key)
+
+
+for district in ("plaistow", "upton", "stratford", "stratford-new-town", "forest-gate"):
+    town = load(f"data/{district}.json")
+    for b in town["buildings"]:
+        if b["name"] not in NAMED or b["name"] in found:
+            continue
+        found.add(b["name"])
+        text, rank = NAMED[b["name"]]
+        top = max([b["height"] + b["roofRise"], *[t["height"] + t["spire"] for t in town["towers"] if Point(t["at"]).distance(Polygon(b["footprint"])) < 5]])
+        add(text, "place", b["x"], round(b["landscapeLift"] + b["baseHeight"] + top + 3), b["z"], rank)
+    for p in town["pubs"]:
+        if p["name"]:
+            add_pub(p, district)
+assert found == set(NAMED), set(NAMED) - found
+
+# The southern public houses named from Kelly's directory of 1896, beside those already listed by hand.
+for district in ("canning-town", "custom-house"):
+    for p in load(f"data/{district}.json")["pubs"]:
+        if p["name"] and not any(l["text"] == p["name"] and Point(l["at"][0], l["at"][2]).distance(Point(p["centre"])) < 15 for l in labels):
+            add_pub(p, district)
+
 # Follow the main Thames channel only. Keep the core search and its existing
 # river names unchanged. The widest low-water crossing avoids the creek arms.
 thames = load("data/thames-barking.json")

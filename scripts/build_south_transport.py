@@ -226,7 +226,7 @@ def build():
     plot, moved, inside = [], [], borough.intersection(box(-300, 1180, 3800, 3560).union(box(500, 600, 3800, 1200)))
     shapely.prepare(inside)
     estate = polygons(docks["envelope"])
-    housed = {g.wkb for name in DISTRICTS for g in outlines(name)}  # Canning Town and Custom House, whose houses stand (build_canning_town.py)
+    housed = {g.wkb for name, d in DISTRICTS.items() if not d.north for g in outlines(name)}  # Canning Town and Custom House, whose houses stand (build_canning_town.py)
     for g in footprints():
         if g.area < 4 or g.wkb in housed or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid) or DISTRICT.contains(g.centroid) or estate.contains(g.centroid):
             continue  # finished yards, the dock estate, and Silvertown, whose houses stand (build_silvertown_town.py)

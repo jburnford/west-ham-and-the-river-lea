@@ -225,8 +225,11 @@ export function tryStep(w, [x, feet, z], dx, dz, lift = 0) {
     const here = surfaceAt(w, x, z, feet + BODY.step, lift).water;
     if (here === null || water - floor >= here - feet) return null;
   }
-  // Rising onto a kerb or bank must not put the body inside something.
-  return pushOut(w, ...at, floor) ? [at[0], floor, at[1]] : null;
+  // Rising onto a kerb, or stepping down beside a low wall, must not leave the body inside something.
+  const clear = pushOut(w, ...at, floor);
+  return clear && Math.hypot(clear[0] - x, clear[1] - z) < Math.hypot(dx, dz) + BODY.radius
+    ? [clear[0], floor, clear[1]]
+    : null;
 }
 export function walk(w, from, dx, dz, lift = 0) {
   const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.12));

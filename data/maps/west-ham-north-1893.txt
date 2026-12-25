@@ -1,0 +1,370 @@
+# Plaistow north of the sewer, Upton, West Ham village, Stratford, Stratford New Town and Forest Gate: landmarks read by eye on the
+# Ordnance Survey five-foot plan of 1893-96. Points are scene metres (x east, z south); "os x,z" is the mapped building at that point.
+# scripts/build_canning_town.py gives each row to the district its building stands in.
+# building | name | style | storeys | height | material | roof bays | options | outline
+
+# --- Forest Gate
+building | Bignold Hall | hall | 1 | 6.5 | redbrick | 1 | - | os 1362,-2502
+building | Baptist Chapel, Cruikshank Road | chapel | 1 | 6.5 | brick | 1 | - | os 585,-2266
+building | West Ham Cemetery, Nonconformist chapel | church | 1 | 5.5 | stone | 1 | - | os 839,-2411
+building | West Ham Cemetery, Church of England chapel | church | 1 | 5.5 | stone | 1 | - | os 941,-2458
+building | Board school, Odessa Road, infants | school | 1 | 7 | redbrick | 1 | - | os 1017,-2497
+building | Board school, Odessa Road, boys | school | 2 | 10 | redbrick | 1 | - | os 1024,-2469
+building | Board school, Odessa Road, girls | school | 2 | 10 | redbrick | 1 | - | os 1041,-2484
+building | St Saviour's Church | church | 1 | 9.5 | redbrick | 1 | - | os 1347,-2414
+building | Primitive Methodist Chapel, Forest Gate | chapel | 1 | 7.5 | brick | 1 | - | os 1492,-2489
+building | School, Forest Street, infants | school | 1 | 6.5 | redbrick | 1 | - | os 1564,-2309
+building | School, Forest Street, boys and girls | school | 2 | 9.5 | redbrick | 1 | - | os 1577,-2310
+building | School by the railway, Forest Gate | school | 1 | 6.5 | redbrick | 1 | - | os 1857,-2435
+building | School by the railway, Forest Gate, east | school | 1 | 6.5 | redbrick | 1 | - | os 1891,-2430
+building | United Methodist Free Chapel | chapel | 1 | 7.5 | brick | 1 | - | os 1283,-2207
+building | Sunday School, Field Road | school | 1 | 5.5 | redbrick | 1 | - | os 1353,-2233
+building | Chapel, Chapel Street, Forest Gate | chapel | 1 | 5.5 | brick | 1 | - | os 1411,-2140
+building | St James's School, girls | school | 1 | 6.5 | redbrick | 1 | - | os 772,-2224
+building | St James's School, boys | school | 1 | 6.5 | redbrick | 1 | - | os 766,-2217
+building | Forest Gate District School | school | 3 | 10.5 | brick | 1 | - | os 917,-2081
+building | Forest Gate District School, west wing | school | 2 | 7.5 | brick | 1 | - | os 911,-2058
+building | Forest Gate District School, east wing | school | 2 | 7.5 | brick | 1 | - | os 957,-2056
+building | Forest Gate District School, north-east wing | school | 2 | 7.5 | brick | 1 | - | os 969,-2079
+building | Forest Gate District School, infirmary | school | 2 | 7.5 | brick | 1 | - | os 935,-2029
+building | Post Office sorting office, Forest Gate | hall | 1 | 5 | redbrick | 1 | - | os 1552,-2107
+building | Club, Forest Lane | hall | 2 | 7.4 | redbrick | 1 | - | os 1581,-2207
+building | Sunday School, Woodgrange Road | school | 1 | 7 | redbrick | 1 | - | os 1632,-1999
+building | Wesleyan Chapel, Woodgrange Road | church | 1 | 10 | brick | 1 | - | os 1637,-1977
+building | Congregational Church, Sebert Road | church | 1 | 9 | redbrick | 1 | - | os 1812,-2247
+building | St James's Church, Forest Lane | church | 1 | 8.5 | redbrick | 1 | - | os 922,-1991
+building | St James's Vicarage | house | 2 | 7.4 | redbrick | 1 | - | os 939,-1964
+building | Emmanuel Vicarage | house | 2 | 7.4 | brick | 1 | - | os 1510,-1997
+building | Bank, Romford Road | hall | 3 | 13 | stone | 1 | - | os 1657,-1779
+building | Emmanuel Institute | hall | 1 | 7 | redbrick | 1 | - | os 1730,-1842
+building | Emmanuel Church | church | 1 | 7.5 | stone | 2 | ridge=36,2 | 1687.8,-1789.5 1692.6,-1789.5 1706.9,-1789 1714.9,-1787.3 1722.3,-1787.3 1726,-1767.1 1704.8,-1767 1700,-1767.7 1688.3,-1767.7
+building | Baptist Chapel, Romford Road | church | 1 | 9 | brick | 1 | - | os 1843,-1860
+building | Sunday School, Romford Road | school | 1 | 6.5 | redbrick | 1 | - | os 1855,-1868
+building | Congregational Chapel, Romford Road | church | 1 | 9 | flint | 1 | - | os 1276,-1734
+building | Congregational school, Romford Road | school | 1 | 6.5 | redbrick | 1 | - | os 1270,-1752
+building | Stratford Hall | house | 2 | 7.4 | brick | 1 | - | os 777,-1553
+
+# --- Stratford New Town and Maryland
+building | Mission Hall, Leyton Road | hall | 1 | 5.5 | brick | 1 | - | os -79,-2271
+building | Mission Hall, New Town | hall | 1 | 5 | brick | 1 | - | os -473,-2104
+building | Railway Men's Mission Hall | hall | 1 | 5 | brick | 1 | - | os -333,-2022
+building | Mission Hall, Chobham Road | hall | 1 | 5 | brick | 1 | - | os 66,-2241
+building | Baptist Chapel, Major Road | chapel | 1 | 6.5 | brick | 1 | - | os -419,-2199
+building | Methodist Chapel, Henniker Road | chapel | 1 | 6.5 | brick | 1 | - | os -230,-1994
+building | Infant School, Stratford New Town | school | 1 | 6.5 | redbrick | 1 | - | os -148,-1816
+building | St Paul's Church | church | 1 | 8.5 | brick | 1 | - | os -68,-1870
+building | St Paul's School | school | 1 | 6.5 | redbrick | 2 | - | os -41,-1865
+building | Mechanics' Institute | hall | 2 | 9 | brick | 1 | - | os 48,-1808
+building | Mission Hall, Maryland | hall | 1 | 5 | brick | 1 | - | os 150,-1853
+building | Board school, Leytonstone Road | school | 3 | 12.5 | brick | 1 | - | 318.9,-1927.6 335,-1931.9 334,-1926 335.5,-1920.4 337.7,-1920.7 338.5,-1914.5 345.6,-1916.1 348.1,-1907.4 340.5,-1904.8 342.4,-1897.5 349.6,-1899.8 350.9,-1894.7 346.9,-1893.6 348.5,-1887.6 334.4,-1883.2 332,-1890.4 333.2,-1891.5 324.9,-1920.2 320.1,-1920.7
+building | Board school, Leytonstone Road, north hall | school | 1 | 6.5 | redbrick | 1 | - | os 309,-1919
+building | Board school, Leytonstone Road, south hall | school | 1 | 6.5 | redbrick | 1 | - | os 326,-1884
+building | Presbyterian Church, Maryland Point | church | 1 | 9 | brick | 1 | - | os 343,-1779
+building | Presbyterian hall, Maryland Point | hall | 1 | 5.5 | brick | 1 | - | os 361,-1789
+building | St Paul's Vicarage | house | 2 | 7.4 | brick | 1 | - | os 431,-1888
+building | Mission Church, Windmill Lane | chapel | 1 | 6 | redbrick | 1 | - | os 17,-1637
+building | Mission Room, Cedars Road | hall | 1 | 5 | brick | 1 | - | os 469,-1628
+building | Drill Hall, Stratford | hall | 1 | 7 | redbrick | 1 | - | os 557,-1603
+building | Artillery House | house | 2 | 7.4 | brick | 1 | - | os 573,-1526
+
+# --- Stratford
+building | Mission Hall, Tenby Road | hall | 1 | 6 | brick | 1 | - | os 5,-1463
+building | Congregational Church, the Grove | church | 1 | 12 | pale | 1 | ridge=2,25 | 150.7,-1606.2 168.5,-1607.2 171.2,-1582.4 175.8,-1581.6 175.6,-1578.4 170.4,-1576.8 158.8,-1575.4 153.8,-1576.4 153.1,-1580.1
+building | Congregational hall, the Grove | hall | 1 | 6.5 | brick | 1 | - | 147.8,-1625.3 163.7,-1626.9 164.8,-1617.3 162,-1615.7 162.7,-1607.6 153.8,-1606.8 152.6,-1615.7 149,-1615.6
+building | St Francis' Roman Catholic Church | church | 1 | 10 | redbrick | 1 | ridge=3,18 | 138,-1549.5 148.6,-1551 151.6,-1533 159.6,-1533.2 160.3,-1526.4 138.7,-1522.3 136.2,-1531
+building | Friary, the Grove | house | 3 | 9.5 | brick | 1 | - | os 173,-1513
+building | Wesleyan Chapel, the Grove | church | 1 | 10 | pale | 1 | - | os 221,-1511
+building | Wesleyan Sunday School, the Grove | school | 2 | 8 | brick | 1 | - | os 217,-1526
+building | Baptist Chapel, the Grove | chapel | 1 | 8.5 | brick | 1 | - | os 218,-1591
+building | Baptist Sunday School, the Grove | school | 1 | 6 | brick | 1 | - | os 218,-1604
+building | Theatre Royal | hall | 3 | 10.5 | pale | 1 | - | os -40,-1318
+building | Holy Trinity Church, Tenby Road | church | 1 | 8 | brick | 1 | - | os -22,-1445
+building | Tyne Hall | hall | 2 | 8 | brick | 1 | - | os 3,-1394
+building | Board school, Salway Place | school | 3 | 12 | brick | 1 | - | os 56,-1358
+building | Board school, Salway Place, infants | school | 1 | 6.5 | redbrick | 1 | - | os 49,-1371
+building | Court House, Great Eastern Road | hall | 2 | 11 | redbrick | 1 | - | os 94,-1422
+building | St John's Church, Stratford | church | 1 | 9.5 | pale | 1 | ridge=24,-28 | 80.7,-1237.3 99.3,-1258.1 104.6,-1262.5 112,-1259.6 118.9,-1253.8 115.7,-1249 120,-1246.2 116.8,-1242.1 98.5,-1222.6 94.3,-1218.9 90.3,-1222.6 89.2,-1226.7
+building | St Alethia's Church | chapel | 1 | 5.5 | redbrick | 1 | - | 259.9,-1504.5 270,-1507.2 270,-1510.9 272.6,-1511.1 275.3,-1497.6 261,-1495
+building | School, Manbey Street | school | 1 | 6.5 | redbrick | 1 | - | os 352,-1491
+building | Post Office, Stratford | hall | 2 | 8.5 | redbrick | 1 | - | os -142,-1107
+building | Bank, the Broadway | hall | 3 | 11 | stone | 1 | - | os -30,-1142
+building | Bank, Broadway, south side | hall | 3 | 11 | brick | 1 | - | os -13,-1062
+building | Bank, Broadway, east end | hall | 3 | 11 | stone | 1 | - | os 110,-1165
+building | Town Hall | hall | 3 | 14 | stone | 1 | - | 1,-1098 4.2,-1106 13.2,-1111.8 19.6,-1112.3 23.8,-1110.2 28.1,-1105.4 31.3,-1102.2 31.8,-1098.5 50.4,-1074 39.8,-1067.1 35.5,-1065.3 32.3,-1067.7 30.2,-1071.9 28.1,-1070.9 24.3,-1076 27,-1078.3 24.3,-1083.1 21.2,-1082 10.5,-1095.3 12.1,-1088.9 7.9,-1084.5 2.6,-1091.1
+building | Municipal offices behind the Town Hall | hall | 3 | 10.5 | brick | 1 | - | os 13,-1048
+building | St John's Vicarage | house | 2 | 7.4 | brick | 1 | - | os 82,-1002
+building | Working Men's Club, Stratford | hall | 2 | 7.4 | brick | 1 | - | os 81,-1084
+building | Tramway Depot, Stratford | works | 1 | 6 | brick | 2 | - | os 122,-1130
+building | Unitarian Church | chapel | 1 | 6 | brick | 1 | - | os 99.5,-1028
+building | Unitarian Sunday School | school | 1 | 6 | brick | 1 | - | os 142,-1025
+building | Girls' School, West Ham Lane | school | 1 | 6.5 | redbrick | 1 | - | os 127,-985
+building | Technical Institute of the Carpenters' Company | school | 2 | 8 | redbrick | 1 | - | os -271,-904
+building | Technical Institute, workshops | school | 1 | 5.5 | redbrick | 1 | - | os -268,-952
+building | Technical Institute, east workshop | school | 1 | 5 | redbrick | 1 | - | os -258,-936
+building | Technical Institute, middle workshop | school | 1 | 5 | redbrick | 1 | - | os -258,-913
+building | Technical Institute, south workshop | school | 1 | 5 | redbrick | 1 | - | os -253,-898
+building | Mission Room, Carpenters' estate | hall | 1 | 5 | brick | 1 | - | os -204,-925
+building | Stratford Market Station, booking office | hall | 2 | 7 | redbrick | 1 | - | os -179,-849
+building | Methodist Church, Bridge Road | chapel | 1 | 7.5 | brick | 1 | - | os -111,-821
+building | School, Bridge Road | school | 1 | 6 | redbrick | 1 | - | os -80,-806
+building | St John's Boys' School | school | 1 | 6.5 | redbrick | 1 | - | os -69,-941
+building | St John's School, boys | school | 1 | 6.5 | redbrick | 1 | - | os 22,-893
+building | St John's School, infants | school | 1 | 6.5 | redbrick | 1 | - | os 13,-879
+building | St John's School, girls | school | 1 | 6.5 | redbrick | 1 | - | os -4,-877
+building | West Ham Hospital | hall | 3 | 11 | redbrick | 1 | - | os 111,-953
+building | West Ham Hospital, west wing | hall | 2 | 7.5 | redbrick | 1 | - | os 66,-935
+building | Gymnasium, Stratford | hall | 1 | 6.5 | redbrick | 1 | - | os 113,-907
+building | Conference Hall, West Ham Lane | hall | 1 | 9 | redbrick | 1 | - | os 162,-937
+building | Police Station, West Ham Lane | hall | 3 | 10 | redbrick | 1 | - | os 241,-861
+building | Stratford Station | hall | 2 | 7 | brick | 1 | - | os -321,-1330
+building | Mission Church, Carpenters Road | chapel | 1 | 6 | redbrick | 1 | - | os -547,-747
+building | Board school, Carpenters Road | school | 3 | 12.5 | brick | 2 | - | -495,-615.3 -484,-622.5 -477.2,-613.4 -470.6,-602.2 -464,-607.8 -455.6,-597.5 -473.4,-585.3 -489.4,-608.8
+building | Board school, Carpenters Road, north wing | school | 2 | 9 | redbrick | 1 | - | os -465,-628
+building | Board school, Carpenters Road, link | school | 2 | 9 | redbrick | 1 | - | os -479,-620
+building | Baptist Chapel, Carpenters Road | chapel | 1 | 6.5 | brick | 1 | - | os -399,-656
+building | Roman Catholic Chapel, High Street | chapel | 1 | 6.5 | redbrick | 1 | - | os -392,-560
+building | School, Channelsea Street | school | 1 | 6 | redbrick | 1 | - | os -274,-595
+building | Christ Church, High Street | church | 1 | 8.5 | stone | 1 | ridge=22,15 | -479.5,-466 -471,-472.2 -464.1,-472.7 -457.2,-467.9 -455.1,-463.2 -463.6,-447.2 -481.1,-458.2
+building | Christ Church Sunday School | school | 1 | 6 | brick | 1 | - | os -445,-447
+building | St Thomas's Church | church | 1 | 7.5 | brick | 1 | - | os 208,-448
+building | St Thomas's Church Hall | hall | 1 | 5 | brick | 1 | - | os 224,-464
+
+building | Court House, West Ham Lane | hall | 3 | 11 | brick | 1 | - | os 52,-1052
+# Built after the plan was surveyed, on plots it shows empty; outlines from the Ordnance Survey 1:12,500 sheet.
+building | Technical Institute | institute | 2 | 11.5 | redbrick | 1 | - | 535.2,-1463.9 553.7,-1471.4 580,-1406.7 561.5,-1399.2
+building | Technical Institute, library | institute | 2 | 9 | redbrick | 1 | - | 553.7,-1471.4 577,-1480.4 585,-1460.5 562,-1451
+building | Technical Institute, laboratories and museum | institute | 2 | 8 | redbrick | 2 | - | 562,-1451 585,-1460.5 596,-1452 596,-1413 580,-1406.7
+building | Borough Theatre | theatre | 3 | 11.5 | redbrick | 1 | - | -99.4,-949.7 -91.2,-943.9 -144.2,-868.9 -152.4,-874.7
+building | Borough Theatre, auditorium and stage | theatre | 1 | 15 | redbrick | 1 | - | -91.2,-943.9 -78,-934.6 -131,-859.6 -144.2,-868.9
+
+# --- West Ham village and Upton
+building | Congregational Chapel, Vicarage Lane | chapel | 1 | 7 | brick | 1 | - | os 547,-1083
+building | Congregational Sunday School, Vicarage Lane | school | 1 | 5.5 | brick | 1 | - | os 559,-1087
+building | Board school, Ham Park Road | school | 3 | 12.5 | brick | 2 | - | os 935,-1252
+building | Board school, Ham Park Road, north hall | school | 1 | 6.5 | redbrick | 1 | - | os 929,-1263
+building | Moggs' Almshouses | plain | 1 | 3.6 | brick | 1 | - | os 1497,-1126
+building | Primitive Methodist Chapel, Upton Lane | chapel | 1 | 7 | brick | 1 | - | os 1493,-1241
+building | Unitarian Chapel, Upton Lane | chapel | 1 | 6 | redbrick | 1 | - | os 1680,-1453
+building | Steam laundry | works | 1 | 6 | brick | 1 | - | os 1722,-1524
+building | Ursuline Convent | house | 3 | 9.5 | brick | 1 | - | os 1729,-1332
+building | Ursuline Convent school | school | 2 | 8 | brick | 1 | - | os 1733,-1310
+building | Ursuline Convent, east building | school | 2 | 8 | brick | 1 | - | os 1817,-1327
+building | Upton House, St Peter's Vicarage | house | 3 | 9 | brick | 1 | - | os 1513,-1026
+building | St Antony's Roman Catholic Church | church | 1 | 11.5 | brick | 1 | ridge=26,-5 | 1624.2,-1041.4 1641.2,-1044.2 1667.6,-1049.7 1670.4,-1040.3 1674.8,-1038.2 1674.2,-1031 1672.6,-1025.5 1667.6,-1021.6 1636.2,-1016.8 1637.4,-1022.6 1635.6,-1033.4 1626,-1035
+building | St Antony's Church, friars' choir | church | 1 | 8.5 | brick | 1 | - | 1606.7,-1028.5 1635.2,-1033.2 1637,-1023 1632.4,-1016.8 1612.5,-1011 1611.5,-1018.6 1608.3,-1019
+building | Franciscan Monastery, Upton | hall | 3 | 10 | brick | 1 | - | os 1668,-995
+building | St Antony's Schools, boys | school | 2 | 8 | brick | 1 | - | os 1658,-953
+building | St Antony's Schools, girls | school | 2 | 8 | brick | 1 | - | os 1682,-961
+building | Board school, Upton Lane | school | 3 | 12.5 | brick | 2 | - | 1924.3,-1116.9 1963.6,-1123.9 1966.8,-1106.3 1958.3,-1104.5 1935.4,-1101.3 1935.7,-1099.7 1927.2,-1098.4
+building | Church Hall, Meeson Road | hall | 1 | 5.5 | redbrick | 1 | - | os 743,-783
+building | Drill Hall, the Cedars | hall | 1 | 6.5 | redbrick | 1 | - | os 1083,-771
+building | Baptist Chapel, Neville Road | chapel | 1 | 6.5 | brick | 1 | - | os 1477,-784
+building | St Peter's Church, Upton | church | 1 | 9.5 | redbrick | 1 | - | os 1520,-984
+building | Mission Room, Green Street | hall | 1 | 5 | brick | 1 | - | os 2101,-862
+building | Baptist Chapel, West Ham Lane | chapel | 1 | 7.5 | brick | 1 | - | os 384,-663
+building | School, Abbey Road | school | 1 | 6 | redbrick | 1 | - | os 407,-531
+building | All Saints Church, West Ham | church | 1 | 7.5 | stone | 1 | ridge=34,-8 | os 513,-653
+building | Almshouses, Church Street | plain | 1 | 3.4 | brick | 1 | - | 559.2,-678.1 564.2,-678.9 569.6,-637.1 566.6,-636.6
+building | School, Church Street | school | 1 | 6.5 | redbrick | 1 | - | os 557,-701
+building | Congregational Church, East Road | chapel | 1 | 7 | redbrick | 1 | - | os 1210,-673
+building | All Saints Vicarage | house | 2 | 7.4 | brick | 1 | - | os 1388,-685
+building | Mission Room, Pelly Road | hall | 1 | 5 | brick | 1 | - | os 1433,-519
+building | St John's Reformed Episcopal Church | chapel | 1 | 6 | brick | 1 | - | os 1629,-745
+building | Board school, Upton Cross | school | 3 | 12 | brick | 1 | - | os 1732,-733
+building | Board school, Upton Cross, west | school | 1 | 6.5 | redbrick | 1 | - | os 1720,-724
+building | Board school, Upton Cross, south | school | 1 | 6.5 | redbrick | 1 | - | os 1739,-715
+
+# --- Plaistow
+building | Primitive Methodist Chapel, Stratford Road | chapel | 1 | 5.5 | brick | 1 | - | 1134.8,-411.5 1141.2,-410.4 1141.2,-404.6 1145.9,-403.6 1145.9,-395.9 1134.6,-395.9
+building | Mission Room, Chapman Road | hall | 1 | 5 | brick | 1 | - | os 1322,-391
+building | United Free Methodist Chapel, Pelly Road | chapel | 1 | 8 | brick | 1 | - | 1423.2,-245.3 1439.2,-246.2 1439.2,-237.3 1423.2,-236.3
+building | Mission Room, Napier Road | hall | 1 | 5 | brick | 1 | - | os 505,-234
+building | Sanitary Compounds Works | works | 1 | 6 | brick | 2 | - | os 1508,-107
+building | Enamel Works | works | 1 | 6 | brick | 1 | - | os 1515,-126
+building | Enamel Works, east | works | 1 | 6 | brick | 1 | - | os 1537,-127
+building | National School, Plaistow | school | 1 | 6.5 | redbrick | 1 | - | os 1569,-154
+building | National School, Plaistow, middle | school | 1 | 6.5 | redbrick | 1 | - | os 1574,-133
+building | National School, Plaistow, south | school | 1 | 6.5 | redbrick | 1 | - | os 1581,-121
+building | Mission Room, High Street, Plaistow | hall | 1 | 5 | brick | 1 | - | os 1618,-57
+building | Parish Hall, Plaistow | hall | 1 | 6 | redbrick | 1 | - | os 1621,-80
+building | Printing Works, Plaistow | works | 2 | 7 | brick | 1 | - | os 1651,-67
+building | School, North Street | school | 2 | 9 | redbrick | 1 | - | os 1659,-5
+building | School, North Street, infants | school | 1 | 6.5 | redbrick | 1 | - | os 1654,36
+building | St Mary's Church, Plaistow, nave | church | 1 | 11 | brick | 1 | - | os 1618,-132
+building | St Mary's Church, Plaistow | church | 1 | 11 | brick | 1 | - | os 1637,-132
+building | Mission Hall, Southern Road | hall | 1 | 5 | brick | 1 | - | os 2064,-55
+building | Plaistow Hospital | hall | 2 | 8 | redbrick | 1 | - | os 2156,-18
+building | Plaistow Hospital, south | hall | 1 | 5 | redbrick | 1 | - | os 2145,7
+building | Mission Hall and Day Nursery | hall | 2 | 8 | redbrick | 1 | - | os 1185,55
+building | Day Nursery | hall | 2 | 7 | redbrick | 1 | - | os 1176,79
+building | Schools west of High Street, Plaistow | school | 2 | 9 | redbrick | 1 | - | os 1298,95
+building | Schools west of High Street, infants | school | 1 | 6.5 | redbrick | 1 | - | os 1362,85
+building | Wesleyan Chapel, High Street, Plaistow | chapel | 1 | 7.5 | brick | 1 | - | os 1522,78
+building | Wesleyan Sunday School, Plaistow | school | 1 | 5.5 | brick | 1 | - | os 1505,88
+building | Post Office sorting office, Plaistow | hall | 1 | 5 | redbrick | 1 | - | os 1563,86
+building | Board school, Cave Road | school | 3 | 12.5 | brick | 1 | - | os 2026,232
+building | Sunday School, Barking Road | school | 1 | 5.5 | redbrick | 1 | - | os 2239,138
+building | Congregational Church, Barking Road | church | 1 | 8.5 | redbrick | 1 | - | os 2282,102
+building | East London Cemetery, Nonconformist chapel | church | 1 | 5 | stone | 1 | - | os 945,376
+building | East London Cemetery, Church of England chapel | church | 1 | 5 | stone | 1 | - | os 928,379
+building | Cottage Hospital | house | 2 | 7 | redbrick | 1 | - | os 1462,315
+building | Union Congregational Church, Balaam Street | church | 1 | 9 | stone | 1 | - | 1559.7,366.3 1586.3,360.2 1589.5,372.3 1562.9,379
+building | Balaam Street School, boys | school | 1 | 6.5 | redbrick | 1 | - | os 1550,376
+building | Balaam Street School, infants | school | 1 | 6 | redbrick | 1 | - | os 1555,389
+building | Balaam Street School, girls | school | 1 | 6 | redbrick | 1 | - | os 1578,383
+building | Chesterton House | house | 3 | 9 | brick | 1 | - | os 1575,284
+building | Tramway Depot, Plaistow | works | 1 | 6 | brick | 2 | - | os 2120,398
+building | Primitive Methodist Chapel, Charles Street | chapel | 1 | 5.5 | brick | 1 | - | os 1353,597
+
+# --- Public houses, marked P.H. on the plan and named from Kelly's Suburban North directory of 1896, by street and house number.
+pub | Forest Glen | 3 | 10 | os 1496,-2557
+pub | Travellers' Rest | 2 | 7.4 | os 847,-2273
+pub | Camden Arms | 3 | 9.6 | os 1237,-2321
+pub | Earl of Derby | 3 | 9.6 | os 1458,-2275
+pub | Eagle and Child | 3 | 10 | os 1624,-2330
+pub | Castle Inn | 2 | 7.4 | os -366,-2005
+pub | Eagle Tavern | 3 | 9.6 | os -272,-2047
+pub | Essex Arms | 2 | 7.4 | os 240,-2114
+pub | Railway Tavern, Forest Lane | 3 | 10 | os 1559,-2174
+pub | Falmouth Arms | 2 | 7.4 | os -15,-1900
+pub | Royal Hotel | 3 | 10 | os 260,-1985
+pub | Albert House | 2 | 7.4 | os 556,-1839
+pub | Chatsworth Arms | 3 | 9.6 | os 696,-1996
+pub | Princess Alice | 3 | 11 | os 1626,-1820
+pub | Engineers' Arms | 2 | 7.4 | os -122,-1764
+pub | Waddington Arms | 2 | 7.4 | os -12,-1695
+pub | Cart and Horses | 3 | 10 | os 178,-1686
+pub | Railway Tavern, Angel Lane | 3 | 10 | os -109,-1596
+pub | Lord Henniker | 3 | 9.6 | os 211,-1558
+pub | Three Pigeons | 3 | 10 | os 710,-1418
+pub | Railway Hotel | 3 | 10 | os -273,-1276
+pub | Spotted Dog | 2 | 5.6 | os 1474,-1291
+pub | Commercial Hotel | 3 | 10 | os -165,-1141
+pub | George | 3 | 10 | os -68,-1096
+pub | Old Black Bull | 4 | 12.5 | os -37,-1053
+pub | Swan Hotel | 3 | 11 | os 45,-1128
+pub | King of Prussia | 2 | 7.4 | os 97,-1161
+pub | Princess of Wales | 3 | 9.6 | os 107,-1047
+pub | Blue Boar | 2 | 7.4 | os -164,-934
+pub | British Lion | 2 | 7.4 | os 256,-847
+pub | Albion Hotel | 3 | 10 | os 1928,-977
+pub | Unicorn | 2 | 7.4 | os 540,-604
+pub | Canteen | 2 | 7.4 | os 571,-775
+pub | Park Hotel | 3 | 10 | os 785,-760
+pub | Upton Manor Tavern | 3 | 10 | os 1691,-752
+pub | Two Brewers | 2 | 7.4 | os -516,-406
+pub | Greyhound | 3 | 9.6 | os 383,-589
+pub | Queen's Hotel | 3 | 10 | os 2368,-527
+pub | Lord Napier | 2 | 7.4 | os -499,-243
+pub | Spread Eagle | 2 | 7.4 | os 337,-249
+pub | Libra Arms | 2 | 7.4 | os 1018,-216
+pub | Earl Derby | 2 | 7.4 | os 1351,269
+pub | Old Greyhound | 2 | 7.4 | os 1605,311
+pub | Greengate | 3 | 10 | os 1965,433
+pub | Castle Tavern | 3 | 10 | os 1991,489
+pub | Golden Horse | 2 | 7.4 | os 1182,-2046
+pub | Steamship | 2 | 7.4 | os 652,-2157
+pub | Dorset Arms | 2 | 7.4 | os -217,-1776
+pub | Lion and Lamb | 2 | 7.4 | os -46,-858
+pub | Lion | 3 | 9.6 | os -90,-1312
+pub | Freemasons' Tavern | 3 | 10 | os 1954,-1821
+pub | Bay Tree | 3 | 9.6 | os 652,-1099
+pub | Manbey Arms | 2 | 7.4 | os 446,-1570
+pub | Lord Stanley | 3 | 9.6 | os 1776,-134
+pub | Lord Nelson | 2 | 7.4 | os 1431,-313
+pub | Black Lion | 2 | 7 | os 1504,14
+pub | Angel | 3 | 10 | os -20,-1154
+pub | King's Head Tavern | 3 | 10 | os -7,-1167
+pub | Odessa Arms | 2 | 7.4 | os 1166,-2211
+pub | Lamb Tavern | 2 | 7.4 | os 1352,-538
+pub | Chobham Arms | 3 | 9.6 | os -6,-2117
+pub | Yorkshire Grey | 2 | 7.4 | os 313,-1851
+pub | Railway Tavern, Bridge Road | 2 | 7.4 | os -109,-813
+pub | Albion | 2 | 7.4 | os -36,-701
+pub | Carpenters' Arms | 2 | 7.4 | os -494,-753
+pub | King's Head | 2 | 7 | os 436,-628
+pub | Prince of Wales | 3 | 9.6 | os 2009,-411
+pub | Coach and Horses | 3 | 10 | os 97,-1328
+pub | Old Coach and Horses | 3 | 9.6 | os 1595,100
+pub | Forest Gate Hotel | 3 | 10.5 | 2192.9,-2621.4 2206.4,-2623.9 2206.9,-2607 2195.4,-2604.9
+pub | Lord Gough | 2 | 7.4 | 692.7,-393 702.8,-393 702.8,-382.3 692.7,-382.3
+pub | Tower Hamlets Arms | 3 | 9.6 | 1041.2,-2235 1046.5,-2237.5 1051.5,-2238.8 1052.3,-2235 1057.1,-2238.1 1058.7,-2236.2 1061.1,-2236.2 1061.9,-2233.5 1044.9,-2227.4
+pub | - | 2 | 7.4 | os -150,-739
+pub | - | 2 | 7.4 | os 1323,-50
+pub | - | 2 | 7.4 | os 83,-850
+pub | - | 2 | 7.4 | os 602,-639
+
+# Streets of shops, from the trades in the same directory: street | how far a shop front stands from the middle of the road | how many tradesmen the directory lists there
+shopstreet | The Broadway | 24
+shopstreet | Broadway | 24
+shopstreet | High Street | 13 | 270
+shopstreet | The Grove | 14 | 70
+shopstreet | Angel Lane | 10 | 95
+shopstreet | Martin Street | 9 | 45
+shopstreet | Leyton Road | 11 | 115
+shopstreet | Leytonstone Road | 13 | 140
+shopstreet | Woodgrange Road | 15 | 130
+shopstreet | Forest Lane | 10 | 40
+shopstreet | Green Street | 12 | 95
+shopstreet | Queen's Road | 9 | 60
+shopstreet | West Ham Lane | 11 | 75
+shopstreet | Church Street | 9 | 55
+shopstreet | Chapel Street | 7 | 40
+shopstreet | Vicarage Lane | 9 | 80
+shopstreet | Balaam Street | 10 | 90
+shopstreet | Barking Road | 15 | 300
+shopstreet | Plaistow Road | 10 | 95
+shopstreet | Stratford Road | 10 | 70
+shopstreet | Odessa Road | 9 | 60
+shopstreet | Chatsworth Road | 9 | 25
+shopstreet | Forest Street | 9 | 30
+shopstreet | Station Road | 9 | 65
+shopstreet | Abbey Road | 9 | 20
+shopstreet | Stephens Road | 9 | 30
+shopstreet | Upper Road | 9 | 18
+shopstreet | Maryland Road | 9 | 25
+shopstreet | Windmill Lane | 9 | 25
+shopstreet | Pelly Road | 9 | 28
+
+building | Nursery glasshouse | plain | 1 | 2 | brick | 3 | glass | os 1895,-45
+building | Nursery glasshouse | plain | 1 | 2 | brick | 3 | glass | os 2054,-2618
+
+# West Ham Hall, Sebert Road, was pulled down soon after 1893.
+clear | 1866,-2368 1899,-2368 1899,-2333 1866,-2333
+
+# Towers, spires and turrets: kind | middle | width | height of the walls | height of the roof or spire | material
+# Read from the plan and from descriptions in scenes/west-ham-north/BUILDINGS_RESEARCH.md. Only the Town Hall (100 ft), All Saints (74 ft) and the Grove church (115 ft) have known heights.
+tower | dome | 6,-1097 | 6 | 23 | 7.5 | stone
+tower | pinnacled | 93.5,-1223.5 | 6.5 | 20 | 21 | pale
+tower | battlements | 489,-645.5 | 7.5 | 21.4 | 1.2 | stone
+tower | spire | 163.5,-1581 | 6 | 18 | 17 | pale
+tower | spire | -473,-468 | 5.4 | 16 | 15 | stone
+tower | spire | 341.5,-1765 | 4.6 | 14 | 12 | brick
+tower | pinnacled | 1273,-1718.5 | 4.6 | 14.5 | 6 | flint
+tower | spire | 1625.5,-1981 | 3.2 | 13 | 13 | brick
+tower | spire | 1628.6,-1966.6 | 3.2 | 13 | 13 | brick
+tower | lantern | 1803,-2256.3 | 3.4 | 12 | 5 | redbrick
+tower | lantern | 1815,-2259.3 | 3.4 | 12 | 5 | redbrick
+tower | lantern | 1838,-1848.5 | 3 | 11 | 5 | brick
+tower | striped | 1711,-1777 | 3.4 | 15 | 11 | stone
+tower | bellcote | 143.5,-1549 | 1.6 | 14 | 4.5 | redbrick
+tower | bellcote | 1605,-131.5 | 2.6 | 17.5 | 2 | brick
+tower | tower | 917,-2081 | 7 | 14 | 3 | brick
+tower | cone | -149,-874 | 5.4 | 15 | 5.5 | redbrick
+tower | pyramid | -97.5,-945.5 | 4 | 15 | 7 | redbrick
+tower | pyramid | 538.8,-1461.8 | 5 | 15.5 | 5 | redbrick
+tower | pyramid | 563.6,-1402.3 | 5 | 15.5 | 5 | redbrick
+tower | lantern | 555.5,-1436 | 2.2 | 17.5 | 3 | pale
+tower | dome | 588,-1430 | 7 | 9 | 6 | redbrick
+
+# Avenues: street | metres between trees. The plan marks trees along Earlham Grove and its neighbours; limes on the Woodgrange Estate are described.
+avenue | Earlham Grove | 11
+avenue | Norwich Road | 12
+avenue | Chestnut Avenue | 13
+avenue | Avenue Road | 13
+avenue | Hampton Road | 14
+avenue | Claremont Road | 14
+avenue | Windsor Road | 14
+avenue | Osborne Road | 14
+avenue | Romford Road | 22
+avenue | Capel Road | 16

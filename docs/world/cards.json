@@ -1,296 +1,2346 @@
 {
   "sources": {
-    "goad-g32": ["Goad insurance plan, May 1900, sheet G32 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_32_%28BL_152181%29.tiff"],
-    "vch-sugar": ["Victoria County History of Essex, vol. 6: West Ham industries, sugar refining", "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89"],
-    "goad-g33": ["Goad insurance plan, May 1900, sheet G33 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_33_%28BL_152183%29.tiff"],
-    "goad-g34": ["Goad insurance plan, May 1900, sheet G34 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_34_%28BL_152184%29.tiff"],
-    "goad-g35": ["Goad insurance plan, May 1900, sheet G35 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_35_%28BL_152185%29.tiff"],
-    "goad-g36-2": ["Goad insurance plan, May 1900, sheet G36-2 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_36-2_%28BL_152194%29.tiff"],
-    "goad-g38": ["Goad insurance plan, May 1900, sheet G38 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_38-1_%28BL_152195%29.tiff"],
-    "goad-g39": ["Goad insurance plan, May 1900, sheet G39 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_39_%28BL_152197%29.tiff"],
-    "goad-g40": ["Goad insurance plan, May 1900, sheet G40 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_40-1_%28BL_152210%29.tiff"],
-    "goad-g41": ["Goad insurance plan, May 1900, sheet G41 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_41_%28BL_152212%29.tiff"],
-    "goad-g43": ["Goad insurance plan, May 1900, sheet G43 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_Vol._G%2C_East_District%3B_sheet_43-1_%28BL_152214%29.tiff"],
-    "whufc-memorial": ["The Memorial Grounds (West Ham United)", "https://whufc.com/en/the-club/history/stadiums/memorial-grounds"],
-    "whufc-boleyn": ["The Boleyn Ground (West Ham United)", "https://www.whufc.com/en/the-club/history/stadiums/boleyn-ground"],
-    "fft-boleyn": ["Farewell, Boleyn Ground (FourFourTwo, 2016)", "https://www.fourfourtwo.com/features/farewell-boleyn-ground-charting-rise-ex-castle-made-kings-e13"],
-    "velodromes": ["Canning Town Memorial Grounds (Old Velodromes)", "https://oldvelodromes.co.uk/HTML%20tracks/315.html"],
+    "goad-g32": [
+      "Goad insurance plan, May 1900, sheet G32 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_32_%28BL_152181%29.tiff"
+    ],
+    "vch-sugar": [
+      "Victoria County History of Essex, vol. 6: West Ham industries, sugar refining",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89"
+    ],
+    "goad-g33": [
+      "Goad insurance plan, May 1900, sheet G33 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_33_%28BL_152183%29.tiff"
+    ],
+    "goad-g34": [
+      "Goad insurance plan, May 1900, sheet G34 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_34_%28BL_152184%29.tiff"
+    ],
+    "goad-g35": [
+      "Goad insurance plan, May 1900, sheet G35 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_35_%28BL_152185%29.tiff"
+    ],
+    "goad-g36-2": [
+      "Goad insurance plan, May 1900, sheet G36-2 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_36-2_%28BL_152194%29.tiff"
+    ],
+    "goad-g38": [
+      "Goad insurance plan, May 1900, sheet G38 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_38-1_%28BL_152195%29.tiff"
+    ],
+    "goad-g39": [
+      "Goad insurance plan, May 1900, sheet G39 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_39_%28BL_152197%29.tiff"
+    ],
+    "goad-g40": [
+      "Goad insurance plan, May 1900, sheet G40 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_40-1_%28BL_152210%29.tiff"
+    ],
+    "goad-g41": [
+      "Goad insurance plan, May 1900, sheet G41 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_41_%28BL_152212%29.tiff"
+    ],
+    "goad-g43": [
+      "Goad insurance plan, May 1900, sheet G43 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_Vol._G%2C_East_District%3B_sheet_43-1_%28BL_152214%29.tiff"
+    ],
+    "whufc-memorial": [
+      "The Memorial Grounds (West Ham United)",
+      "https://whufc.com/en/the-club/history/stadiums/memorial-grounds"
+    ],
+    "whufc-boleyn": [
+      "The Boleyn Ground (West Ham United)",
+      "https://www.whufc.com/en/the-club/history/stadiums/boleyn-ground"
+    ],
+    "fft-boleyn": [
+      "Farewell, Boleyn Ground (FourFourTwo, 2016)",
+      "https://www.fourfourtwo.com/features/farewell-boleyn-ground-charting-rise-ex-castle-made-kings-e13"
+    ],
+    "velodromes": [
+      "Canning Town Memorial Grounds (Old Velodromes)",
+      "https://oldvelodromes.co.uk/HTML%20tracks/315.html"
+    ],
     "green-street-house": ["Green Street House (Wikipedia)", "https://en.wikipedia.org/wiki/Green_Street_House"],
-    "graces-rubber": ["Grace’s Guide: India Rubber, Gutta Percha and Telegraph Works Company", "https://www.gracesguide.co.uk/India_Rubber,_Gutta_Percha_and_Telegraph_Works_Co"],
-    "graces-alizarine": ["Grace’s Guide: British Alizarine Company", "https://www.gracesguide.co.uk/British_Alizarine_Co"],
+    "graces-rubber": [
+      "Grace’s Guide: India Rubber, Gutta Percha and Telegraph Works Company",
+      "https://www.gracesguide.co.uk/India_Rubber,_Gutta_Percha_and_Telegraph_Works_Co"
+    ],
+    "graces-alizarine": [
+      "Grace’s Guide: British Alizarine Company",
+      "https://www.gracesguide.co.uk/British_Alizarine_Co"
+    ],
     "graces-tate": ["Grace’s Guide: Henry Tate and Sons", "https://www.gracesguide.co.uk/Henry_Tate_and_Sons"],
-    "pubwiki": ["Pub history: Silvertown, from directories and censuses", "https://pubwiki.co.uk/EssexPubs/Silvertown/index.shtml"],
-    "pubwiki-canning": ["Pub history: Canning Town, from directories and censuses", "https://pubwiki.co.uk/EssexPubs/CanningTown/index.shtml"],
-    "seamens-wiki": ["Albert Dock Seamen’s Hospital (Wikipedia)", "https://en.wikipedia.org/wiki/Albert_Dock_Seamen%27s_Hospital"],
-    "lost-hospitals": ["Albert Dock Seamen’s Hospital (Lost Hospitals of London)", "https://ezitis.myzen.co.uk/albertdock.html"],
-    "st-marks-listing": ["Former St Mark’s Church, list entry 1080963 (Historic England)", "https://historicengland.org.uk/listing/the-list/list-entry/1080963"],
-    "station-wiki": ["Silvertown railway station (Wikipedia)", "https://en.wikipedia.org/wiki/Silvertown_railway_station"],
-    "vch-churches": ["Victoria County History of Essex, vol. 6: West Ham churches", "https://www.british-history.ac.uk/vch/essex/vol6/pp114-123"],
-    "goad-g36-1": ["Goad insurance plan, May 1900, sheet G36-1 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_36-1_%28BL_152189%29.tiff"],
-    "goad-g29": ["Goad insurance plan, May 1900, sheet G29 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_29_%28BL_152151%29.tiff"],
-    "goad-g31": ["Goad insurance plan, May 1900, sheet G31 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_31-1_%28BL_152172%29.tiff"],
-    "engineer-1895": ["The Engineer, 1895: photographs of the works, through Grace’s Guide to British Industrial History", "https://www.gracesguide.co.uk/Thames_Ironworks_and_Shipbuilding_Co"],
-    "britain-at-work": ["Britain at Work (Cassell, 1902): bird’s-eye view of the yard", "https://en.wikipedia.org/wiki/File:Thames_Ironworks_and_Shipbuilding_Company_circa_1902.jpg"],
-    "survey-orchard": ["Survey of London, vols 43 and 44: Orchard Place", "https://www.british-history.ac.uk/node/39157"],
+    "pubwiki": [
+      "Pub history: Silvertown, from directories and censuses",
+      "https://pubwiki.co.uk/EssexPubs/Silvertown/index.shtml"
+    ],
+    "pubwiki-canning": [
+      "Pub history: Canning Town, from directories and censuses",
+      "https://pubwiki.co.uk/EssexPubs/CanningTown/index.shtml"
+    ],
+    "seamens-wiki": [
+      "Albert Dock Seamen’s Hospital (Wikipedia)",
+      "https://en.wikipedia.org/wiki/Albert_Dock_Seamen%27s_Hospital"
+    ],
+    "lost-hospitals": [
+      "Albert Dock Seamen’s Hospital (Lost Hospitals of London)",
+      "https://ezitis.myzen.co.uk/albertdock.html"
+    ],
+    "st-marks-listing": [
+      "Former St Mark’s Church, list entry 1080963 (Historic England)",
+      "https://historicengland.org.uk/listing/the-list/list-entry/1080963"
+    ],
+    "station-wiki": [
+      "Silvertown railway station (Wikipedia)",
+      "https://en.wikipedia.org/wiki/Silvertown_railway_station"
+    ],
+    "vch-churches": [
+      "Victoria County History of Essex, vol. 6: West Ham churches",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp114-123"
+    ],
+    "goad-g36-1": [
+      "Goad insurance plan, May 1900, sheet G36-1 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_36-1_%28BL_152189%29.tiff"
+    ],
+    "goad-g29": [
+      "Goad insurance plan, May 1900, sheet G29 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_29_%28BL_152151%29.tiff"
+    ],
+    "goad-g31": [
+      "Goad insurance plan, May 1900, sheet G31 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_31-1_%28BL_152172%29.tiff"
+    ],
+    "engineer-1895": [
+      "The Engineer, 1895: photographs of the works, through Grace’s Guide to British Industrial History",
+      "https://www.gracesguide.co.uk/Thames_Ironworks_and_Shipbuilding_Co"
+    ],
+    "britain-at-work": [
+      "Britain at Work (Cassell, 1902): bird’s-eye view of the yard",
+      "https://en.wikipedia.org/wiki/File:Thames_Ironworks_and_Shipbuilding_Company_circa_1902.jpg"
+    ],
+    "survey-orchard": [
+      "Survey of London, vols 43 and 44: Orchard Place",
+      "https://www.british-history.ac.uk/node/39157"
+    ],
     "duncan-class": ["Duncan-class battleship, Wikipedia", "https://en.wikipedia.org/wiki/Duncan-class_battleship"],
     "ironworks-fc": ["Thames Ironworks F.C., Wikipedia", "https://en.wikipedia.org/wiki/Thames_Ironworks_F.C."],
     "mills-archive": ["Premier Mill, Silvertown, the Mills Archive", "https://new.millsarchive.org/mills/index/12767"],
-    "moh1897": ["Charles Sanders, Annual Report of the Medical Officer of Health, West Ham, for 1897 (Wellcome Collection)", "https://wellcomecollection.org/works/ez88m9tj"],
-    "moh1900": ["Charles Sanders, Annual Report of the Medical Officer of Health, West Ham, for 1900 (Wellcome Collection)", "https://wellcomecollection.org/works/zhtpjhx4"],
-    "study": ["Edward Howarth and Mona Wilson, West Ham: A Study in Social and Industrial Problems (1907)", "https://archive.org/details/westhamstudyinso00oute"],
-    "os-1914": ["Ordnance Survey 25-inch plan, revised 1914 (National Library of Scotland)", "https://maps.nls.uk/view/104194833"],
-    "graces-vernon": ["William Vernon and Sons, Grace’s Guide to British Industrial History", "https://www.gracesguide.co.uk/William_Vernon_and_Sons"],
-    "silvertown-history": ["History and heritage, Silvertown", "https://www.silvertown.co.uk/about/history-and-heritage/"],
-    "simon": ["Photograph of the mill, Henry Simon Milling", "https://www.henrysimonmilling.com/assets/site/images/our-foundation02.jpg"],
-    "os-thames": ["Ordnance Survey six-inch plans, second edition, 1888 to 1913 (National Library of Scotland)", "../maps/#14.0/51.50353/0.02292/on:six-inch-2nd/v:industry-1893,westham-1911"],
-    "book": ["Jim Clifford, West Ham and the River Lea (UBC Press, 2017)", "https://www.ubcpress.ca/west-ham-and-the-river-lea"],
-    "vch": ["Victoria County History of Essex, vol. 6: West Ham industries", "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89"],
-    "mills": ["Victoria County History of Essex, vol. 6: ancient mills", "https://www.british-history.ac.uk/vch/essex/vol6/pp89-93"],
-    "markets": ["Victoria County History of Essex, vol. 6: markets and fairs", "https://www.british-history.ac.uk/vch/essex/vol6/pp93-96"],
-    "directories": ["London directories, 1895 and 1896, through the London Industry 1890s map", "https://jimclifford.ca/spark-drive-archive/london_industry/"],
-    "crory-jute": ["W. Glenny Crory, East London Industries (1876): the jute factory", "https://archive.org/details/eastlondonindus00crorgoog/page/n29/mode/1up"],
-    "crory-howards": ["W. Glenny Crory, East London Industries (1876): chemical works", "https://archive.org/details/eastlondonindus00crorgoog/page/n92/mode/1up"],
-    "crory-soap": ["W. Glenny Crory, East London Industries (1876): soap and tallow", "https://archive.org/details/eastlondonindus00crorgoog/page/n102/mode/1up"],
-    "os": ["Ordnance Survey five-foot plan of London, revised 1893 (National Library of Scotland)", "https://maps.nls.uk/view/101201745"],
-    "goad-f2": ["Goad insurance plan, July 1893, sheet F2 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_2_(BL_152631).tiff"],
-    "goad-f3": ["Goad insurance plan, July 1893, sheet F3 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_3_(BL_152637).tiff"],
-    "goad-f4": ["Goad insurance plan, July 1893, sheet F4 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_4_(BL_152639).tiff"],
-    "goad-f16": ["Goad insurance plan, July 1893, sheet F16 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_16_(BL_152670).tiff"],
-    "goad-f17": ["Goad insurance plan, July 1893, sheet F17 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_17_(BL_152671).tiff"],
-    "goad-g8": ["Goad insurance plan, February 1894, sheet G8 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_Vol._G;_sheet_8-1_(BL_152687).tiff"],
-    "goad-g9": ["Goad insurance plan, February 1894, sheet G9 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_Vol._G;_sheet_9-1_(BL_152690).tiff"],
-    "goad-g10": ["Goad insurance plan, February 1894, sheet G10 (British Library)", "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_Vol._G;_sheet_10_(BL_152692).tiff"],
-    "morley": ["[Henry Morley], “Londoners over the Border,” Household Words, 12 September 1857", "http://www.djo.org.uk/household-words/volume-xvi/page-241.html"]
+    "moh1897": [
+      "Charles Sanders, Annual Report of the Medical Officer of Health, West Ham, for 1897 (Wellcome Collection)",
+      "https://wellcomecollection.org/works/ez88m9tj"
+    ],
+    "moh1900": [
+      "Charles Sanders, Annual Report of the Medical Officer of Health, West Ham, for 1900 (Wellcome Collection)",
+      "https://wellcomecollection.org/works/zhtpjhx4"
+    ],
+    "study": [
+      "Edward Howarth and Mona Wilson, West Ham: A Study in Social and Industrial Problems (1907)",
+      "https://archive.org/details/westhamstudyinso00oute"
+    ],
+    "os-1914": [
+      "Ordnance Survey 25-inch plan, revised 1914 (National Library of Scotland)",
+      "https://maps.nls.uk/view/104194833"
+    ],
+    "graces-vernon": [
+      "William Vernon and Sons, Grace’s Guide to British Industrial History",
+      "https://www.gracesguide.co.uk/William_Vernon_and_Sons"
+    ],
+    "silvertown-history": [
+      "History and heritage, Silvertown",
+      "https://www.silvertown.co.uk/about/history-and-heritage/"
+    ],
+    "simon": [
+      "Photograph of the mill, Henry Simon Milling",
+      "https://www.henrysimonmilling.com/assets/site/images/our-foundation02.jpg"
+    ],
+    "os-thames": [
+      "Ordnance Survey six-inch plans, second edition, 1888 to 1913 (National Library of Scotland)",
+      "../maps/#14.0/51.50353/0.02292/on:six-inch-2nd/v:industry-1893,westham-1911"
+    ],
+    "book": [
+      "Jim Clifford, West Ham and the River Lea (UBC Press, 2017)",
+      "https://www.ubcpress.ca/west-ham-and-the-river-lea"
+    ],
+    "vch": [
+      "Victoria County History of Essex, vol. 6: West Ham industries",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89"
+    ],
+    "mills": [
+      "Victoria County History of Essex, vol. 6: ancient mills",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp89-93"
+    ],
+    "markets": [
+      "Victoria County History of Essex, vol. 6: markets and fairs",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp93-96"
+    ],
+    "directories": [
+      "London directories, 1895 and 1896, through the London Industry 1890s map",
+      "https://jimclifford.ca/spark-drive-archive/london_industry/"
+    ],
+    "crory-jute": [
+      "W. Glenny Crory, East London Industries (1876): the jute factory",
+      "https://archive.org/details/eastlondonindus00crorgoog/page/n29/mode/1up"
+    ],
+    "crory-howards": [
+      "W. Glenny Crory, East London Industries (1876): chemical works",
+      "https://archive.org/details/eastlondonindus00crorgoog/page/n92/mode/1up"
+    ],
+    "crory-soap": [
+      "W. Glenny Crory, East London Industries (1876): soap and tallow",
+      "https://archive.org/details/eastlondonindus00crorgoog/page/n102/mode/1up"
+    ],
+    "os": [
+      "Ordnance Survey five-foot plan of London, revised 1893 (National Library of Scotland)",
+      "https://maps.nls.uk/view/101201745"
+    ],
+    "goad-f2": [
+      "Goad insurance plan, July 1893, sheet F2 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_2_(BL_152631).tiff"
+    ],
+    "goad-f3": [
+      "Goad insurance plan, July 1893, sheet F3 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_3_(BL_152637).tiff"
+    ],
+    "goad-f4": [
+      "Goad insurance plan, July 1893, sheet F4 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_4_(BL_152639).tiff"
+    ],
+    "goad-f16": [
+      "Goad insurance plan, July 1893, sheet F16 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_16_(BL_152670).tiff"
+    ],
+    "goad-f17": [
+      "Goad insurance plan, July 1893, sheet F17 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_North_East_District_Vol._F;_sheet_17_(BL_152671).tiff"
+    ],
+    "goad-g8": [
+      "Goad insurance plan, February 1894, sheet G8 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_Vol._G;_sheet_8-1_(BL_152687).tiff"
+    ],
+    "goad-g9": [
+      "Goad insurance plan, February 1894, sheet G9 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_Vol._G;_sheet_9-1_(BL_152690).tiff"
+    ],
+    "goad-g10": [
+      "Goad insurance plan, February 1894, sheet G10 (British Library)",
+      "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_Vol._G;_sheet_10_(BL_152692).tiff"
+    ],
+    "morley": [
+      "[Henry Morley], “Londoners over the Border,” Household Words, 12 September 1857",
+      "http://www.djo.org.uk/household-words/volume-xvi/page-241.html"
+    ],
+    "vch-houses": [
+      "Victoria County History of Essex, vol. 6: West Ham, domestic buildings",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp50-57"
+    ],
+    "vch-growth": [
+      "Victoria County History of Essex, vol. 6: the growth of West Ham",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp43-50"
+    ],
+    "vch-services": [
+      "Victoria County History of Essex, vol. 6: West Ham public services",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp96-112"
+    ],
+    "vch-education": [
+      "Victoria County History of Essex, vol. 6: West Ham education",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp144-157"
+    ],
+    "vch-nonconformity": [
+      "Victoria County History of Essex, vol. 6: West Ham nonconformity",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp123-141"
+    ],
+    "vch-philanthropy": [
+      "Victoria County History of Essex, vol. 6: West Ham philanthropic institutions",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp141-144"
+    ],
+    "newham-stratford": [
+      "Stratford St John’s conservation area appraisal (Newham Council)",
+      "https://www.newham.gov.uk/downloads/file/986/stratfordstjohnsconservationareaappraisal"
+    ],
+    "newham-forest-gate": [
+      "Forest Gate conservation area appraisal (Newham Council)",
+      "https://www.newham.gov.uk/downloads/file/920/forest-gate-conservation-area-appraisal-proposals"
+    ],
+    "newham-woodgrange": [
+      "Woodgrange conservation area appraisal (Newham Council)",
+      "https://www.newham.gov.uk/downloads/file/996/woodgrange-conservation-area-appraisals-and-proposals"
+    ],
+    "list-st-johns": [
+      "St John’s Church, Stratford: list entry",
+      "https://britishlistedbuildings.co.uk/101080990-church-of-st-john-the-evangelist-stratford-and-new-town-ward"
+    ],
+    "list-town-hall": [
+      "Stratford Town Hall: list entry",
+      "https://britishlistedbuildings.co.uk/101080991-education-offices-stratford-and-new-town-ward"
+    ],
+    "list-king-of-prussia": [
+      "King Edward VII public house: list entry",
+      "https://britishlistedbuildings.co.uk/101190785-king-edward-vii-public-house-stratford-and-new-town-ward"
+    ],
+    "list-theatre-royal": [
+      "Theatre Royal, Stratford: list entry",
+      "https://britishlistedbuildings.co.uk/101293425-the-theatre-royal-stratford-and-new-town-ward"
+    ],
+    "list-court-house": [
+      "West Ham Court House: list entry",
+      "https://britishlistedbuildings.co.uk/101080974-west-ham-court-house-stratford-and-new-town-ward"
+    ],
+    "list-institute": [
+      "West Ham Technical Institute: list entry",
+      "https://britishlistedbuildings.co.uk/101080964-university-house-university-of-east-london-west-ham-precinct-forest-gate-south-ward"
+    ],
+    "list-congregational": [
+      "Congregational church, Romford Road: list entry",
+      "https://britishlistedbuildings.co.uk/101293483-former-congregational-church-azhar-academy-girls-school-forest-gate-south-ward"
+    ],
+    "list-emmanuel": [
+      "Emmanuel Church: list entry",
+      "https://britishlistedbuildings.co.uk/101191148-emmanuel-church-green-street-west-ward"
+    ],
+    "list-spotted-dog": [
+      "The Spotted Dog: list entry",
+      "https://britishlistedbuildings.co.uk/101191297-the-spotted-dog-public-house-forest-gate-south-ward"
+    ],
+    "list-st-antonys": [
+      "St Antony’s Church and monastery: list entry",
+      "https://britishlistedbuildings.co.uk/101191196-church-of-st-antony-and-monastery-green-street-west-ward"
+    ],
+    "list-earl-derby": [
+      "The Earl of Derby, Plaistow: list entry",
+      "https://britishlistedbuildings.co.uk/101380223-the-earl-of-derby-public-house-plaistow-north-ward"
+    ],
+    "town-hall-wiki": ["Stratford Town Hall (Wikipedia)", "https://en.wikipedia.org/wiki/Stratford_Town_Hall"],
+    "stratford-station-wiki": ["Stratford station (Wikipedia)", "https://en.wikipedia.org/wiki/Stratford_station"],
+    "arthur-lloyd": ["Theatres in Stratford (Arthur Lloyd)", "http://www.arthurlloyd.co.uk/StratfordEast.htm"],
+    "lost-hospitals-west-ham": [
+      "Queen Mary’s Hospital for the East End (Lost Hospitals of London)",
+      "https://ezitis.myzen.co.uk/queenmaryeastend.html"
+    ],
+    "lost-hospitals-plaistow": [
+      "St Mary’s Hospital, Plaistow (Lost Hospitals of London)",
+      "https://ezitis.myzen.co.uk/stmarysplaistow.html"
+    ],
+    "workhouses": ["Forest Gate District School (The Workhouse)", "https://workhouses.org.uk/ForestGateSD/"],
+    "st-angelas": [
+      "The story of St Angela’s school (E7 Now and Then)",
+      "https://www.e7-nowandthen.org/2016/05/the-story-of-st-angelas-school.html"
+    ],
+    "knightley": [
+      "Thomas Edward Knightley, architect (Lesser Eminent Victorians)",
+      "https://lesseminentvictorians.com/2021/01/26/architect-of-a-lost-london-thomas-edward-knightley-1823-1905/"
+    ],
+    "kellys-1896": [
+      "Kelly’s Suburban Directory for 1896 (University of Leicester Special Collections)",
+      "https://specialcollections.le.ac.uk/digital/collection/p16445coll4"
+    ]
   },
   "cards": {
-    "odams": { "text": ["James Odams started making fertilizer here in 1855, from the blood of slaughtered cattle. He later opened his own slaughterhouse next door, for animals landed at the Victoria Dock.", "By 1900 the works ground bones and phosphate and made its own acid to treat them. The finished manure was left to mature in the great wooden sheds by the river."], "sources": ["vch", "goad-g32"] },
-    "gibbs": { "text": ["James Gibbs and Company made chemical manure on this narrow strip beside Odams. The insurance plan marks a mill for grinding bones, two acid towers and a chimney 120 feet high."], "sources": ["goad-g32", "vch"] },
-    "clyde-wharf": { "text": ["James Duncan’s firm, from Greenock on the Clyde, built this sugar refinery in the 1860s. The tallest blocks have eight storeys, and the chimney was 250 feet high. Foreign competition bankrupted Duncan and the refinery closed in 1886.", "In 1900 the United Alkali Company made soda in part of it. The insurance plan marks several of the buildings as disused, and says the surveyors were refused entry."], "sources": ["vch-sugar", "goad-g33"] },
-    "farmer": { "text": ["Thomas Farmer and Company made acid and chemical manure at Hall’s Wharf. Trolleys ran along the roof timbers of the sheds, above the heaps of manure left to mature."], "sources": ["goad-g33"] },
-    "victoria-dock-entrance": { "text": ["The way into the Victoria Dock from the Thames. The lock held the water inside the dock near the level of high tide, so that ships could stay afloat at any hour."], "sources": ["os", "goad-g32"] },
-    "manhattan-wharf": { "text": ["W. Simpson and Company stored naphtha here in round iron tanks. Naphtha catches fire easily, so stores like this stood apart, close to the river."], "sources": ["goad-g36-1", "os"] },
-    "turner-varnish": { "text": ["Charles Turner and Son came here about 1878. They melted gums and resins, and mixed them into varnish. The insurance surveyors were only allowed into the yard."], "sources": ["vch", "goad-g36-2"] },
-    "moreland": { "text": ["Richard Moreland and Sons made iron roofs and bridges. They were put together in the long shed, and an electric crane on a gantry carried the ironwork out over the river."], "sources": ["goad-g38"] },
-    "brunner-mond": { "text": ["Brunner, Mond and Company built these works in 1893 to 1895 to make caustic soda and soda crystals. The two chimneys were 150 feet high.", "During the First World War the government pressed the company to purify TNT here. On 19 January 1917 it blew up. At least 69 people were killed."], "sources": ["vch", "goad-g38"] },
-    "minoco-wharf": { "text": ["The Mineral Oils Corporation, Minoco for short, began here in 1896. Its ships brought crude oil from Russia, and the works made it into lubricants.", "The largest tank held 1,150,000 gallons. The tanks stood in a hollow ten feet deep with a clay bank around it."], "sources": ["vch", "goad-g38"] },
-    "british-alizarine": { "text": ["Alizarin is a red dye. It once came from the root of a plant, madder, until chemists learned to make it from coal tar. The works stood next door to Burt Boulton’s, which distilled the tar.", "The company was registered in 1882."], "sources": ["graces-alizarine", "goad-g39"] },
-    "burt-boulton": { "text": ["H. P. Burt founded this business in 1856 to import railway sleepers. Timber floated in the two ponds and was sawn beside them. The sleepers were soaked in creosote so that they would not rot, and stacked up to 40 feet high.", "The creosote came from coal tar, distilled in rows of stills beside the river. In January 1899 West Ham at last prosecuted the firm for dumping waste into the public sewers."], "sources": ["vch", "goad-g39", "book"] },
-    "spencer-chapman": { "text": ["Sulphuric acid was made here in great timber buildings lined with chambers. Rudolf Messel, a chemist from Germany who managed the firm from 1878, invented new ways of making it.", "The taller chimney was 200 feet high."], "sources": ["vch", "goad-g39"] },
-    "cws-mill": { "text": ["The Co-operative Wholesale Society milled flour here for co-operative shops. The mill was nearly new: the insurance plan shows it in May 1900, and it was completed in 1901.", "Grain came from the river by an elevator, and was kept in a silo 80 feet high."], "sources": ["vch", "goad-g40"] },
-    "keiller": { "text": ["James Keiller and Son, the marmalade makers from Dundee, came to Silvertown about 1880. They made jam, marmalade, sweets and chocolate here, and their own tins.", "In May 1900 half the factory was being rebuilt. We show the new buildings finished."], "sources": ["vch", "goad-g40"] },
-    "rubber-works": { "text": ["Silvertown is named after this factory. S. W. Silver and Company moved here from Greenwich about 1852 to make waterproof clothing. In 1864 it became the India Rubber, Gutta Percha and Telegraph Works Company.", "It made hoses, belts, tyres, golf balls and electric cable. In 1889 most of its workers were on strike for twelve weeks. By 1923 it employed more than 4,000 people."], "sources": ["vch", "graces-rubber", "goad-g43"] },
-    "rubber-works-institute": { "text": ["A place for the rubber company’s workers to spend their free time, with a dining room, a library, a concert hall, classrooms and baths."], "sources": ["goad-g43"] },
-    "cable-works": { "text": ["Telegraph cables for the bed of the sea were made here. Finished cable was coiled into large round tanks, and kept there until a ship came to lay it."], "sources": ["goad-g43", "vch"] },
-    "henry-tate": { "text": ["Henry Tate and Sons came to Silvertown in 1877 and became best known for sugar in cubes. The name on the river front comes from an old photograph.", "Raw sugar was landed at the quay, where there were six hydraulic cranes and one worked by steam. Refined sugar left by rail on the far side. Tate’s joined with its rival, Lyle’s, in 1921."], "sources": ["vch", "goad-g41", "graces-tate"] },
-    "silvertown-gasworks": { "text": ["The Gas Light and Coke Company made gas here by baking coal in the retort house. The two great iron holders rose as they filled, and sank as the gas was used.", "Coal came in from the wharf along the tramway. The coke left over was heaped beside the railway to be sold."], "sources": ["goad-g43", "os"] },
-    "silvertown-sewage-works": { "text": ["Silvertown was cut off from the rest of West Ham by the docks, so it needed its own drainage. Steam engines pumped the sewage up into two long tanks, where the solids settled before the water ran out to the Thames.", "The edge of the borough crossed this ground, so our river front ends here."], "sources": ["goad-g43", "os", "vch"] },
-    "grain-elevator": { "text": ["The London Grain Elevator Company stored wheat in these tall timber silos, clad in iron. The insurance plan of May 1900 says they were 100 feet to the peak. Belts carried the grain along covered galleries, which are not shown."], "sources": ["goad-g38"] },
-    "seamens-hospital": { "text": ["This branch of the Dreadnought Seamen’s Hospital at Greenwich opened in June 1890. It was small, with about fourteen beds, and treated many men hurt at work in the docks.", "In 1899 Patrick Manson started the London School of Tropical Medicine here."], "sources": ["seamens-wiki", "lost-hospitals", "os"] },
-    "st-marks": { "text": ["S. S. Teulon designed this church, which opened in 1862. Before that, services were held in an iron building that was also the school.", "It is faced in bands of buff terracotta and brick, with patterned slates and a heavy tower. The building still stands, and is now a music hall."], "sources": ["st-marks-listing", "vch-churches"] },
-    "silvertown-station": { "text": ["The station opened in June 1863. It was rebuilt in 1881 with a longer brick building, wooden platforms and a covered footbridge.", "A second bridge, open to the weather, took people over the lines between the houses and the factories."], "sources": ["station-wiki", "os", "goad-g43"] },
-    "railway-hotel": { "text": ["There was a public house here by 1855. Simeon Cundy ran it from about 1890 until at least 1908, and local people went on calling it Cundy’s long afterwards."], "sources": ["pubwiki"] },
-    "royal-arms": { "text": ["This pub stood at the corner of Winchester Street, right beside the rubber works, and was open by 1855."], "sources": ["pubwiki", "goad-g43"] },
-    "graving-dock-tavern": { "text": ["The tavern took its name from the Victoria Graving Dock behind it, where ships were lifted out of the water for repair. It was open by 1867."], "sources": ["pubwiki", "goad-g39"] },
-    "royal-albert": { "text": ["A pub called the Royal Albert was open in Albert Road by 1901, and the name goes back to 1855. This is probably it: the only public house the plan marks on this stretch of the road."], "sources": ["pubwiki", "os"] },
-    "market-place": { "text": ["The five-foot plan gives this stretch of North Woolwich Road the name Market Place. The post office was at the corner of Amelia Street."], "sources": ["os"] },
-    "constance-street": { "text": ["The street from the station into East Silvertown. A post office stood on the corner, facing the Railway Hotel."], "sources": ["os"] },
-    "thames-ironworks": { "text": ["The last great shipyard on the Thames, and one of the largest employers in West Ham. It began at Orchard Place, across the creek, and spread onto the open marsh here in the 1840s. The works football club, started in 1895, became West Ham United.", "The storm surge of 30 December 1904 reached the yard and burst two of its boilers. Naval orders were already failing, which deepened the unemployment of that winter. The yard closed in 1912."], "sources": ["book", "survey-orchard", "goad-g31", "ironworks-fc"] },
-    "engineering-department": { "text": ["Boilers and machinery were made behind this front, with electrical fittings upstairs. The two towers were 100 feet high. Photographers climbed them for the best views of the yard."], "sources": ["goad-g31", "engineer-1895"] },
-    "mast-house": { "text": ["Masts, spars and pulley blocks were made on the ground floor. On the long, open floor above, the lines of each ship were drawn out full size."], "sources": ["goad-g31", "britain-at-work"] },
-    "hms-duncan": { "text": ["The insurance surveyors wrote this ship’s name on their plan in May 1900. The Duncan was a battleship of about 13,000 tons, begun in July 1899 and launched in March 1901.", "She is shown about halfway built, in her timber staging. A wooden dam kept the creek out of the slip."], "sources": ["goad-g31", "duncan-class", "britain-at-work"] },
-    "hms-cornwallis": { "text": ["The Duncan’s sister ship, launched in July 1901.", "Three years earlier, in June 1898, the launch of another battleship from this yard, the Albion, ended in disaster. The wave she made swept spectators off a gangway into the creek, and more than thirty drowned."], "sources": ["goad-g31", "duncan-class", "engineer-1895"] },
-    "platers-shed": { "text": ["Steel plates and frames for the ships were cut, bent and punched under this iron roof. It was the largest building in the yard."], "sources": ["goad-g31"] },
-    "saw-mill": { "text": ["Timber was sawn below and made into cabinets above. Stacks of it filled the yard all around."], "sources": ["goad-g31", "engineer-1895"] },
-    "orchard-yard": { "text": ["The company’s offices stayed on the London side of Bow Creek, where the firm began. A private ferry linked them to the works in West Ham. The company gave them up in 1903.", "By 1900 its neighbours in Orchard Place built yachts, repaired ships and laid asphalt."], "sources": ["goad-g29", "survey-orchard"] },
-    "trinity-buoy-wharf": { "text": ["Trinity House, which looks after lighthouses and buoys, stored and repaired its buoys here. The small lighthouse was for testing lamps, not for guiding ships."], "sources": ["goad-g29", "survey-orchard"] },
-    "orchard-graving-dock": { "text": ["A dry dock for repairing ships, worked in 1900 by the London Graving Dock Company. Ditchburn and Mare, the firm that became the Thames Ironworks, once built ships on the ground beside it."], "sources": ["goad-g29", "survey-orchard"] },
-    "john-knight": { "text": ["John Knight and Sons boiled soap in one building and cut and packed it in another. The tallest chimney measured 250 feet, about 76 metres."], "sources": ["goad-g36-1"] },
-    "abram-lyle": { "text": ["Abram Lyle and Sons stored raw sugar beside the Thames at Plaistow Wharf. The insurance plan marks rooms for melting sugar and packing treacle. It also says the surveyors were refused entry."], "sources": ["goad-g34", "goad-g35"] },
-    "anglo-continental": { "text": ["The guano works had mills for grinding raw materials and a hall where manure matured. In May 1900 workers were still building the wooden pier on the Thames."], "sources": ["goad-g34", "goad-g35"] },
-    "walmsley": { "text": ["Iron walkways linked buildings at Walmsley’s Plaistow Malt Factory. The insurance plan marks malt houses and kilns, although the surveyors were refused entry."], "sources": ["goad-g33"] },
-    "royal-victoria-dock": { "text": ["Completed in 1855, and big enough for ocean-going steamships. Here cranes moved coal from ships into river barges, which carried it up the Lea to the factories of West Ham.", "Look at the quays: they stand about eleven feet above the streets around them."], "sources": ["book", "os"], "stop": "coal" },
-    "royal-albert-dock": { "text": ["Opened in 1880 as an eastern extension of the Victoria Dock, with a second way out to the Thames at Gallions Reach. Long lines of warehouses run down both sides."], "sources": ["book", "os"] },
-    "tidal-basin": { "text": ["Ships came in from the Thames through a lock to this basin, and from here into the main dock."], "sources": ["os"] },
-    "albert-dock-basin": { "text": ["The eastern way in. Two locks lead from the Thames at Gallions Reach into this basin."], "sources": ["os-thames"] },
-    "victoria-graving-dock": { "text": ["Ships were brought into these narrow bays for repair. By 1914 the maps call it Pontoon Dock."], "sources": ["os", "os-1914"] },
-    "millennium-mills": { "text": ["William Vernon and Sons built this flour mill in 1905, a few years later than the rest of this landscape. We have let it in early because it became the great landmark of the docks.", "This is the first mill, not the one standing today. It was damaged in the Silvertown explosion of 1917 and rebuilt in the 1930s."], "sources": ["graces-vernon", "simon", "os-1914", "silvertown-history"] },
-    "premier-mills": { "text": ["Joseph Rank’s flour mill, built in 1904 beside Millennium Mills. We have let it in a few years early too.", "It was rebuilt in the 1950s. Part of a brick range on the dockside lasted into this century, and we have followed its look here."], "sources": ["mills-archive", "os-1914"] },
-    "coal-depot": { "text": ["Coal ships tied up at these stages, and railway tracks ran round the yard behind them.", "Coal made the factories up the Lea possible. In the 1850s the merchants William Cory and Son put hydraulic cranes in this dock to lift it from ships into river barges, and the price fell. The ship, cranes and wagons here show how such a place worked, not a particular day."], "sources": ["book", "os"], "stop": "coal" },
-    "barking-road": { "text": ["The main road through Canning Town, crossing Bow Creek from Poplar and running north-east towards Barking."], "sources": ["os"] },
-    "victoria-dock-road": { "text": ["A favourite market street, busiest on Friday and Saturday nights, with barrows along the kerb. By January 1907, after work at the ironworks and docks fell away, twenty shops stood empty.", "In the short streets behind it, investigators found houses with wet walls, let by the half for 3s. 6d. a week, where some tenants had only sacks for bedding."], "sources": ["study", "book"] },
-    "north-woolwich-road": { "text": ["The one road through Silvertown, squeezed between the docks and the riverside factories. It crosses the dock entrance on a swing bridge, so passing ships stopped the traffic."], "sources": ["os"] },
-    "beckton-road": { "text": ["Beyond the last houses of Canning Town this road ran out across the marsh towards Beckton."], "sources": ["os"] },
-    "hermit-road": { "text": ["In 1907 investigators found old houses and shops here that seemed to have been “built on a marsh without adequate foundations”. They were slowly sinking into the soil."], "sources": ["study", "book"] },
-    "connaught-road": { "text": ["The road between the two docks, carried over the water on a swing bridge."], "sources": ["os"] },
-    "thames-wharf-sidings": { "text": ["Railway sidings spread out like a fan towards the river beside the dock entrance. The real yard had many more tracks than we have drawn."], "sources": ["os"] },
-    "silvertown-tramway": { "text": ["The first railway line to North Woolwich ran along this road. After the docks grew, passenger trains took a new route, and the old line served the factories."], "sources": ["os"] },
-    "bidder-street": { "text": ["One of the oldest corners of Canning Town, cut off from the rest by the railway. In 1897 more than a thousand people lived in this street, in 164 houses.", "The medical officer of health, Charles Sanders, counted the deaths in these streets that year: 29 or 30 for every thousand people. In the whole borough it was 18. Ten years later investigators still found “old houses inhabited by the very poor”."], "sources": ["moh1897", "study"] },
-    "hallsville-road": { "text": ["The oldest part of the Tidal Basin district, and the farthest from any open space.", "The council once thought of closing one of the streets here. Investigators in 1907 heard that tenants had burned floors, window frames and doors as firewood."], "sources": ["study"] },
-    "vincent-street": { "text": ["This street belonged to the area the medical officer of health called Hallsville, which often had the highest death rate he recorded. In 1897 it held 754 people in 84 houses, nine to a house.", "In 1900, a bad year for measles, nearly 35 people in every thousand died in this area. In the pleasant streets of Forest Gate it was nine."], "sources": ["moh1897", "moh1900"] },
-    "oriental-road": { "text": ["The healthiest streets in Silvertown. In 1897 about 15 people in every thousand died here, fewer than in West Ham as a whole, though just as many crowded into each house as in Canning Town."], "sources": ["moh1897"] },
-    "rathbone-street": { "text": ["One of the chief streets of Canning Town, in one of the oldest parts of the south. The six-roomed houses around it let for 7s. to 8s. 6d. a week."], "sources": ["study"] },
-    "star-lane": { "text": ["The newer side of Canning Town. The houses between here and the Barking Road went up between 1888 and 1896. Agents often let them in halves, for about 5s. 6d. a week."], "sources": ["study"] },
-    "croydon-road": { "text": ["Four- and six-roomed houses, each meant for one family and usually holding more. In 1897 just over a thousand people lived in this one road, in 149 houses. Most were dockers and labourers hired by the day."], "sources": ["moh1897", "study"] },
-    "fisher-street": { "text": ["Labourers in steady work and labourers without it lived here side by side.", "Some belonged to a religious group called the Peculiar People. They worked in their own gangs at Beckton Gasworks, and several were said to have bought their houses."], "sources": ["study"] },
-    "ethel-road": { "text": ["Investigators in 1907 found regular labourers and a good many mechanics in this street. Steady wages set it apart from the streets close by."], "sources": ["study"] },
-    "outram-street": { "text": ["Mostly home to people with irregular work in 1907, along with a few long-standing tenants the investigators called “relics of better days”."], "sources": ["study"] },
-    "freemasons-road": { "text": ["The six-roomed houses near here let for about 9s. 6d. a week, or 4s. 6d. for half a house. The only tap downstairs was in an outside wash-house."], "sources": ["study"] },
-    "wilton-street": { "text": ["A photograph shows neat bay-windowed houses here, with an open sewer running past the end of the row.", "Silvertown stood on low marsh, and some open sewers remained even after West Ham improved its drains."], "sources": ["book"] },
-    "tate-institute": { "text": ["A club for Silvertown’s working men. For five shillings a year a member could use the library and play billiards or cards."], "sources": ["study"] },
-    "st-gabriel-s-church": { "text": ["A small church with its vicarage and Sunday school, between Wellington Street and Ship Street. The map of the 1890s gives it 400 seats."], "sources": ["os"] },
-    "holy-trinity-church": { "text": ["This was the largest church in Canning Town on the map of the 1890s, with 1,050 seats. Its schools stood just across the road."], "sources": ["os"] },
-    "st-luke-s-church": { "text": ["The parish church of the Tidal Basin streets, with 800 seats. Its schools stood on the south side, and the Boyd Institute across the road."], "sources": ["os"] },
-    "royal-albert-music-hall": { "text": ["A music hall just off the Barking Road, next door to a school."], "sources": ["os"] },
-    "boyd-working-men-s-institute": { "text": ["A club and meeting place for working men, across the road from St Luke’s Church."], "sources": ["os"] },
-    "canning-town-station": { "text": ["The station for the heart of the district, on the line to North Woolwich. A covered footbridge joined the two platforms to the Barking Road."], "sources": ["os"] },
-    "tidal-basin-station": { "text": ["This station stood between the Victoria Dock Road and the dock railways. A covered bridge took passengers across the line."], "sources": ["os"] },
-    "paragon-printing-works": { "text": ["A large printing works at the edge of the houses, with open marsh beyond it."], "sources": ["os"] },
-    "crown-saw-mills": { "text": ["A saw mill close to the wharves of Bow Creek, at the bottom of Bidder Street."], "sources": ["os"] },
-    "wesleyan-methodist-church": { "text": ["The Wesleyans had their own school beside the church."], "sources": ["os"] },
-    "primitive-methodist-chapel": { "text": ["This chapel had 1,000 seats, more than most churches in the district."], "sources": ["os"] },
-    "anchor": { "text": ["A corner pub where Star Lane meets the Barking Road."], "sources": ["pubwiki-canning", "os"] },
-    "beckton-arms": { "text": ["This pub stood at the start of the Beckton Road, where the houses gave way to the marsh."], "sources": ["pubwiki-canning", "os"] },
-    "bridge-house-hotel": { "text": ["This hotel stood beside the Barking Road, just before the bridge over Bow Creek."], "sources": ["pubwiki-canning", "os"] },
-    "victoria-tavern-and-railway-hotel": { "text": ["The pub beside Canning Town Station, on the corner of the Victoria Dock Road."], "sources": ["pubwiki-canning", "os"] },
-    "woodstock-arms": { "text": ["A corner pub between Woodstock Street and Swanscombe Street."], "sources": ["pubwiki-canning", "os"] },
-    "red-tape-tavern": { "text": ["A small pub on Scott Street, at the edge of the houses."], "sources": ["pubwiki-canning", "os"] },
-    "vincent": { "text": ["A small corner pub that shared its name with the street."], "sources": ["pubwiki-canning", "os"] },
-    "bell-and-anchor": { "text": ["This pub stood by the swing bridge at the entrance to the Victoria Dock."], "sources": ["pubwiki-canning", "os"] },
-    "roman-catholic-chapel": { "text": ["A chapel just off the Barking Road, with its own school behind it."], "sources": ["os"] },
-    "congregational-chapel": { "text": ["A chapel on the Barking Road close to the station, with 400 seats. The Congregationalists had two more chapels in Canning Town."], "sources": ["os"] },
-    "presbyterian-chapel": { "text": ["A chapel with 500 seats, with a lecture hall behind it, on the Victoria Dock Road."], "sources": ["os"] },
-    "canning-town-police-station": { "text": ["The police station for the streets around the Tidal Basin."], "sources": ["os"] },
-    "glass-bottle-works": { "text": ["There were two glass bottle works on this side of Canning Town. The other stood on Star Lane, among the houses."], "sources": ["os"] },
-    "public-hall-and-library": { "text": ["Before this hall was built, people in the south of the borough had to go to Stratford for any large meeting."], "sources": ["study"] },
-    "bell-and-anchor-cottages": { "text": ["Some of the oldest houses near the dock, home to coal porters, dock labourers and factory workers.", "A block of flats dated 1866 stood by the swing bridge. Its lower rooms were below the level of the road, and very dark."], "sources": ["study"] },
-    "west-silvertown": { "text": ["The unhealthiest part of Silvertown. In 1897 about 27 people in every thousand died here, and in 1900 nearly 32. That year measles was so bad that part of a local school had to close.", "Some of the houses were good. Others were “very small and badly built”, with floors rotted by damp."], "sources": ["moh1897", "moh1900", "study"] },
-    "silvertown": { "text": ["The first houses came in the 1850s, for workers at three large factories. By 1907 German and Polish families lived here too, and lodgers sometimes shared a bed in shifts.", "People complained of the fumes. In 1897 there were eight people to every house in these streets, and about 23 in every thousand died."], "sources": ["study", "moh1897"] },
-    "custom-house-station": { "text": ["Houses spread from this station from the 1870s. Skilled men from the docks moved in first. As they left for newer streets, poorer families took their place."], "sources": ["study"] },
-    "river-thames": { "text": ["Bow Creek carries the Lea into the Thames. At low tide, broad stretches of the riverbank lie exposed between Silvertown and Barking Reach."], "sources": ["os-thames"] },
-    "260": { "text": ["Makers of fine chemicals and drugs, at the old City Mills from 1805 until the firm finished moving to Ilford in 1914.", "The insurance plan of 1893 marks a Quinine Department and a cocaine department, with buildings for ether, Epsom salts, boracic acid and mercury compounds. In 1876 about 250 people worked here."], "sources": ["vch", "crory-howards", "goad-f3"], "stop": "city-mills" },
-    "940": { "text": ["Slater and Palmer made printing ink here, in a business founded about 1882.", "The insurance plan of 1893 shows where they boiled and ground the ink, and the chambers where they collected lampblack, the soot that made it black."], "sources": ["vch", "directories", "goad-f3"] },
-    "790": { "text": ["Alfred Jeffery and Company came to Marshgate Lane in 1879 to make marine glue.", "The insurance plan of 1893 shows the steam-heated coppers in which it was melted."], "sources": ["vch", "goad-f3"] },
-    "939": { "text": ["The insurance plan of 1893 shows drying houses and a rectifying house, used to purify liquids by distilling them again. We have not yet found the name of the firm."], "sources": ["goad-f3"] },
-    "258": { "text": ["Augustus Smith made brushes and mats in Marshgate Lane, and is recorded here from 1862 to 1898. The insurance plan of 1893 shows the brush factory with its fibre warehouse and drying stoves."], "sources": ["vch", "goad-f3"] },
-    "791": { "text": ["John Alderson and Sons made rope and twine in Marshgate Lane by 1870, and stayed until about 1934. The long, narrow building is the ropewalk."], "sources": ["vch", "goad-f3"] },
-    "257": { "text": ["There was a corn mill here by 1315. It has also been called Fotes Mill and Pudding Mill, and paper was being made here in 1767.", "From 1864 it belonged to Du Barry and Company, first as tenants, flour millers who later made patent foods. It was demolished about 1934 during the flood relief works."], "sources": ["mills", "vch"] },
-    "398": { "text": ["The insurance plan of 1893 gives the name Johnson. This was probably Johnson and Hooper, who ran the Crown Sulphur Works from about 1890 to 1906."], "sources": ["goad-f3", "vch"] },
-    "256": { "text": ["Harvey and Neville, starch manufacturers. The insurance plan of 1893 shows the heated rooms where the starch was dried."], "sources": ["goad-f3", "directories"] },
-    "572": { "text": ["Bryant and May made and decorated tin boxes here. Their match factory, where the women went on strike in 1888, stood across the river in Bow."], "sources": ["goad-f3", "book"], "stop": "soap" },
-    "573": { "text": ["The Aberdeen Works of Hogarth and Company, who made jam, sauces, pickles and lime juice cordial."], "sources": ["goad-f3", "directories"] },
-    "947": { "text": ["The insurance plan of 1893 shows rooms belonging to two makers of printing ink. Dane and Company was founded in 1853, and B. Winstone and Sons opened in Sugar House Lane in 1875."], "sources": ["goad-f3", "vch"] },
-    "964": { "text": ["Printing ink works on the east side of Sugar House Lane, used by Dane and Company and by B. Winstone and Sons. The insurance plan of 1893 also shows a cooperage here, making barrels."], "sources": ["goad-f3", "vch"] },
-    "254": { "text": ["The insurance plan of 1893 shows bones being crushed, boiled for tallow, and turned into manure and animal charcoal.", "This may have been J. T. Hunt and Son, who came to the High Street in 1868 to escape Lambeth’s by-laws."], "sources": ["goad-f17", "vch"], "stop": "soap" },
-    "564": { "text": ["Frederick James Hunt and Company’s Bow Bridge Soap Works. The insurance plan of 1893 follows the soap through rooms for boiling, cutting, drying and packing."], "sources": ["goad-f17", "directories"], "stop": "soap" },
-    "565": { "text": ["W. H. Lascelles is listed in Sugar House Lane from 1878 to 1908 as a maker of concrete buildings. The insurance plan of 1893 calls this a stone and terracotta works."], "sources": ["vch", "goad-f17"] },
-    "566": { "text": ["British Ultramarine, makers of a bright blue pigment, named on the insurance plan of 1893."], "sources": ["goad-f17"] },
-    "567": { "text": ["The insurance plan of 1893 shows a printing ink factory with a room for boiling varnish, a machinery depot, oil stores and a tar-boiling room, all packed together."], "sources": ["goad-f17"] },
-    "568": { "text": ["The French Asphalte Company made paving materials in Sugar House Lane from about 1878 to 1930."], "sources": ["vch", "directories", "goad-f17"] },
-    "569": { "text": ["Kendrick’s boiler and machinery works, named on the insurance plan of 1893."], "sources": ["goad-f17"] },
-    "570": { "text": ["Usher’s printing ink factory opened in Sugar House Lane about 1892, so it was new when the insurance plan of 1893 was drawn."], "sources": ["vch", "goad-f17"] },
-    "419": { "text": ["Tides turned the wheels of these mills. Distilling began about 1730, and J. and W. Nicholson, who made gin, bought the works in 1872. They distilled here until 1941.", "The House Mill, dated 1776, and the Clock Mill, dated 1817, are still standing."], "sources": ["mills", "vch", "book"], "stop": "three-mills" },
-    "796": { "text": ["Edward Cook and Company made soap, tallow and fertilizer. They came here in 1859.", "“That is our highway,” Cook said of the Lea in 1895. Steam cranes lifted goods from the barges, and a steam lift carried the fats to the top of the main factory."], "sources": ["vch", "book", "crory-soap", "goad-f2"], "stop": "soap" },
-    "797": { "text": ["The Saw Mills Company came to Cook’s Road about 1869 and cut timber there until 1964. The insurance plan of 1893 notes a three-storey sawmill, a veneer store and steam engines."], "sources": ["vch", "directories", "goad-f2"] },
-    "789": { "text": ["A soap and chemical works beside the river, close to Edward Cook’s much larger factory. We have not confirmed whose it was."], "sources": ["os"], "stop": "soap" },
-    "255": { "text": ["Kilns here burned chalk into lime for mortar and industry. The firm was probably the Grays Chalk Quarries Company, listed on this part of the High Street in 1896."], "sources": ["directories", "os"] },
-    "873": { "text": ["The West Ham Gas Company made gas from coal here and stored it in the great round holders. The river brought coal, and houses were built right beside the works."], "sources": ["directories", "book"], "stop": "abbey-lane" },
-    "924": { "text": ["Nine gasholders stood here. The Gas Light and Coke Company took over these works in 1876, when it bought the Imperial Gas Company.", "Large ships could not come up Bow Creek, so every load of coal had to arrive by barge. That made gas dearer to produce here than at Beckton, on the Thames."], "sources": ["book"], "stop": "bromley" },
-    "1018": { "text": ["Frederick Hempleman’s manure works, in business by 1866. It made fertilizer, partly by boiling blood, and was slower than its rivals to give that up."], "sources": ["vch"] },
-    "1017": { "text": ["William Ritchie and Son spun jute and wove it into sacking and packing cloth. The mill opened in 1864.", "In 1876 about 1,000 people worked here, many of them girls and women, and got through about 60 tons of jute a week. It closed in 1904, just as West Ham’s unemployment crisis was beginning."], "sources": ["vch", "crory-jute", "goad-f4", "book"], "stop": "railway" },
-    "259": { "text": ["The brewery of Smith, Garrett and Company, on the London side of the river."], "sources": ["directories", "os"] },
-    "563": { "text": ["An iron foundry off Hancock Road, probably run by David and Alexander Hutchinson, the only iron founders listed in the street."], "sources": ["directories", "os"] },
-    "513": { "text": ["Probably Coates Brothers, listed in 1896 as printing ink makers at Abbey Mills."], "sources": ["directories", "os"] },
-    "876": { "text": ["F. W. Berk and Company, chemical manufacturers. Factories along this bank stood on ground where cloth had once been bleached and printed."], "sources": ["directories", "book"], "stop": "mill" },
-    "1125": { "text": ["The Oil and Stearine Company, out on West Ham marsh. Stearine is the hard part of fat, used in candles."], "sources": ["directories", "os"] },
-    "9008": { "text": ["A stores yard belonging to West Ham Corporation, the borough council."], "sources": ["os"] },
-    "9002": { "text": ["A wholesale fruit and vegetable market, set up by the Great Eastern Railway in 1879."], "sources": ["markets"] },
-    "965": { "text": ["R. England and Company, chemical manufacturers. The name comes from Stratford Langthorne Abbey, which once owned this ground."], "sources": ["directories", "book"], "stop": "mill" },
-    "562": { "text": ["A works making varnish and japan, a hard black lacquer. Ingham Clark and Company opened a large varnish factory in Abbey Lane about 1882, and this may be it."], "sources": ["os", "vch"], "stop": "coal" },
-    "253": { "text": ["The Ordnance Survey plan gives this group more than one name: a bleaching and chemical works, and the Old Abbey Candle Works. We have not yet found the firms."], "sources": ["os"], "stop": "mill" },
-    "865": { "text": ["The Leathercloth Company had the sole right from about 1857 to make leathercloth, a coated cloth that imitated leather. It built this large factory in Abbey Road, which closed in 1961."], "sources": ["vch"] },
-    "250": { "text": ["Samuel Berger and Company made starch from rice. The insurance plan of 1893 shows the millstones, the vats where the starch settled and the stoves that dried it."], "sources": ["goad-f16"] },
-    "514": { "text": ["Named as Alexander Cleugh’s jute spinning mill on the insurance plan of 1893, and as the Imperial Spinning Mills by the Ordnance Survey. By 1895 a directory gives the Hemp, Yarn and Cordage Company."], "sources": ["goad-f16", "directories"] },
-    "795": { "text": ["Fraser and Fraser, makers of boilers and tanks. The insurance plan of 1893 shows the boiler shop, pattern shop and furnace house."], "sources": ["goad-f16", "directories"] },
-    "942": { "text": ["The pottery of F. Brayne and Company. The insurance plan of 1893 shows four kilns, beside a small dock."], "sources": ["goad-f16"] },
-    "516": { "text": ["J. B. Day, engineer, shared this yard with a wheelwright who made vans and wheels."], "sources": ["goad-f16", "os"] },
-    "794": { "text": ["Jukes, Coulson, Stokes and Company, engineers and ironmongers. By 1895 the business was in the hands of receivers."], "sources": ["goad-g10", "directories"] },
-    "229": { "text": ["H. B. Walmsley and Sons turned barley into malt for brewers and distillers. The insurance plan of 1894 shows five numbered blocks of malting floors, with kilns."], "sources": ["goad-g10"] },
-    "417": { "text": ["The insurance plan of February 1894 calls this distillery “silent”: it was no longer working.", "After the flood of 1824, landowners upstream blamed the dams of Three Mills and Four Mills for holding back the river."], "sources": ["goad-g9", "book"], "stop": "three-mills" },
-    "418": { "text": ["A flour mill on the island between the Limehouse Cut and the Lea. By 1894 it ground wheat with fifteen sets of rollers, and had its own grain silos."], "sources": ["goad-g9"] },
-    "475": { "text": ["R. Bell and Company, matchmakers since 1832, called themselves “the oldest match manufacturing firm in the kingdom”. The insurance plan of 1894 shows the sawmill, the rooms for drying wood and the match store."], "sources": ["directories", "goad-g8"] },
-    "9010": { "text": ["The Safety Oil Wharf, where petroleum was stored in barrels beside the river."], "sources": ["goad-f16"] },
-    "498": { "text": ["George Johnson and Son, tallow melters. Tallow is animal fat, melted down for soap and candles."], "sources": ["directories", "os"] },
-    "499": { "text": ["Probably A. Boake, Roberts and Company, who made perfumes and flavourings from chemicals. The firm began about 1870."], "sources": ["directories", "vch"], "stop": "carpenters-road" },
-    "502": { "text": ["The New Lea Valley Distillery Company, which distilled grain and made yeast."], "sources": ["directories"] },
-    "505": { "text": ["Probably James Palmer, who made candles, and later soap, in Warton Road from about 1876 to 1939."], "sources": ["vch"] },
-    "507": { "text": ["George Rice, fur dyer."], "sources": ["directories", "os"] },
-    "511": { "text": ["Probably Jenson and Nicholson, paint and varnish makers, who moved from London to Carpenters Road in 1871."], "sources": ["vch", "directories"] },
-    "872": { "text": ["Probably Thomas Horatio Harris and Sons, soap makers, tallow melters and bone boilers, who had been in Marshgate Lane since 1873."], "sources": ["directories", "vch"], "stop": "back-rivers" },
-    "abbey-mills-pumping-station": { "text": ["Steam engines here lifted sewage from London’s low-lying sewers up into the Northern Outfall Sewer, which carried it away to the east.", "In heavy rain the system overflowed, and a mix of sewage and storm water poured into the rivers."], "sources": ["book"], "stop": "pumping" },
-    "abbey-mill": { "text": ["A corn mill that belonged to the abbey here until the monasteries were closed. It was rebuilt in 1768, burnt down in 1861 or 1862, and rebuilt again as a tall brick mill in 1863–4."], "sources": ["mills"], "stop": "mill" },
-    "northern-outfall-sewer": { "text": ["Built in the early 1860s to Joseph Bazalgette’s design, to carry the sewage of north London across the marshes.", "It stood higher than many of the houses beside it, and people walked along the top. In 1902 the socialist J. J. Terrett mocked it as West Ham’s “boulevard”."], "sources": ["book"], "stop": "boulevard" },
-    "bow-bridge": { "text": ["The main crossing of the Lea, on the road between London and Colchester. Step across it from the west and you leave London for Essex."], "sources": ["book"], "stop": "soap" },
-    "stratford-high-street": { "text": ["The old road from London to Colchester, crossing one branch of the river after another.", "On 30 December 1904 a storm surge came over the banks of the Lea and sent two feet of water down the street."], "sources": ["book"], "stop": "city-mills" },
-    "abbey-lane": { "text": ["The lane past the pumping station and the gasworks. Four pairs of houses built in 1865, numbers 116 to 130, stand right beside the West Ham Gasworks."], "sources": ["book"], "stop": "abbey-lane" },
-    "romford-road": {"text": ["The main road east from Stratford Broadway, through Forest Gate and on towards Romford."], "sources": ["os"]},
-    "forest-lane": {"text": ["It runs beside the Great Eastern Railway from Stratford to Forest Gate station."], "sources": ["os"]},
-    "queen-s-road": {"text": ["The road from the middle of Plaistow to Green Street. It crosses the Tilbury railway on a bridge."], "sources": ["os"]},
-    "manor-road": {"text": ["The road south from Abbey Road towards Canning Town. It passes through the bank of the Northern Outfall Sewer."], "sources": ["os"]},
-    "portway": {"text": ["The road from West Ham church to Upton, past the edge of West Ham Park."], "sources": ["os"]},
-    "leytonstone-road": {"text": ["The road north from Stratford to Leytonstone. It crosses the Great Eastern Railway on a bridge by Maryland Point station."], "sources": ["os"]},
-    "boleyn-ground": {"text": ["West Ham United moved here in 1904, a little later than the rest of this map. The ground was made in seven weeks, in the field behind Boleyn Castle.", "It had a long, low grandstand on the Green Street side, a covered terrace backing on Priory Road, and a raised pavilion for the directors and the press. The club played here until 2016."], "sources": ["fft-boleyn", "whufc-boleyn", "os"]},
-    "boleyn-castle": {"text": ["The house was really called Green Street House. People linked it to Anne Boleyn, without good evidence. In the 1890s it was a Roman Catholic reformatory school for boys.", "It was pulled down in 1955."], "sources": ["green-street-house", "os"]},
-    "boleyn-tower": {"text": ["An eight-sided brick tower of the 1500s in the garden, looking over Green Street. Its top was rebuilt about 1800."], "sources": ["green-street-house", "os"]},
-    "memorial-grounds": {"text": ["Arnold Hills, who owned the Thames Ironworks, opened this sports ground in 1897. It had a football pitch inside a banked concrete cycle track, three and a half laps to the mile.", "The works team, Thames Ironworks, became West Ham United in 1900 and played here until 1904. The exact place and direction of the track are estimates."], "sources": ["whufc-memorial", "velodromes"]},
-    "green-street": {"text": ["The road from Upton down to the Barking Road, over the Tilbury railway beside Upton Park station."], "sources": ["os"]},
-    "woodgrange-road": {"text": ["The main street of Forest Gate, from the Romford Road over the railway to the edge of Wanstead Flats."], "sources": ["os"]},
-    "plashet-road": {"text": ["It carries the line of Portway on from Upton to Green Street."], "sources": ["os"]},
-    "plaistow-road": {"text": ["The road from West Ham to Plaistow. It climbs to a bridge over the Tilbury railway at Plaistow station."], "sources": ["os"]},
-    "upton-lane": {"text": ["The road from the Romford Road at Forest Gate to the old hamlet of Upton."], "sources": ["os"]},
-    "vicarage-lane": {"text": ["The road from the Romford Road to West Ham church."], "sources": ["os"]},
-    "leyton-road": {"text": ["The road from Stratford New Town towards Leyton."], "sources": ["os"]},
-    "west-ham-lane": {"text": ["The old road from Stratford Broadway to West Ham church."], "sources": ["os"]},
-    "upper-road": {"text": ["One of the roads south from Plaistow. The plan’s printed heights show it climbing about five metres to cross the Northern Outfall Sewer, then dropping again."], "sources": ["os"]},
-    "balaam-street": {"text": ["The road from the Broadway in Plaistow to the Barking Road. It crosses the Northern Outfall Sewer at its southern end."], "sources": ["os"]},
-    "greengate-street": {"text": ["The road from the Broadway in Plaistow to the Barking Road."], "sources": ["os"]},
-    "angel-lane": {"text": ["The street from Stratford Broadway to the New Town, over the Great Eastern Railway on a bridge."], "sources": ["os"]},
-    "dames-road": {"text": ["The road from Forest Gate across the edge of Wanstead Flats."], "sources": ["os"]},
-    "capel-road": {"text": ["A road of houses along the southern edge of Wanstead Flats."], "sources": ["os"]},
-    "earlham-grove": {"text": ["A street of houses beside the Great Eastern Railway, near Forest Gate station."], "sources": ["os"]},
-    "abbey-road": { "text": ["The road along the eastern edge of the old abbey grounds. The leathercloth factory was its largest works."], "sources": ["vch", "os"] },
-    "sugar-house-lane": { "text": ["By the 1890s this was a street of printing ink. Dane, Blackwell, Winstone and Usher all made it here, among works for soap, bone, asphalt and pigment."], "sources": ["vch", "goad-f17"], "stop": "soap" },
-    "marshgate-lane": { "text": ["The way out from the High Street onto Stratford Marsh, lined with small trades: rope, brushes, marine glue and printing ink."], "sources": ["vch", "goad-f3"], "stop": "back-rivers" },
-    "three-mills-lane": { "text": ["The lane that leads across the river to the mills and distillery at Three Mills."], "sources": ["os"], "stop": "three-mills" },
-    "carpenters-road": { "text": ["The road across the northern marsh, past the jute mill and a line of chemical, tallow and varnish works. In 1900 the British Medical Journal reported on pollution from the West Ham rubbish tip here.", "It is now part of the Olympic Park."], "sources": ["book", "vch"], "stop": "carpenters-road" },
-    "st-leonard-street": { "text": ["The main street of Bromley-by-Bow, on the London side of the river. The boiler works, maltings and match factory were all close by."], "sources": ["directories", "os"] },
-    "railway-to-north-woolwich": { "text": ["This branch left the main line at Stratford for the docks and North Woolwich. The flood of January 1928 stopped its trains."], "sources": ["book"], "stop": "three-mills" },
-    "london-tilbury-and-southend-railway": { "text": ["The line from London to Tilbury and Southend, crossing the marsh just north of the Bromley gasworks."], "sources": ["os"] },
-    "great-eastern-railway": { "text": ["The first railway to connect West Ham with central London opened in 1839, and sped up everything that followed.", "The company’s locomotive and carriage works at Stratford, just to the north, employed thousands. Its place has been taken by a shopping mall and Stratford International station."], "sources": ["book"], "stop": "railway" },
-    "river-lea": { "text": ["The Lea reaches West Ham after passing Hertford, Tottenham and other growing towns, and by the late nineteenth century it carried their sewage with it.", "It was still a working river. Barges took coal and goods to the factories on its banks."], "sources": ["book"], "stop": "pumping" },
-    "channelsea-river": { "text": ["The tidal river beneath the sewer bridge. Barges brought coal up it to the chemical works, gasworks and mills.", "In 1898 West Ham’s Member of Parliament called it “little better than an open sewer”."], "sources": ["book"], "stop": "coal" },
-    "bow-creek": { "text": ["The name for the last, winding stretch of the Lea, where its branches join again and run down to the Thames. Coal for the factories came up here by barge."], "sources": ["book"], "stop": "coal" },
-    "three-mills-wall-river": { "text": ["One of the back rivers, shaped over centuries to feed the tide mills. It ran down to Three Mills."], "sources": ["book"], "stop": "three-mills" },
-    "three-mills-back-river": { "text": ["One of the back rivers that met at Three Mills. Engineers planned to turn it into a proper canal in 1908, but the scheme collapsed the next year."], "sources": ["book"], "stop": "back-rivers" },
-    "waterworks-river": { "text": ["One of the back rivers of Stratford Marsh. It silted up badly, and its floodgates were still in disrepair in 1920. It was moved during the flood works of the 1930s."], "sources": ["book"], "stop": "back-rivers" },
-    "city-mill-river": { "text": ["This branch ran under the High Street to the City Mills, where Howards made their chemicals. Silt, bridges and mill dams all slowed it down."], "sources": ["book"], "stop": "city-mills" },
-    "pudding-mill-river": { "text": ["Named for the mill at its foot. By 1908 silt had all but stopped it flowing, even in floods. It was filled in during the 1930s."], "sources": ["book", "mills"], "stop": "back-rivers" },
-    "bow-back-river": { "text": ["A short cut joining the main river to the back rivers. In 1908 the engineers complained that silt was holding up its barges. It was moved during the flood works of the 1930s."], "sources": ["book"], "stop": "back-rivers" },
-    "limehouse-cut": { "text": ["A canal dug in the 1760s. It gave the Lea a second way out to the Thames, and saved barges the long trip around the Isle of Dogs."], "sources": ["book"] },
-    "canning-town": { "text": ["Henry Morley came here in 1857 for Household Words, the magazine Charles Dickens edited. The article was unsigned, and is sometimes credited to Dickens himself.", "He found new streets “without drains, roads, gas, or pavement”, on ground seven feet below high water. In wet weather, he wrote, the district was “most safely to be explored on stilts”."], "sources": ["morley", "book"] },
-    "arkwright-street": { "text": ["Henry Morley was struck by the street names here in 1857: “on one spot you may pass out of Arkwright Street into Brunel Street and turn your back upon Graves Terrace”.", "Arkwright and Brunel were famous engineers. Morley wished to see some of their kind of engineering in Canning Town, which had almost no working drains."], "sources": ["morley"] },
-    "custom-house": { "text": ["By the 1890s streets had filled the ground between the railway and Beckton Road only in part. The plan shows short rows of new houses, whole roads laid out with nothing on them, and open marsh to the east."], "sources": ["os"] },
-    "st-andrew-s-church": { "text": ["The church stands where Barking Road crosses the great sewer. The plan gives it 800 seats, with a vicarage on one side and schools for girls, infants and boys on the other."], "sources": ["os"] },
-    "st-matthew-s-mission-church": { "text": ["A mission church with 250 seats, among streets that were still being built."], "sources": ["os"] },
-    "mission-church-of-the-ascension": { "text": ["A small mission church with 200 seats, on Baxter Road at the edge of the marsh."], "sources": ["os"] },
-    "ceylon-mills": { "text": ["The plan marks these mills “mat making”. They stood beside the marsh ditches at the north end of Custom House."], "sources": ["os"] },
-    "custom-house-police-station": { "text": ["A police station between the railway and the dock sidings, just below the station footbridge."], "sources": ["os"] },
-    "plaistow-police-station": { "text": ["The plan prints a police station here, where New Barn Street leaves Barking Road."], "sources": ["os"] },
-    "beckton-road-recreation-ground": { "text": ["A recreation ground on the marsh, with walks, a bandstand and a gymnasium. The plan marks the trees along its paths."], "sources": ["os"] },
-    "cumberland-farm": { "text": ["One of the last farms in the south of the borough. By the 1890s new streets had nearly reached it."], "sources": ["os"] },
-    "new-hall-farm": { "text": ["A farm on the open ground north of Beckton Road."], "sources": ["os"] },
-    "hogg-hall-farm": { "text": ["This farm stood beside New Hall Farm, at the end of Denmark Street."], "sources": ["os"] },
-    "royal-albert-and-victoria-docks-cut": { "text": ["A long, narrow cut of water beside the railway, just north of the dock sidings."], "sources": ["os"] },
-    "prince-regent-s-lane": { "text": ["The old lane across the marsh from Plaistow to the docks. Ditches ran along both sides of it."], "sources": ["os"] },
-    "prince-of-wales-road": { "text": ["A street on the marsh edge in the 1890s, with terraces and a school near its west end and open ground beyond."], "sources": ["os"] }
+    "odams": {
+      "text": [
+        "James Odams started making fertilizer here in 1855, from the blood of slaughtered cattle. He later opened his own slaughterhouse next door, for animals landed at the Victoria Dock.",
+        "By 1900 the works ground bones and phosphate and made its own acid to treat them. The finished manure was left to mature in the great wooden sheds by the river."
+      ],
+      "sources": ["vch", "goad-g32"]
+    },
+    "gibbs": {
+      "text": [
+        "James Gibbs and Company made chemical manure on this narrow strip beside Odams. The insurance plan marks a mill for grinding bones, two acid towers and a chimney 120 feet high."
+      ],
+      "sources": ["goad-g32", "vch"]
+    },
+    "clyde-wharf": {
+      "text": [
+        "James Duncan’s firm, from Greenock on the Clyde, built this sugar refinery in the 1860s. The tallest blocks have eight storeys, and the chimney was 250 feet high. Foreign competition bankrupted Duncan and the refinery closed in 1886.",
+        "In 1900 the United Alkali Company made soda in part of it. The insurance plan marks several of the buildings as disused, and says the surveyors were refused entry."
+      ],
+      "sources": ["vch-sugar", "goad-g33"]
+    },
+    "farmer": {
+      "text": [
+        "Thomas Farmer and Company made acid and chemical manure at Hall’s Wharf. Trolleys ran along the roof timbers of the sheds, above the heaps of manure left to mature."
+      ],
+      "sources": ["goad-g33"]
+    },
+    "victoria-dock-entrance": {
+      "text": [
+        "The way into the Victoria Dock from the Thames. The lock held the water inside the dock near the level of high tide, so that ships could stay afloat at any hour."
+      ],
+      "sources": ["os", "goad-g32"]
+    },
+    "manhattan-wharf": {
+      "text": [
+        "W. Simpson and Company stored naphtha here in round iron tanks. Naphtha catches fire easily, so stores like this stood apart, close to the river."
+      ],
+      "sources": ["goad-g36-1", "os"]
+    },
+    "turner-varnish": {
+      "text": [
+        "Charles Turner and Son came here about 1878. They melted gums and resins, and mixed them into varnish. The insurance surveyors were only allowed into the yard."
+      ],
+      "sources": ["vch", "goad-g36-2"]
+    },
+    "moreland": {
+      "text": [
+        "Richard Moreland and Sons made iron roofs and bridges. They were put together in the long shed, and an electric crane on a gantry carried the ironwork out over the river."
+      ],
+      "sources": ["goad-g38"]
+    },
+    "brunner-mond": {
+      "text": [
+        "Brunner, Mond and Company built these works in 1893 to 1895 to make caustic soda and soda crystals. The two chimneys were 150 feet high.",
+        "During the First World War the government pressed the company to purify TNT here. On 19 January 1917 it blew up. At least 69 people were killed."
+      ],
+      "sources": ["vch", "goad-g38"]
+    },
+    "minoco-wharf": {
+      "text": [
+        "The Mineral Oils Corporation, Minoco for short, began here in 1896. Its ships brought crude oil from Russia, and the works made it into lubricants.",
+        "The largest tank held 1,150,000 gallons. The tanks stood in a hollow ten feet deep with a clay bank around it."
+      ],
+      "sources": ["vch", "goad-g38"]
+    },
+    "british-alizarine": {
+      "text": [
+        "Alizarin is a red dye. It once came from the root of a plant, madder, until chemists learned to make it from coal tar. The works stood next door to Burt Boulton’s, which distilled the tar.",
+        "The company was registered in 1882."
+      ],
+      "sources": ["graces-alizarine", "goad-g39"]
+    },
+    "burt-boulton": {
+      "text": [
+        "H. P. Burt founded this business in 1856 to import railway sleepers. Timber floated in the two ponds and was sawn beside them. The sleepers were soaked in creosote so that they would not rot, and stacked up to 40 feet high.",
+        "The creosote came from coal tar, distilled in rows of stills beside the river. In January 1899 West Ham at last prosecuted the firm for dumping waste into the public sewers."
+      ],
+      "sources": ["vch", "goad-g39", "book"]
+    },
+    "spencer-chapman": {
+      "text": [
+        "Sulphuric acid was made here in great timber buildings lined with chambers. Rudolf Messel, a chemist from Germany who managed the firm from 1878, invented new ways of making it.",
+        "The taller chimney was 200 feet high."
+      ],
+      "sources": ["vch", "goad-g39"]
+    },
+    "cws-mill": {
+      "text": [
+        "The Co-operative Wholesale Society milled flour here for co-operative shops. The mill was nearly new: the insurance plan shows it in May 1900, and it was completed in 1901.",
+        "Grain came from the river by an elevator, and was kept in a silo 80 feet high."
+      ],
+      "sources": ["vch", "goad-g40"]
+    },
+    "keiller": {
+      "text": [
+        "James Keiller and Son, the marmalade makers from Dundee, came to Silvertown about 1880. They made jam, marmalade, sweets and chocolate here, and their own tins.",
+        "In May 1900 half the factory was being rebuilt. We show the new buildings finished."
+      ],
+      "sources": ["vch", "goad-g40"]
+    },
+    "rubber-works": {
+      "text": [
+        "Silvertown is named after this factory. S. W. Silver and Company moved here from Greenwich about 1852 to make waterproof clothing. In 1864 it became the India Rubber, Gutta Percha and Telegraph Works Company.",
+        "It made hoses, belts, tyres, golf balls and electric cable. In 1889 most of its workers were on strike for twelve weeks. By 1923 it employed more than 4,000 people."
+      ],
+      "sources": ["vch", "graces-rubber", "goad-g43"]
+    },
+    "rubber-works-institute": {
+      "text": [
+        "A place for the rubber company’s workers to spend their free time, with a dining room, a library, a concert hall, classrooms and baths."
+      ],
+      "sources": ["goad-g43"]
+    },
+    "cable-works": {
+      "text": [
+        "Telegraph cables for the bed of the sea were made here. Finished cable was coiled into large round tanks, and kept there until a ship came to lay it."
+      ],
+      "sources": ["goad-g43", "vch"]
+    },
+    "henry-tate": {
+      "text": [
+        "Henry Tate and Sons came to Silvertown in 1877 and became best known for sugar in cubes. The name on the river front comes from an old photograph.",
+        "Raw sugar was landed at the quay, where there were six hydraulic cranes and one worked by steam. Refined sugar left by rail on the far side. Tate’s joined with its rival, Lyle’s, in 1921."
+      ],
+      "sources": ["vch", "goad-g41", "graces-tate"]
+    },
+    "silvertown-gasworks": {
+      "text": [
+        "The Gas Light and Coke Company made gas here by baking coal in the retort house. The two great iron holders rose as they filled, and sank as the gas was used.",
+        "Coal came in from the wharf along the tramway. The coke left over was heaped beside the railway to be sold."
+      ],
+      "sources": ["goad-g43", "os"]
+    },
+    "silvertown-sewage-works": {
+      "text": [
+        "Silvertown was cut off from the rest of West Ham by the docks, so it needed its own drainage. Steam engines pumped the sewage up into two long tanks, where the solids settled before the water ran out to the Thames.",
+        "The edge of the borough crossed this ground, so our river front ends here."
+      ],
+      "sources": ["goad-g43", "os", "vch"]
+    },
+    "grain-elevator": {
+      "text": [
+        "The London Grain Elevator Company stored wheat in these tall timber silos, clad in iron. The insurance plan of May 1900 says they were 100 feet to the peak. Belts carried the grain along covered galleries, which are not shown."
+      ],
+      "sources": ["goad-g38"]
+    },
+    "seamens-hospital": {
+      "text": [
+        "This branch of the Dreadnought Seamen’s Hospital at Greenwich opened in June 1890. It was small, with about fourteen beds, and treated many men hurt at work in the docks.",
+        "In 1899 Patrick Manson started the London School of Tropical Medicine here."
+      ],
+      "sources": ["seamens-wiki", "lost-hospitals", "os"]
+    },
+    "st-marks": {
+      "text": [
+        "S. S. Teulon designed this church, which opened in 1862. Before that, services were held in an iron building that was also the school.",
+        "It is faced in bands of buff terracotta and brick, with patterned slates and a heavy tower. The building still stands, and is now a music hall."
+      ],
+      "sources": ["st-marks-listing", "vch-churches"]
+    },
+    "silvertown-station": {
+      "text": [
+        "The station opened in June 1863. It was rebuilt in 1881 with a longer brick building, wooden platforms and a covered footbridge.",
+        "A second bridge, open to the weather, took people over the lines between the houses and the factories."
+      ],
+      "sources": ["station-wiki", "os", "goad-g43"]
+    },
+    "railway-hotel": {
+      "text": [
+        "There was a public house here by 1855. Simeon Cundy ran it from about 1890 until at least 1908, and local people went on calling it Cundy’s long afterwards."
+      ],
+      "sources": ["pubwiki"]
+    },
+    "royal-arms": {
+      "text": [
+        "This pub stood at the corner of Winchester Street, right beside the rubber works, and was open by 1855."
+      ],
+      "sources": ["pubwiki", "goad-g43"]
+    },
+    "graving-dock-tavern": {
+      "text": [
+        "The tavern took its name from the Victoria Graving Dock behind it, where ships were lifted out of the water for repair. It was open by 1867."
+      ],
+      "sources": ["pubwiki", "goad-g39"]
+    },
+    "royal-albert": {
+      "text": [
+        "A pub called the Royal Albert was open in Albert Road by 1901, and the name goes back to 1855. This is probably it: the only public house the plan marks on this stretch of the road."
+      ],
+      "sources": ["pubwiki", "os"]
+    },
+    "market-place": {
+      "text": [
+        "The five-foot plan gives this stretch of North Woolwich Road the name Market Place. The post office was at the corner of Amelia Street."
+      ],
+      "sources": ["os"]
+    },
+    "constance-street": {
+      "text": [
+        "The street from the station into East Silvertown. A post office stood on the corner, facing the Railway Hotel."
+      ],
+      "sources": ["os"]
+    },
+    "thames-ironworks": {
+      "text": [
+        "The last great shipyard on the Thames, and one of the largest employers in West Ham. It began at Orchard Place, across the creek, and spread onto the open marsh here in the 1840s. The works football club, started in 1895, became West Ham United.",
+        "The storm surge of 30 December 1904 reached the yard and burst two of its boilers. Naval orders were already failing, which deepened the unemployment of that winter. The yard closed in 1912."
+      ],
+      "sources": ["book", "survey-orchard", "goad-g31", "ironworks-fc"]
+    },
+    "engineering-department": {
+      "text": [
+        "Boilers and machinery were made behind this front, with electrical fittings upstairs. The two towers were 100 feet high. Photographers climbed them for the best views of the yard."
+      ],
+      "sources": ["goad-g31", "engineer-1895"]
+    },
+    "mast-house": {
+      "text": [
+        "Masts, spars and pulley blocks were made on the ground floor. On the long, open floor above, the lines of each ship were drawn out full size."
+      ],
+      "sources": ["goad-g31", "britain-at-work"]
+    },
+    "hms-duncan": {
+      "text": [
+        "The insurance surveyors wrote this ship’s name on their plan in May 1900. The Duncan was a battleship of about 13,000 tons, begun in July 1899 and launched in March 1901.",
+        "She is shown about halfway built, in her timber staging. A wooden dam kept the creek out of the slip."
+      ],
+      "sources": ["goad-g31", "duncan-class", "britain-at-work"]
+    },
+    "hms-cornwallis": {
+      "text": [
+        "The Duncan’s sister ship, launched in July 1901.",
+        "Three years earlier, in June 1898, the launch of another battleship from this yard, the Albion, ended in disaster. The wave she made swept spectators off a gangway into the creek, and more than thirty drowned."
+      ],
+      "sources": ["goad-g31", "duncan-class", "engineer-1895"]
+    },
+    "platers-shed": {
+      "text": [
+        "Steel plates and frames for the ships were cut, bent and punched under this iron roof. It was the largest building in the yard."
+      ],
+      "sources": ["goad-g31"]
+    },
+    "saw-mill": {
+      "text": ["Timber was sawn below and made into cabinets above. Stacks of it filled the yard all around."],
+      "sources": ["goad-g31", "engineer-1895"]
+    },
+    "orchard-yard": {
+      "text": [
+        "The company’s offices stayed on the London side of Bow Creek, where the firm began. A private ferry linked them to the works in West Ham. The company gave them up in 1903.",
+        "By 1900 its neighbours in Orchard Place built yachts, repaired ships and laid asphalt."
+      ],
+      "sources": ["goad-g29", "survey-orchard"]
+    },
+    "trinity-buoy-wharf": {
+      "text": [
+        "Trinity House, which looks after lighthouses and buoys, stored and repaired its buoys here. The small lighthouse was for testing lamps, not for guiding ships."
+      ],
+      "sources": ["goad-g29", "survey-orchard"]
+    },
+    "orchard-graving-dock": {
+      "text": [
+        "A dry dock for repairing ships, worked in 1900 by the London Graving Dock Company. Ditchburn and Mare, the firm that became the Thames Ironworks, once built ships on the ground beside it."
+      ],
+      "sources": ["goad-g29", "survey-orchard"]
+    },
+    "john-knight": {
+      "text": [
+        "John Knight and Sons boiled soap in one building and cut and packed it in another. The tallest chimney measured 250 feet, about 76 metres."
+      ],
+      "sources": ["goad-g36-1"]
+    },
+    "abram-lyle": {
+      "text": [
+        "Abram Lyle and Sons stored raw sugar beside the Thames at Plaistow Wharf. The insurance plan marks rooms for melting sugar and packing treacle. It also says the surveyors were refused entry."
+      ],
+      "sources": ["goad-g34", "goad-g35"]
+    },
+    "anglo-continental": {
+      "text": [
+        "The guano works had mills for grinding raw materials and a hall where manure matured. In May 1900 workers were still building the wooden pier on the Thames."
+      ],
+      "sources": ["goad-g34", "goad-g35"]
+    },
+    "walmsley": {
+      "text": [
+        "Iron walkways linked buildings at Walmsley’s Plaistow Malt Factory. The insurance plan marks malt houses and kilns, although the surveyors were refused entry."
+      ],
+      "sources": ["goad-g33"]
+    },
+    "royal-victoria-dock": {
+      "text": [
+        "Completed in 1855, and big enough for ocean-going steamships. Here cranes moved coal from ships into river barges, which carried it up the Lea to the factories of West Ham.",
+        "Look at the quays: they stand about eleven feet above the streets around them."
+      ],
+      "sources": ["book", "os"],
+      "stop": "coal"
+    },
+    "royal-albert-dock": {
+      "text": [
+        "Opened in 1880 as an eastern extension of the Victoria Dock, with a second way out to the Thames at Gallions Reach. Long lines of warehouses run down both sides."
+      ],
+      "sources": ["book", "os"]
+    },
+    "tidal-basin": {
+      "text": ["Ships came in from the Thames through a lock to this basin, and from here into the main dock."],
+      "sources": ["os"]
+    },
+    "albert-dock-basin": {
+      "text": ["The eastern way in. Two locks lead from the Thames at Gallions Reach into this basin."],
+      "sources": ["os-thames"]
+    },
+    "victoria-graving-dock": {
+      "text": ["Ships were brought into these narrow bays for repair. By 1914 the maps call it Pontoon Dock."],
+      "sources": ["os", "os-1914"]
+    },
+    "millennium-mills": {
+      "text": [
+        "William Vernon and Sons built this flour mill in 1905, a few years later than the rest of this landscape. We have let it in early because it became the great landmark of the docks.",
+        "This is the first mill, not the one standing today. It was damaged in the Silvertown explosion of 1917 and rebuilt in the 1930s."
+      ],
+      "sources": ["graces-vernon", "simon", "os-1914", "silvertown-history"]
+    },
+    "premier-mills": {
+      "text": [
+        "Joseph Rank’s flour mill, built in 1904 beside Millennium Mills. We have let it in a few years early too.",
+        "It was rebuilt in the 1950s. Part of a brick range on the dockside lasted into this century, and we have followed its look here."
+      ],
+      "sources": ["mills-archive", "os-1914"]
+    },
+    "coal-depot": {
+      "text": [
+        "Coal ships tied up at these stages, and railway tracks ran round the yard behind them.",
+        "Coal made the factories up the Lea possible. In the 1850s the merchants William Cory and Son put hydraulic cranes in this dock to lift it from ships into river barges, and the price fell. The ship, cranes and wagons here show how such a place worked, not a particular day."
+      ],
+      "sources": ["book", "os"],
+      "stop": "coal"
+    },
+    "barking-road": {
+      "text": [
+        "The main road through Canning Town, crossing Bow Creek from Poplar and running north-east towards Barking."
+      ],
+      "sources": ["os"]
+    },
+    "victoria-dock-road": {
+      "text": [
+        "A favourite market street, busiest on Friday and Saturday nights, with barrows along the kerb. By January 1907, after work at the ironworks and docks fell away, twenty shops stood empty.",
+        "In the short streets behind it, investigators found houses with wet walls, let by the half for 3s. 6d. a week, where some tenants had only sacks for bedding."
+      ],
+      "sources": ["study", "book"]
+    },
+    "north-woolwich-road": {
+      "text": [
+        "The one road through Silvertown, squeezed between the docks and the riverside factories. It crosses the dock entrance on a swing bridge, so passing ships stopped the traffic."
+      ],
+      "sources": ["os"]
+    },
+    "beckton-road": {
+      "text": ["Beyond the last houses of Canning Town this road ran out across the marsh towards Beckton."],
+      "sources": ["os"]
+    },
+    "hermit-road": {
+      "text": [
+        "In 1907 investigators found old houses and shops here that seemed to have been “built on a marsh without adequate foundations”. They were slowly sinking into the soil."
+      ],
+      "sources": ["study", "book"]
+    },
+    "connaught-road": {
+      "text": ["The road between the two docks, carried over the water on a swing bridge."],
+      "sources": ["os"]
+    },
+    "thames-wharf-sidings": {
+      "text": [
+        "Railway sidings spread out like a fan towards the river beside the dock entrance. The real yard had many more tracks than we have drawn."
+      ],
+      "sources": ["os"]
+    },
+    "silvertown-tramway": {
+      "text": [
+        "The first railway line to North Woolwich ran along this road. After the docks grew, passenger trains took a new route, and the old line served the factories."
+      ],
+      "sources": ["os"]
+    },
+    "bidder-street": {
+      "text": [
+        "One of the oldest corners of Canning Town, cut off from the rest by the railway. In 1897 more than a thousand people lived in this street, in 164 houses.",
+        "The medical officer of health, Charles Sanders, counted the deaths in these streets that year: 29 or 30 for every thousand people. In the whole borough it was 18. Ten years later investigators still found “old houses inhabited by the very poor”."
+      ],
+      "sources": ["moh1897", "study"]
+    },
+    "hallsville-road": {
+      "text": [
+        "The oldest part of the Tidal Basin district, and the farthest from any open space.",
+        "The council once thought of closing one of the streets here. Investigators in 1907 heard that tenants had burned floors, window frames and doors as firewood."
+      ],
+      "sources": ["study"]
+    },
+    "vincent-street": {
+      "text": [
+        "This street belonged to the area the medical officer of health called Hallsville, which often had the highest death rate he recorded. In 1897 it held 754 people in 84 houses, nine to a house.",
+        "In 1900, a bad year for measles, nearly 35 people in every thousand died in this area. In the pleasant streets of Forest Gate it was nine."
+      ],
+      "sources": ["moh1897", "moh1900"]
+    },
+    "oriental-road": {
+      "text": [
+        "The healthiest streets in Silvertown. In 1897 about 15 people in every thousand died here, fewer than in West Ham as a whole, though just as many crowded into each house as in Canning Town."
+      ],
+      "sources": ["moh1897"]
+    },
+    "rathbone-street": {
+      "text": [
+        "One of the chief streets of Canning Town, in one of the oldest parts of the south. The six-roomed houses around it let for 7s. to 8s. 6d. a week."
+      ],
+      "sources": ["study"]
+    },
+    "star-lane": {
+      "text": [
+        "The newer side of Canning Town. The houses between here and the Barking Road went up between 1888 and 1896. Agents often let them in halves, for about 5s. 6d. a week."
+      ],
+      "sources": ["study"]
+    },
+    "croydon-road": {
+      "text": [
+        "Four- and six-roomed houses, each meant for one family and usually holding more. In 1897 just over a thousand people lived in this one road, in 149 houses. Most were dockers and labourers hired by the day."
+      ],
+      "sources": ["moh1897", "study"]
+    },
+    "fisher-street": {
+      "text": [
+        "Labourers in steady work and labourers without it lived here side by side.",
+        "Some belonged to a religious group called the Peculiar People. They worked in their own gangs at Beckton Gasworks, and several were said to have bought their houses."
+      ],
+      "sources": ["study"]
+    },
+    "ethel-road": {
+      "text": [
+        "Investigators in 1907 found regular labourers and a good many mechanics in this street. Steady wages set it apart from the streets close by."
+      ],
+      "sources": ["study"]
+    },
+    "outram-street": {
+      "text": [
+        "Mostly home to people with irregular work in 1907, along with a few long-standing tenants the investigators called “relics of better days”."
+      ],
+      "sources": ["study"]
+    },
+    "freemasons-road": {
+      "text": [
+        "The six-roomed houses near here let for about 9s. 6d. a week, or 4s. 6d. for half a house. The only tap downstairs was in an outside wash-house."
+      ],
+      "sources": ["study"]
+    },
+    "wilton-street": {
+      "text": [
+        "A photograph shows neat bay-windowed houses here, with an open sewer running past the end of the row.",
+        "Silvertown stood on low marsh, and some open sewers remained even after West Ham improved its drains."
+      ],
+      "sources": ["book"]
+    },
+    "tate-institute": {
+      "text": [
+        "A club for Silvertown’s working men. For five shillings a year a member could use the library and play billiards or cards."
+      ],
+      "sources": ["study"]
+    },
+    "st-gabriel-s-church": {
+      "text": [
+        "A small church with its vicarage and Sunday school, between Wellington Street and Ship Street. The map of the 1890s gives it 400 seats."
+      ],
+      "sources": ["os"]
+    },
+    "holy-trinity-church": {
+      "text": [
+        "This was the largest church in Canning Town on the map of the 1890s, with 1,050 seats. Its schools stood just across the road."
+      ],
+      "sources": ["os"]
+    },
+    "st-luke-s-church": {
+      "text": [
+        "The parish church of the Tidal Basin streets, with 800 seats. Its schools stood on the south side, and the Boyd Institute across the road."
+      ],
+      "sources": ["os"]
+    },
+    "royal-albert-music-hall": {
+      "text": ["A music hall just off the Barking Road, next door to a school."],
+      "sources": ["os"]
+    },
+    "boyd-working-men-s-institute": {
+      "text": ["A club and meeting place for working men, across the road from St Luke’s Church."],
+      "sources": ["os"]
+    },
+    "canning-town-station": {
+      "text": [
+        "The station for the heart of the district, on the line to North Woolwich. A covered footbridge joined the two platforms to the Barking Road."
+      ],
+      "sources": ["os"]
+    },
+    "tidal-basin-station": {
+      "text": [
+        "This station stood between the Victoria Dock Road and the dock railways. A covered bridge took passengers across the line."
+      ],
+      "sources": ["os"]
+    },
+    "paragon-printing-works": {
+      "text": ["A large printing works at the edge of the houses, with open marsh beyond it."],
+      "sources": ["os"]
+    },
+    "crown-saw-mills": {
+      "text": ["A saw mill close to the wharves of Bow Creek, at the bottom of Bidder Street."],
+      "sources": ["os"]
+    },
+    "wesleyan-methodist-church": {
+      "text": ["The Wesleyans had their own school beside the church."],
+      "sources": ["os"]
+    },
+    "primitive-methodist-chapel": {
+      "text": ["This chapel had 1,000 seats, more than most churches in the district."],
+      "sources": ["os"]
+    },
+    "anchor": {
+      "text": ["A corner pub where Star Lane meets the Barking Road."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "beckton-arms": {
+      "text": ["This pub stood at the start of the Beckton Road, where the houses gave way to the marsh."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "bridge-house-hotel": {
+      "text": ["This hotel stood beside the Barking Road, just before the bridge over Bow Creek."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "victoria-tavern-and-railway-hotel": {
+      "text": ["The pub beside Canning Town Station, on the corner of the Victoria Dock Road."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "woodstock-arms": {
+      "text": ["A corner pub between Woodstock Street and Swanscombe Street."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "red-tape-tavern": {
+      "text": ["A small pub on Scott Street, at the edge of the houses."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "vincent": {
+      "text": ["A small corner pub that shared its name with the street."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "bell-and-anchor": {
+      "text": ["This pub stood by the swing bridge at the entrance to the Victoria Dock."],
+      "sources": ["pubwiki-canning", "os"]
+    },
+    "roman-catholic-chapel": {
+      "text": ["A chapel just off the Barking Road, with its own school behind it."],
+      "sources": ["os"]
+    },
+    "congregational-chapel": {
+      "text": [
+        "A chapel on the Barking Road close to the station, with 400 seats. The Congregationalists had two more chapels in Canning Town."
+      ],
+      "sources": ["os"]
+    },
+    "presbyterian-chapel": {
+      "text": ["A chapel with 500 seats, with a lecture hall behind it, on the Victoria Dock Road."],
+      "sources": ["os"]
+    },
+    "canning-town-police-station": {
+      "text": ["The police station for the streets around the Tidal Basin."],
+      "sources": ["os"]
+    },
+    "glass-bottle-works": {
+      "text": [
+        "There were two glass bottle works on this side of Canning Town. The other stood on Star Lane, among the houses."
+      ],
+      "sources": ["os"]
+    },
+    "public-hall-and-library": {
+      "text": [
+        "Before this hall was built, people in the south of the borough had to go to Stratford for any large meeting."
+      ],
+      "sources": ["study"]
+    },
+    "bell-and-anchor-cottages": {
+      "text": [
+        "Some of the oldest houses near the dock, home to coal porters, dock labourers and factory workers.",
+        "A block of flats dated 1866 stood by the swing bridge. Its lower rooms were below the level of the road, and very dark."
+      ],
+      "sources": ["study"]
+    },
+    "west-silvertown": {
+      "text": [
+        "The unhealthiest part of Silvertown. In 1897 about 27 people in every thousand died here, and in 1900 nearly 32. That year measles was so bad that part of a local school had to close.",
+        "Some of the houses were good. Others were “very small and badly built”, with floors rotted by damp."
+      ],
+      "sources": ["moh1897", "moh1900", "study"]
+    },
+    "silvertown": {
+      "text": [
+        "The first houses came in the 1850s, for workers at three large factories. By 1907 German and Polish families lived here too, and lodgers sometimes shared a bed in shifts.",
+        "People complained of the fumes. In 1897 there were eight people to every house in these streets, and about 23 in every thousand died."
+      ],
+      "sources": ["study", "moh1897"]
+    },
+    "custom-house-station": {
+      "text": [
+        "Houses spread from this station from the 1870s. Skilled men from the docks moved in first. As they left for newer streets, poorer families took their place."
+      ],
+      "sources": ["study"]
+    },
+    "river-thames": {
+      "text": [
+        "Bow Creek carries the Lea into the Thames. At low tide, broad stretches of the riverbank lie exposed between Silvertown and Barking Reach."
+      ],
+      "sources": ["os-thames"]
+    },
+    "260": {
+      "text": [
+        "Makers of fine chemicals and drugs, at the old City Mills from 1805 until the firm finished moving to Ilford in 1914.",
+        "The insurance plan of 1893 marks a Quinine Department and a cocaine department, with buildings for ether, Epsom salts, boracic acid and mercury compounds. In 1876 about 250 people worked here."
+      ],
+      "sources": ["vch", "crory-howards", "goad-f3"],
+      "stop": "city-mills"
+    },
+    "940": {
+      "text": [
+        "Slater and Palmer made printing ink here, in a business founded about 1882.",
+        "The insurance plan of 1893 shows where they boiled and ground the ink, and the chambers where they collected lampblack, the soot that made it black."
+      ],
+      "sources": ["vch", "directories", "goad-f3"]
+    },
+    "790": {
+      "text": [
+        "Alfred Jeffery and Company came to Marshgate Lane in 1879 to make marine glue.",
+        "The insurance plan of 1893 shows the steam-heated coppers in which it was melted."
+      ],
+      "sources": ["vch", "goad-f3"]
+    },
+    "939": {
+      "text": [
+        "The insurance plan of 1893 shows drying houses and a rectifying house, used to purify liquids by distilling them again. We have not yet found the name of the firm."
+      ],
+      "sources": ["goad-f3"]
+    },
+    "258": {
+      "text": [
+        "Augustus Smith made brushes and mats in Marshgate Lane, and is recorded here from 1862 to 1898. The insurance plan of 1893 shows the brush factory with its fibre warehouse and drying stoves."
+      ],
+      "sources": ["vch", "goad-f3"]
+    },
+    "791": {
+      "text": [
+        "John Alderson and Sons made rope and twine in Marshgate Lane by 1870, and stayed until about 1934. The long, narrow building is the ropewalk."
+      ],
+      "sources": ["vch", "goad-f3"]
+    },
+    "257": {
+      "text": [
+        "There was a corn mill here by 1315. It has also been called Fotes Mill and Pudding Mill, and paper was being made here in 1767.",
+        "From 1864 it belonged to Du Barry and Company, first as tenants, flour millers who later made patent foods. It was demolished about 1934 during the flood relief works."
+      ],
+      "sources": ["mills", "vch"]
+    },
+    "398": {
+      "text": [
+        "The insurance plan of 1893 gives the name Johnson. This was probably Johnson and Hooper, who ran the Crown Sulphur Works from about 1890 to 1906."
+      ],
+      "sources": ["goad-f3", "vch"]
+    },
+    "256": {
+      "text": [
+        "Harvey and Neville, starch manufacturers. The insurance plan of 1893 shows the heated rooms where the starch was dried."
+      ],
+      "sources": ["goad-f3", "directories"]
+    },
+    "572": {
+      "text": [
+        "Bryant and May made and decorated tin boxes here. Their match factory, where the women went on strike in 1888, stood across the river in Bow."
+      ],
+      "sources": ["goad-f3", "book"],
+      "stop": "soap"
+    },
+    "573": {
+      "text": ["The Aberdeen Works of Hogarth and Company, who made jam, sauces, pickles and lime juice cordial."],
+      "sources": ["goad-f3", "directories"]
+    },
+    "947": {
+      "text": [
+        "The insurance plan of 1893 shows rooms belonging to two makers of printing ink. Dane and Company was founded in 1853, and B. Winstone and Sons opened in Sugar House Lane in 1875."
+      ],
+      "sources": ["goad-f3", "vch"]
+    },
+    "964": {
+      "text": [
+        "Printing ink works on the east side of Sugar House Lane, used by Dane and Company and by B. Winstone and Sons. The insurance plan of 1893 also shows a cooperage here, making barrels."
+      ],
+      "sources": ["goad-f3", "vch"]
+    },
+    "254": {
+      "text": [
+        "The insurance plan of 1893 shows bones being crushed, boiled for tallow, and turned into manure and animal charcoal.",
+        "This may have been J. T. Hunt and Son, who came to the High Street in 1868 to escape Lambeth’s by-laws."
+      ],
+      "sources": ["goad-f17", "vch"],
+      "stop": "soap"
+    },
+    "564": {
+      "text": [
+        "Frederick James Hunt and Company’s Bow Bridge Soap Works. The insurance plan of 1893 follows the soap through rooms for boiling, cutting, drying and packing."
+      ],
+      "sources": ["goad-f17", "directories"],
+      "stop": "soap"
+    },
+    "565": {
+      "text": [
+        "W. H. Lascelles is listed in Sugar House Lane from 1878 to 1908 as a maker of concrete buildings. The insurance plan of 1893 calls this a stone and terracotta works."
+      ],
+      "sources": ["vch", "goad-f17"]
+    },
+    "566": {
+      "text": ["British Ultramarine, makers of a bright blue pigment, named on the insurance plan of 1893."],
+      "sources": ["goad-f17"]
+    },
+    "567": {
+      "text": [
+        "The insurance plan of 1893 shows a printing ink factory with a room for boiling varnish, a machinery depot, oil stores and a tar-boiling room, all packed together."
+      ],
+      "sources": ["goad-f17"]
+    },
+    "568": {
+      "text": ["The French Asphalte Company made paving materials in Sugar House Lane from about 1878 to 1930."],
+      "sources": ["vch", "directories", "goad-f17"]
+    },
+    "569": {
+      "text": ["Kendrick’s boiler and machinery works, named on the insurance plan of 1893."],
+      "sources": ["goad-f17"]
+    },
+    "570": {
+      "text": [
+        "Usher’s printing ink factory opened in Sugar House Lane about 1892, so it was new when the insurance plan of 1893 was drawn."
+      ],
+      "sources": ["vch", "goad-f17"]
+    },
+    "419": {
+      "text": [
+        "Tides turned the wheels of these mills. Distilling began about 1730, and J. and W. Nicholson, who made gin, bought the works in 1872. They distilled here until 1941.",
+        "The House Mill, dated 1776, and the Clock Mill, dated 1817, are still standing."
+      ],
+      "sources": ["mills", "vch", "book"],
+      "stop": "three-mills"
+    },
+    "796": {
+      "text": [
+        "Edward Cook and Company made soap, tallow and fertilizer. They came here in 1859.",
+        "“That is our highway,” Cook said of the Lea in 1895. Steam cranes lifted goods from the barges, and a steam lift carried the fats to the top of the main factory."
+      ],
+      "sources": ["vch", "book", "crory-soap", "goad-f2"],
+      "stop": "soap"
+    },
+    "797": {
+      "text": [
+        "The Saw Mills Company came to Cook’s Road about 1869 and cut timber there until 1964. The insurance plan of 1893 notes a three-storey sawmill, a veneer store and steam engines."
+      ],
+      "sources": ["vch", "directories", "goad-f2"]
+    },
+    "789": {
+      "text": [
+        "A soap and chemical works beside the river, close to Edward Cook’s much larger factory. We have not confirmed whose it was."
+      ],
+      "sources": ["os"],
+      "stop": "soap"
+    },
+    "255": {
+      "text": [
+        "Kilns here burned chalk into lime for mortar and industry. The firm was probably the Grays Chalk Quarries Company, listed on this part of the High Street in 1896."
+      ],
+      "sources": ["directories", "os"]
+    },
+    "873": {
+      "text": [
+        "The West Ham Gas Company made gas from coal here and stored it in the great round holders. The river brought coal, and houses were built right beside the works."
+      ],
+      "sources": ["directories", "book"],
+      "stop": "abbey-lane"
+    },
+    "924": {
+      "text": [
+        "Nine gasholders stood here. The Gas Light and Coke Company took over these works in 1876, when it bought the Imperial Gas Company.",
+        "Large ships could not come up Bow Creek, so every load of coal had to arrive by barge. That made gas dearer to produce here than at Beckton, on the Thames."
+      ],
+      "sources": ["book"],
+      "stop": "bromley"
+    },
+    "1018": {
+      "text": [
+        "Frederick Hempleman’s manure works, in business by 1866. It made fertilizer, partly by boiling blood, and was slower than its rivals to give that up."
+      ],
+      "sources": ["vch"]
+    },
+    "1017": {
+      "text": [
+        "William Ritchie and Son spun jute and wove it into sacking and packing cloth. The mill opened in 1864.",
+        "In 1876 about 1,000 people worked here, many of them girls and women, and got through about 60 tons of jute a week. It closed in 1904, just as West Ham’s unemployment crisis was beginning."
+      ],
+      "sources": ["vch", "crory-jute", "goad-f4", "book"],
+      "stop": "railway"
+    },
+    "259": {
+      "text": ["The brewery of Smith, Garrett and Company, on the London side of the river."],
+      "sources": ["directories", "os"]
+    },
+    "563": {
+      "text": [
+        "An iron foundry off Hancock Road, probably run by David and Alexander Hutchinson, the only iron founders listed in the street."
+      ],
+      "sources": ["directories", "os"]
+    },
+    "513": {
+      "text": ["Probably Coates Brothers, listed in 1896 as printing ink makers at Abbey Mills."],
+      "sources": ["directories", "os"]
+    },
+    "876": {
+      "text": [
+        "F. W. Berk and Company, chemical manufacturers. Factories along this bank stood on ground where cloth had once been bleached and printed."
+      ],
+      "sources": ["directories", "book"],
+      "stop": "mill"
+    },
+    "1125": {
+      "text": [
+        "The Oil and Stearine Company, out on West Ham marsh. Stearine is the hard part of fat, used in candles."
+      ],
+      "sources": ["directories", "os"]
+    },
+    "9008": {
+      "text": ["A stores yard belonging to West Ham Corporation, the borough council."],
+      "sources": ["os"]
+    },
+    "9002": {
+      "text": ["A wholesale fruit and vegetable market, set up by the Great Eastern Railway in 1879."],
+      "sources": ["markets"]
+    },
+    "965": {
+      "text": [
+        "R. England and Company, chemical manufacturers. The name comes from Stratford Langthorne Abbey, which once owned this ground."
+      ],
+      "sources": ["directories", "book"],
+      "stop": "mill"
+    },
+    "562": {
+      "text": [
+        "A works making varnish and japan, a hard black lacquer. Ingham Clark and Company opened a large varnish factory in Abbey Lane about 1882, and this may be it."
+      ],
+      "sources": ["os", "vch"],
+      "stop": "coal"
+    },
+    "253": {
+      "text": [
+        "The Ordnance Survey plan gives this group more than one name: a bleaching and chemical works, and the Old Abbey Candle Works. We have not yet found the firms."
+      ],
+      "sources": ["os"],
+      "stop": "mill"
+    },
+    "865": {
+      "text": [
+        "The Leathercloth Company had the sole right from about 1857 to make leathercloth, a coated cloth that imitated leather. It built this large factory in Abbey Road, which closed in 1961."
+      ],
+      "sources": ["vch"]
+    },
+    "250": {
+      "text": [
+        "Samuel Berger and Company made starch from rice. The insurance plan of 1893 shows the millstones, the vats where the starch settled and the stoves that dried it."
+      ],
+      "sources": ["goad-f16"]
+    },
+    "514": {
+      "text": [
+        "Named as Alexander Cleugh’s jute spinning mill on the insurance plan of 1893, and as the Imperial Spinning Mills by the Ordnance Survey. By 1895 a directory gives the Hemp, Yarn and Cordage Company."
+      ],
+      "sources": ["goad-f16", "directories"]
+    },
+    "795": {
+      "text": [
+        "Fraser and Fraser, makers of boilers and tanks. The insurance plan of 1893 shows the boiler shop, pattern shop and furnace house."
+      ],
+      "sources": ["goad-f16", "directories"]
+    },
+    "942": {
+      "text": [
+        "The pottery of F. Brayne and Company. The insurance plan of 1893 shows four kilns, beside a small dock."
+      ],
+      "sources": ["goad-f16"]
+    },
+    "516": {
+      "text": ["J. B. Day, engineer, shared this yard with a wheelwright who made vans and wheels."],
+      "sources": ["goad-f16", "os"]
+    },
+    "794": {
+      "text": [
+        "Jukes, Coulson, Stokes and Company, engineers and ironmongers. By 1895 the business was in the hands of receivers."
+      ],
+      "sources": ["goad-g10", "directories"]
+    },
+    "229": {
+      "text": [
+        "H. B. Walmsley and Sons turned barley into malt for brewers and distillers. The insurance plan of 1894 shows five numbered blocks of malting floors, with kilns."
+      ],
+      "sources": ["goad-g10"]
+    },
+    "417": {
+      "text": [
+        "The insurance plan of February 1894 calls this distillery “silent”: it was no longer working.",
+        "After the flood of 1824, landowners upstream blamed the dams of Three Mills and Four Mills for holding back the river."
+      ],
+      "sources": ["goad-g9", "book"],
+      "stop": "three-mills"
+    },
+    "418": {
+      "text": [
+        "A flour mill on the island between the Limehouse Cut and the Lea. By 1894 it ground wheat with fifteen sets of rollers, and had its own grain silos."
+      ],
+      "sources": ["goad-g9"]
+    },
+    "475": {
+      "text": [
+        "R. Bell and Company, matchmakers since 1832, called themselves “the oldest match manufacturing firm in the kingdom”. The insurance plan of 1894 shows the sawmill, the rooms for drying wood and the match store."
+      ],
+      "sources": ["directories", "goad-g8"]
+    },
+    "9010": {
+      "text": ["The Safety Oil Wharf, where petroleum was stored in barrels beside the river."],
+      "sources": ["goad-f16"]
+    },
+    "498": {
+      "text": ["George Johnson and Son, tallow melters. Tallow is animal fat, melted down for soap and candles."],
+      "sources": ["directories", "os"]
+    },
+    "499": {
+      "text": [
+        "Probably A. Boake, Roberts and Company, who made perfumes and flavourings from chemicals. The firm began about 1870."
+      ],
+      "sources": ["directories", "vch"],
+      "stop": "carpenters-road"
+    },
+    "502": {
+      "text": ["The New Lea Valley Distillery Company, which distilled grain and made yeast."],
+      "sources": ["directories"]
+    },
+    "505": {
+      "text": ["Probably James Palmer, who made candles, and later soap, in Warton Road from about 1876 to 1939."],
+      "sources": ["vch"]
+    },
+    "507": {
+      "text": ["George Rice, fur dyer."],
+      "sources": ["directories", "os"]
+    },
+    "511": {
+      "text": [
+        "Probably Jenson and Nicholson, paint and varnish makers, who moved from London to Carpenters Road in 1871."
+      ],
+      "sources": ["vch", "directories"]
+    },
+    "872": {
+      "text": [
+        "Probably Thomas Horatio Harris and Sons, soap makers, tallow melters and bone boilers, who had been in Marshgate Lane since 1873."
+      ],
+      "sources": ["directories", "vch"],
+      "stop": "back-rivers"
+    },
+    "abbey-mills-pumping-station": {
+      "text": [
+        "Steam engines here lifted sewage from London’s low-lying sewers up into the Northern Outfall Sewer, which carried it away to the east.",
+        "In heavy rain the system overflowed, and a mix of sewage and storm water poured into the rivers."
+      ],
+      "sources": ["book"],
+      "stop": "pumping"
+    },
+    "abbey-mill": {
+      "text": [
+        "A corn mill that belonged to the abbey here until the monasteries were closed. It was rebuilt in 1768, burnt down in 1861 or 1862, and rebuilt again as a tall brick mill in 1863–4."
+      ],
+      "sources": ["mills"],
+      "stop": "mill"
+    },
+    "northern-outfall-sewer": {
+      "text": [
+        "Built in the early 1860s to Joseph Bazalgette’s design, to carry the sewage of north London across the marshes.",
+        "It stood higher than many of the houses beside it, and people walked along the top. In 1902 the socialist J. J. Terrett mocked it as West Ham’s “boulevard”."
+      ],
+      "sources": ["book"],
+      "stop": "boulevard"
+    },
+    "bow-bridge": {
+      "text": [
+        "The main crossing of the Lea, on the road between London and Colchester. Step across it from the west and you leave London for Essex."
+      ],
+      "sources": ["book"],
+      "stop": "soap"
+    },
+    "stratford-high-street": {
+      "text": [
+        "The old road from London to Colchester, crossing one branch of the river after another.",
+        "On 30 December 1904 a storm surge came over the banks of the Lea and sent two feet of water down the street."
+      ],
+      "sources": ["book"],
+      "stop": "city-mills"
+    },
+    "abbey-lane": {
+      "text": [
+        "The lane past the pumping station and the gasworks. Four pairs of houses built in 1865, numbers 116 to 130, stand right beside the West Ham Gasworks."
+      ],
+      "sources": ["book"],
+      "stop": "abbey-lane"
+    },
+    "romford-road": {
+      "text": ["The main road east from Stratford Broadway, through Forest Gate and on towards Romford."],
+      "sources": ["os"]
+    },
+    "forest-lane": {
+      "text": ["It runs beside the Great Eastern Railway from Stratford to Forest Gate station."],
+      "sources": ["os"]
+    },
+    "queen-s-road": {
+      "text": ["The road from the middle of Plaistow to Green Street. It crosses the Tilbury railway on a bridge."],
+      "sources": ["os"]
+    },
+    "manor-road": {
+      "text": [
+        "The road south from Abbey Road towards Canning Town. It passes through the bank of the Northern Outfall Sewer."
+      ],
+      "sources": ["os"]
+    },
+    "portway": {
+      "text": ["The road from West Ham church to Upton, past the edge of West Ham Park."],
+      "sources": ["os"]
+    },
+    "leytonstone-road": {
+      "text": [
+        "The road north from Stratford to Leytonstone. It crosses the Great Eastern Railway on a bridge by Maryland Point station."
+      ],
+      "sources": ["os"]
+    },
+    "boleyn-ground": {
+      "text": [
+        "West Ham United moved here in 1904, a little later than the rest of this map. The ground was made in seven weeks, in the field behind Boleyn Castle.",
+        "It had a long, low grandstand on the Green Street side, a covered terrace backing on Priory Road, and a raised pavilion for the directors and the press. The club played here until 2016."
+      ],
+      "sources": ["fft-boleyn", "whufc-boleyn", "os"]
+    },
+    "boleyn-castle": {
+      "text": [
+        "The house was really called Green Street House. People linked it to Anne Boleyn, without good evidence. In the 1890s it was a Roman Catholic reformatory school for boys.",
+        "It was pulled down in 1955."
+      ],
+      "sources": ["green-street-house", "os"]
+    },
+    "boleyn-tower": {
+      "text": [
+        "An eight-sided brick tower of the 1500s in the garden, looking over Green Street. Its top was rebuilt about 1800."
+      ],
+      "sources": ["green-street-house", "os"]
+    },
+    "memorial-grounds": {
+      "text": [
+        "Arnold Hills, who owned the Thames Ironworks, opened this sports ground in 1897. It had a football pitch inside a banked concrete cycle track, three and a half laps to the mile.",
+        "The works team, Thames Ironworks, became West Ham United in 1900 and played here until 1904. The exact place and direction of the track are estimates."
+      ],
+      "sources": ["whufc-memorial", "velodromes"]
+    },
+    "green-street": {
+      "text": ["The road from Upton down to the Barking Road, over the Tilbury railway beside Upton Park station."],
+      "sources": ["os"]
+    },
+    "woodgrange-road": {
+      "text": ["The main street of Forest Gate, from the Romford Road over the railway to the edge of Wanstead Flats."],
+      "sources": ["os"]
+    },
+    "plashet-road": {
+      "text": ["It carries the line of Portway on from Upton to Green Street."],
+      "sources": ["os"]
+    },
+    "plaistow-road": {
+      "text": [
+        "The road from West Ham to Plaistow. It climbs to a bridge over the Tilbury railway at Plaistow station."
+      ],
+      "sources": ["os"]
+    },
+    "upton-lane": {
+      "text": ["The road from the Romford Road at Forest Gate to the old hamlet of Upton."],
+      "sources": ["os"]
+    },
+    "vicarage-lane": {
+      "text": ["The road from the Romford Road to West Ham church."],
+      "sources": ["os"]
+    },
+    "leyton-road": {
+      "text": ["The road from Stratford New Town towards Leyton."],
+      "sources": ["os"]
+    },
+    "west-ham-lane": {
+      "text": ["The old road from Stratford Broadway to West Ham church."],
+      "sources": ["os"]
+    },
+    "upper-road": {
+      "text": [
+        "One of the roads south from Plaistow. The plan’s printed heights show it climbing about five metres to cross the Northern Outfall Sewer, then dropping again."
+      ],
+      "sources": ["os"]
+    },
+    "balaam-street": {
+      "text": [
+        "The road from the Broadway in Plaistow to the Barking Road. It crosses the Northern Outfall Sewer at its southern end."
+      ],
+      "sources": ["os"]
+    },
+    "greengate-street": {
+      "text": ["The road from the Broadway in Plaistow to the Barking Road."],
+      "sources": ["os"]
+    },
+    "angel-lane": {
+      "text": ["The street from Stratford Broadway to the New Town, over the Great Eastern Railway on a bridge."],
+      "sources": ["os"]
+    },
+    "dames-road": {
+      "text": ["The road from Forest Gate across the edge of Wanstead Flats."],
+      "sources": ["os"]
+    },
+    "capel-road": {
+      "text": ["A road of houses along the southern edge of Wanstead Flats."],
+      "sources": ["os"]
+    },
+    "earlham-grove": {
+      "text": ["A street of houses beside the Great Eastern Railway, near Forest Gate station."],
+      "sources": ["os"]
+    },
+    "abbey-road": {
+      "text": [
+        "The road along the eastern edge of the old abbey grounds. The leathercloth factory was its largest works."
+      ],
+      "sources": ["vch", "os"]
+    },
+    "sugar-house-lane": {
+      "text": [
+        "By the 1890s this was a street of printing ink. Dane, Blackwell, Winstone and Usher all made it here, among works for soap, bone, asphalt and pigment."
+      ],
+      "sources": ["vch", "goad-f17"],
+      "stop": "soap"
+    },
+    "marshgate-lane": {
+      "text": [
+        "The way out from the High Street onto Stratford Marsh, lined with small trades: rope, brushes, marine glue and printing ink."
+      ],
+      "sources": ["vch", "goad-f3"],
+      "stop": "back-rivers"
+    },
+    "three-mills-lane": {
+      "text": ["The lane that leads across the river to the mills and distillery at Three Mills."],
+      "sources": ["os"],
+      "stop": "three-mills"
+    },
+    "carpenters-road": {
+      "text": [
+        "The road across the northern marsh, past the jute mill and a line of chemical, tallow and varnish works. In 1900 the British Medical Journal reported on pollution from the West Ham rubbish tip here.",
+        "It is now part of the Olympic Park."
+      ],
+      "sources": ["book", "vch"],
+      "stop": "carpenters-road"
+    },
+    "st-leonard-street": {
+      "text": [
+        "The main street of Bromley-by-Bow, on the London side of the river. The boiler works, maltings and match factory were all close by."
+      ],
+      "sources": ["directories", "os"]
+    },
+    "railway-to-north-woolwich": {
+      "text": [
+        "This branch left the main line at Stratford for the docks and North Woolwich. The flood of January 1928 stopped its trains."
+      ],
+      "sources": ["book"],
+      "stop": "three-mills"
+    },
+    "london-tilbury-and-southend-railway": {
+      "text": ["The line from London to Tilbury and Southend, crossing the marsh just north of the Bromley gasworks."],
+      "sources": ["os"]
+    },
+    "great-eastern-railway": {
+      "text": [
+        "The first railway to connect West Ham with central London opened in 1839, and sped up everything that followed.",
+        "The company’s locomotive and carriage works at Stratford, just to the north, employed thousands. Its place has been taken by a shopping mall and Stratford International station."
+      ],
+      "sources": ["book"],
+      "stop": "railway"
+    },
+    "river-lea": {
+      "text": [
+        "The Lea reaches West Ham after passing Hertford, Tottenham and other growing towns, and by the late nineteenth century it carried their sewage with it.",
+        "It was still a working river. Barges took coal and goods to the factories on its banks."
+      ],
+      "sources": ["book"],
+      "stop": "pumping"
+    },
+    "channelsea-river": {
+      "text": [
+        "The tidal river beneath the sewer bridge. Barges brought coal up it to the chemical works, gasworks and mills.",
+        "In 1898 West Ham’s Member of Parliament called it “little better than an open sewer”."
+      ],
+      "sources": ["book"],
+      "stop": "coal"
+    },
+    "bow-creek": {
+      "text": [
+        "The name for the last, winding stretch of the Lea, where its branches join again and run down to the Thames. Coal for the factories came up here by barge."
+      ],
+      "sources": ["book"],
+      "stop": "coal"
+    },
+    "three-mills-wall-river": {
+      "text": ["One of the back rivers, shaped over centuries to feed the tide mills. It ran down to Three Mills."],
+      "sources": ["book"],
+      "stop": "three-mills"
+    },
+    "three-mills-back-river": {
+      "text": [
+        "One of the back rivers that met at Three Mills. Engineers planned to turn it into a proper canal in 1908, but the scheme collapsed the next year."
+      ],
+      "sources": ["book"],
+      "stop": "back-rivers"
+    },
+    "waterworks-river": {
+      "text": [
+        "One of the back rivers of Stratford Marsh. It silted up badly, and its floodgates were still in disrepair in 1920. It was moved during the flood works of the 1930s."
+      ],
+      "sources": ["book"],
+      "stop": "back-rivers"
+    },
+    "city-mill-river": {
+      "text": [
+        "This branch ran under the High Street to the City Mills, where Howards made their chemicals. Silt, bridges and mill dams all slowed it down."
+      ],
+      "sources": ["book"],
+      "stop": "city-mills"
+    },
+    "pudding-mill-river": {
+      "text": [
+        "Named for the mill at its foot. By 1908 silt had all but stopped it flowing, even in floods. It was filled in during the 1930s."
+      ],
+      "sources": ["book", "mills"],
+      "stop": "back-rivers"
+    },
+    "bow-back-river": {
+      "text": [
+        "A short cut joining the main river to the back rivers. In 1908 the engineers complained that silt was holding up its barges. It was moved during the flood works of the 1930s."
+      ],
+      "sources": ["book"],
+      "stop": "back-rivers"
+    },
+    "limehouse-cut": {
+      "text": [
+        "A canal dug in the 1760s. It gave the Lea a second way out to the Thames, and saved barges the long trip around the Isle of Dogs."
+      ],
+      "sources": ["book"]
+    },
+    "canning-town": {
+      "text": [
+        "Henry Morley came here in 1857 for Household Words, the magazine Charles Dickens edited. The article was unsigned, and is sometimes credited to Dickens himself.",
+        "He found new streets “without drains, roads, gas, or pavement”, on ground seven feet below high water. In wet weather, he wrote, the district was “most safely to be explored on stilts”."
+      ],
+      "sources": ["morley", "book"]
+    },
+    "arkwright-street": {
+      "text": [
+        "Henry Morley was struck by the street names here in 1857: “on one spot you may pass out of Arkwright Street into Brunel Street and turn your back upon Graves Terrace”.",
+        "Arkwright and Brunel were famous engineers. Morley wished to see some of their kind of engineering in Canning Town, which had almost no working drains."
+      ],
+      "sources": ["morley"]
+    },
+    "custom-house": {
+      "text": [
+        "By the 1890s streets had filled the ground between the railway and Beckton Road only in part. The plan shows short rows of new houses, whole roads laid out with nothing on them, and open marsh to the east."
+      ],
+      "sources": ["os"]
+    },
+    "st-andrew-s-church": {
+      "text": [
+        "The church stands where Barking Road crosses the great sewer. The plan gives it 800 seats, with a vicarage on one side and schools for girls, infants and boys on the other."
+      ],
+      "sources": ["os"]
+    },
+    "st-matthew-s-mission-church": {
+      "text": ["A mission church with 250 seats, among streets that were still being built."],
+      "sources": ["os"]
+    },
+    "mission-church-of-the-ascension": {
+      "text": ["A small mission church with 200 seats, on Baxter Road at the edge of the marsh."],
+      "sources": ["os"]
+    },
+    "ceylon-mills": {
+      "text": [
+        "The plan marks these mills “mat making”. They stood beside the marsh ditches at the north end of Custom House."
+      ],
+      "sources": ["os"]
+    },
+    "custom-house-police-station": {
+      "text": ["A police station between the railway and the dock sidings, just below the station footbridge."],
+      "sources": ["os"]
+    },
+    "plaistow-police-station": {
+      "text": ["The plan prints a police station here, where New Barn Street leaves Barking Road."],
+      "sources": ["os"]
+    },
+    "beckton-road-recreation-ground": {
+      "text": [
+        "A recreation ground on the marsh, with walks, a bandstand and a gymnasium. The plan marks the trees along its paths."
+      ],
+      "sources": ["os"]
+    },
+    "cumberland-farm": {
+      "text": ["One of the last farms in the south of the borough. By the 1890s new streets had nearly reached it."],
+      "sources": ["os"]
+    },
+    "new-hall-farm": {
+      "text": ["A farm on the open ground north of Beckton Road."],
+      "sources": ["os"]
+    },
+    "hogg-hall-farm": {
+      "text": ["This farm stood beside New Hall Farm, at the end of Denmark Street."],
+      "sources": ["os"]
+    },
+    "royal-albert-and-victoria-docks-cut": {
+      "text": ["A long, narrow cut of water beside the railway, just north of the dock sidings."],
+      "sources": ["os"]
+    },
+    "prince-regent-s-lane": {
+      "text": ["The old lane across the marsh from Plaistow to the docks. Ditches ran along both sides of it."],
+      "sources": ["os"]
+    },
+    "prince-of-wales-road": {
+      "text": [
+        "A street on the marsh edge in the 1890s, with terraces and a school near its west end and open ground beyond."
+      ],
+      "sources": ["os"]
+    },
+    "stratford": {
+      "text": [
+        "The centre of the borough. The Broadway had the Town Hall, the banks, the big shops and St John’s Church on its island between two roads."
+      ],
+      "sources": ["newham-stratford", "os"]
+    },
+    "stratford-new-town": {
+      "text": [
+        "Built for the workers of the Eastern Counties Railway from the 1840s. Most houses had six rooms and stood straight on the pavement."
+      ],
+      "sources": ["vch-growth", "study"]
+    },
+    "maryland-point": {
+      "text": ["The point where the roads to Leytonstone and Forest Gate part, north of Stratford."],
+      "sources": ["os"]
+    },
+    "forest-gate": {
+      "text": ["A suburb of clerks and City workers that grew along the railway to Liverpool Street from the 1870s."],
+      "sources": ["newham-forest-gate"]
+    },
+    "woodgrange-estate": {
+      "text": [
+        "Thomas and Cameron Corbett built 1,160 houses here between 1877 and 1892. They were wide, two storeys high and set behind deep gardens, some with glazed verandas on iron columns.",
+        "The estate had no pubs."
+      ],
+      "sources": ["newham-woodgrange"]
+    },
+    "upton": {
+      "text": [
+        "Once a hamlet of country houses. By 1900 streets of small houses had filled most of the fields around the park."
+      ],
+      "sources": ["vch-growth", "study"]
+    },
+    "upton-park": {
+      "text": ["Streets laid out from the 1880s on the grounds of old country houses."],
+      "sources": ["vch-growth"]
+    },
+    "west-ham": {
+      "text": ["The old village round All Saints Church, which gave the borough its name."],
+      "sources": ["vch-churches", "study"]
+    },
+    "plaistow": {
+      "text": [
+        "An old village whose large houses and gardens gave way to terraces after the railway station opened in 1858."
+      ],
+      "sources": ["vch-growth", "study"]
+    },
+    "west-ham-park": {
+      "text": ["The largest park in the borough, on the south side of Ham Park Road."],
+      "sources": ["os"]
+    },
+    "town-hall": {
+      "text": [
+        "Built in 1867 to 1869 for the local board of health, to designs by Lewis Angell and John Giles. The domed tower is about 30 metres high."
+      ],
+      "sources": ["list-town-hall", "town-hall-wiki"]
+    },
+    "west-ham-court-house": {
+      "text": ["The magistrates’ court, built in 1884 behind the Town Hall and designed by Lewis Angell."],
+      "sources": ["list-court-house"]
+    },
+    "st-john-s-church-stratford": {
+      "text": [
+        "Designed by Edward Blore and built in 1832 to 1834, when Stratford had outgrown the old church at West Ham. The stone spire rises from the south-west corner."
+      ],
+      "sources": ["list-st-johns"]
+    },
+    "theatre-royal": {
+      "text": ["Opened in 1884 and designed by J. G. Buckle. It is still a theatre."],
+      "sources": ["list-theatre-royal"]
+    },
+    "borough-theatre": {
+      "text": [
+        "Opened on 31 August 1896 and designed by Frank Matcham, in dark red brick and stone with a round turret on the corner."
+      ],
+      "sources": ["arthur-lloyd"]
+    },
+    "technical-institute": {
+      "text": [
+        "The council’s college and public library, by Gibson and Russell, opened in 1898. A museum followed in 1900."
+      ],
+      "sources": ["list-institute", "vch-education"]
+    },
+    "carpenters-company-institute": {
+      "text": [
+        "The Carpenters’ Company, a City guild, owned the land south of the railway here. It ran a technical institute for its tenants and their neighbours."
+      ],
+      "sources": ["vch-education", "vch-growth"]
+    },
+    "west-ham-hospital": {
+      "text": [
+        "It began as a dispensary in 1879, and the hospital opened beside it in 1890. A new wing, paid for by J. Passmore Edwards, was added in 1894 to 1895."
+      ],
+      "sources": ["lost-hospitals-west-ham"]
+    },
+    "conference-hall": {
+      "text": ["A mission hall of 1884, with seats for 1,600 people."],
+      "sources": ["vch-nonconformity"]
+    },
+    "west-ham-police-station": {
+      "text": ["The police station on West Ham Lane, a short walk from the court."],
+      "sources": ["os"]
+    },
+    "stratford-station": {
+      "text": ["The railway came in 1839. The station buildings of 1847 were improved in the 1880s."],
+      "sources": ["stratford-station-wiki"]
+    },
+    "stratford-market-station": {
+      "text": ["The booking office stood on the bridge, above the platforms. It was built in 1891 to 1892."],
+      "sources": ["newham-stratford"]
+    },
+    "roman-catholic-chapel-high-street": {
+      "text": ["The plan of 1893 marks this chapel behind the High Street."],
+      "sources": ["os"]
+    },
+    "all-saints-church-west-ham": {
+      "text": [
+        "The old parish church. Its stone tower of about 1400 is 74 feet high.",
+        "The brick walls on the south and east sides were later repairs and additions."
+      ],
+      "sources": ["vch-churches"]
+    },
+    "christ-church": {
+      "text": ["Built in 1851 to 1852 in stone, with a tower and spire on the north side."],
+      "sources": ["vch-churches"]
+    },
+    "congregational-church-the-grove": {
+      "text": [
+        "This church of 1866 to 1867 seated 1,600. Its spire reached 115 feet, and only St John’s rivalled it in Stratford."
+      ],
+      "sources": ["vch-nonconformity"]
+    },
+    "wesleyan-chapel-the-grove": {
+      "text": ["A classical chapel of 1871 with 1,000 seats."],
+      "sources": ["vch-nonconformity"]
+    },
+    "st-francis-roman-catholic-church": {
+      "text": ["Built in 1868 in red brick and first dedicated to St Vincent de Paul. The church stands above a hall."],
+      "sources": ["vch-nonconformity", "newham-stratford"]
+    },
+    "st-paul-s-church-new-town": {
+      "text": ["The parish church of Stratford New Town, built in the 1860s."],
+      "sources": ["vch-churches", "os"]
+    },
+    "baptist-chapel-major-road": {
+      "text": ["A large chapel built in 1885."],
+      "sources": ["vch-nonconformity"]
+    },
+    "mechanics-institute": {
+      "text": ["The railway workers’ institute, built in 1877 beside the Great Eastern works."],
+      "sources": ["vch-philanthropy"]
+    },
+    "presbyterian-church-maryland-point": {
+      "text": [
+        "A church of 1870 in brick and stone, with a tower and spire at one corner. The hall behind it is older, from 1864."
+      ],
+      "sources": ["vch-nonconformity"]
+    },
+    "maryland-point-school": {
+      "text": ["A School Board school of 1879, completed round a courtyard by 1885."],
+      "sources": ["vch-education"]
+    },
+    "carpenters-road-school": {
+      "text": ["Built by the School Board in 1885 for 1,244 children."],
+      "sources": ["vch-education"]
+    },
+    "salway-place-school": {
+      "text": ["Built by the School Board in 1882 for 903 children."],
+      "sources": ["vch-education"]
+    },
+    "st-thomas-s-church": {
+      "text": ["A brick church of 1889 for the streets off Rokeby Street."],
+      "sources": ["vch-churches"]
+    },
+    "odessa-road-school": {
+      "text": ["One of the School Board’s early schools, opened in 1874 and enlarged twice by 1889."],
+      "sources": ["vch-education"]
+    },
+    "park-school": {
+      "text": ["A three-storey School Board school of 1889, with places for 1,366 children."],
+      "sources": ["vch-education"]
+    },
+    "upton-cross-school": {
+      "text": ["Built by the School Board in 1885 for 1,200 children."],
+      "sources": ["vch-education"]
+    },
+    "upton-lane-school": {
+      "text": ["Opened by the School Board in 1894, with places for 1,367 children."],
+      "sources": ["vch-education"]
+    },
+    "cave-road-school": {
+      "text": ["Opened in 1894 for 1,570 children, one of the largest schools in the borough."],
+      "sources": ["vch-education"]
+    },
+    "forest-gate-district-school": {
+      "text": [
+        "Built in 1854 as a boarding school for pauper children from the East End. On 1 January 1890 a fire in a dormitory killed 26 boys."
+      ],
+      "sources": ["workhouses", "vch-services"]
+    },
+    "st-james-s-church": {
+      "text": ["Opened in 1882 and enlarged in 1895 as the streets around it filled."],
+      "sources": ["vch-churches"]
+    },
+    "st-saviour-s-church": {
+      "text": ["The church for the streets north of the railway, built in 1884."],
+      "sources": ["vch-churches"]
+    },
+    "emmanuel-church": {
+      "text": [
+        "Designed by George Gilbert Scott and built in 1852. The second aisle, as large as the nave, was added in 1890."
+      ],
+      "sources": ["list-emmanuel", "vch-churches"]
+    },
+    "emmanuel-institute": {
+      "text": ["A small church institute of 1882, with a wheel window in its gable."],
+      "sources": ["newham-woodgrange"]
+    },
+    "woodgrange-baptist-chapel": {
+      "text": ["Built in 1881 to 1882, with a rose window and a timber lantern at one shoulder."],
+      "sources": ["newham-woodgrange"]
+    },
+    "congregational-church-romford-road": {
+      "text": ["A flint church with red brick and stone, built in 1883 to 1885 to designs by T. Lewis Banks."],
+      "sources": ["list-congregational"]
+    },
+    "wesleyan-chapel-woodgrange-road": {
+      "text": ["Its two spires stood over the shops of Woodgrange Road. It was built in 1881 to 1882."],
+      "sources": ["newham-forest-gate", "vch-nonconformity"]
+    },
+    "congregational-church-sebert-road": {
+      "text": ["A brick church of the 1880s with two eight-sided towers and 1,100 seats."],
+      "sources": ["vch-nonconformity"]
+    },
+    "west-ham-cemetery": {
+      "text": ["Two small stone chapels of 1857: one for the Church of England and one for everyone else."],
+      "sources": ["knightley"]
+    },
+    "st-antony-s-church": {
+      "text": [
+        "Built in stages from 1884 to 1891 for the Franciscan friars, whose house adjoins it. The architects were Pugin and Pugin."
+      ],
+      "sources": ["list-st-antonys"]
+    },
+    "ursuline-convent": {
+      "text": [
+        "The Ursuline sisters ran a girls’ school here, now St Angela’s. It began in a pair of houses on Upton Lane."
+      ],
+      "sources": ["st-angelas"]
+    },
+    "st-peter-s-church-upton": {
+      "text": ["The first part of this brick church was built in 1893."],
+      "sources": ["vch-churches"]
+    },
+    "upton-house": {
+      "text": ["A country house of 1731 that became the vicarage of St Peter’s."],
+      "sources": ["vch-houses"]
+    },
+    "st-mary-s-church-plaistow": {
+      "text": ["A large brick church by Arthur Blomfield, finished in 1894. It replaced a small one of 1830."],
+      "sources": ["vch-churches"]
+    },
+    "plaistow-hospital": {
+      "text": ["A small hospital, opened in the 1890s for the streets around it."],
+      "sources": ["lost-hospitals-plaistow", "os"]
+    },
+    "congregational-church-balaam-street": {
+      "text": ["Built in 1860, when Balaam Street was still a village road."],
+      "sources": ["vch-nonconformity"]
+    },
+    "balaam-street-school": {
+      "text": ["Opened by the School Board in 1897 for 1,556 children."],
+      "sources": ["vch-education"]
+    },
+    "chesterton-house": {
+      "text": ["One of the last large houses of old Plaistow, seven windows wide."],
+      "sources": ["vch-houses"]
+    },
+    "wesleyan-chapel-plaistow": {
+      "text": ["A chapel of 1880 on Plaistow High Street."],
+      "sources": ["vch-nonconformity"]
+    },
+    "east-london-cemetery": {
+      "text": ["A private cemetery opened in the 1870s, with two chapels."],
+      "sources": ["os"]
+    },
+    "two-brewers": {
+      "text": ["Kelly’s directory of 1896 lists it at 197 High Street, Stratford."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lord-napier": {
+      "text": ["Kelly’s directory of 1896 lists it at 29 Abbey Lane, kept by James Still."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "spread-eagle": {
+      "text": ["Kelly’s directory of 1896 lists it at 1 Manor Road, kept by Henry Simmons."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "libra-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 53 Stratford Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "earl-derby": {
+      "text": [
+        "A stock brick corner pub of about 1880.",
+        "Kelly’s directory of 1896 lists it at London Road, Plaistow, kept by Arthur Tanner."
+      ],
+      "sources": ["list-earl-derby", "kellys-1896", "os"]
+    },
+    "old-greyhound": {
+      "text": ["Kelly’s directory of 1896 lists it at 174 Balaam Street, kept by Harry George Graham."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "greengate": {
+      "text": ["Kelly’s directory of 1896 lists it at Barking Road, by Greengate Street, kept by Edward John Dyne."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lord-stanley": {
+      "text": ["Kelly’s directory of 1896 lists it at 15 St Mary’s Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lord-nelson": {
+      "text": ["Kelly’s directory of 1896 lists it at 47 Pelly Road, kept by Mary Ann Whittingham."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "black-lion": {
+      "text": [
+        "An old inn, rebuilt in 1875, with an archway to its yard.",
+        "Kelly’s directory of 1896 lists it at 59 High Street, Plaistow, kept by Thomas Cohu."
+      ],
+      "sources": ["vch-houses", "kellys-1896", "os"]
+    },
+    "prince-of-wales": {
+      "text": ["Kelly’s directory of 1896 lists it at 241 Queen’s Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lord-gough": {
+      "text": ["Kelly’s directory of 1896 lists it at 72 Plaistow Road, kept by William Butlin."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "spotted-dog": {
+      "text": [
+        "A timber-framed house of the 15th or 16th century, once deep in the country, with a large Victorian extension.",
+        "Kelly’s directory of 1896 lists it at 212 Upton Lane, kept by Sarah Ann Vause."
+      ],
+      "sources": ["list-spotted-dog", "kellys-1896", "os"]
+    },
+    "albion-hotel": {
+      "text": ["Kelly’s directory of 1896 lists it at 141 Boleyn Road, kept by Harry Johnson."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "upton-manor-tavern": {
+      "text": ["Kelly’s directory of 1896 lists it at Plashet Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "queen-s-hotel": {
+      "text": ["Kelly’s directory of 1896 lists it at Queen’s Square."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "three-pigeons": {
+      "text": ["Kelly’s directory of 1896 lists it at 122 Romford Road, kept by William Henson."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "railway-hotel-stratford": {
+      "text": ["Kelly’s directory of 1896 lists it at 93 Martin Street, kept by John and Henry Dipple."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "commercial-hotel": {
+      "text": ["Kelly’s directory of 1896 lists it at Martin Street, kept by Cornelius David O’Connor."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "george": {
+      "text": ["Kelly’s directory of 1896 lists it at 12 Broadway."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "old-black-bull": {
+      "text": [
+        "Rebuilt four storeys high in the early 1890s, with a painted bull in a niche.",
+        "Kelly’s directory of 1896 lists it at 13 Broadway."
+      ],
+      "sources": ["newham-stratford", "kellys-1896", "os"]
+    },
+    "swan-hotel": {
+      "text": ["Kelly’s directory of 1896 lists it at 31 Broadway, kept by Samuel Bell."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "king-of-prussia": {
+      "text": [
+        "A low 18th-century inn among taller neighbours. It was renamed King Edward VII later.",
+        "Kelly’s directory of 1896 lists it at 47 Broadway."
+      ],
+      "sources": ["list-king-of-prussia", "kellys-1896", "os"]
+    },
+    "princess-of-wales": {
+      "text": ["Kelly’s directory of 1896 lists it at 25 West Ham Lane."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "blue-boar": {
+      "text": ["Kelly’s directory of 1896 lists it at 328 High Street."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "british-lion": {
+      "text": ["Kelly’s directory of 1896 lists it at 46 West Ham Lane."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "canteen": {
+      "text": ["Kelly’s directory of 1896 lists it at 195 Vicarage Lane, kept by Henry Hucke."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "park-hotel": {
+      "text": ["Kelly’s directory of 1896 lists it at 81 Plaistow Road, kept by Ralph Cherry."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "greyhound": {
+      "text": ["Kelly’s directory of 1896 lists it at 136 West Ham Lane."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lion-and-lamb": {
+      "text": ["Kelly’s directory of 1896 lists it at 37 Chapel Street, kept by John Rawlings."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lion": {
+      "text": ["Kelly’s directory of 1896 lists it at 72 Angel Lane, kept by Thomas Moore."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "bay-tree": {
+      "text": ["Kelly’s directory of 1896 lists it at 59 Vicarage Lane, kept by Sidney Smith."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "angel": {
+      "text": ["Kelly’s directory of 1896 lists it at 30 Broadway, kept by Briggs and Son."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "albion": {
+      "text": ["Kelly’s directory of 1896 lists it at 26 Bridge Road, kept by James Nevill."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "carpenters-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 17 Carpenters Road, kept by Ann Symes."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "coach-and-horses": {
+      "text": ["Kelly’s directory of 1896 lists it at 104 Broadway."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "essex-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 82 Leytonstone Road, kept by George Francis Penney."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "falmouth-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 53 Maryland Road, kept by Samuel Jones."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "engineers-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 17 Alma Street, kept by John Saunders."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "waddington-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 50 Waddington Road, kept by Thomas Saunders Perkins."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "cart-and-horses": {
+      "text": ["Kelly’s directory of 1896 lists it at Leytonstone Road, kept by W. Munro."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lord-henniker": {
+      "text": ["Kelly’s directory of 1896 lists it at 119 The Grove."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "dorset-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 58 Leyton Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "manbey-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 19 Water Lane, kept by William Thomas Folkman."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "chobham-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 62 Chobham Road, kept by Henry Byne."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "yorkshire-grey": {
+      "text": ["Kelly’s directory of 1896 lists it at 16 Leytonstone Road, kept by Robert Tomlin."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "forest-glen": {
+      "text": ["Kelly’s directory of 1896 lists it at Dames Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "travellers-rest": {
+      "text": ["Kelly’s directory of 1896 lists it at 12 Cemetery Road, kept by John F. R. Smith."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "earl-of-derby": {
+      "text": ["Kelly’s directory of 1896 lists it at 16 Station Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "eagle-and-child": {
+      "text": [
+        "Rebuilt in 1896 in red brick with polished granite.",
+        "Kelly’s directory of 1896 lists it at 110 Woodgrange Road."
+      ],
+      "sources": ["newham-forest-gate", "kellys-1896", "os"]
+    },
+    "albert-house": {
+      "text": ["Kelly’s directory of 1896 lists it at 21 Field Road, kept by Charles Branton."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "chatsworth-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 27 Chatsworth Road, kept by William Albert Clark Robinson."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "princess-alice": {
+      "text": ["Kelly’s directory of 1896 lists it at 329 Romford Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "golden-horse": {
+      "text": ["Kelly’s directory of 1896 lists it at 79 Field Road, kept by James Henry Macaire."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "steamship": {
+      "text": ["Kelly’s directory of 1896 lists it at 49 Howard’s Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "odessa-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 53 Odessa Road, kept by William Clark."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "forest-gate-hotel": {
+      "text": ["Kelly’s directory of 1896 lists it at 105 Godwin Road, kept by Mary Ann Palmer."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "tower-hamlets-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 83 Tower Hamlets Road, kept by Frank Bate."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "marquis-of-salisbury": {
+      "text": ["Kelly’s directory of 1896 lists it at 110 Hermit Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "northumberland-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 299 Barking Road, kept by William F. Batsford."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "dartmouth-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 162 Bidder Street, kept by Frederick James Southgate."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "britannia": {
+      "text": ["Kelly’s directory of 1896 lists it at Junction Street."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "princess-alexandra": {
+      "text": ["Kelly’s directory of 1896 lists it at 186 Barking Road, kept by Richard Dipple."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "wellington": {
+      "text": ["Kelly’s directory of 1896 lists it at 73 Bidder Street, kept by William Elvis."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "prince-alfred": {
+      "text": ["Kelly’s directory of 1896 lists it at Bidder Street, by Wharf Street, kept by Francis F. Osborn."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "durham-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 24 Stephenson Street, kept by Francis John Brooks."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "ordnance-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 110 Barking Road, kept by William Foggie."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "sir-john-lawrance": {
+      "text": ["Kelly’s directory of 1896 lists it at 26 Rathbone Street, kept by Andrew Bullion."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "liverpool-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 14 Barking Road, kept by Joseph Henry Pavitt."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "balmoral-castle": {
+      "text": ["Kelly’s directory of 1896 lists it at 97 Rathbone Street, kept by Fred Holton."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "lord-nelson-canning-town": {
+      "text": ["Kelly’s directory of 1896 lists it at 117 Victoria Dock Road, kept by James Dennison."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "foresters-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 9 Whitwell Road, kept by Henry Aley."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "abbey-arms": {
+      "text": ["Kelly’s directory of 1896 lists it at 384 Barking Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "peacock": {
+      "text": ["Kelly’s directory of 1896 lists it at Freemasons Road, by Burrard Road, kept by John Walter."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "royal-albert-custom-house": {
+      "text": ["Kelly’s directory of 1896 lists it at 38 Freemasons Road."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "prince-of-wales-custom-house": {
+      "text": ["Kelly’s directory of 1896 lists it at 2 Prince Regent’s Lane, kept by John George Cundy."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "custom-house-custom-house": {
+      "text": ["Kelly’s directory of 1896 lists it at 277 Victoria Dock Road, kept by John Osborne."],
+      "sources": ["kellys-1896", "os"]
+    },
+    "castle-tavern": {
+      "text": ["A pub on Prince Regent’s Lane, close to the Greengate."],
+      "sources": ["os"]
+    },
+    "lamb-tavern": {
+      "text": ["A pub on Milton Road."],
+      "sources": ["os"]
+    },
+    "unicorn": {
+      "text": ["A pub on Church Street, in the old village of West Ham."],
+      "sources": ["os"]
+    },
+    "king-s-head": {
+      "text": ["An old village pub in Church Street, near All Saints. It was rebuilt in 1885."],
+      "sources": ["vch-houses", "os"]
+    },
+    "king-s-head-tavern": {
+      "text": ["A pub at the corner of the Broadway and Angel Lane."],
+      "sources": ["os"]
+    },
+    "castle-inn": {
+      "text": ["A corner pub where Chobham Road meets Leyton Road."],
+      "sources": ["os"]
+    },
+    "eagle-tavern": {
+      "text": ["A corner pub between Major Road and Chobham Road."],
+      "sources": ["os"]
+    },
+    "royal-hotel": {
+      "text": ["A pub near the meeting of Maryland Road and Leytonstone Road."],
+      "sources": ["os"]
+    },
+    "railway-tavern": {
+      "text": ["A pub on Bridge Road, between the railway lines."],
+      "sources": ["os"]
+    },
+    "railway-tavern-stratford-new-town": {
+      "text": ["A pub at the north end of Angel Lane, beside the railway."],
+      "sources": ["os"]
+    },
+    "railway-tavern-forest-gate": {
+      "text": ["A pub on Forest Lane, by Forest Gate station."],
+      "sources": ["os"]
+    },
+    "camden-arms": {
+      "text": ["A pub on Macdonald Road, north of the railway."],
+      "sources": ["os"]
+    },
+    "freemasons-tavern": {
+      "text": ["A pub on Romford Road near Westbury Road."],
+      "sources": ["os"]
+    },
+    "old-coach-and-horses": {
+      "text": ["A pub at the centre of old Plaistow, where the High Street meets Balaam Street."],
+      "sources": ["os"]
+    }
   }
 }

@@ -24,6 +24,8 @@ HEIGHTS = "data/maps/borough-ground-heights-1893.json"
 SURVEY = "docs/maps/data/Rail_1895.geojson"
 FLAT = -0.1
 SPACING, BED = 3.6, 2.3  # metres between two tracks; half the width of one track's ballast
+# The outfall sewer east of the Tilbury line, read from the five-foot plan: easting, metres south of the line first drawn, and how far its sides draw in.
+SEWER_LINE = [(1000, 0, 0), (1104, 6.5, 0.2), (1194, 9, 0.7), (1294, 13.5, 1), (1404, 13, 1), (1504, 16, 1), (1574, 8, 1), (1633, 4.5, 1), (1704, 0, 1), (1804, 3, 1), (1950, 0, 0.5), (2100, 0, 0)]
 SLOPE = 1.6  # sides of cuttings and banks, metres out for each metre of height
 JOIN = 130  # metres over which the new ground meets the old
 SPAN = 5.2  # half the length of a bridge beyond the tracks is at least this
@@ -369,7 +371,14 @@ def build():
                     kept.append([[round(float(x), 3), round(float(m @ [x, z, 1]), 3), round(float(z), 3)] for x, z in c])
     opening = passage.intersection(shapely.union_all(plan[hit]))
     s = tilbury.side(shapely.get_coordinates(opening))[0]
-    sewer = {"drop": hit.tolist(), "add": kept, "walls": []}
+    # East of the Tilbury line the bank moves on to its mapped place, and its sides draw in.
+    moved = np.flatnonzero(sewer_banks[:, :, 0].max(1) > SEWER_LINE[0][0])
+    kept += [t.tolist() for t in np.round(on_the_plan(sewer_banks[moved]), 3)]
+    old = json.loads((OUT / "ground-plan.json").read_text())["neighbourhood"]["sewer"]["route"]
+    line = LineString(old)
+    route = np.array([p for p in old if p[0] < SEWER_LINE[0][0]] + [line.interpolate(s).coords[0] for s in np.arange(line.project(Point(next(p for p in old if p[0] > SEWER_LINE[0][0]))) - 60, line.length, 25)] + [old[-1]])
+    flat = lambda pts: [[round(float(x), 2), round(float(z), 2)] for x, _, z in on_the_plan(np.insert(np.asarray(pts, float), 1, 0, 1))]
+    sewer = {"drop": sorted({*hit.tolist(), *moved.tolist()}), "add": kept, "walls": [], "route": flat(route), "crest": [flat(t) for t in infra["sewerCrestTriangles"]], "railEdges": [flat(e) for e in infra["sewerRailEdges"]]}
     q = np.arange(s.min(), s.max(), 1.5)
     for o in (-5.2, 5.2):
         p = tilbury.at(q, tilbury.pairs[0](q) + o)
@@ -426,6 +435,29 @@ def build():
     for br in bridges:
         print(f"{br['name']:32s} deck {br['deck']:.1f} rail {br['formation']:.1f} clear {br['deck'] - br['formation'] - 1.0:.1f} span {br['t1'] - br['t0']:.0f}")
     check()
+
+
+def on_the_plan(p):
+    """Points (x, y, z) of the sewer's bank, first drawn along a chord, set where the five-foot plan has it."""
+    p = np.asarray(p, float)
+    route = np.array(json.loads((OUT / "ground-plan.json").read_text())["neighbourhood"]["sewer"]["route"])
+    xz, out = p.reshape(-1, 3)[:, [0, 2]], p.reshape(-1, 3).copy()
+    a, d = route[:-1], np.diff(route, axis=0)
+    t = np.clip(((xz[:, None] - a) * d).sum(2) / (d * d).sum(1), 0, 1)
+    near = np.linalg.norm(xz[:, None] - a - t[..., None] * d, axis=2).argmin(1)
+    foot = a[near] + t[np.arange(len(xz)), near, None] * d[near]
+    u = d[near] / np.linalg.norm(d[near], axis=1)[:, None]
+    n = np.column_stack([-u[:, 1], u[:, 0]])
+    o = ((xz - foot) * n).sum(1)
+    x, shift, slim = np.array(SEWER_LINE).T
+    crest = np.minimum(np.abs(o), 7.5)
+    narrow = np.sign(o) * (0.6 * crest + 0.5 * (np.abs(o) - crest))
+    k = np.interp(foot[:, 0], x, slim)
+    o2 = o * (1 - k) + narrow * k + np.interp(foot[:, 0], x, shift)
+    moves = foot[:, 0] > x[0]
+    q = xz + n * (o2 - o)[:, None]
+    out[moves, 0], out[moves, 2] = q[moves, 0], q[moves, 1]
+    return out.reshape(p.shape)
 
 
 def view(line, s, o, up):

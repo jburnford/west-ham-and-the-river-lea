@@ -47,7 +47,7 @@ export function applyNorthStreets(data) {
   };
   detail.extensions = without(detail.extensions, extensions);
   detail.privies = without(detail.privies, privies);
-  detail.rows = detail.rows.filter((r) => !lost.has(r.id));
+  for (const k of ['rows', 'plots', 'forecourts']) detail[k] = detail[k].filter((r) => !lost.has(r.rowId ?? r.id));
 }
 
 export function northStreets({ THREE, scene, data, materials: m }) {

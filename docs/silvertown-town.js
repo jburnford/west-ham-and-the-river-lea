@@ -6,6 +6,7 @@ import { yardKit } from './yard-layer.js';
 import { createRandom } from './lib/prng.js';
 import { foliage } from './mapped-trees.js';
 import { dirtMaterial } from './south-transport.js';
+import { houseTypes } from './house-types.js';
 
 // The same drawing serves Canning Town and Custom House (scripts/build_canning_town.py): older houses with
 // flat fronts, round-arched doors and party walls standing above the slates.
@@ -51,7 +52,9 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
   const tri = (material, a, b, c) => batch.triangle(material, a, b, c);
 
   /* ---------- Houses ---------- */
+  const north = data.towers && houseTypes({ kit, materials: m, lite, name });
   data.houses.forEach((h, n) => {
+    if (north) return north.house(h, n);
     const at = frame(h.at, [Math.cos(h.turn), Math.sin(h.turn)], h.y),
       wall = stock[Math.abs(Math.round(h.at[0] / 41) + Math.round(h.at[1] / 67)) % 3],
       [u0, u1] = h.u,
@@ -219,7 +222,7 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
         quad(isDoor ? dark : glass, at(c - half, isDoor ? 0.05 : 0.9, 0.28), at(c + half, isDoor ? 0.05 : 0.9, 0.28), at(c + half, 2.75, 0.28), at(c - half, 2.75, 0.28)); // prettier-ignore
       }
       at.block(trim, 0, n, 3.5, 3.72, 0, 0.42);
-      if (n > 5 && !lite) kit.panel(kit.sign([p.name ? p.name.toUpperCase() : 'WINES, ALES & SPIRITS'], [n - 0.6, 0.55], { ground: '#241f1b', ink: '#d9b45a', size: 0.7 }), at, 0.3, 2.88, 0.3, n - 0.6, 0.55, `${name} — pub name`); // prettier-ignore
+      if (n > 5 && !lite) kit.panel(kit.sign([p.name ? p.name.split(', ')[0].toUpperCase() : 'WINES, ALES & SPIRITS'], [n - 0.6, 0.55], { ground: '#241f1b', ink: '#d9b45a', size: 0.7 }), at, 0.3, 2.88, 0.3, n - 0.6, 0.55, `${name} — pub name`); // prettier-ignore
       if (i === 0) {
         bar(iron, at(n / 2, 4.3, 0.1), at(n / 2, 4.3, 1.1), 0.04);
         at.block(glass, n / 2 - 0.22, n / 2 + 0.22, 3.6, 4.2, 0.75, 1.2);
@@ -254,12 +257,14 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
       at.block(stock[0], 0, n, -0.5, 1.9, -0.12, 0.12);
       at.block(trim, 0, n, 1.9, 2, -0.17, 0.17);
     }
+  for (const t of data.towers ?? []) north.tower(t);
   if (data.trees?.length) trees(data.trees);
+  if (data.limes?.length) trees(data.limes, 'street limes');
 
   if (data.church) church(data.church);
   for (const s of data.stations ?? [{ name: 'Silvertown', ...data.station }]) station(s);
 
-  function trees(places) {
+  function trees(places, what = 'trees of the recreation ground') {
     const rnd = createRandom(1893),
       { leaves, bark } = foliage(THREE, rnd),
       sprays = lite ? 26 : 70,
@@ -291,7 +296,7 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
       g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
       g.computeVertexNormals();
       const mesh = new THREE.Mesh(g, leaves[i]);
-      mesh.name = `${name} — trees of the recreation ground`;
+      mesh.name = `${name} — ${what}`;
       scene.add(mesh);
     });
   }

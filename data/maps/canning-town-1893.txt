@@ -1,4 +1,5 @@
 # Canning Town, Hallsville and the Tidal Basin: landmarks read by eye on the Ordnance Survey five-foot plan of 1893-96.
+# Pubs the plan leaves unnamed take their names from Kelly's Suburban Directory of 1896, where street, side and corner agree.
 # Points are scene metres (x east, z south). "os x,z" is the mapped building at that point.
 # building | name | style | storeys | height | material | roof bays | options | outline
 building | St Gabriel's Church | church | 1 | 7 | redbrick | 1 | ridge=24,-13.5 | 216.7,1333 247,1319.5 250.5,1329.7 220.7,1345.7
@@ -74,22 +75,22 @@ pub | Red Tape Tavern | 2 | 7.4 | os 1084,1927
 pub | Vincent | 2 | 7.4 | os 1033,1688
 pub | Bell and Anchor | 3 | 10 | os 1070,2658
 pub | - | 2 | 7.4 | os 886,617
-pub | - | 2 | 7.4 | os 825,1018
-pub | - | 3 | 10 | os 1302,1034
-pub | - | 2 | 7.4 | os 169,1217
-pub | - | 2 | 7.4 | os 266,1390
-pub | - | 3 | 10 | os 1022,1305
-pub | - | 2 | 7.4 | os 212,1433
-pub | - | 2 | 7.4 | os 261,1589
-pub | - | 2 | 7.4 | os 331,1544
-pub | - | 3 | 10 | os 752,1506
-pub | - | 2 | 7.4 | os 764,1582
-pub | - | 3 | 10 | os 518,1679
+pub | Marquis of Salisbury | 2 | 7.4 | os 825,1018
+pub | Northumberland Arms | 3 | 10 | os 1302,1034
+pub | Dartmouth Arms | 2 | 7.4 | os 169,1217
+pub | Britannia | 2 | 7.4 | os 266,1390
+pub | Princess Alexandra | 3 | 10 | os 1022,1305
+pub | Wellington | 2 | 7.4 | os 212,1433
+pub | Prince Alfred | 2 | 7.4 | os 261,1589
+pub | Durham Arms | 2 | 7.4 | os 331,1544
+pub | Ordnance Arms | 3 | 10 | os 752,1506
+pub | Sir John Lawrance | 2 | 7.4 | os 764,1582
+pub | Liverpool Arms | 3 | 10 | os 518,1679
 pub | - | 2 | 7.4 | os 545,1678
 pub | - | 2 | 7.4 | os 558,1647
 pub | - | 2 | 7.4 | os 769,1653
 pub | - | 2 | 7.4 | os 885,1648
-pub | - | 2 | 7.4 | os 761,1777
+pub | Balmoral Castle | 2 | 7.4 | os 761,1777
 pub | - | 2 | 7.4 | os 788,1756
 pub | - | 2 | 7.4 | os 889,1757
 pub | - | 2 | 7.4 | os 581,1847
@@ -112,7 +113,7 @@ pub | - | 2 | 7.4 | os 807,2115
 pub | - | 2 | 7.4 | os 951,2142
 pub | - | 2 | 7.4 | os 784,2243
 pub | - | 2 | 7.4 | os 792,2256
-pub | - | 2 | 7.4 | os 833,2292
+pub | Lord Nelson | 2 | 7.4 | os 833,2292
 pub | - | 2 | 7.4 | os 883,2205
 pub | - | 2 | 7.4 | os 966,2239
 pub | - | 3 | 10 | os 814,2356
