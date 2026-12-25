@@ -332,6 +332,33 @@
     "kellys-1896": [
       "Kelly’s Suburban Directory for 1896 (University of Leicester Special Collections)",
       "https://specialcollections.le.ac.uk/digital/collection/p16445coll4"
+    ],
+    "parker-1892": [
+      "“How a railway is worked”: Stratford Works in July 1892 (English Illustrated Magazine, 1891–92)",
+      "https://archive.org/details/english-illustrated-mag-1891-1892"
+    ],
+    "works-1914": [
+      "Plan of Stratford Works, January 1914 (Wikimedia Commons)",
+      "https://commons.wikimedia.org/wiki/File:Stratford_works_and_depot_1914.jpg"
+    ],
+    "works-wiki": ["Stratford Works (Wikipedia)", "https://en.wikipedia.org/wiki/Stratford_Works"],
+    "stratford-shed-wiki": ["Stratford engine sheds (Wikipedia)", "https://en.wikipedia.org/wiki/Stratford_TMD"],
+    "works-front": [
+      "The works front, 22 June 1897 (Science Museum Group)",
+      "https://collection.sciencemuseumgroup.org.uk/objects/co227470/great-eastern-railway-stratford-works"
+    ],
+    "ecr-1851": [
+      "Stratford Works in 1851, engraving (Wikimedia Commons)",
+      "https://commons.wikimedia.org/wiki/File:ECR(1851)_p19a_-_Stratford_Works.jpg"
+    ],
+    "vch-industries": [
+      "West Ham: Industries (Victoria County History of Essex, vol. 6)",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89"
+    ],
+    "y14-wiki": ["GER Class Y14 (Wikipedia)", "https://en.wikipedia.org/wiki/GER_Class_Y14"],
+    "ger-transition": [
+      "Wagon building at Temple Mills (Great Eastern Railway Society)",
+      "https://www.gersociety.org.uk/rolling-stock/wagons/transition"
     ]
   },
   "cards": {
@@ -2341,6 +2368,84 @@
     "old-coach-and-horses": {
       "text": ["A pub at the centre of old Plaistow, where the High Street meets Balaam Street."],
       "sources": ["os"]
+    },
+    "stratford-works": {
+      "text": [
+        "The Great Eastern Railway built and mended its engines, carriages and wagons here. The works began in 1847 and employed about 1,000 people in 1848. By 1906 there were more than 6,000.",
+        "In 1892 a new engine left the shops for every 32 working hours, a carriage for every 8, and a wagon in under 4.",
+        "On 10 and 11 December 1891 a goods engine and its tender were put together in 9 hours 47 minutes of working time, a record. It went straight into service, still in grey primer."
+      ],
+      "sources": ["vch-industries", "parker-1892", "y14-wiki"]
+    },
+    "works-entrance": {
+      "text": [
+        "Behind the long brick front, engines came out through one round-headed arch beneath a broad pediment. The front is drawn after a picture of June 1897. Its place on this side of the works is our reading of the plan."
+      ],
+      "sources": ["works-front", "os"]
+    },
+    "polygon-engine-house": {
+      "text": [
+        "The first engine house on the site, built in 1840 with 16 roads around a turntable. By this time newer sheds had replaced it. Its roof is drawn after an engraving of 1851."
+      ],
+      "sources": ["ecr-1851", "stratford-shed-wiki"]
+    },
+    "stratford-engine-sheds": {
+      "text": [
+        "Engines came here between trips for coal, water, cleaning and repair. The southern shed dates from 1871. The larger one to the north followed later. Beside them were rooms where crews from other depots could sleep."
+      ],
+      "sources": ["stratford-shed-wiki", "parker-1892", "works-1914"]
+    },
+    "carriage-shops": {
+      "text": [
+        "The largest roof at Stratford, about 185 metres long. A plan of 1914 names carriage shops here, and a visitor in 1892 saw a steam traverser that moved carriages sideways between them. The use of each part is not certain."
+      ],
+      "sources": ["works-1914", "parker-1892", "os"]
+    },
+    "wagon-department": {
+      "text": ["Probably the wagon shop. Wagon building moved from Stratford to Temple Mills in 1895 and 1896."],
+      "sources": ["works-1914", "ger-transition"]
+    },
+    "oil-gas-works": {
+      "text": [
+        "Two small gasholders stand here on the plan. The railway had made gas from oil since 1877 to light its carriages."
+      ],
+      "sources": ["works-wiki", "parker-1892", "os"]
+    },
+    "stratford-low-level": {
+      "text": [
+        "Trains between the Lea Valley and North Woolwich used these platforms. The tracks drop here to pass beneath the main line."
+      ],
+      "sources": ["stratford-station-wiki", "os"]
+    },
+    "fork-junction": {
+      "text": [
+        "The lines from Victoria Park and from the Cambridge side meet here, then dive under the main line. The plan shows the tracks stop at one wall and start again at another, about 40 metres away. The depth is an estimate."
+      ],
+      "sources": ["os"]
+    },
+    "central-junction": {
+      "text": [
+        "The main line from Liverpool Street meets the lines to Cambridge and Loughton. The plan gives the ground here as 24 feet above sea level."
+      ],
+      "sources": ["os"]
+    },
+    "high-meads-loop": {
+      "text": [
+        "A curve across the marsh that let trains reach the Cambridge line without passing through Stratford Station."
+      ],
+      "sources": ["os"]
+    },
+    "stratford-goods-station": {
+      "text": [
+        "Sidings and goods sheds between the main line and William Street, with a crane and weighing machines marked on the plan."
+      ],
+      "sources": ["os"]
+    },
+    "temple-mills": {
+      "text": [
+        "Goods wagons were sorted here into trains. The sidings were first laid in the early 1870s. Wagons were repaired here by 1884, and built here from 1896."
+      ],
+      "sources": ["ger-transition", "os"]
     }
   }
 }

@@ -1,0 +1,221 @@
+# The Great Eastern Railway at Stratford and Temple Mills: engine works, sheds, stations, junctions and sidings.
+# Read by eye from the OS five-foot plan (1893-96). Positions are scene metres: x = easting - 538900, z = 183209 - northing.
+# The tracks themselves were followed by scripts/trace_stratford_yards.py; this register says which ground is the railway's.
+# land | name | outline of railway ground
+# hole | ground inside it that is not
+# mark | x,z | printed height, feet above Ordnance Datum (Liverpool); "~" an estimate between them
+# seam | x,z | scene level of the line this ground meets there
+# low | name | the mouth of the pass under the main line | outline of the ground sunk towards it
+# passage | outline of the pass
+# track | low or yard | a track the follower missed, or two drawn through the pass
+# drop | x,z ... : followed lines beside these points that are not tracks
+# building | site | name | storeys | height m | material | bays | options | outline, or "os x,z" for the mapped outline there
+# shed | name | roads side: height m | roof bays | outline (roads run along its first side)
+# box | signal box | x,z | along dx,dz | length | width | floor above the rails
+# table | turntable | x,z | diameter
+# platform | station | canopy or open | outline
+# holder | gasholder or tank | x,z | diameter | height
+# bridge | footbridge | from x,z | to x,z | deck m above the rails
+# stock | kind | share of the track length filled | outline
+
+land | Main line south of Central Junction, and the goods loop | -650,-872 -637,-900 -632,-950 -634,-985 -652,-1022 -690,-1064 -760,-1097 -700,-1135 -600,-1128 -540,-1145 -490,-1192 -464,-1212 -430,-1200 -414,-1218 -390,-1235 -340,-1235 -330,-1215 -365,-1208 -376,-1190 -376,-1163 -455,-1080 -480,-1052 -455,-1054 -490,-1025 -522,-978 -545,-950 -572,-920 -598,-872
+land | High Level sidings | -690,-1062 -760,-1097 -860,-1148 -890,-1146 -930,-1178 -962,-1202 -1026,-1259 -1094,-1297 -1130,-1322 -1200,-1352 -1245,-1363 -1245,-1379 -1200,-1371 -1140,-1346 -1080,-1318 -1005,-1268 -962,-1228 -925,-1200 -905,-1190 -860,-1180 -800,-1162 -740,-1139 -700,-1130 -600,-1122 -560,-1100 -620,-1050
+land | Victoria Park branch to Fork Junction | -962,-1202 -930,-1195 -874,-1187 -760,-1197 -715,-1221 -650,-1254 -600,-1271 -540,-1275 -480,-1266 -432,-1247 -407,-1233 -399,-1241 -455,-1279 -500,-1296 -555,-1300 -600,-1296 -650,-1278 -700,-1244 -755,-1219 -874,-1208 -925,-1212 -962,-1228
+land | Carpenters Road Goods Depot | -892,-1160 -868,-1116 -852,-1097 -800,-1067 -755,-1041 -692,-1003 -674,-1010 -655,-1030 -690,-1064 -760,-1097 -860,-1148
+land | High Meads Loop | -1003,-1262 -1020,-1283 -1047,-1335 -1060,-1395 -1057,-1430 -1045,-1490 -1010,-1540 -960,-1590 -925,-1622 -850,-1674 -700,-1808 -590,-1907 -560,-1945 -545,-1985 -541,-2040 -546,-2095 -560,-2140 -578,-2172 -522,-2172 -521,-2095 -528,-2060 -526,-2040 -531,-1985 -553,-1922 -600,-1870 -700,-1772 -840,-1655 -925,-1598 -978,-1550 -1018,-1492 -1034,-1445 -1038,-1390 -1025,-1330 -998,-1272 -962,-1228
+land | Lea Curve | -1245,-1379 -1150,-1389 -1095,-1425 -1062,-1462 -1045,-1495 -1036,-1470 -1052,-1440 -1085,-1406 -1145,-1370 -1200,-1358
+land | Stratford yard | -985,-1322 -985,-1352 -905,-1383 -845,-1412 -775,-1457 -757,-1492 -722,-1540 -700,-1572 -658,-1614 -600,-1675 -552,-1724 -515,-1764 -503,-1800 -497,-1860 -496,-1912 -503,-1958 -524,-2008 -530,-2060 -531,-2100 -560,-2160 -522,-2172 -466,-2050 -443,-2003 -424,-1988 -339,-1849 -333,-1836 -300,-1700 -300,-1350 -343,-1296 -365,-1266 -385,-1235 -399,-1241 -455,-1279 -500,-1296 -555,-1307 -600,-1304 -660,-1296 -703,-1303 -706,-1345 -845,-1347 -858,-1322
+land | The works | -340,-1836 -333,-1836 -282,-1740 -214,-1765 -207,-1752 -248,-1731 -246,-1660 -235,-1652 -228,-1625 -223,-1606 -206,-1599 -190,-1592 -150,-1592 -139,-1595 -128,-1580 -119,-1545 -118,-1525 -127,-1513 -150,-1493 -182,-1461 -215,-1432 -250,-1401 -268,-1386 -285,-1368 -302,-1346 -350,-1340 -350,-1650
+land | Stratford Station, the goods station and the low level | -350,-1400 -323,-1396 -330,-1352 -303,-1346 -297,-1336 -234,-1397 -200,-1430 -170,-1457 -140,-1484 -112,-1498 -103,-1489 -94,-1477 -101,-1465 -101,-1452 -97,-1420 -101,-1405 -99,-1392 -94,-1376 -110,-1366 -150,-1352 -200,-1336 -253,-1318 -275,-1297 -291,-1270 -299,-1235 -297,-1175 -293,-1130 -283,-1090 -262,-1050 -248,-1010 -239,-979 -254,-972 -262,-990 -282,-1018 -310,-1047 -350,-1069 -390,-1073 -420,-1068 -455,-1054 -480,-1048 -470,-1072 -420,-1091 -385,-1093 -345,-1090 -318,-1079 -306,-1094 -332,-1150 -354,-1182 -368,-1198 -376,-1206 -350,-1240
+land | Cambridge line and Temple Mills Sidings | -531,-2100 -546,-2095 -560,-2140 -578,-2172 -600,-2212 -630,-2262 -677,-2314 -722,-2361 -757,-2394 -860,-2492 -970,-2600 -1108,-2724 -1142,-2767 -1200,-2810 -1262,-2852 -1240,-2880 -1165,-2834 -1112,-2806 -1100,-2830 -1060,-2838 -905,-2708 -848,-2668 -796,-2612 -752,-2556 -730,-2518 -716,-2486 -710,-2470 -712,-2500 -721,-2562 -706,-2650 -670,-2726 -625,-2797 -577,-2852 -553,-2836 -598,-2782 -650,-2705 -680,-2630 -688,-2540 -684,-2440 -677,-2395 -650,-2338 -625,-2290 -596,-2250 -545,-2188 -520,-2168 -466,-2050 -443,-2003 -470,-1990 -520,-2060
+
+hole | -608,-925 -612,-960 -613,-1000 -606,-1040 -592,-1060 -588,-1010 -583,-978
+
+mark | -407,-1196 | 24.1
+mark | -361,-1258 | 24.2
+mark | -470,-1100 | 24.2 ~
+mark | -560,-980 | 25.2 ~
+mark | -620,-880 | 26.6 ~
+mark | -313,-1312 | 22.8
+mark | -325,-1356 | 22.4
+mark | -270,-1350 | 22.4 ~
+mark | -200,-1420 | 22 ~
+mark | -110,-1488 | 21.5 ~
+mark | -150,-1380 | 22 ~
+mark | -336,-1436 | 21.3
+mark | -314,-1498 | 21.4
+mark | -200,-1530 | 21.8 ~
+mark | -331,-1578 | 20.9
+mark | -346,-1656 | 20.1
+mark | -260,-1690 | 20.4 ~
+mark | -360,-1740 | 18.8
+mark | -377,-1810 | 17.8
+mark | -403,-1884 | 18.2
+mark | -455,-1958 | 17.4
+mark | -480,-1420 | 20.4 ~
+mark | -580,-1420 | 18.6 ~
+mark | -560,-1560 | 18.4 ~
+mark | -700,-1480 | 17 ~
+mark | -900,-1350 | 17.2 ~
+mark | -575,-1908 | 17.7
+mark | -694,-1800 | 16.3
+mark | -816,-1691 | 15.7
+mark | -872,-1639 | 15.7
+mark | -932,-1590 | 15.8
+mark | -994,-1538 | 15.7
+mark | -1037,-1469 | 16.5
+mark | -1095,-1407 | 16.8
+mark | -1166,-1371 | 16.6
+mark | -1021,-1234 | 16.9
+mark | -900,-1180 | 18.5 ~
+mark | -800,-1135 | 20.5 ~
+mark | -650,-1100 | 23 ~
+mark | -690,-1082 | 22.2 ~
+mark | -760,-1065 | 15.5 ~
+mark | -700,-1020 | 14.8 ~
+mark | -760,-1205 | 17.4 ~
+mark | -624,-1277 | 18.2
+mark | -540,-2140 | 17 ~
+mark | -666,-2315 | 15.8 ~
+mark | -707,-2406 | 17.5
+mark | -773,-2388 | 18.0
+mark | -1000,-2660 | 17 ~
+mark | -1200,-2830 | 16.5 ~
+mark | -690,-2560 | 21 ~
+mark | -570,-2840 | 25 ~
+mark | -310,-1220 | 19.5 ~
+mark | -305,-1140 | 16.2 ~
+mark | -275,-1060 | 17.4 ~
+mark | -245,-985 | 21.5 ~
+seam | -1242,-1371 | 3.0
+seam | -104,-1489 | 4.38
+
+low | Fork Junction | -403,-1237 | -399,-1241 -407,-1233 -432,-1249 -455,-1262 -480,-1268 -540,-1277 -600,-1274 -600,-1293 -557,-1303 -592,-1400 -505,-1450 -463,-1410 -447.5,-1350 -436,-1308 -420,-1281 -408,-1265 -398,-1251
+low | Stratford Station, Low Level | -373,-1209.5 | -369,-1213 -376.5,-1206 -368,-1197 -354,-1181 -332,-1149 -306,-1093 -293,-1056 -285,-1015 -262,-985 -238,-985 -250,-1030 -268,-1072 -286,-1095 -309,-1135 -325,-1160 -345,-1187
+passage | -399,-1241 -407,-1233 -376.5,-1206 -369,-1213
+track | low | -430,-1262.6 -412,-1248.2 -404.4,-1241 -390,-1227 -374.6,-1213.6 -366,-1205.6
+track | low | -432,-1258.6 -414,-1243.6 -406,-1236.4 -392,-1223.6 -376,-1209.6 -364,-1198
+
+drop | -860,-1312 -840,-1325 -790,-1322 -1030,-1372 -1000,-1300 -1035,-1395 -1075,-1435 -1100,-1450
+drop | -560,-1262 -520,-1258 -470,-1245 -340,-1174 -325,-1150 -470,-1245
+
+# --- The works, east of the Cambridge line. Names from the plan of 1914 and the account of July 1892; see scenes/stratford-works/SOURCES.md
+building | works | Boiler shop, smithy and steam hammers | 1 | 8.5 | brick | 4 | lantern | os -232,-1566
+building | works | Erecting and fitting shop | 1 | 10 | brick | 4 | lantern | os -232,-1505
+building | works | Machine shop | 1 | 7.5 | brick | 3 | lantern | os -257,-1450
+building | works | General stores | 2 | 8 | brick | 2 | - | os -226,-1456
+building | works | General stores, east range | 2 | 7.5 | brick | 1 | - | os -209,-1471
+building | works | General stores, yard range | 1 | 5 | brick | 1 | - | os -208,-1457
+building | works | General stores, corner range | 1 | 6 | brick | 1 | - | os -194,-1470
+building | works | Works front, north range | 2 | 8.4 | brick | 1 | front | os -316,-1542
+building | works | Works front, offices | 2 | 8.4 | brick | 1 | front | os -305,-1512
+building | works | Works front, offices by the entrance | 2 | 8.4 | brick | 1 | front | os -303,-1494
+building | works | Works front, lodge | 1 | 4.5 | brick | 1 | - | os -300,-1484
+building | works | Works front, south range | 2 | 8.4 | brick | 2 | front | os -297,-1449
+building | works | Workshop beside the machine shop | 1 | 5 | brick | 1 | - | os -282,-1435
+building | works | Workshop by Station Road | 1 | 6 | brick | 2 | - | os -282,-1411
+building | works | Workshop by Station Road, east range | 1 | 6 | brick | 1 | - | os -269,-1412
+building | works | Workshop at the Station Road siding | 1 | 5 | brick | 1 | - | os -257,-1419
+building | works | Range beside the Cambridge line | 1 | 4.5 | brick | 1 | - | os -316,-1405
+building | works | Range beside the Cambridge line, east side | 1 | 4.5 | brick | 1 | - | os -312,-1407
+building | works | Smithy, south-east range | 1 | 7 | brick | 1 | - | os -163,-1527
+building | works | Smithy, corner | 1 | 7 | brick | 1 | - | os -152,-1528
+building | works | Works building by Windmill Lane | 1 | 7 | brick | 2 | - | os -131,-1556
+building | works | Range along Station Road | 1 | 5 | brick | 1 | - | os -137,-1504
+building | works | Range along Station Road, west | 1 | 5 | brick | 1 | - | os -159,-1484
+building | works | Shop beside the travelling crane | 1 | 8 | brick | 4 | lantern | os -260,-1616
+building | works | Shop beside the travelling crane, annexe | 1 | 5 | brick | 1 | - | os -235,-1608
+building | works | The Polygon, first engine house | 1 | 6 | brick | 1 | polygon | os -325,-1634
+building | works | Paint shop range | 1 | 6.5 | brick | 1 | glass | os -346,-1676
+building | works | Shed beside the engine house | 1 | 3.6 | wood | 1 | - | os -333,-1676
+building | works | Carriage body and repair shops | 1 | 7.5 | brick | 5 | lantern | -379.4,-1811 -333.4,-1834 -241.6,-1660 -291.4,-1634.6 -300,-1650
+building | works | Shop at Dorset Place | 1 | 6.5 | brick | 1 | - | os -241,-1745
+building | works | Shed at Dorset Place | 1 | 4 | brick | 1 | - | os -262,-1723
+building | works | Carriage works by Heaton Place | 1 | 7 | brick | 4 | lantern | os -373,-1868
+building | works | Carriage works by Heaton Place, middle range | 1 | 6.5 | brick | 2 | - | os -384,-1925
+building | works | Carriage works by Heaton Place, north range | 1 | 6.5 | brick | 1 | - | os -402,-1962
+# --- Between the Cambridge line and the engine sheds
+building | works | Wagon department | 1 | 7.5 | brick | 4 | lantern | os -466,-1428
+building | works | Long shop north of the travelling cranes | 1 | 6.5 | brick | 1 | - | os -483,-1580
+building | works | Yard shop | 1 | 4.5 | brick | 1 | - | os -442,-1537
+building | works | Shop beside the wagon department | 1 | 6 | brick | 1 | - | os -437,-1475
+building | works | Shop beside the wagon department, middle | 1 | 6 | brick | 1 | - | os -430,-1434
+building | works | Shop beside the wagon department, south | 1 | 6 | brick | 1 | - | os -427,-1415
+building | works | Long shed south of the wagon department | 1 | 6 | wood | 1 | - | os -441,-1350
+building | works | Range beside the carriage sidings | 1 | 4 | brick | 1 | - | os -404,-1392
+building | works | Oil gas works | 1 | 6 | brick | 1 | - | os -406,-1269
+building | works | Engine-men's rooms and dormitory | 2 | 7.5 | brick | 1 | - | os -567,-1603
+building | works | Engine-men's rooms, middle range | 2 | 7 | brick | 1 | - | os -548,-1621
+building | works | Coal stage | 1 | 6.5 | wood | 1 | - | os -536,-1634
+building | works | Sand house and stores | 1 | 4.5 | brick | 1 | - | os -604,-1554
+building | works | Sand house and stores, west | 1 | 5 | brick | 1 | - | os -626,-1541
+building | works | Shop west of the engine sheds | 1 | 6 | brick | 1 | - | os -638,-1496
+building | works | Tender shop | 1 | 7 | brick | 2 | lantern | os -597,-1452
+building | works | Engine paint shop, north bay | 1 | 7 | brick | 1 | glass | os -583,-1438
+building | works | Engine paint shop | 1 | 7 | brick | 3 | glass | os -573,-1428
+building | works | Shop by the coal bins | 1 | 6 | brick | 1 | - | os -588,-1378
+building | works | Shop by the coal bins, middle | 1 | 6 | brick | 1 | - | os -582,-1371
+building | works | Shop by the coal bins, south | 1 | 6 | brick | 1 | - | os -576,-1364
+building | works | Offices by the loop line | 2 | 6.5 | brick | 1 | - | os -524,-1341
+building | works | Shed on High Meads | 1 | 5.5 | wood | 2 | - | os -908,-1334
+building | works | Goods shed | 1 | 7 | brick | 1 | - | os -118,-1435
+building | works | Goods shed, south platform | 1 | 5 | wood | 1 | - | os -129,-1375
+building | works | Stratford Station | 2 | 7 | brick | 1 | - | os -321,-1330
+
+shed | Engine shed, north | 6.2 | 6 | -652.3,-1607.3 -594.8,-1666.3 -559.3,-1631 -617,-1572.6
+shed | Engine shed, south | 6.2 | 4 | -594.4,-1550.8 -536.4,-1608.6 -514.8,-1586.8 -573,-1529.2
+shed | Carriage shed | 5.4 | 1 | os -402,-1537
+
+box | Fork Junction | -418,-1260 | 1,1 | 5 | 3 | 1.6
+box | Central Junction | -422,-1141 | 1,-1.25 | 12 | 3.6 | 3
+box | Eastern Junction | -201,-1420.5 | 1,-0.92 | 12 | 3.6 | 3
+box | Works box | -322.5,-1518.5 | 0,1 | 6 | 3 | 2.4
+box | Yard box | -440.5,-1748 | -0.4,1 | 6 | 3 | 2.4
+box | High Meads Junction | -885,-1637.5 | 1,-0.85 | 6 | 3 | 2.6
+box | Loughton Junction | -615,-2308 | 1,-1 | 6 | 3 | 2.6
+box | Channel Sea Junction | -958,-1210 | 1,0.8 | 6 | 3 | 2.6
+box | Lea Junction | -1207,-1352.5 | 1,0.4 | 6 | 3 | 2.6
+
+table | -445.5,-1806 | 14
+table | -320,-1501.6 | 6
+table | -324,-1528.6 | 4
+table | -317,-1474 | 5
+table | -305,-1423.4 | 5
+table | -302,-1626.6 | 4.4
+table | -297,-1637 | 4
+table | -145,-1562 | 4.4
+table | -314.5,-1581.6 | 4
+
+platform | Stratford | canopy | -347.5,-1400 -336.5,-1400 -338,-1370 -341,-1350 -347,-1325 -351,-1311 -361.3,-1309 -357.5,-1325 -353.5,-1345 -349.5,-1370
+platform | Stratford | open | -361.3,-1309 -351,-1311 -361.5,-1282 -366,-1282
+platform | Stratford | canopy | -331,-1394 -324.5,-1393 -329,-1358 -333,-1339 -316,-1333 -302,-1331.5 -296.5,-1334 -234,-1395 -230,-1389 -268,-1352 -309,-1313.6 -328,-1296 -338,-1297 -350,-1299 -343,-1312 -337,-1335 -333,-1360
+platform | Stratford | canopy | -277,-1336 -273,-1331.5 -297,-1307 -316,-1288 -320,-1291.5 -300,-1313
+platform | Stratford | open | -277,-1336 -222,-1390 -221,-1387 -273,-1331.5
+platform | Stratford, Low Level | open | -366,-1212 -363,-1213.4 -345,-1191 -326,-1163 -309,-1136 -311,-1134.6 -329,-1163 -347,-1190
+
+holder | Gasholder | -424,-1290.3 | 8.4 | 5.5
+holder | Gasholder | -422.7,-1283.5 | 5.6 | 4
+holder | Water tank | -511.6,-1654.5 | 5 | 6
+chimney | Smithy chimney | 30 | -247,-1580 | square
+chimney | Machine shop chimney | 38 | -284,-1452 | round
+chimney | Oil gas works chimney | 16 | -396.5,-1262 | square
+
+bridge | Footbridge over the High Meads Loop | -571,-1946 | -545,-1925 | 5
+bridge | Footbridge, Stratford Station | -356,-1339 | -312,-1329 | 5.2
+bridge | Footbridge, Stratford Station, main line | -312,-1326 | -289,-1315 | 5.2
+
+stock | wagons | 0.5 | -780,-2470 -870,-2470 -1140,-2740 -1100,-2830 -1050,-2830 -790,-2560
+stock | wagons | 0.42 | -480,-1190 -560,-1125 -780,-1140 -780,-1100 -620,-1090 -560,-1100 -500,-1130 -470,-1160
+stock | wagons | 0.4 | -855,-1120 -740,-1050 -690,-1010 -680,-1030 -760,-1075 -850,-1130
+stock | wagons | 0.4 | -240,-1350 -100,-1380 -100,-1460 -180,-1440 -215,-1375
+stock | wagons | 0.4 | -985,-1322 -985,-1352 -845,-1412 -720,-1490 -720,-1420
+stock | wagons | 0.45 | -700,-1300 -600,-1400 -540,-1400 -500,-1310
+stock | wagons | 0.35 | -515,-1530 -475,-1530 -475,-1510 -440,-1510 -440,-1390 -485,-1395 -515,-1500
+stock | carriages | 0.5 | -425,-1700 -388,-1700 -350,-1450 -375,-1420 -405,-1460 -430,-1600
+stock | carriages | 0.4 | -480,-1395 -420,-1395 -420,-1300 -460,-1310
+stock | carriages | 0.5 | -440,-1985 -400,-1900 -385,-1890 -420,-1900
+stock | engines | 0.34 | -595,-1667 -559,-1631 -500,-1690 -540,-1735
+stock | engines | 0.3 | -652,-1607 -617,-1572 -650,-1530 -705,-1565
+stock | engines | 0.3 | -536,-1609 -514,-1587 -495,-1610 -515,-1630
+stock | engines | 0.3 | -594,-1551 -573,-1529 -600,-1500 -640,-1530
+stock | engines | 0.4 | -620,-1460 -560,-1400 -530,-1430 -570,-1480

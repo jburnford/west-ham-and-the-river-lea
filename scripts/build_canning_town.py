@@ -190,7 +190,7 @@ def build(NAME):
     shapely.prepare(made)
     boxes = [b["footprint"] for name in (*MODELLED, "factory-buildings", "silvertown-town", "thames-ironworks") for b in inputs.json(f"docs/data/{name}.json")["buildings"] if len(b.get("footprint", [])) > 2]
     if place.north:
-        boxes += [b["footprint"] for name in ("high-street-frontages", "football-grounds") for b in inputs.json(f"docs/data/{name}.json").get("buildings", []) if len(b.get("footprint", [])) > 2]
+        boxes += [b["footprint"] for name in ("high-street-frontages", "football-grounds", "stratford-works") for b in inputs.json(f"docs/data/{name}.json").get("buildings", []) if len(b.get("footprint", [])) > 2]
         rail = inputs.json("docs/data/borough-railways.json")
         boxes += [o["corners"] for o in rail["offices"]]
     housing = north["housing"]

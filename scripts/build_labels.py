@@ -254,7 +254,6 @@ NAMED = {"Town Hall": ("Town Hall", 1),
          "West Ham Hospital": ("West Ham Hospital", 2),
          "Conference Hall, West Ham Lane": ("Conference Hall", 3),
          "Police Station, West Ham Lane": ("West Ham Police Station", 3),
-         "Stratford Station": ("Stratford Station", 2),
          "Stratford Market Station, booking office": ("Stratford Market Station", 3),
          "Roman Catholic Chapel, High Street": ("Roman Catholic Chapel, High Street", 3),
          "All Saints Church, West Ham": ("All Saints Church, West Ham", 1),
@@ -296,6 +295,13 @@ NAMED = {"Town Hall": ("Town Hall", 1),
          "Chesterton House": ("Chesterton House", 3),
          "Wesleyan Chapel, High Street, Plaistow": ("Wesleyan Chapel, Plaistow", 3),
          "East London Cemetery, Nonconformist chapel": ("East London Cemetery", 2)}
+# The Great Eastern Railway at Stratford (build_stratford_works.py).
+for key, name, kind, x, y, z, rank in [("stratford-works", "Stratford Works", "works", -232, 34, -1535, 1), ("works-entrance", "Works entrance", "works", -314, 20, -1502, 3), ("polygon-engine-house", "The Polygon", "works", -325, 25, -1634, 2),
+                                       ("stratford-engine-sheds", "Engine sheds", "works", -585, 24, -1602, 1), ("carriage-shops", "Carriage shops", "works", -318, 23, -1745, 2), ("wagon-department", "Wagon department", "works", -466, 22, -1428, 2),
+                                       ("oil-gas-works", "Oil gas works", "works", -412, 18, -1275, 3), ("stratford-station", "Stratford Station", "place", -321, 22, -1330, 1), ("stratford-low-level", "Stratford Station, Low Level", "place", -338, 14, -1172, 2),
+                                       ("fork-junction", "Fork Junction", "place", -418, 13, -1258, 3), ("central-junction", "Central Junction", "place", -422, 17, -1141, 2), ("high-meads-loop", "High Meads Loop", "street", -700, 10, -1792, 2),
+                                       ("stratford-goods-station", "Stratford Goods Station", "works", -118, 20, -1435, 2), ("temple-mills", "Temple Mills Sidings", "works", -930, 18, -2645, 1)]:
+    add(name, kind, x, y, z, rank, key)
 found = set()
 
 

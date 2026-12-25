@@ -28,8 +28,8 @@ office | tilbury-east | Plaistow | 3111 | 3125 | 9 | 19 | 27.6 | 5
 platform | tilbury-east | Upton Park | 4258 | 4408 | -13.5 | -5.8 | canopy
 platform | tilbury-east | Upton Park | 4258 | 4408 | 1.2 | 8.5 | canopy
 office | tilbury-east | Upton Park | 4402 | 4416 | 11 | 21 | 35 | 5
-# The main line as already drawn stands 11 feet above the plan's levels at Stratford (35 ft against 24); it is brought down to them by Angel Lane.
-line | great-eastern-east | Great Eastern Railway, main line, Stratford to Forest Gate | way131 | 2949 | 9000 | 2949:=8.5 3240:21.5 3600:18.5 3790:17.2 4200:21 4640:22.4 5080:23.2 5770:25 6600:27.5 9000:30
+# West of Angel Lane Bridge the line belongs to Stratford Station: data/maps/stratford-yards-1893.txt.
+line | great-eastern-east | Great Eastern Railway, main line, Stratford to Forest Gate | way131 | 3252 | 9000 | 2949:22.8 3240:21.5 3600:18.5 3790:17.2 4200:21 4640:22.4 5080:23.2 5770:25 6600:27.5 9000:30
 pair | great-eastern-east | 2949:-3.6 3480:-4 3545:-6.5 3630:-11.5 3770:-11 3850:-4 4880:-4 9000:-4
 pair | great-eastern-east | 2949:3.6 3480:4 3630:5.5 3770:5.5 3850:4 9000:4
 wide | great-eastern-east | 3270 | 3560 | 12 | 27
@@ -52,8 +52,10 @@ office | great-eastern-east | Maryland Point | 3612 | 3626 | -23 | -12 | 35.5 | 
 platform | great-eastern-east | Forest Gate | 4895 | 5058 | -14 | -7.8 | canopy
 platform | great-eastern-east | Forest Gate | 4895 | 5058 | 7.8 | 13 | canopy
 office | great-eastern-east | Forest Gate | 5045 | 5060 | -27 | -17 | 39 | 5
-line | cambridge | Great Eastern Railway, Cambridge main line | way390 | 75 | 5200 | 75:=8.5 440:20.1 600:18 757:17.4 995:16.5 1180:15.2 1300:17 1900:16 2600:17 5200:20
-pair | cambridge | 75:0 5200:0
+# South of Ruckholt Road it runs through Temple Mills and the works (data/maps/stratford-yards-1893.txt).
+line | cambridge | Great Eastern Railway, Cambridge main line | -way390 | 1990 | 5200 | 75:24 440:20.1 600:18 757:17.4 995:16.5 1180:15.2 1300:17 1900:16 2600:17 5200:20
+pair | cambridge | 1990:18 2360:-2 5200:0
+wide | cambridge | 940 | 1050 | 22 | 22
 bridge | cambridge | Temple Mill Lane | 994 | 36 | 8 | 0 | road
 line | forest-gate-curve | Tilbury line, Forest Gate to Barking | way125 | 8 | 3300 | 8:25.2 180:25.8 400:26.5 1200:25 2200:19.6 3300:16
 pair | forest-gate-curve | 8:5.5 150:0 3300:0

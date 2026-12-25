@@ -14,6 +14,7 @@ from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Point, Polygon, box, shape
 from shapely.ops import substring
 
+import stratford_yard
 import yard_layer
 from build_royal_docks import E0, N0, OUT, level_of, polygons, rings, sha
 from yard_layer import YARDS, Ground, Inputs, common, points
@@ -27,6 +28,8 @@ SPACING, BED = 3.6, 2.3  # metres between two tracks; half the width of one trac
 # The outfall sewer east of the Tilbury line, read from the five-foot plan: easting, metres south of the line first drawn, and how far its sides draw in.
 SEWER_LINE = [(1000, 0, 0), (1104, 6.5, 0.2), (1194, 9, 0.7), (1294, 13.5, 1), (1404, 13, 1), (1504, 16, 1), (1574, 8, 1), (1633, 4.5, 1), (1704, 0, 1), (1804, 3, 1), (1950, 0, 0.5), (2100, 0, 0)]
 SLOPE = 1.6  # sides of cuttings and banks, metres out for each metre of height
+# Lines the ground of Stratford Works takes over (build_stratford_works.py), and over which metres they come down to it.
+JOINED = (("Great Eastern Railway — main line", 800, None), ("Great Eastern Railway — Woolwich branch northern connection", None, 466), ("North London / Victoria Park branch connection", None, None))
 JOIN = 130  # metres over which the new ground meets the old
 SPAN = 5.2  # half the length of a bridge beyond the tracks is at least this
 # The ground replaced: east and north of the marsh, and west of Bow above the Limehouse Cut.
@@ -120,7 +123,10 @@ class Line:
 
 
 def build():
-    inputs = Inputs(REGISTER)
+    inputs = Inputs(REGISTER, stratford_yard.REGISTER)
+    works = stratford_yard.Yard()
+    site = works.site()
+    shapely.prepare(site)
     rows = register(yard_layer.ROOT / REGISTER)
     heights = np.array(inputs.json(HEIGHTS)["heights"])
     survey = [f for f in inputs.json(SURVEY)["features"] if f["geometry"]]
@@ -247,6 +253,13 @@ def build():
             y[near] += (cut - y[near]) * tie[near]
             level = near[out == 0]
             bed[level] = np.minimum(bed[level], f[out == 0])
+        # The works and yards at Stratford lie on a surface of their own, just above this one, which falls or climbs to it.
+        near = np.flatnonzero(shapely.dwithin(site, shapely.points(xz), 30))
+        if len(near):
+            out = shapely.distance(site, shapely.points(xz[near]))
+            f = works.surface(xz[near]) - 0.1
+            cut = np.where(out == 0, np.minimum(y[near], f - 0.6), np.clip(y[near], f - out / SLOPE, f + out / SLOPE))
+            y[near] += (cut - y[near]) * tie[near]
         return np.where(np.isfinite(bed), np.minimum(y, y + (bed - y) * tie), y)  # the bank of one line never lies on the next
 
     # The mesh: fine along the lines and their bridges, coarse away from them.
@@ -268,6 +281,8 @@ def build():
         left, right = line.edges(s)
         for o in (left, right, (left + right) / 2, left - 4, right + 4, left - 8, right + 8):
             nodes.append(line.at(s, o))
+    for out, pace in ((-6, 9), (-1.2, 4), (-0.02, 3), (1.2, 4), (3, 6), (6, 8)):  # the edge of the works
+        nodes.append(shapely.get_coordinates(shapely.segmentize(site.buffer(out).boundary, pace)))
     near = borough.buffer(500)
     fine = shapely.union_all([l.path for l in lines]).buffer(26)
     shapely.prepare(fine), shapely.prepare(near)
@@ -421,14 +436,13 @@ def build():
         "rails": len(steel), "sleepers": len(ties), "trackMetres": round(length),
         "bridges": [{"name": b["name"], "printed": b["printed"], "foot": b["foot"], "line": b["line"], "centre": np.round(b["centre"], 2).tolist(), "axis": np.round(b["axis"], 5).tolist(), "half": b["half"], "deck": round(b["deck"], 3),
                      "formation": round(b["formation"], 3), "flat": np.round(b["flat"], 2).tolist(), "span": [round(b["t0"], 2), round(b["t1"], 2)], "tracks": np.round(b["tracks"], 2).tolist(), "road": strip} for b, strip in zip(bridges, strips)],
-        "platforms": platforms, "offices": offices, "sewer": sewer, "raised": raised_beds(ground, infra),
+        "platforms": platforms, "offices": offices, "sewer": sewer, **dict(zip(("raised", "replaced"), raised_beds(ground, infra, works))),
         "views": [seen("upton-park-cutting", "Upton Park — the Tilbury line in its cutting", view(lines[0], 4180, -34, 17), view(lines[0], 4420, 0, 4)),
                   seen("plaistow-station", "Plaistow — the station and the sewer", view(lines[0], 3060, 70, 42), view(lines[0], 2860, -5, 2)),
                   seen("maryland-point", "Maryland Point — the main line to Forest Gate", view(lines[1], 3500, 52, 34), view(lines[1], 3790, 0, 4)),
                   seen("forest-gate", "Forest Gate — the main line and Woodgrange Road", view(lines[1], 5250, 55, 36), view(lines[1], 5040, 0, 6))],
         "limitations": ["The ground between the printed heights is a smooth estimate, and it dips to meet the older ground of the marsh edge and the houses at Stratford.",
                         "Rail levels between the printed readings, the bridges' construction, platforms, canopies and booking offices are estimates; the sidings and works at Stratford and Plaistow are mostly left out.",
-                        "The main line at Stratford is drawn eleven feet higher than the plan's levels, and comes down to them by Angel Lane.",
                         "Beyond the borough the lines are carried on without their stations, bridges and viaducts. The Tottenham and Forest Gate viaduct is not drawn."]}
     (OUT / f"{NAME}.json").write_text(json.dumps(result, separators=(",", ":")) + "\n")
     print({k: v["triangles"] for k, v in surfaces.items()}, "bridges", len(bridges), "track km", round(length / 1000, 1), "sleepers", len(ties), "ground", round(float(terrain(nodes).min()), 1), round(float(terrain(nodes).max()), 1))
@@ -499,9 +513,9 @@ def clear_beds(s, lines, edge):
     s["sha256"] = {**s["sha256"], "positions": sha(OUT / s["positionFile"])} if isinstance(s.get("sha256"), dict) else s.get("sha256")
 
 
-def raised_beds(ground, infra):
-    """How far the older lines are lifted where the drawn ground stands over their beds: distance along, lift."""
-    raised = {}
+def raised_beds(ground, infra, works):
+    """How far the older lines are lifted where the drawn ground stands over their beds (distance along, lift), and what is left of them beside the works."""
+    raised, replaced = {}, {}
     for name, first, last in RAISED:
         r = next(r for r in infra["railways"] if r["name"] == name)
         rows = np.array([q[:3] for q in r.get("levelStations") or r["stations"]], float)
@@ -516,7 +530,25 @@ def raised_beds(ground, infra):
         lift = np.max(np.maximum(0, over[None] - np.abs(s[None] - s[:, None]) / 70), 1)
         raised[name] = np.round(np.column_stack([s, lift]), 3)[np.convolve(lift, [1, 1, 1], "same") > 0].tolist()
         print(name, "raised by up to", round(float(lift.max()), 2), "m, from", raised[name][0][0], "to", raised[name][-1][0])
-    return raised
+    for name, first, last in JOINED:
+        r = next(r for r in infra["railways"] if r["name"] == name)
+        rows = np.array([q[:3] for q in r["stations"]], float)
+        chain = np.array([q[5] for q in r["stations"]])
+        s = np.arange(0, chain[-1], 1.0)
+        at = np.column_stack([np.interp(s, chain, rows[:, k]) for k in (0, 1)])
+        taken = s[shapely.contains_xy(works.land, *at.T)]
+        a, b = float(taken[0]), float(taken[-1])
+        replaced[name] = [[a, b]] if first is not None or last is not None else [[a, float(chain[-1])]]
+        print(name, "gives way to the works from", a, "to", b, "of", round(float(chain[-1])))
+        join = a if first is not None else b if last is not None else None
+        if join is None:
+            continue
+        want = float(works.level(at[[int(join)]])[0]) + 0.05 - float(np.interp(join, chain, rows[:, 2]))
+        q = np.arange(first if first is not None else 0, (chain[-1] if last is None else last) + 1, 3.0)
+        t = np.clip((q - first) / (a - first) if first is not None else (last - q) / (last - b), 0, 1)
+        raised[name] = np.round(np.column_stack([q, want * t * t * (3 - 2 * t)]), 3).tolist()
+        print("  brought down by", round(-want, 2), "m, 1 in", round(abs((join - (first or last)) / want / 1.5)))
+    return raised, replaced
 
 
 def infra_water(inputs):

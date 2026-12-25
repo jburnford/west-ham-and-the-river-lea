@@ -31,24 +31,28 @@ export async function loadYard(load, name) {
   return data;
 }
 
-export function applyYards(data, yards) {
-  if (!data.mainLandscape || !data.royalDocks) return;
+// Take a layer's envelope out of the ground drawn before it.
+export function cutGround(data, { background, thames, system, seam, dockshore }) {
   const grids = data.mainLandscape.grids,
     river = data.riverSystem;
+  grids.groundMesh = retainTriangles(grids.groundMesh, background, 9, background.edges);
+  data.thamesBarking.indices = retainTriangles(data.thamesBarking.indices, thames, 3);
+  data.thamesBarking.systemEdges = retainTriangles(data.thamesBarking.systemEdges, seam, 9, seam.edges);
+  if (dockshore)
+    data.royalDocks.thamesEdges = retainTriangles(data.royalDocks.thamesEdges, dockshore, 9, dockshore.edges);
+  river.indices = retainTriangles(river.indices, system, 3);
+  const removed = system.removedTriangles * 3;
+  river.bankSections.materialGroups = river.bankSections.materialGroups.map((g, i) =>
+    i === 0 ? { ...g, count: g.count - removed } : { ...g, start: g.start - removed }
+  );
+  river.triangles = river.indices.length / 3;
+}
+
+export function applyYards(data, yards) {
+  if (!data.mainLandscape || !data.royalDocks) return;
   for (const yard of yards) {
-    const { background, thames, system, seam, dockshore } = yard.groundCuts;
-    grids.groundMesh = retainTriangles(grids.groundMesh, background, 9, background.edges);
-    data.thamesBarking.indices = retainTriangles(data.thamesBarking.indices, thames, 3);
-    data.thamesBarking.systemEdges = retainTriangles(data.thamesBarking.systemEdges, seam, 9, seam.edges);
-    if (dockshore)
-      data.royalDocks.thamesEdges = retainTriangles(data.royalDocks.thamesEdges, dockshore, 9, dockshore.edges);
-    river.indices = retainTriangles(river.indices, system, 3);
-    const removed = system.removedTriangles * 3;
-    river.bankSections.materialGroups = river.bankSections.materialGroups.map((g, i) =>
-      i === 0 ? { ...g, count: g.count - removed } : { ...g, start: g.start - removed }
-    );
-    river.triangles = river.indices.length / 3;
-    river.regionalGround = yard.replacementRegionalGround;
+    cutGround(data, yard.groundCuts);
+    data.riverSystem.regionalGround = yard.replacementRegionalGround;
     data.riverNetwork.baseGround = yard.replacementBaseGround;
     data.thamesBarking.regionalWaterGround = yard.regionalWaterGround;
   }

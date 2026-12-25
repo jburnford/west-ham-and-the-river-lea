@@ -9,7 +9,7 @@ import { angloFactories } from './silvertown-anglo.js';
 import { walmsleyFactories } from './silvertown-walmsley.js';
 import { loadThamesBarking, applyThamesBarking, thamesBarking } from './thames-barking.js';
 import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
-import { YARDS, loadYard, applyYards, yardGround } from './yard-layer.js';
+import { YARDS, loadYard, applyYards, cutGround, yardGround } from './yard-layer.js';
 import { thamesIronworks } from './thames-ironworks.js';
 import { loadSilvertownTown, silvertownGround, silvertownTown } from './silvertown-town.js';
 import { loadMarshDitches, marshDitches } from './marsh-ditches.js';
@@ -17,6 +17,7 @@ import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
 import { applyNorthStreets, loadNorthStreets, northStreets } from './north-streets.js';
+import { loadStratfordWorks, stratfordWorks } from './stratford-works.js';
 import { applyBoroughRailways, boroughRailways, loadBoroughRailways } from './borough-railways.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
@@ -249,6 +250,7 @@ function populateDestinations() {
     ['Forest Gate', data.forestGate?.views ?? []],
     ['Marsh ditches', data.yards?.['marsh-ditches'].views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
+    ['Stratford Works and Temple Mills', data.stratfordWorks?.views ?? []],
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
     ['Football grounds and Boleyn Castle', data.footballGrounds?.views ?? []],
     ['Stratford to Plaistow streets', data.northStreets?.views ?? []],
@@ -1309,6 +1311,16 @@ function buildScene() {
     parapets: data.northStreets?.parapets,
   });
   scene.userData.northStreets = northStreets({ THREE, scene, data: data.northStreets, materials });
+  mark('stratford-works');
+  scene.userData.stratfordWorks = stratfordWorks({
+    THREE,
+    scene,
+    data: data.stratfordWorks,
+    materials,
+    box,
+    cylinder,
+    beam,
+  });
   mark('football-grounds');
   scene.userData.footballGrounds = footballGrounds({ THREE, scene, data: data.footballGrounds, materials, lite });
   silvertownGround({ THREE, scene, data: data.silvertownTown, materials });
@@ -1545,6 +1557,7 @@ try {
     yardsData,
     southTransportData,
     boroughRailwaysData,
+    stratfordWorksData,
     northStreetsData,
     footballGroundsData,
     silvertownTownData,
@@ -1587,6 +1600,7 @@ try {
     ),
     loadSouthTransport(load),
     loadBoroughRailways(load),
+    loadStratfordWorks(load),
     loadNorthStreets(load),
     loadFootballGrounds(load),
     loadSilvertownTown(load),
@@ -1627,6 +1641,8 @@ try {
   applyYards(data, yardsData);
   data.southTransport = southTransportData;
   data.boroughRailways = boroughRailwaysData;
+  data.stratfordWorks = stratfordWorksData;
+  if (data.mainLandscape) cutGround(data, stratfordWorksData.groundCuts);
   applyBoroughRailways(data);
   data.northStreets = northStreetsData;
   data.footballGrounds = footballGroundsData;
@@ -1652,6 +1668,7 @@ try {
     data.royalDocks && { positions: data.royalDocks.thamesEdges },
     ...yardGround(data.yards),
     data.boroughRailways && data.boroughRailways.surfaces.ground,
+    ...Object.values(data.stratfordWorks?.surfaces ?? {}),
   ]);
   data.neighbourhood.terraces = housing.rows.filter((r) => r.group === 'district');
   data.southwest.rows = housing.rows.filter((r) => r.group === 'southwest');

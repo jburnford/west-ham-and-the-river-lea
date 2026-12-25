@@ -11,7 +11,7 @@ const path = (f) => new URL(`../docs/${f}`, import.meta.url),
   south = read('data/south-transport.json'),
   world = read('world/data/world.json');
 assert.equal(data.lines.length, 7);
-assert.equal(data.bridges.length, 17);
+assert.equal(data.bridges.length, 18);
 // Every line runs well past the borough (x -1,500 to 2,900; z -2,800 to 3,700), so that it fades instead of stopping.
 const ends = data.lines.map((l) => [l.id, l.route.at(-1)]),
   past = ([x, , ,], z) => Math.max(-1500 - x, x - 2900, -2800 - z, z - 3700);

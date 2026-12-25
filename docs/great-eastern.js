@@ -30,7 +30,10 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
   };
   earth.customProgramCacheKey = () => 'railway-earth';
   surface(r.embankment, earth, 0, true);
-  const stations = r.stations;
+  const stations = r.stations,
+    // The stretches drawn here; elsewhere another layer has the line.
+    pieces = r.pieces ?? [[0, r.length]],
+    drawn = (s) => pieces.some(([a, b]) => s >= a - 0.01 && s <= b + 0.01);
   const point = (s, offset, dy) => [s[0] + s[3] * offset, s[2] + dy, s[1] + s[4] * offset];
   function strip(rows, left, right, low, high, material) {
     const triangles = [];
@@ -38,6 +41,7 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
     for (let i = 1; i < rows.length; i++) {
       const a = rows[i - 1],
         b = rows[i];
+      if (!drawn(a[5]) || !drawn(b[5])) continue;
       quad(point(a, left, high), point(a, right, high), point(b, right, high), point(b, left, high));
       if (high !== low) {
         quad(point(a, left, low), point(b, left, low), point(b, left, high), point(a, left, high));
@@ -85,6 +89,7 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
   let index = 0;
   for (let n = 0; n < count; n++) {
     const s = at(n * 0.75);
+    if (!drawn(s[5])) continue;
     for (let track = 0; track < r.tracks; track++) {
       const offset = (track - (r.tracks - 1) / 2) * r.trackSpacing;
       dummy.position.fromArray(point(s, offset, 0.255));
@@ -93,6 +98,7 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
       sleepers.setMatrixAt(index++, dummy.matrix);
     }
   }
+  sleepers.count = index;
   sleepers.userData.keepIndexed = true;
   sleepers.castShadow = true;
   sleepers.receiveShadow = true;
@@ -109,7 +115,7 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
   brick.side = THREE.DoubleSide;
   // surface() fixes upward winding only; DoubleSide also exposes vertical cuts.
   surface(walls, brick, 0, true);
-  for (const bridge of r.bridges) {
+  for (const bridge of r.bridges.filter((b) => drawn(b.start) && drawn(b.end))) {
     const rows = [
       at(bridge.start),
       ...stations.filter((s) => s[5] > bridge.start && s[5] < bridge.end),

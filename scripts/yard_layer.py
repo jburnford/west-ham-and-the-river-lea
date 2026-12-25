@@ -101,7 +101,8 @@ class Ground:
         self.surfaces = [inputs.indexed(self.docks["positionFile"], self.docks["indexFile"])]
         self.yards = [data(n) for n in yards]
         self.removed = thames["system"]["removedTriangles"]
-        for yard in self.yards:
+        works = [data("stratford-works")] if east and east != "borough" else []  # the railway's own ground at Stratford (build_stratford_works.py)
+        for yard in [*self.yards, *works]:
             for name, cut in yard["groundCuts"].items():
                 edges = soup(cut["edgeFile"])
                 kept = applied(self.parts[name], cut, edges if name in ("background", "seam", "dockshore") else NONE)

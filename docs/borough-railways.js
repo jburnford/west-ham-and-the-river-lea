@@ -31,6 +31,16 @@ export function applyBoroughRailways(data) {
       data.infrastructure.railways.find((q) => q.name === name),
       rows
     );
+  // Where the works at Stratford have taken a line over, the older drawing of it stops (stratford-works.js).
+  for (const [name, gone] of Object.entries(r.replaced)) {
+    const railway = data.infrastructure.railways.find((q) => q.name === name);
+    let from = 0;
+    railway.pieces = [];
+    for (const [a, b] of [...gone, [railway.length, railway.length]]) {
+      if (a - from > 5) railway.pieces.push([from, a]);
+      from = b;
+    }
+  }
   const drop = new Set(r.sewer.drop);
   data.infrastructure.sewerBanks = [...data.infrastructure.sewerBanks.filter((_, i) => !drop.has(i)), ...r.sewer.add];
   // Its crest, line and railings follow the plan too (on_the_plan, scripts/build_borough_railways.py).

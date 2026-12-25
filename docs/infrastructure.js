@@ -4,7 +4,14 @@ import { greatEastern } from './great-eastern.js';
 import { roadProfileHeight } from './road-levels.js';
 import { createRandom } from './lib/prng.js';
 import { bridgeClearance, bridgeForms, deckEndLevel, roadBridges } from './road-bridges.js';
-import { railwayWorks, bridgeIntervals, replacedCrossings, railwayBridges, railwayWalls } from './railway-bridges.js';
+import {
+  onPieces,
+  railwayWorks,
+  bridgeIntervals,
+  replacedCrossings,
+  railwayBridges,
+  railwayWalls,
+} from './railway-bridges.js';
 // Original code-generated paving: no modern blacktop or painted road markings.
 // Surface assignment is provisional, not a claim about street adoption records.
 export function roadMaterial(THREE, m, kind) {
@@ -251,7 +258,14 @@ export function infrastructure({ THREE, scene, materials: m, data, box, level })
   const railworks = {};
   for (const railway of infra.railways) {
     const works = railwayWorks(railway, data.mainLandscape),
+      kept = onPieces(railway),
+      middle = (p) => kept(...[0, 2].map((k) => p.reduce((t, q) => t + q[k], 0) / p.length)),
       embankmentName = `railway-embankment:${railway.name}`;
+    if (railway.pieces) {
+      works.embankment = works.embankment.filter(middle);
+      works.walls = works.walls.filter(middle);
+      railway.retainingEdges = railway.retainingEdges.filter(middle);
+    }
     railworks[railway.name] = { removed: works.removed, added: works.added, wallFaces: works.walls.length };
     railwayWalls({ THREE, scene, materials: m, walls: works.walls, name: `railway-wall:${railway.name}` });
     if (railway.detailedMainline || railway.detailedRailway) {

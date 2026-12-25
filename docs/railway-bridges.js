@@ -164,6 +164,23 @@ export function railwayWorks(railway, mainLandscape) {
   };
 }
 
+// Whether a point of an older line's banks and walls belongs to a stretch that is still drawn.
+export function onPieces(railway) {
+  if (!railway.pieces) return () => true;
+  const s = railway.stations;
+  return (x, z) => {
+    let best = [Infinity, 0];
+    for (let i = 1; i < s.length; i++) {
+      const [a, b] = [s[i - 1], s[i]],
+        [dx, dz] = [b[0] - a[0], b[1] - a[1]],
+        t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))),
+        d = Math.hypot(a[0] + dx * t - x, a[1] + dz * t - z);
+      if (d < best[0]) best = [d, a[5] + (b[5] - a[5]) * t];
+    }
+    return railway.pieces.some(([a, b]) => best[1] >= a && best[1] <= b);
+  };
+}
+
 // A detailed railway's own bridges list with the register's chainage bridges added (great-eastern.js
 // draws its standard girder deck over each). Where the builder already opens the line over the same
 // water (the Hackney Cut since task E), the two intervals are merged so only one deck is drawn.
