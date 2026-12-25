@@ -11,7 +11,7 @@ from shapely.geometry import LineString, Point, Polygon, box, shape
 
 from build_royal_docks import ROOT, level_of, polygons
 from trace_south_streets import E0, N0
-from yard_layer import points, read
+from yard_layer import old_channels, points, read
 
 REGISTER = "data/maps/lea-west-1893.txt"
 BOROUGH = "data/maps/west-ham-1911.geojson"
@@ -47,7 +47,8 @@ class West:
         inputs.paths += [REGISTER]
         self.rows = rows = read(REGISTER)
         river, thames = inputs.json("docs/data/river-system-1900.json"), inputs.json("docs/data/thames-barking.json")
-        water = shapely.union_all([polygons(river["waterPolygons"]), polygons(river["tidalWaterPolygons"]), polygons(thames["waterPolygons"]), polygons(thames["remainingSystemTidalPolygons"])])
+        water = shapely.union_all([polygons(river["waterPolygons"]), polygons(river["tidalWaterPolygons"]), polygons(thames["waterPolygons"]), polygons(thames["remainingSystemTidalPolygons"]), old_channels(inputs),
+                                   polygons(inputs.json("docs/data/river-network.json")["tide"]["polygons"]), polygons(inputs.json("docs/data/thames-ironworks.json")["waterPolygons"])])
         self.front = box(-1100, 2380, 330, 3000).union(box(330, 2464, 640, 3000))  # there the plan's own quays set the edge
         inputs.paths += [BOROUGH]
         region = land_of(rows)

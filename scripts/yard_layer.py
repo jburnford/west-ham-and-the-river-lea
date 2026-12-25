@@ -82,6 +82,12 @@ class Inputs:
         return {p: sha(p) for p in dict.fromkeys(self.paths)}
 
 
+def old_channels(inputs):
+    """The old core's channels, the Lea above Bow Bridge among them. They are in the first ground plan and with the factories, and in no later river file."""
+    rivers = inputs.json("docs/data/ground-plan.json")["rivers"] + inputs.json("docs/data/factory-buildings.json")["westContext"]["rivers"]
+    return shapely.union_all([Polygon(p[0], p[1:]).buffer(0) for r in rivers for p in r["polygons"]])
+
+
 def valley(x0, z0, x1, z1):
     """The finest ground of the river valley, as the page composes it. Where it alone is drawn (about Abbey Lane), layers must stand on it."""
     baked = ROOT / ".world-bake/network.f32"
