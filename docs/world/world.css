@@ -631,11 +631,34 @@ body:not(.is-ready) #labels {
 .is-flood-view #explore {
   display: none;
 }
-.landscape-flood-panel {
+.flood-panel h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.flood-panel p {
+  margin: 0 0 10px;
+}
+.flood-panel input {
+  width: 100%;
+}
+.flood-panel output {
+  display: block;
+  font-weight: 700;
+}
+.flood-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.flood-panel {
+  width: min(300px, calc(100vw - 24px));
+  padding: 12px 14px;
+  overflow: auto;
   top: 12px;
   max-height: calc(100dvh - 90px);
 }
-.landscape-flood-panel .flood-close {
+.flood-panel .flood-close {
   float: right;
   min-height: 40px;
 }
@@ -653,7 +676,7 @@ body:not(.is-ready) #labels {
   #place {
     display: none;
   }
-  .landscape-flood-panel {
+  .flood-panel {
     top: auto;
     bottom: max(10px, env(safe-area-inset-bottom));
     max-height: 36dvh;
@@ -661,7 +684,7 @@ body:not(.is-ready) #labels {
   .is-flood-view :is(.move, .tools) {
     bottom: calc(36dvh + 20px);
   }
-  .landscape-flood-panel button {
+  .flood-panel button {
     min-height: 44px;
   }
 }

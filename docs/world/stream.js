@@ -239,6 +239,7 @@ export function createStream({ scene, world, materials, settings, onChange, base
       floodMaterial = material;
       for (const mesh of waterMeshes) mesh.material = material ?? materials[mesh.userData.materialIndex];
     },
+    waterMeshes: () => [...waterMeshes],
     // Moves everything that rides on the tide, including tiles still to come.
     setLift(value) {
       lift = value;

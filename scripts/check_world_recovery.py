@@ -68,7 +68,7 @@ async def main():
         high = await page.evaluate(lift)
         assert abs(high - 3.578) < 0.02, high
         await page.evaluate("document.querySelector('#flood').click()")
-        await page.wait_for_selector('.landscape-flood-panel')
+        await page.wait_for_selector('.flood-panel')
         await page.evaluate("landscapeFloodReview.setMode('connected');landscapeFloodReview.setLevel(4)")
         flooded = await page.evaluate(lift)
         assert abs(flooded - (4 - 1.83544 + 2)) < 0.02, flooded

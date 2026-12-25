@@ -322,6 +322,11 @@ async function build() {
       stream.whileReflecting(eye, settings.reach, () => surfaces.reflect(camera));
       reflectAge = 0;
     }
+    if (flooded && floodLayer && (!moving || ++reflectAge >= 3)) {
+      floodLayer.tick(now / 1000);
+      stream.whileReflecting(eye, settings.reach, () => floodLayer.reflect(camera, stream.waterMeshes()));
+      reflectAge = 0;
+    }
     clearTimeout(settle);
     if (moving && reflectAge) settle = setTimeout(invalidate, 160);
     renderer.render(scene, camera);
@@ -349,7 +354,6 @@ async function build() {
 
   /* Tide and flood share one water level. */
   await stream.loadWater();
-  const plain = new THREE.MeshStandardMaterial({ color: 0x477987, roughness: 0.9 });
   let floodLevel = null;
   function applyLevel(level) {
     stream.setLift(level - world.tide.low);
@@ -364,12 +368,12 @@ async function build() {
       if (floodLevel === null) applyLevel(s.level);
     },
   });
-  function setWater(levelODN) {
+  let floodLayer = null;
+  function setWater(levelODN, material = null) {
     if (tideControl.snapshot().playing) tideControl.pause();
     flooded = levelODN !== null;
     floodLevel = flooded ? levelODN - world.odnMinusSceneY : null;
-    // The flood's colours show depth; reflections would hide them.
-    stream.setFloodMaterial(flooded ? plain : null);
+    stream.setFloodMaterial(material);
     applyLevel(floodLevel ?? tideControl.snapshot().level);
     invalidate();
   }
@@ -391,7 +395,20 @@ async function build() {
     renderer,
     invalidate,
     lift: () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
-    setWater,
+    async openTideFlood(name) {
+      if (floodLayer) return floodLayer;
+      const { createFlood } = await import('./flood-water.js');
+      const config = await (await fetchRetry(`../data/${name}.json`)).json();
+      return (floodLayer = await createFlood({
+        THREE,
+        scene,
+        renderer,
+        config,
+        odn: world.odnMinusSceneY,
+        fetchData: async (file) => (await fetchRetry(`../data/${file}`)).arrayBuffer(),
+        onWater: setWater,
+      }));
+    },
     tide: tideControl,
     stats: () => ({
       tier,
@@ -455,7 +472,7 @@ async function recover() {
   report('Restoring the landscape', 0.05);
   closeFlood();
   flood = null;
-  document.querySelector('.landscape-flood-panel')?.remove();
+  document.querySelector('.flood-panel')?.remove();
   engine?.dispose();
   engine = null;
   // The device took the graphics memory back: ask for less of it this time.
@@ -490,26 +507,15 @@ async function toggleFlood() {
   const button = $('#flood');
   button.textContent = 'Loading…';
   try {
-    const { installLandscapeFlood } = await import('../landscape-flood.js');
-    const on = engine;
-    const api = await installLandscapeFlood({
-      THREE,
-      scene: on.scene,
-      load: async (url, type = 'json') => {
-        const response = await fetchRetry(url.replace('./data/', '../data/'));
-        return type === 'json' ? response.json() : response.arrayBuffer();
-      },
-      render: on.invalidate,
-      travel,
-      setWater: on.setWater,
-      embedded: { base: '../', close: closeFlood },
-    });
+    const { floodPanel } = await import('./flood-panel.js');
+    const on = engine,
+      layer = await on.openTideFlood('tide-flood-1897');
     if (on !== engine) return;
-    flood = { api, open: true };
-    button.setAttribute('aria-pressed', 'true');
+    flood = { api: floodPanel({ layer, travel, render: on.invalidate, close: closeFlood }), open: true };
+    openFlood();
   } catch (error) {
     console.warn('Flood layer not loaded:', error);
-    document.querySelector('.landscape-flood-panel')?.remove();
+    document.querySelector('.flood-panel')?.remove();
     document.body.classList.remove('is-flood-view');
     button.title = 'The flood data did not load. Try again.';
   } finally {
@@ -741,7 +747,7 @@ async function loadNames() {
       host,
       list,
       avoid: () => [
-        ...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .landscape-flood-panel'),
+        ...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .flood-panel'),
       ],
     });
     labels.show(named.checked);
@@ -1085,6 +1091,9 @@ window.worldReview = {
     return walker;
   },
   stats: () => engine?.stats(),
+  get flood() {
+    return flood?.api;
+  },
   get engine() {
     return engine;
   },
