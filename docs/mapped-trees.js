@@ -1,8 +1,9 @@
 // Original branch and leaf geometry at traced OS tree symbols.
 // These later-map positions are a continuity hypothesis, not dated c1900 planting records.
 import { createRandom } from './lib/prng.js';
-export function mappedTrees({ THREE, scene, data, level, beam }) {
-  const rnd = createRandom(1914);
+
+// Sprays of leaves with real gaps between them, in four greens, and bark.
+export function foliage(THREE, rnd) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 128;
   const ctx = canvas.getContext('2d');
@@ -32,7 +33,12 @@ export function mappedTrees({ THREE, scene, data, level, beam }) {
   leaves.forEach((material) => {
     material.userData.preserveUV = true;
   });
-  const bark = new THREE.MeshStandardMaterial({ color: '#726957', roughness: 1 });
+  return { leaves, bark: new THREE.MeshStandardMaterial({ color: '#726957', roughness: 1 }) };
+}
+
+export function mappedTrees({ THREE, scene, data, level, beam }) {
+  const rnd = createRandom(1914),
+    { leaves, bark } = foliage(THREE, rnd);
   const [x0, z0, x1, z1] = data.terrain.bounds;
   for (const spec of data.mappedTrees.trees) {
     const { x, z, height: h, crownRadius: r } = spec;

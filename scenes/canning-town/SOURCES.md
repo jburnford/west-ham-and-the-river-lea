@@ -23,4 +23,4 @@ Photographs and descriptions: `PHOTOGRAPHS_AND_SOURCES.md` in this folder.
 - Houses without bays on Barking Road, Victoria Dock Road and Rathbone Street are drawn as shops. The plan does not mark shops one by one.
 - Outlines over 220 square metres without a name on the plan are drawn as single-storey works.
 - Churches and chapels are plain shapes with no towers or porches.
-- Streets built between 1893 and 1900 are missing, and so are the houses of Custom House and Plaistow.
+- Streets built between 1893 and 1900 are missing.

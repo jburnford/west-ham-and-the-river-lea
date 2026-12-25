@@ -3,9 +3,11 @@
 // Wilton Street in 1888. Sources: scenes/silvertown-town/SOURCES.md.
 import { factoryBuildings } from './factory-buildings.js';
 import { yardKit } from './yard-layer.js';
+import { createRandom } from './lib/prng.js';
+import { foliage } from './mapped-trees.js';
 import { dirtMaterial } from './south-transport.js';
 
-// The same drawing serves Canning Town (docs/data/canning-town.json from scripts/build_canning_town.py): older houses with
+// The same drawing serves Canning Town and Custom House (scripts/build_canning_town.py): older houses with
 // flat fronts, round-arched doors and party walls standing above the slates.
 export async function loadSilvertownTown(load, file = 'silvertown-town') {
   const data = await load(`./data/${file}.json`);
@@ -242,8 +244,57 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     bar(iron, at(0, 22, out(depth)), at(0, 4, out(reach + 4)), 0.05);
   }
 
+  /* ---------- School walls, and the young trees of a recreation ground ---------- */
+  for (const line of data.schoolWalls ?? [])
+    for (let i = 1; i < line.length; i++) {
+      const [ax, az, ay] = line[i - 1],
+        [bx, bz, by] = line[i],
+        n = Math.hypot(bx - ax, bz - az),
+        at = frame([ax, az], [bx - ax, bz - az], (ay + by) / 2);
+      at.block(stock[0], 0, n, -0.5, 1.9, -0.12, 0.12);
+      at.block(trim, 0, n, 1.9, 2, -0.17, 0.17);
+    }
+  if (data.trees?.length) trees(data.trees);
+
   if (data.church) church(data.church);
   for (const s of data.stations ?? [{ name: 'Silvertown', ...data.station }]) station(s);
+
+  function trees(places) {
+    const rnd = createRandom(1893),
+      { leaves, bark } = foliage(THREE, rnd),
+      sprays = lite ? 26 : 70,
+      soup = leaves.map(() => ({ position: [], uv: [] }));
+    for (const [x, z, y] of places) {
+      const h = 5 + rnd() * 1.6,
+        r = 1.4 + rnd() * 0.5;
+      bar(bark, [x, y - 0.3, z], [x + (rnd() - 0.5) * 0.3, y + h * 0.6, z], 0.08);
+      for (let j = 0; j < sprays; j++) {
+        const a = rnd() * Math.PI * 2,
+          v = rnd() * 2 - 1,
+          q = Math.cbrt(rnd()),
+          ring = Math.sqrt(1 - v * v) * r * q,
+          c = [x + Math.cos(a) * ring, y + h * 0.68 + v * h * 0.3 * q, z + Math.sin(a) * ring],
+          half = (lite ? 0.75 : 0.5) + rnd() * 0.3,
+          spin = rnd() * Math.PI,
+          lean = (rnd() - 0.5) * 2;
+        const u = [Math.cos(spin) * half, 0, Math.sin(spin) * half],
+          w = [-Math.sin(spin) * Math.sin(lean) * half, Math.cos(lean) * half, Math.cos(spin) * Math.sin(lean) * half],
+          p = (s, t) => c.map((k, i) => k + u[i] * s + w[i] * t),
+          { position, uv } = soup[j % leaves.length];
+        position.push(...p(-1, -1), ...p(1, -1), ...p(1, 1), ...p(-1, -1), ...p(1, 1), ...p(-1, 1));
+        uv.push(0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1);
+      }
+    }
+    soup.forEach(({ position, uv }, i) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      g.computeVertexNormals();
+      const mesh = new THREE.Mesh(g, leaves[i]);
+      mesh.name = `${name} — trees of the recreation ground`;
+      scene.add(mesh);
+    });
+  }
 
   // St Mark's, 1862, by S. S. Teulon: buff terracotta in bands, tall clerestory, a heavy tower with a pyramid roof over the
   // chancel, and a round apse.

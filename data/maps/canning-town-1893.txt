@@ -60,6 +60,9 @@ building | Glass Bottle Works | works | 1 | 7 | brick | 2 | iron | os 1206,1822
 building | Paragon Printing Works | works | 1 | 7 | redbrick | 4 | - | os 1292,1815
 building | Talbot Works | works | 1 | 5 | brick | 1 | - | os 300,1517
 building | Crown Saw Mills | works | 1 | 7 | brick | 2 | iron | os 263,1616
+building | Mission Room, Whitwell Road | hall | 1 | 5.5 | brick | 1 | - | os 1435,729
+building | Schools, Suffolk Road, infants | school | 1 | 6.5 | redbrick | 1 | - | os 1040,641
+building | Schools, Suffolk Road, girls and boys | school | 2 | 9 | redbrick | 1 | - | os 1082,657
 
 # Public houses marked P.H. A name is given only where one public house in the directories fits the place without doubt.
 pub | Anchor | 3 | 10 | os 1163,1194
@@ -149,3 +152,12 @@ bridge | Tidal Basin | covered | 1029,2378.6 1029,2393 | 1029.8,2380.3 1040.5,23
 clear | 383,1592 392,1592 426,1650 440,1652 454,1674 441,1686 420,1668 383,1612
 clear | 408,1612 416,1612 443,1656 441,1666 430,1667
 clear | 1018,2378 1034,2378 1100,2370 1142,2362 1150,2374 1112,2386 1076,2398 1018,2394
+
+# Schools: the trodden yard, and the boundary wall as drawn, open at the gates.
+yard | 688,873 761,886.5 763,902 766,930 768,951 733,951 699,950
+wall | 709,972 699,950 688,873 761,886.5 763,902 767,935 768,951 771,972
+wall | 728,912 733,940 733,951 718,951 717,972
+yard | 1276,1533 1283,1542 1303,1575 1307,1587 1313,1585 1330,1569 1349,1558 1357,1547 1375,1514 1300,1517
+wall | 1276,1533 1283,1542 1303,1575 1307,1587 1313,1585 1330,1569 1349,1558 1357,1547 1373,1516
+wall | 1326,1541 1326,1571
+yard | 1022,648 1052,680 1064,661 1090,684 1095,620 1050,618

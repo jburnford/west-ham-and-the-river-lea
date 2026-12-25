@@ -11,6 +11,7 @@ export const YARDS = [
   'silvertown-wharves',
   'thames-refinery',
   'silvertown-gasworks',
+  'marsh-ditches',
 ];
 
 export async function loadYard(load, name) {
@@ -70,6 +71,7 @@ export function yardKit({ THREE, scene, materials: m, data, name }) {
     return c;
   };
   /* ---------- Ground, water and walls ---------- */
+  // silt: 255 for mud, 0 for mud only below the tide line, null for none.
   function land(positions, indices, material, name, silt) {
     const g = new THREE.BufferGeometry(),
       n = positions.length / 3,
@@ -81,7 +83,7 @@ export function yardKit({ THREE, scene, materials: m, data, name }) {
       g.setAttribute(
         'sediment',
         new THREE.BufferAttribute(
-          Uint8Array.from({ length: n }, (_, i) => (silt || positions[i * 3 + 1] < 1.7 ? 255 : 0)),
+          Uint8Array.from({ length: n }, (_, i) => (silt === null ? 0 : silt || positions[i * 3 + 1] < 1.7 ? 255 : 0)),
           1,
           true
         )

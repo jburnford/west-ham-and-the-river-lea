@@ -17,7 +17,7 @@ from trace_south_streets import footprints
 
 LEAST = 2.1  # quays stand at least half a metre above ordinary high water, 1.578
 FOOT = -2.6  # foot of the quay walls, below low water
-YARDS = ("thames-ironworks", "victoria-wharves", "silvertown-wharves", "thames-refinery", "silvertown-gasworks")  # in the order the scene applies them
+YARDS = ("thames-ironworks", "victoria-wharves", "silvertown-wharves", "thames-refinery", "silvertown-gasworks", "marsh-ditches")  # in the order the scene applies them
 NONE = np.empty((0, 3, 3), "<f4")
 
 
@@ -36,6 +36,25 @@ points = lambda t: [[float(v) for v in q.split(",")] for q in t.split()]
 pair = lambda t: [points(p)[0] for p in t]
 largest = lambda g: max((q for q in shapely.get_parts(g) if q.geom_type == "Polygon"), key=lambda q: q.area, default=Polygon())
 flat = lambda ring: np.round(shapely.get_coordinates(ring)[:-1], 3).tolist()
+
+
+def sampler(soup):
+    """The highest of some triangles at each point; -inf where there is none."""
+    plan = soup[:, :, [0, 2]]
+    soup = soup[np.abs(np.cross(plan[:, 1] - plan[:, 0], plan[:, 2] - plan[:, 0])) > 1e-4]
+    tree = STRtree(shapely.polygons(soup[:, :, [0, 2]]))
+
+    def level(xz):
+        xz = np.asarray(xz, float).reshape(-1, 2)
+        y = np.full(len(xz), -np.inf)
+        n, t = tree.query(shapely.points(xz), predicate="intersects")
+        if len(n):
+            a = soup[t]
+            plane = np.linalg.solve(np.stack([a[:, :, 0], a[:, :, 2], np.ones(a.shape[:2])], -1), a[:, :, 1, None])[..., 0]
+            np.maximum.at(y, n, (plane * np.column_stack([xz[n], np.ones(len(n))])).sum(1))
+        return y
+
+    return level
 
 
 class Inputs:
@@ -65,7 +84,7 @@ class Inputs:
 class Ground:
     """The ground as the scene draws it before a layer: triangle soups by source, in the scene's own order."""
 
-    def __init__(self, inputs, yards):
+    def __init__(self, inputs, yards, east=False):
         data = lambda n: inputs.json(f"docs/data/{n}.json")
         self.main, self.system = data("main-landscape-1900"), data("river-system-1900")
         self.thames, self.docks = data("thames-barking"), data("royal-docks")
@@ -91,6 +110,9 @@ class Ground:
                     self.surfaces.append(edges)
             self.removed += yard["groundCuts"]["system"]["removedTriangles"]
             self.surfaces += [inputs.indexed(s["positionFile"], s["indexFile"]) for s in yard["surfaces"].values()]
+        if east:  # the ground the borough railways laid over the plain, north-east of Plaistow (build_borough_railways.py)
+            s = data("borough-railways")["surfaces"]["ground"]
+            self.surfaces.append(inputs.indexed(s["positionFile"], s["indexFile"]))
         self.last = self.yards[-1] if self.yards else self.docks
 
     def everything(self):
@@ -193,7 +215,7 @@ def buildings(name, register, land, pits, level):
         g = found[tuple(points(outline[3:])[0])] if outline.startswith("os ") else Polygon(points(outline)).buffer(0)
         whole = g.area
         g = largest(shapely.simplify(g, 0.25).difference(taken.buffer(0.02, join_style="mitre")).difference(pits).buffer(-0.15, join_style="mitre").buffer(0.15, join_style="mitre"))
-        assert g.area > 0.7 * whole, (title, n, g.area / whole)
+        assert g.area > 0.7 * whole, (title, n, g.area / whole, outline[:160])
         assert land[site].buffer(0.6).contains(g), (title, outline, g.difference(land[site]).area)
         g = largest(g.intersection(land[site]))
         taken = taken.union(g)
@@ -274,7 +296,7 @@ def check(name):
     yards = polygons(d["yards"])
     shapes = [Polygon(b["footprint"], b.get("renderPolygons", [{"holes": []}])[0]["holes"]) for b in d["buildings"]]
     tree = STRtree(shapes)
-    for i, j in tree.query(shapes, predicate="intersects").T:
+    for i, j in tree.query(shapes, predicate="intersects").T if shapes else ():
         assert i >= j or shapes[i].intersection(shapes[j]).area < 0.5, (d["buildings"][i]["name"], d["buildings"][j]["name"])
     assert all(yards.buffer(0.1).contains(g) for g in shapes)
     return d

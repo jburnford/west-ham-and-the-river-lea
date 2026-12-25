@@ -17,9 +17,9 @@ from shapely.strtree import STRtree
 import south_railways
 from trace_south_streets import FOOTPRINTS, footprints, street_polygon
 from build_royal_docks import E0, N0, OUT, ROOT, level_of, polygons, sha
-from build_canning_town import outlines as canning_town
+from build_canning_town import DISTRICTS, outlines
 from build_silvertown_town import DISTRICT
-from yard_layer import YARDS, Ground, Inputs
+from yard_layer import YARDS, Ground, Inputs, sampler
 
 SPACING = 3.4  # metres between parallel tracks
 GRADE = 1 / 26  # how steeply a railway climbs to a bridge or a quay: estimate
@@ -36,16 +36,16 @@ def build():
     data = lambda name: "docs/data/" + name
     streets, lines = read("data/maps/south-streets-1893.geojson"), read("data/maps/south-transport-1893.geojson")
     borough_file = read("data/maps/west-ham-1911.geojson")
-    ground = Ground(inputs, YARDS)
+    ground = Ground(inputs, YARDS, east=True)
     thames, docks = ground.thames, ground.docks
     local = lambda g: shapely.transform(g, lambda p: np.column_stack([p[:, 0] - E0, N0 - p[:, 1]]))
     borough = local(shape(borough_file["features"][0]["geometry"])).buffer(0)
 
     # The ground as drawn, layer upon layer.
     everything = ground.everything()
-    area = box(-300, 600, 5400, 3560)
+    area = box(-300, 580, 5400, 3560)
     lo, hi = everything[:, :, [0, 2]].min(1), everything[:, :, [0, 2]].max(1)
-    everything = everything[(hi[:, 0] > -300) & (lo[:, 0] < 5400) & (hi[:, 1] > 600) & (lo[:, 1] < 3560)]
+    everything = everything[(hi[:, 0] > -300) & (lo[:, 0] < 5400) & (hi[:, 1] > 560) & (lo[:, 1] < 3560)]
     flat = everything[:, :, [0, 2]]
     size = np.abs(np.cross(flat[:, 1] - flat[:, 0], flat[:, 2] - flat[:, 0]))
     everything = everything[size > 1e-4]
@@ -100,12 +100,25 @@ def build():
     road = road.union(shapely.union_all([g for p, g in way if p["crosses"]]).difference(estate.union(water)))
     road = road.intersection(borough.buffer(4).union(iron_bridge)).intersection(area)
     road = shapely.simplify(road, 0.12).buffer(0)
-    road = shapely.union_all([g for g in shapely.get_parts(road) if g.area > 260])
+    road = shapely.union_all([g for g in shapely.get_parts(road) if g.area > 90])
 
     climbing = shapely.union_all([t.buffer(3) for p, t in tracks if p["climb"]])
     # Only the roads that really go up to a bridge or the quays climb.
     ways = shapely.union_all([g.buffer(3) for p, g in way if p["climb"]])
     uphill = shapely.union_all([g.buffer(125) for _, g in decks]).intersection(ways)
+
+    # Barking Road and Prince Regent's Lane pass over the Northern Outfall Sewer.
+    infra, rails = read(data("infrastructure.json")), read(data("borough-railways.json"))
+    dropped = set(rails["sewer"]["drop"])
+    bank = np.concatenate([np.array([t for i, t in enumerate(infra["sewerBanks"]) if i not in dropped], float), np.array(rails["sewer"]["add"], float).reshape(-1, 3, 3)])
+    bank = bank[bank[:, :, 2].max(1) > 560]
+    sewer_top, sewer = sampler(bank), shapely.union_all(shapely.polygons(bank[:, :, [0, 2]]), grid_size=0.001)
+    over_sewer = shapely.union_all([g for p, g in way if g.intersection(sewer).area > 60]).buffer(3)
+    crest = shapely.get_coordinates(shapely.segmentize(over_sewer.buffer(-3).intersection(sewer), 3))
+    crest = np.column_stack([crest, sewer_top(crest)])
+    crest = crest[np.isfinite(crest[:, 2]) & (crest[:, 2] > old_level(crest[:, :2]) + 0.5)]
+    shapely.prepare(over_sewer)
+    print("over the sewer", [p["name"] for p, g in way if g.intersection(sewer).area > 60], len(crest), round(float(crest[:, 2].max()), 2))
 
     names = [f["properties"]["id"] for f in lines["features"] if f["properties"]["kind"] == "deck"]
     by_rail = [d for d, n in zip(decks, names) if n in ("lock-swing-bridge", "connaught-swing-bridge")]
@@ -131,6 +144,10 @@ def build():
         y = old_level(xz)
         near = shapely.contains_xy(uphill, *np.asarray(xz).T)
         y = np.where(near, np.maximum(y, climb(xz, decks, ROAD_GRADE)), y)
+        near = shapely.contains_xy(over_sewer, *np.asarray(xz).T)
+        if near.any():
+            d = np.hypot(*(np.asarray(xz, float)[near][:, None] - crest[None, :, :2]).transpose(2, 0, 1))
+            y[near] = np.maximum(y[near], (crest[None, :, 2] + 0.15 - np.maximum(0, d - 3) / 14).max(1))
         return meet(xz, y, "ways", ROAD_GRADE)
 
     def rail_height(xz):
@@ -209,7 +226,7 @@ def build():
     plot, moved, inside = [], [], borough.intersection(box(-300, 1180, 3800, 3560).union(box(500, 600, 3800, 1200)))
     shapely.prepare(inside)
     estate = polygons(docks["envelope"])
-    housed = {g.wkb for g in canning_town()}  # Canning Town, whose houses stand (build_canning_town.py)
+    housed = {g.wkb for name in DISTRICTS for g in outlines(name)}  # Canning Town and Custom House, whose houses stand (build_canning_town.py)
     for g in footprints():
         if g.area < 4 or g.wkb in housed or g.buffer(-0.6).is_empty or not inside.contains(g.centroid) or made.contains(g.centroid) or DISTRICT.contains(g.centroid) or estate.contains(g.centroid):
             continue  # finished yards, the dock estate, and Silvertown, whose houses stand (build_silvertown_town.py)
@@ -305,7 +322,7 @@ def build():
         boards.append({"name": c["name"], "level": round(c["level"] + 0.16, 3), "gates": corners if c["gates"] else None, "tracks": [np.round(q, 2).tolist() for q in run]})
     if abbey:
         name, at, height, gates = abbey
-        rail = next(r for r in read(data("infrastructure.json"))["railways"] if r["name"].endswith("Woolwich branch"))
+        rail = next(r for r in infra["railways"] if r["name"].endswith("Woolwich branch"))
         line = LineString([q[:2] for q in rail["route"]])
         m = line.project(at)
         run = [shapely.get_coordinates(substring(line.offset_curve(o), m - 5.4, m + 5.4)) for o in (-1.8, 1.8)]
@@ -344,8 +361,8 @@ def build():
                   seen("thames-wharf-sidings", "Thames Wharf — railway sidings", [980, 110, 2760], [880, 0, 2560]),
                   seen("silvertown-streets", "Silvertown — North Woolwich Road", [2560, 120, 3330], [2820, 0, 3060])],
         "limitations": ["Streets are read by eye and fitted between the building footprints of 1891-96; all are drawn as unmade earth, without paved footways, and their gradients are estimates.",
-                        "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, signals and Custom House station are not modelled.",
-                        "Outside Canning Town and Silvertown, buildings not modelled yet are marked on the ground by their footprints of 1891-96."]}, separators=(",", ":")) + "\n")
+                        "The largest sidings are drawn with fewer tracks than the plan shows. The Connaught Road tunnel, and signals are not modelled.",
+                        "Outside Canning Town, Custom House and Silvertown, buildings not modelled yet are marked on the ground by their footprints of 1891-96."]}, separators=(",", ":")) + "\n")
     print({k: v["triangles"] for k, v in surfaces.items()}, "skirts", skirts, "track km", round(length / 1000, 1), "sleepers", len(sleepers), "road ha", round(road.area / 1e4, 1))
     check()
 

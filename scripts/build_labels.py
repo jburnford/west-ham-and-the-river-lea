@@ -217,6 +217,15 @@ for name, x, y, z, rank in [("St Gabriel’s Church", 234, 16, 1332, 2), ("Holy 
                             ("Red Tape Tavern", 1084, 13, 1927, 3), ("Vincent", 1033, 13, 1688, 3), ("Bell and Anchor", 1069, 16, 2658, 2)]:
     add(name, "place", x, y, z, rank)
 
+# Custom House, Plaistow south of the sewer, and the marsh.
+for name, x, y, z, rank in [("Custom House", 1650, 18, 2030, 1), ("St Andrew’s Church", 1876, 22, 645, 2), ("St Matthew’s Mission Church", 1853, 15, 2169, 3), ("Mission Church of the Ascension", 2578, 13, 2112, 3),
+                            ("Ceylon Mills", 1630, 15, 1748, 2), ("Custom House Police Station", 1862, 13, 2298, 3), ("Plaistow Police Station", 1540, 14, 892, 3), ("Beckton Road Recreation Ground", 1900, 10, 1540, 2),
+                            ("Cumberland Farm", 1716, 12, 1010, 3), ("New Hall Farm", 1840, 11, 1325, 3), ("Hogg Hall Farm", 1812, 11, 1365, 3)]:
+    add(name, "place", x, y, z, rank)
+add("Royal Albert and Victoria Docks Cut", "water", 2130, 2, 2272, 2)
+for name, x, z, rank in [("Prince Regent’s Lane", 2172, 1790, 2), ("Victoria Dock Road", 2050, 2251, 2), ("Prince of Wales Road", 2440, 2109, 3)]:
+    add(name, "street", x, 5, z, rank)
+
 # The chief streets north of Canning Town, each at a point along its fitted line.
 north = {}
 for street in load("data/north-streets.json")["streets"]:

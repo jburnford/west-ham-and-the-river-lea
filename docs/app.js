@@ -12,6 +12,7 @@ import { loadRoyalDocks, applyRoyalDocks, royalDocks } from './royal-docks.js';
 import { YARDS, loadYard, applyYards, yardGround } from './yard-layer.js';
 import { thamesIronworks } from './thames-ironworks.js';
 import { loadSilvertownTown, silvertownGround, silvertownTown } from './silvertown-town.js';
+import { loadMarshDitches, marshDitches } from './marsh-ditches.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
@@ -240,6 +241,8 @@ function populateDestinations() {
     ['Royal Docks', data.royalDocks?.views ?? []],
     ['Silvertown streets and station', data.silvertownTown?.views ?? []],
     ['Canning Town streets and stations', data.canningTown?.views ?? []],
+    ['Custom House and south Plaistow', data.customHouse?.views ?? []],
+    ['Marsh ditches', data.yards?.['marsh-ditches'].views ?? []],
     ['Canning Town and Silvertown', data.southTransport?.views ?? []],
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
     ['Football grounds and Boleyn Castle', data.footballGrounds?.views ?? []],
@@ -1287,6 +1290,8 @@ function buildScene() {
     // Laden lighters off the quays; they rise with the tide like the others.
     for (const spec of yard.barges ?? []) detail.barge(...spec, data.riverNetwork.tide.low + 0.08);
   }
+  mark('marsh-ditches');
+  scene.userData.marshDitches = marshDitches({ THREE, scene, data: data.yards?.['marsh-ditches'], materials });
   mark('south-transport');
   scene.userData.southTransport = southTransport({ THREE, scene, data: data.southTransport, materials });
   scene.userData.boroughRailways = boroughRailways({
@@ -1313,18 +1318,23 @@ function buildScene() {
     beam,
     lite,
   });
-  mark('canning-town');
-  silvertownGround({ THREE, scene, data: data.canningTown, materials });
-  scene.userData.canningTown = silvertownTown({
-    THREE,
-    scene,
-    data: data.canningTown,
-    materials,
-    box,
-    cylinder,
-    beam,
-    lite,
-  });
+  for (const [id, town] of [
+    ['canning-town', 'canningTown'],
+    ['custom-house', 'customHouse'],
+  ]) {
+    mark(id);
+    silvertownGround({ THREE, scene, data: data[town], materials });
+    scene.userData[town] = silvertownTown({
+      THREE,
+      scene,
+      data: data[town],
+      materials,
+      box,
+      cylinder,
+      beam,
+      lite,
+    });
+  }
   const works = {
     THREE,
     scene,
@@ -1529,6 +1539,7 @@ try {
     footballGroundsData,
     silvertownTownData,
     canningTownData,
+    customHouseData,
     pathsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
@@ -1553,13 +1564,19 @@ try {
     Promise.all(['factories', 'lyle', 'anglo', 'walmsley'].map((file) => load(`./data/silvertown-${file}.json`))),
     loadThamesBarking(load),
     loadRoyalDocks(load),
-    Promise.all(YARDS.map((name) => loadYard(load, name))),
+    Promise.all(
+      YARDS.map(async (name) => {
+        const yard = await loadYard(load, name);
+        return yard.water ? loadMarshDitches(load, yard) : yard;
+      })
+    ),
     loadSouthTransport(load),
     loadBoroughRailways(load),
     loadNorthStreets(load),
     loadFootballGrounds(load),
     loadSilvertownTown(load),
     loadSilvertownTown(load, 'canning-town'),
+    loadSilvertownTown(load, 'custom-house'),
     load('./data/paths.json'),
   ]);
   data = groundPlan;
@@ -1596,6 +1613,7 @@ try {
   applyNorthStreets(data);
   data.silvertownTown = silvertownTownData;
   data.canningTown = canningTownData;
+  data.customHouse = customHouseData;
   // Ground lookups outside the detailed tile read the meshes that are actually drawn, so objects,
   // fills and bank toes meet the surface the reader sees rather than a source grid it replaced.
   data.drawnGround = createGroundSampler([

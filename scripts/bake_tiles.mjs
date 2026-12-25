@@ -25,7 +25,11 @@ const TILE = 250,
 const GROUND_ERROR = { 1: 0.15, 2: 1.0 };
 // Streets and railways laid on the ground are lifted a little at the levels where the ground under them is simplified,
 // so that it does not come through them.
-const LAID = { layer: 'south-transport', lift: { 1: 0.12, 2: 0.7 } };
+const LAID = {
+  'south-transport': { 1: 0.12, 2: 0.7 },
+  // The still water of the marsh ditches, a few metres wide, would sink into the simplified banks.
+  'marsh-ditches': { 1: 0.2, 2: 1.7 },
+};
 const FAR_MIN_WIDTH = 1.5, // level 2 keeps objects at least this thick and this long
   FAR_MIN_LENGTH = 4;
 const SPLIT_LENGTH = 100; // longer connected objects (parapets, tracks) are cut by triangle
@@ -75,6 +79,20 @@ function groupOf(m, record) {
 }
 
 /* ---------- Loading ---------- */
+// Triangles of no area have no normal, and would pass that on (as black) to a neighbour welded to them.
+function withoutSlivers(P, I) {
+  const out = new Uint32Array(I.length);
+  let n = 0;
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3],
+      [ux, uy, uz] = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]],
+      [vx, vy, vz] = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
+    if (Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) < 1e-6) continue;
+    out.set([I[t], I[t + 1], I[t + 2]], n);
+    n += 3;
+  }
+  return out.slice(0, n);
+}
 function loadTier(tier, want) {
   const dir = join(source, tier),
     scene = JSON.parse(readFileSync(join(dir, 'scene.json')));
@@ -93,6 +111,7 @@ function loadTier(tier, want) {
       I = r.index ? read(join(dir, `m${r.i}.index`), r.index.type) : null;
     if (r.range && I) I = I.slice(r.range[0], r.range[0] + r.range[1]);
     I = I ? Uint32Array.from(I) : Uint32Array.from({ length: P.length / 3 }, (_, i) => i);
+    if (ground) I = withoutSlivers(P, I);
     let U = m.map ? get('uv') : null;
     const matrices = r.instances
       ? Array.from(
@@ -140,7 +159,7 @@ function loadTier(tier, want) {
       colour: colourIndex(m.color),
       index: I,
       group: groupOf(m, r),
-      laid: r.layer === LAID.layer,
+      laid: LAID[r.layer],
       ground,
       tidalSheet,
       water,
@@ -433,8 +452,7 @@ function writeTile(level, name, pieces) {
       const out = new Uint8Array(used * bytes);
       for (let i = 0; i < unique; i++)
         // Not just unused ones: the map stops short when the last vertices belong only to dropped slivers.
-        if (remap[i] < used)
-          out.set(packed.subarray(i * stride + from, i * stride + from + bytes), remap[i] * bytes);
+        if (remap[i] < used) out.set(packed.subarray(i * stride + from, i * stride + from + bytes), remap[i] * bytes);
       return out;
     };
     const attribute = (from, bytes) => {
@@ -586,8 +604,8 @@ const far = (b) => {
 };
 const lifted = (m, by) => ({ ...m, parts: undefined, position: m.position.map((v, i) => (i % 3 === 1 ? v + by : v)) });
 for (const m of lite.meshes) {
-  place(level1, m.laid ? lifted(m, LAID.lift[1]) : m, TILE);
-  place(level2, m.laid ? lifted(m, LAID.lift[2]) : m, TILE * PARENT, far);
+  place(level1, m.laid ? lifted(m, m.laid[1]) : m, TILE);
+  place(level2, m.laid ? lifted(m, m.laid[2]) : m, TILE * PARENT, far);
 }
 emit(1, level1);
 emit(2, level2);

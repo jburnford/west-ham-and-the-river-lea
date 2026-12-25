@@ -40,7 +40,7 @@ for (const [name, x, z] of [
 // Each street is drawn, unbroken, along its whole centreline.
 assert.ok(data.streets.length > 280, `only ${data.streets.length} streets`);
 const broken = [];
-assert.ok(data.plots.buildings > 3000, 'the footprints of buildings to come');
+assert.ok(data.plots.buildings < 200, `${data.plots.buildings} mapped buildings are still marks on the ground`);
 for (const { name, route } of data.streets)
   for (let i = 1; i < route.length; i++) {
     const [[ax, az], [bx, bz]] = [route[i - 1], route[i]],
@@ -48,7 +48,7 @@ for (const { name, route } of data.streets)
     for (let k = 1; k < steps; k++) {
       const x = ax + ((bx - ax) * k) / steps,
         z = az + ((bz - az) * k) / steps;
-      if (z > 602 && !onRoad(x, z)) broken.push(`${name} at ${x.toFixed(0)}, ${z.toFixed(0)}`);
+      if (z > 590 && !onRoad(x, z)) broken.push(`${name} at ${x.toFixed(0)}, ${z.toFixed(0)}`);
     }
   }
 assert.deepEqual(broken, [], 'streets with gaps');

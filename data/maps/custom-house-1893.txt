@@ -1,0 +1,90 @@
+# Custom House, and Plaistow south of the Northern Outfall Sewer: landmarks read by eye on the Ordnance Survey five-foot plan of 1893-96.
+# The same kinds of row as canning-town-1893.txt. Points are scene metres (x east, z south).
+# building | name | style | storeys | height | material | roof bays | options | outline
+building | St Andrew's Church | church | 1 | 10 | brick | 1 | ridge=36,-4.5 | 1851,641 1855,640.5 1855,637.5 1891.5,633.2 1892,637 1898,637.5 1901,642 1898.5,646.5 1893,648 1893.3,651.5 1856,657.3 1855.5,654 1851.6,654.5
+building | St Andrew's vicarage | house | 2 | 7.4 | brick | 2 | - | os 1845,630
+building | St Andrew's Road School, girls | school | 2 | 9 | redbrick | 1 | - | os 1908,646
+building | St Andrew's Road School, infants | school | 1 | 6.5 | redbrick | 1 | - | os 1925,654
+building | St Andrew's Road School, boys | school | 1 | 6.5 | redbrick | 1 | - | os 1948,653
+building | Police Station, Barking Road | hall | 2 | 8.5 | redbrick | 1 | - | os 1540,892
+building | Board school, Denmark Street | school | 3 | 12.5 | redbrick | 2 | - | os 1456,1051
+building | Board school, Denmark Street, wing | school | 2 | 9 | redbrick | 1 | - | os 1485,1054
+building | Nursery glasshouse | works | 1 | 2.6 | brick | 1 | glass | os 1676,966
+building | Nursery glasshouses | works | 1 | 2.6 | brick | 2 | glass | os 1651,999
+building | Cumberland Farm | house | 2 | 7 | brick | 1 | - | os 1718,1010
+building | New Hall Farm | house | 2 | 7 | brick | 1 | - | os 1840,1325
+building | Hogg Hall Farm | house | 2 | 7 | brick | 1 | - | os 1812,1365
+building | Ceylon Mills | works | 2 | 8 | brick | 2 | - | os 1633,1732
+building | Ceylon Mills, south building | works | 2 | 8 | brick | 2 | - | os 1627,1762
+building | Ceylon Mills, Russell Road | works | 1 | 6.5 | brick | 2 | - | os 1643,1792
+building | Board school, Freemasons Road | school | 3 | 12.5 | redbrick | 2 | - | os 1687,1718
+building | Primitive Methodist Chapel, Adamson Road | chapel | 1 | 7 | brick | 1 | - | os 1519,2075
+building | School north of Leslie Road, girls | school | 1 | 6.5 | redbrick | 2 | - | os 1816,2092
+building | School north of Leslie Road, boys | school | 1 | 6.5 | redbrick | 2 | - | os 1845,2085
+building | School north of Leslie Road, infants | school | 1 | 6.5 | redbrick | 2 | - | os 1785,2105
+building | St Matthew's Mission Church | church | 1 | 7 | redbrick | 1 | - | os 1853,2169
+building | Congregational Chapel, Prince Regent's Lane | chapel | 1 | 7 | brick | 1 | - | os 2313,2101
+building | School, Prince of Wales Road, boys | school | 1 | 6.5 | redbrick | 1 | - | os 2371,2140
+building | School, Prince of Wales Road, middle | school | 1 | 6.5 | redbrick | 1 | - | os 2370,2153
+building | School, Prince of Wales Road, infants | school | 1 | 6.5 | redbrick | 1 | - | os 2379,2169
+building | School, Prince of Wales Road, girls | school | 1 | 6.5 | redbrick | 1 | - | os 2378,2192
+building | Mission Church of the Ascension | chapel | 1 | 6 | brick | 1 | - | os 2578,2112
+building | Room beside the Mission Church of the Ascension | hall | 1 | 5 | brick | 1 | - | os 2560,2112
+building | Police Station, Custom House | hall | 2 | 8 | redbrick | 1 | - | 1856.8,2290.6 1863.5,2290.4 1864.7,2306.3 1859.7,2306.2 1856.7,2303.3 1854.5,2302 1855,2297.5 1856.7,2295
+building | Police Station, Custom House, east | hall | 2 | 8 | redbrick | 1 | - | os 1873,2297
+
+# Public houses marked P.H. None is named yet: the directories list more names than the plan has places.
+pub | - | 3 | 10 | os 1460,743
+pub | - | 3 | 10 | os 1516,902
+pub | - | 3 | 10 | os 1702,1844
+pub | - | 3 | 10 | os 1743,2009
+pub | - | 3 | 10 | 2285.6,2137.4 2303.6,2134.4 2306.8,2149.6 2292.4,2153.4 2291,2149.4 2289.4,2147.4 2290.6,2144.2 2286.8,2141
+pub | - | 2 | 7.4 | os 1606,2263
+pub | - | 2 | 7.4 | os 1730,2251
+pub | - | 3 | 10 | os 1780,2251
+pub | - | 3 | 10 | os 1814,2246
+pub | - | 3 | 10 | os 1848,2240
+
+shopstreet | Barking Road | 15
+shopstreet | Victoria Dock Road | 14
+shopstreet | Freemasons Road | 11
+
+platform | Custom House | down | 1822,2274 1840,2272.8 1860,2272.1 1900,2270 1940,2268.2 1978,2266.4 1978,2262.5 1940,2264.3 1900,2266 1883,2267 1860,2268.4 1822,2270.8
+platform | Custom House | up | 1835,2280 1860,2278.7 1900,2276.5 1940,2274.6 1978,2272.9 1978,2277.6 1940,2279.5 1900,2281.8 1870,2283.2 1835,2285
+hut | Custom House | brick | 3.4 | 0.95 | 1822.4,2266.6 1860,2263.7 1860.2,2267.9 1822.7,2270.5
+hut | Custom House | brick | 3.4 | 0.95 | 1833.2,2285.2 1870.5,2283.4 1870.7,2288 1833.4,2289.2
+hut | Custom House | wood | 5.6 | 0 | 1983,2263.2 1989.6,2262.8 1989.8,2265.8 1983.2,2266.2
+bridge | Custom House | covered | 1884.6,2264.6 1885.6,2286 | 1883.6,2266.2 1871,2266.8 | 1884.4,2283.2 1873.5,2282.2
+bridge | Custom House | open | 1977,2263.6 1977.6,2276 | 1976,2264.4 1966,2264.8 | 1976.6,2275.4 1967,2275.6
+clear | 1819,2263 1890,2260.5 1980,2260.5 1991,2261 1991,2268 1980,2279 1888,2289.5 1832,2289.9
+
+# Schools: the trodden yard, and the boundary wall as drawn, open at the gates.
+yard | 1658,1694 1723,1692 1727,1733 1733,1760 1734,1785 1724,1806 1700,1802 1656,1803
+wall | 1657,1734 1656,1694 1723,1692 1727,1729
+wall | 1727,1735 1733,1760 1734,1785 1724,1806 1700,1802 1659,1803
+wall | 1691,1735 1691,1801
+yard | 1775,2098 1852,2084 1853,2108 1790,2123
+yard | 2327,2145 2382,2131 2394,2199 2343,2210 2331,2175 2319,2147
+wall | 2355,2137 2319,2146 2331,2175 2343,2210 2352,2208
+wall | 2331,2174.5 2365,2168
+yard | 1438,1052 1479,1011 1510,1048 1501,1074 1468,1102 1455,1086
+wall | 1450,1040 1479,1011 1510,1048 1501,1074
+yard | 1913,634 1970,645.5 2020,657 1975,659 1913,651
+
+# Trees of the recreation ground on Beckton Road, along its walks: metres between trees | line
+trees | 9 | 1710,1446 1950,1455 2188,1464
+trees | 10 | 1722,1452 1950,1462 2150,1471
+trees | 12 | 1760,1464 1960,1473 2140,1480
+trees | 8 | 1703,1454 1705,1518
+trees | 9 | 1712,1523 1850,1525
+trees | 9 | 1757,1482 1757,1558
+trees | 8 | 1770,1512 1825,1514 1850,1502 1880,1500
+trees | 9 | 1870,1528 1950,1522
+trees | 9 | 1857,1542 1857,1572
+trees | 9 | 1865,1542 1865,1572
+trees | 9 | 1725,1612 1790,1595 1870,1580 1945,1573
+trees | 9 | 1951,1580 1949,1690
+trees | 9 | 1960,1689 2045,1685
+trees | 9 | 2153,1474 2152,1562
+trees | 8 | 2167,1580 2166,1630 2162,1684
+trees | 9 | 1715,1530 1720,1560 1730,1590

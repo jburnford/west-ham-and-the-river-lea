@@ -18,7 +18,7 @@ from shapely.strtree import STRtree
 from build_royal_docks import E0, N0, OUT, level_of, polygons, sha
 from fit_house_rows import refit
 from trace_south_streets import street_polygon
-from yard_layer import ROOT, YARDS, Ground, Inputs, common
+from yard_layer import ROOT, YARDS, Ground, Inputs, common, sampler
 
 NAME = "north-streets"
 STREETS = "data/maps/north-streets-1893.geojson"
@@ -36,25 +36,6 @@ KEPT = {"Abbey Lane", "Three Mills Wall lane", "Mill Mead riverbank path", "Mill
 SETTS = {"High Street, Stratford, by the Broadway", "Broadway"}  # the tramway's street goes on in stone, as west of it
 PARAPETS = {"Water Lane Bridge": [-13.5, 17.6]}  # the street along the cutting passes over the north end of this bridge
 UNDER = {"Manor Road"}  # it goes through the sewer's bank and under the Tilbury line
-
-
-def sampler(soup):
-    """The highest of some triangles at each point; -inf where there is none."""
-    plan = soup[:, :, [0, 2]]
-    soup = soup[np.abs(np.cross(plan[:, 1] - plan[:, 0], plan[:, 2] - plan[:, 0])) > 1e-4]
-    tree = STRtree(shapely.polygons(soup[:, :, [0, 2]]))
-
-    def level(xz):
-        xz = np.asarray(xz, float).reshape(-1, 2)
-        y = np.full(len(xz), -np.inf)
-        n, t = tree.query(shapely.points(xz), predicate="intersects")
-        if len(n):
-            a = soup[t]
-            plane = np.linalg.solve(np.stack([a[:, :, 0], a[:, :, 2], np.ones(a.shape[:2])], -1), a[:, :, 1, None])[..., 0]
-            np.maximum.at(y, n, (plane * np.column_stack([xz[n], np.ones(len(n))])).sum(1))
-        return y
-
-    return level
 
 
 def faces_up(xz):
