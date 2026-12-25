@@ -412,6 +412,7 @@
       "Clarke, Nickolls and Coombs (Let’s Look Again)",
       "https://letslookagain.com/2016/04/clarke-nickolls-coombs/"
     ],
+    "groundbreakers": ["Groundbreakers trail (Livingmaps Network)", "https://www.livingmaps.org/groundbreakers"],
     "bryant-wiki": ["Bryant and May (Wikipedia)", "https://en.wikipedia.org/wiki/Bryant_%26_May"],
     "bow-works-wiki": ["Bow railway works (Wikipedia)", "https://en.wikipedia.org/wiki/Bow_railway_works"],
     "bow-station-wiki": ["Bow railway station (Wikipedia)", "https://en.wikipedia.org/wiki/Bow_railway_station"],
@@ -642,7 +643,7 @@
     "thames-ironworks": {
       "text": [
         "The last great shipyard on the Thames, and one of the largest employers in West Ham. It began at Orchard Place, across the creek, and spread onto the open marsh here in the 1840s. The works football club, started in 1895, became West Ham United.",
-        "The storm surge of 30 December 1904 reached the yard and burst two of its boilers. Naval orders were already failing, which deepened the unemployment of that winter. The yard closed in 1912."
+        "On 29 November 1897 a high tide came over the river banks into the yard. The local paper reported that it burst two boilers and put several men out of work for the day. When it later failed to win naval contracts, unemployment in the district grew worse. It closed in 1912."
       ],
       "sources": ["book", "survey-orchard", "goad-g31", "ironworks-fc"]
     },
@@ -2721,7 +2722,18 @@
       "text": [
         "Clarke, Nickolls and Coombs made sweets, jam and chocolate at Hackney Wick. By 1896 the works covered five acres and about 1,500 people worked there."
       ],
-      "sources": ["clarnico"]
+      "sources": ["clarnico", "groundbreakers"],
+      "audio": {
+        "file": "clarnico.mp3",
+        "seconds": 110,
+        "credit": "Written by Jim Clifford for Groundbreakers, Livingmaps Network, 2022.",
+        "transcript": [
+          "In 1881, the British trade journal visited Clarke, Nickolls and Coombs in Hackney Wick and reflected how it was remarkable that in proportion to the advance of civilization, the demand for the luxuries of life extends, and as prosperity increases, so does the desire for these agreeable and toothsome condiments, which are made to tempt. And at length, we find what was once a rare treat is now a household requisite.",
+          "As we look at this model of the expansive factory in the year 1900, we can think about the global connections that made Britain’s national sweet tooth possible. They produced confectioneries using coconuts, ginger, liquorice root, citrus fruits, and packed these sweets in tin boxes made on site.",
+          "Large sugar refineries in Silvertown supplied their main ingredient, using sugar cane from Fiji, the Philippines, Brazil, and Jamaica. Sri Lanka, then known as Ceylon, exported coconut. Spain provided much of the citrus, while liquorice root came from the Eastern Mediterranean. British Malaya supplied much of the tin imported in the later 19th century.",
+          "So the local history of this site is deeply intertwined with the history of globalization in the 19th century that connected East London firms with suppliers all over the world and made it possible to mass produce sweets for the British population and to export these products around the world."
+        ]
+      }
     },
     "devons-road-engine-sheds": {
       "text": [

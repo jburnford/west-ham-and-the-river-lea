@@ -84,6 +84,11 @@ for (const [id, card] of Object.entries(cards)) {
   );
   assert.ok(card.text.length && card.text.every((t) => t.trim() && !/—/.test(t)), `card ${id}: text`);
   assert.ok(card.sources.length && card.sources.every((s) => sources[s]), `card ${id}: sources`);
+  if (card.audio) {
+    const { file, credit, transcript } = card.audio;
+    assert.ok(readFileSync(new URL(`../docs/audio/${file}`, import.meta.url)).length > 1e5, `card ${id}: recording`);
+    assert.ok(credit && transcript.length && transcript.every((t) => t.trim()), `card ${id}: credit and transcript`);
+  }
   assert.ok(!card.stop || STORIES.some((s) => s.id === card.stop), `card ${id}: stop`);
 }
 for (const s of Object.keys(sources))

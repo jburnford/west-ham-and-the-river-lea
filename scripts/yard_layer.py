@@ -5,6 +5,7 @@ ground that the layers before it leave, and replaces it inside its own envelope.
 build_victoria_wharves.py and build_river_yards.py; build_south_transport.py lays the streets over the result.
 """
 import json
+import subprocess
 
 import numpy as np
 import shapely
@@ -81,6 +82,26 @@ class Inputs:
         return {p: sha(p) for p in dict.fromkeys(self.paths)}
 
 
+def valley(x0, z0, x1, z1):
+    """The finest ground of the river valley, as the page composes it. Where it alone is drawn (about Abbey Lane), layers must stand on it."""
+    baked = ROOT / ".world-bake/network.f32"
+    sources = [ROOT / "docs/data/river-network.f32", ROOT / "docs/data/river-system-1900.json", ROOT / "docs/data/main-landscape-1900.json"]
+    if not baked.exists() or baked.stat().st_mtime < max(p.stat().st_mtime for p in sources):
+        baked.parent.mkdir(exist_ok=True)
+        subprocess.run(["node", str(ROOT / "scripts/bake_network_heights.mjs"), str(baked)], check=True, stdout=subprocess.DEVNULL)
+    p = np.fromfile(baked, "<f4").reshape(-1, 3)
+    near = (p[:, 0] > x0) & (p[:, 0] < x1) & (p[:, 2] > z0) & (p[:, 2] < z1)
+    index = np.fromfile(ROOT / "docs/data/river-network.u32.bin", "<u4").reshape(-1, 3)
+    soup = p[index[near[index].any(1)]].astype(float)
+    # The old core's outer ground, a mesh of its own, lies between the river mesh and the regional ground.
+    outer = np.fromfile(ROOT / "docs/data/terrain-1900.extension.f32", "<f4").reshape(-1, 3).astype(float)
+    outer[:, 1] = np.fromfile(ROOT / "docs/data/main-landscape-1900.extension.f32", "<f4")
+    outer = outer.reshape(-1, 3, 3)
+    lo, hi = outer[:, :, [0, 2]].min(1), outer[:, :, [0, 2]].max(1)
+    soup = np.concatenate([soup, outer[(hi[:, 0] > x0) & (lo[:, 0] < x1) & (hi[:, 1] > z0) & (lo[:, 1] < z1)]])
+    return sampler(soup) if len(soup) else lambda xz: np.full(len(xz), -np.inf)
+
+
 class Ground:
     """The ground as the scene draws it before a layer: triangle soups by source, in the scene's own order."""
 
@@ -130,14 +151,21 @@ class Ground:
         old = old[np.abs(np.cross(plan[:, 1] - plan[:, 0], plan[:, 2] - plan[:, 0])) > 1e-4]
         tree = STRtree(shapely.polygons(old[:, :, [0, 2]]))
 
+        spare = None
+
         def level(xz):
+            nonlocal spare
             y = np.full(len(xz), -np.inf)
             n, t = tree.query(shapely.points(xz), predicate="intersects")
             if len(n):
                 a = old[t]
                 plane = np.linalg.solve(np.stack([a[:, :, 0], a[:, :, 2], np.ones(a.shape[:2])], -1), a[:, :, 1, None])[..., 0]
                 np.maximum.at(y, n, (plane * np.column_stack([np.asarray(xz, float)[n], np.ones(len(n))])).sum(1))
-            return np.where(np.isfinite(y), y, -0.1)
+            lost = ~np.isfinite(y)
+            if lost.any():
+                spare = spare or valley(x0, z0, x1, z1)
+                y[lost] = np.maximum(spare(np.asarray(xz, float)[lost]), -0.1)
+            return y
 
         return level
 

@@ -687,7 +687,17 @@ function openCard(item, focus = true) {
       return li;
     })
   );
-  $('#card details').open = false;
+  for (const d of document.querySelectorAll('#card details')) d.open = false;
+  const sound = card.audio,
+    player = $('#card-audio');
+  player.pause();
+  $('#card-sound').hidden = !sound;
+  if (sound) {
+    player.src = `../audio/${sound.file}`;
+    player.setAttribute('aria-label', `Recording about ${item.text}`);
+    $('#card-credit').textContent = sound.credit;
+    $('#card-transcript').replaceChildren(...sound.transcript.map((textContent) => make('p', { textContent })));
+  }
   $('#card-go').hidden = !views.has(`factory-${item.id}`);
   $('#card-stop').hidden = n < 0 || n === stop;
   if (n >= 0) $('#card-stop').textContent = `Tour stop ${n + 1}: ${STORIES[n].name}`;
@@ -701,6 +711,7 @@ function openCard(item, focus = true) {
 function closeCard() {
   if (!reading) return;
   const inside = $('#card').contains(document.activeElement);
+  $('#card-audio').pause();
   reading = null;
   labels.choose(null);
   $('#card').hidden = true;
@@ -827,6 +838,12 @@ $('#tour-seek').addEventListener('input', (e) => {
   audio.currentTime = (e.target.value / 100) * sound.seconds;
 });
 audio.addEventListener('play', followAudio);
+// One voice at a time.
+audio.addEventListener('play', () => $('#card-audio').pause());
+$('#card-audio').addEventListener('play', () => audio.pause());
+$('#card-audio').addEventListener('error', () => {
+  if ($('#card-audio').getAttribute('src')) say('The recording did not load. The words are under “Read along”.');
+});
 for (const type of ['play', 'pause', 'timeupdate', 'ended']) audio.addEventListener(type, showAudio);
 audio.addEventListener('error', () => {
   if (audio.getAttribute('src')) say('The recording did not load. The words are under “Read along”.');

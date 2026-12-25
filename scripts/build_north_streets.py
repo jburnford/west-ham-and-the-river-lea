@@ -18,7 +18,7 @@ from shapely.strtree import STRtree
 from build_royal_docks import E0, N0, OUT, level_of, polygons, sha
 from fit_house_rows import refit
 from trace_south_streets import street_polygon
-from yard_layer import ROOT, YARDS, Ground, Inputs, common, sampler
+from yard_layer import ROOT, YARDS, Ground, Inputs, common, sampler, valley
 
 NAME = "north-streets"
 STREETS = "data/maps/north-streets-1893.geojson"
@@ -98,7 +98,7 @@ def build():
     near = lambda t: t[(t[:, :, 0].max(1) > x0) & (t[:, :, 0].min(1) < x1) & (t[:, :, 2].max(1) > z0) & (t[:, :, 2].min(1) < z1)]
     new = near(inputs.indexed(rails["surfaces"]["ground"]["positionFile"], rails["surfaces"]["ground"]["indexFile"]).astype(float))
     new = np.concatenate([new, near(inputs.indexed(west["surfaces"]["ground"]["positionFile"], west["surfaces"]["ground"]["indexFile"]).astype(float))])
-    old, fresh = sampler(near(ground.everything())), sampler(new)
+    old, fresh, valley_level = sampler(near(ground.everything())), sampler(new), valley(x0, z0, x1, z1)
     envelope = polygons(rails["envelope"]).union(polygons(west["envelope"]))
     shapely.prepare(envelope)
     banks = np.array(infra["sewerBanks"], float)
@@ -109,7 +109,8 @@ def build():
     def ground_level(xz):
         y = fresh(xz)
         y = np.where(np.isfinite(y), y, old(xz))
-        return np.where(np.isfinite(y), y, -0.1)
+        y = np.where(np.isfinite(y), y, valley_level(xz))
+        return np.where(np.isfinite(y), np.maximum(y, -0.1), -0.1) if not np.isfinite(y).all() else y
 
     # Bridges: the deck is the railway layer's; the street reaches it squarely at both ends.
     decks, approaches, ramps, openings, joined = [], [], [], [], []

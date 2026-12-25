@@ -510,6 +510,14 @@ body:not(.is-ready) #labels {
   font-weight: 700;
   color: var(--amber);
 }
+#card-audio {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+}
+#card #card-credit {
+  font-size: 14px;
+}
 #card summary {
   cursor: pointer;
   padding: 6px 0;

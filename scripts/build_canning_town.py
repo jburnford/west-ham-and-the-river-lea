@@ -400,12 +400,19 @@ def build(NAME):
         flags = [Polygon([q[:2] for q in t]) for t in infra["shoulderTriangles"] + infra["pathTriangles"]]
         flags = [flags[i] for i in np.unique(STRtree(flags).query(old, predicate="dwithin", distance=14)[1])] if old else []
         cut = cut.union(shapely.union_all(shapely.buffer(flags, 0.02)))
+    if place.north:  # no trodden earth on the rivers: the old core's channels are in the first ground plan, the rest in the river system
+        channels = inputs.json("docs/data/ground-plan.json")["rivers"] + inputs.json("docs/data/factory-buildings.json")["westContext"]["rivers"]
+        system = inputs.json("docs/data/river-system-1900.json")
+        wet = [Polygon(p[0], p[1:]).buffer(0) for c in channels for p in c["polygons"]] + [polygons(system[k]) for k in ("waterPolygons", "tidalWaterPolygons")]
+        cut = cut.union(shapely.union_all(wet).intersection(REGION.buffer(80)).buffer(3))
     snap = lambda g: shapely.set_precision(g, 0.001)
     town, cut = snap(town), snap(cut)
     earth = town.buffer(12, quad_segs=3).buffer(-8.5, quad_segs=3).union(town.buffer(3, quad_segs=3)).intersection(REGION.buffer(60)).difference(cut).buffer(-0.3).buffer(0.3)
     earth = shapely.union_all([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 12]) for p in shapely.get_parts(earth) if p.area > 20])
     earth = snap(earth).difference(cut)
     school = shapely.union_all([Polygon(points(t)).buffer(0) for (t,) in register["yard"]]).difference(cut)
+    if place.north:
+        school = school.intersection(REGION)
     if place.west:  # works stand in yards, and the paving of a street runs up to its fronts
         works = shapely.union_all([Polygon(b["footprint"]).buffer(0) for b in ranges if b["style"] == "works"])
         verge = shapely.union_all([town, road]).buffer(7, quad_segs=2).buffer(-7.3, quad_segs=2)
@@ -416,12 +423,10 @@ def build(NAME):
     if NAME in order:
         earlier = [DISTRICTS[n].region for n in order[:order.index(NAME)]]
         old = [p for b in inputs.json("docs/data/factory-buildings.json")["buildings"] if REGION.contains(p := Polygon(b["footprint"]).buffer(0)) and not any(r.contains(p) for r in earlier)]
-        river = inputs.json("docs/data/river-system-1900.json")
-        wet = shapely.union_all([polygons(river[k]) for k in ("waterPolygons", "tidalWaterPolygons")]).buffer(1.5)
         old = shapely.union_all(old)
         fill = shapely.union_all([old.buffer(24, quad_segs=2).buffer(-16, quad_segs=2), shapely.union_all([old, road.intersection(old.buffer(40))]).buffer(8, quad_segs=2).buffer(-8.3, quad_segs=2)])
-        fill, wet, cut = snap(fill), snap(wet), snap(cut)
-        banks = shapely.union_all([p for p in shapely.get_parts(fill.difference(wet)) if p.intersects(old)])
+        fill, cut = snap(fill), snap(cut)
+        banks = shapely.union_all([p for p in shapely.get_parts(fill.difference(cut)) if p.intersects(old)])
         earth = snap(earth).union(banks.intersection(REGION).difference(cut))
     earth = earth.union(school)
     earth = shapely.simplify(shapely.union_all([p for p in shapely.get_parts(earth) if p.geom_type == "Polygon" and p.area > 5]), 0.15).buffer(0)
