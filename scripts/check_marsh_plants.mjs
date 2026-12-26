@@ -36,6 +36,6 @@ for (let i = 0; i < plants.length; i += data.columns.length) {
   if (!rings.some(({ p, box: b }) => x > b[0] && x < b[2] && z > b[1] && z < b[3] && inRing(x, z, p[0]) && !p.slice(1).some((h) => inRing(x, z, h)))) lost++; // prettier-ignore
 }
 assert.ok(lost < 0.02 * ditch, `${lost} of ${ditch} ditch plants stand outside the ditches`);
-const groups = read('world/data/world.json').groups.filter((g) => g.alphaTest === 0.4);
+const groups = read('world/data/world.json').groups.filter((g) => g.alphaTest === 0.4 && g.roughness === 1); // the watercress has a roughness of 0.95
 assert.equal(groups.length, 1, 'the plants are not in the streamed world');
 console.log(`marsh plants: ${data.count}, ${ditch} of them in the ditches ok`);

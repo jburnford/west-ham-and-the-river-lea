@@ -1,0 +1,62 @@
+# Locks and flood gates on the Lea Navigation, the Bow Back River, the Limehouse Cut and the Hertford Union Canal.
+# Read from the OS five-foot plan, 1893-96. Scene metres. What is known and guessed: scenes/lea-locks/SOURCES.md
+# lock | id | name | shift that brings the plan's lock onto the drawn water | coping: scene metres, or "ground" for a hand above the ground beside it
+# gate | id | foot apex foot (the apex points to the higher water) | length of the balance beams, 0 for none
+# wall | id | width | the inner face, with the wall on its right hand going along it
+# island | id | outline
+# bridge | id | width | rise above the coping | route
+# chamber | id | outline: dug out of the drawn ground, and holding water at the level given | water | bed
+# apron | id | brink of the stepped stone overfall, with its level | foot of it
+lock | old-ford | Old Ford Lock | 2.25,0 | ground
+gate | old-ford | -1556.3,-790 -1553,-792.5 -1550.2,-788.9 | 3.2
+gate | old-ford | -1558.5,-762 -1555.7,-764.6 -1552.5,-761.5 | 3.2
+gate | old-ford | -1547.4,-791 -1544,-793.5 -1541,-790.3 | 3.2
+gate | old-ford | -1549.6,-761.5 -1546.3,-764.3 -1543.3,-761 | 3.2
+wall | old-ford | 1.2 | -1558.8,-757.5 -1558.5,-762 -1556.3,-790 -1555.6,-797.5
+wall | old-ford | 1.2 | -1540.6,-795.5 -1541,-790.3 -1543.3,-761 -1543.8,-756
+island | old-ford | -1548,-802 -1550.1,-798 -1550.2,-788.9 -1552.5,-761.5 -1553.3,-757.5 -1552,-753 -1550.2,-757.2 -1549.6,-761.5 -1547.4,-791 -1546.6,-798
+bridge | old-ford | 1.6 | 1.3 | -1559.8,-757.8 -1551.6,-757 -1542.4,-755.8
+
+lock | old-ford-flood | Old Ford Flood Gates | 0,0 | ground
+gate | old-ford-flood | -1529.4,-742.6 -1525.2,-740.2 -1526.6,-737.2 | 0
+gate | old-ford-flood | -1526.2,-736.6 -1521.2,-735.4 -1522.6,-731.6 | 0
+bridge | old-ford-flood | 1.4 | 0.7 | -1532,-745.6 -1520.6,-729.4
+
+# 20 feet wide between the walls; the coping by its bench mark, 14.53 feet on the side of the lock
+lock | bow | Bow Tidal Lock | 0,0 | 2.2
+chamber | bow | -624.4,855.4 -617.7,855.4 -617.5,887.2 -621.4,885.9 -624.8,887.2 | 0.06 | -1.3
+gate | bow | -624.4,856.5 -621.1,854.8 -617.7,856.9 | 4.2
+gate | bow | -624.8,887.5 -621.4,885.9 -617.5,887.5 | 4.2
+wall | bow | 1.6 | -625.2,893 -624.8,887.5 -624.4,856.5 -624.4,851.5
+island | bow | -617.7,850 -616.6,845.6 -614.6,847.8 -612.8,858 -612.4,870 -612.9,882 -613.8,893 -616,897.4 -617.4,893 -617.5,887.5 -617.7,856.9
+island | bow | -608.2,840 -606.2,840.6 -604.8,844.9 -603.8,850.2 -605.2,852 -607.2,850.8 -608,849.2
+island | bow | -599.4,833.4 -597.8,834 -596.6,838.1 -595.6,844.2 -597,845.8 -598.2,844.4 -598.6,842.5
+bridge | bow | 1.6 | 0.9 | -631,857.5 -624.8,851.6 -617.4,846.2 -607.6,839.6 -599,833.4 -590.6,827.6
+gate | bow | -614.6,849.8 -611.8,848.7 -608,849.2 | 0
+gate | bow | -604.8,844.9 -601.4,841.9 -598.6,842.5 | 0
+gate | bow | -596.6,838.1 -594.2,836 -590.8,837 | 0
+apron | bow | -614.6,848.2,0 -608,848,0 -604.8,843.8,0 -598.6,841.2,0 -596.6,836.8,0 -593.6,835.6,0 -590.6,835.4,0 -588.6,833,1.2 -588.8,820,1.6 -590.4,800,1.6 -591.4,783,1.6 | -612.8,871.4 -607,868.5 -602.5,864.4 -597.5,860 -592.6,856 -587.8,852 -583,847.6 -578.2,840 -577.8,820 -579,800 -580,783
+
+lock | marshgate | Marshgate Lane Lock | 0,0 | ground
+gate | marshgate | -872,-83.6 -871.4,-80.4 -867.4,-78.8 | 3
+gate | marshgate | -848.6,-101 -846.6,-97 -843.8,-95.2 | 3
+chamber | marshgate | -872,-83.6 -866,-88 -858,-95 -850,-100 -848.6,-101 -846.6,-97 -843.8,-95.2 -855,-87 -867.4,-78.8 -871.4,-80.4 | 0.95 | -0.6
+bridge | marshgate | 1.3 | 0.8 | -847.6,-102.4 -841.6,-94.2
+
+lock | waterworks | Waterworks River Flood Gate | 0,0 | ground
+gate | waterworks | -565.4,-509.6 -562.6,-513.4 -558.3,-511.6 | 0
+bridge | waterworks | 1.3 | 0.6 | -567,-509.8 -556.6,-512.2
+
+# The drawn channel is narrower than the plan's: the chamber is dug to the plan
+lock | bromley | Bromley Lock | 0,0 | ground
+gate | bromley | -741.9,1005.6 -741.6,1009.9 -736.8,1011.6 | 3.6
+gate | bromley | -752.4,1017.4 -752.2,1021.8 -748.4,1024.2 | 0
+chamber | bromley | -742.1,1005.3 -736.6,1011.8 -748.2,1024.6 -752.4,1022.4 -752.8,1017.2 | 0.06 | -1.3
+wall | bromley | 0.9 | -752.6,1017.2 -741.9,1005.6
+wall | bromley | 0.9 | -736.8,1011.6 -748.4,1024.4
+
+lock | bottom | Bottom Lock | 0.9,0.9 | ground
+gate | bottom | -1798.2,-1053 -1797,-1050.4 -1794.9,-1049.4 | 3.4
+gate | bottom | -1820.6,-1035 -1820,-1032 -1817.6,-1031 | 3.4
+wall | bottom | 0.9 | -1823,-1033 -1820.6,-1035 -1798.2,-1053 -1794.6,-1056
+wall | bottom | 0.9 | -1791.4,-1052.2 -1794.9,-1049.4 -1817.6,-1031 -1819.6,-1029.2

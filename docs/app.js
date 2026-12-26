@@ -16,6 +16,8 @@ import { leaWest, loadLeaWest } from './lea-west.js';
 import { loadMarshDitches, marshDitches } from './marsh-ditches.js';
 import { loadMarshPlants, marshPlants } from './marsh-plants.js';
 import { loadWestHamPark, westHamPark } from './west-ham-park.js';
+import { digLocks, leaLocks } from './lea-locks.js';
+import { livestock } from './livestock.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
@@ -262,6 +264,8 @@ function populateDestinations() {
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
     ['Football grounds and Boleyn Castle', data.footballGrounds?.views ?? []],
     ['West Ham Park', data.westHamPark?.views ?? []],
+    ['Locks', data.leaLocks?.views ?? []],
+    ['Livestock and cress', data.livestock?.views ?? []],
     ['Stratford to Plaistow streets', data.northStreets?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
@@ -1396,6 +1400,10 @@ function buildScene() {
   scene.userData.marshPlants = marshPlants({ THREE, scene, data: data.marshPlants, materials, lite });
   mark('west-ham-park');
   scene.userData.westHamPark = westHamPark({ THREE, scene, data: data.westHamPark, materials, lite });
+  mark('lea-locks');
+  scene.userData.leaLocks = leaLocks({ THREE, scene, data: data.leaLocks, materials, lite });
+  mark('livestock');
+  scene.userData.livestock = livestock({ THREE, scene, data: data.livestock, materials, lite });
   mark(null);
   batchStatic();
   const tidalMeshes = [],
@@ -1595,6 +1603,8 @@ try {
     pathsData,
     marshPlantsData,
     westHamParkData,
+    leaLocksData,
+    livestockData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
     loadTerrain(load),
@@ -1645,6 +1655,8 @@ try {
     load('./data/paths.json'),
     loadMarshPlants(load),
     loadWestHamPark(load),
+    load('./data/lea-locks.json'),
+    load('./data/livestock.json'),
   ]);
   data = groundPlan;
   data.terrain = terrain;
@@ -1669,6 +1681,9 @@ try {
   data.riverSystem = system;
   applyRiverSystem(data);
   applyMainLandscape(data, mainLandscape);
+  data.leaLocks = leaLocksData;
+  data.livestock = livestockData;
+  digLocks(data);
   applyThamesBarking(data, thamesBarkingData);
   applyRoyalDocks(data, royalDocksData);
   applyYards(data, yardsData);

@@ -192,6 +192,12 @@ for key, name, x, y, z, rank in [("boleyn-ground", "Boleyn Ground (from 1904)", 
                                ("memorial-grounds", "Memorial Grounds", 346, 10, 931, 1),
                                ("ham-house", "Site of Ham House", 1370, 13, -881, 3), ("park-bandstand", "Bandstand", 1221.5, 17, -887, 3), ("park-refreshment-house", "Refreshment House", 1293, 18, -897.5, 3)]:
     add(name, "place", x, y, z, rank, key)
+# The locks and flood gates (data/maps/lea-locks-1893.txt), the dairies, the marsh cattle and the watercress beds (data/maps/livestock-1893.txt).
+for key, name, x, y, z, rank in [("old-ford-lock", "Old Ford Lock", -1549, 9, -777, 1), ("bow-tidal-lock", "Bow Tidal Lock", -618, 10, 866, 1), ("bromley-lock", "Bromley Lock", -744, 9, 1013, 2),
+                                 ("marshgate-lane-lock", "Marshgate Lane Lock", -858, 9, -90, 2), ("bottom-lock", "Bottom Lock", -1808, 9, -1042, 2), ("waterworks-flood-gate", "Waterworks River Flood Gate", -562, 8, -512, 3),
+                                 ("vicarage-lane-dairy", "Comber’s dairy", 588, 13, -1160, 2), ("carpenters-road-dairy", "Preston’s cowsheds", -557, 9, -895, 2), ("ross-road-dairy", "Billington’s cowshed", -412, 7, -224, 2),
+                                 ("marsh-cattle", "Summer grazing", -960, 8, -2228, 2), ("watercress-beds", "Watercress beds", -1128, 7, -1900, 1)]:
+    add(name, "place", x, y, z, rank, key)
 add("Entrance to the Victoria Dock", "place", 985, 8, 2816, 2, "victoria-dock-entrance")
 add("Coal depot", "works", 1462, 10, 2700, 1)
 for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1678, 2), ("Victoria Dock Road", 640, 1960, 1), ("Victoria Dock Road", 1000, 2345, 2),

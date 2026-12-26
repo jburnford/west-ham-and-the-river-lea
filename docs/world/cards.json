@@ -1,5 +1,21 @@
 {
   "sources": {
+    "moh1893": [
+      "Annual Report of the Medical Officer of Health, West Ham, for 1893 (Wellcome Collection)",
+      "https://wellcomecollection.org/works/dux97urx"
+    ],
+    "moh1904": [
+      "Annual Report of the Medical Officer of Health, West Ham, for 1904 (Wellcome Collection)",
+      "https://wellcomecollection.org/works/skfbu7cg"
+    ],
+    "moh1905": [
+      "Annual Report of the Medical Officer of Health, West Ham, for 1905 (Wellcome Collection)",
+      "https://wellcomecollection.org/works/b5tqpyab"
+    ],
+    "moh1906": [
+      "Annual Report of the Medical Officer of Health, West Ham, for 1906 (Wellcome Collection)",
+      "https://wellcomecollection.org/works/qjth288h"
+    ],
     "goad-g32": [
       "Goad insurance plan, May 1900, sheet G32 (British Library)",
       "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_London_East_District_Vol._G%3B_sheet_32_%28BL_152181%29.tiff"
@@ -837,10 +853,9 @@
     },
     "hallsville-road": {
       "text": [
-        "The oldest part of the Tidal Basin district, and the farthest from any open space.",
-        "The council once thought of closing one of the streets here. Investigators in 1907 heard that tenants had burned floors, window frames and doors as firewood."
+        "In 1893 the borough listed houses unfit to live in. Four of them, numbers 35 to 41 in this road, had been closed."
       ],
-      "sources": ["study"]
+      "sources": ["moh1893"]
     },
     "vincent-street": {
       "text": [
@@ -863,13 +878,14 @@
     },
     "star-lane": {
       "text": [
-        "The newer side of Canning Town. The houses between here and the Barking Road went up between 1888 and 1896. Agents often let them in halves, for about 5s. 6d. a week."
+        "The newer side of Canning Town. The houses between here and the Barking Road went up in stages between 1888 and 1896. In 1907 much of the ground to the north was laid out for building but still empty."
       ],
       "sources": ["study"]
     },
     "croydon-road": {
       "text": [
-        "Four- and six-roomed houses, each meant for one family and usually holding more. In 1897 just over a thousand people lived in this one road, in 149 houses. Most were dockers and labourers hired by the day."
+        "In 1897 just over a thousand people lived in this one road, in 149 houses.",
+        "This part of the ward was mainly four- and six-roomed houses, not designed for two families. Most of the people were dockers and casual labourers."
       ],
       "sources": ["moh1897", "study"]
     },
@@ -882,7 +898,7 @@
     },
     "ethel-road": {
       "text": [
-        "Investigators in 1907 found regular labourers and a good many mechanics in this street. Steady wages set it apart from the streets close by."
+        "Investigators in 1907 found regular labourers and a considerable number of mechanics in “Ethel Street” and two streets near it. Other streets close by were full of people with irregular work."
       ],
       "sources": ["study"]
     },
@@ -2785,6 +2801,78 @@
         "A narrow tongue of land almost circled by Bow Creek. A few rows of cottages stood among an oil refinery, iron works, a sugar refinery and oil mills."
       ],
       "sources": ["survey-orchard", "os"]
+    },
+    "old-ford-lock": {
+      "text": [
+        "Two chambers side by side, so that barges could pass up and down at the same time. Below it the Navigation ran level to Bow. The flood gates just to the east could let water off into the old River Lea.",
+        "In the 1890s the lock held back a difference in the water. Here the river is drawn at one level."
+      ],
+      "sources": ["os"]
+    },
+    "bow-tidal-lock": {
+      "text": [
+        "The last lock on the Lea Navigation. Below it the creek rose and fell with the Thames tide; above it the gates kept enough water for barges at any hour.",
+        "Beside the lock the plan shows gates and a broad stepped overfall, where spare water from the Navigation could fall into the creek."
+      ],
+      "sources": ["os"]
+    },
+    "bromley-lock": {
+      "text": [
+        "The lock at the end of the Limehouse Cut, which let barges reach the Thames at Limehouse without following the long bends of Bow Creek."
+      ],
+      "sources": ["os"]
+    },
+    "marshgate-lane-lock": {
+      "text": [
+        "A small lock on the Bow Back River. It parted the Navigation, kept at a steady level, from the tidal back rivers of Stratford."
+      ],
+      "sources": ["os"]
+    },
+    "bottom-lock": {
+      "text": [
+        "The lowest of the three locks that brought the Hertford Union Canal down to the River Lea. The other two are further west and are not drawn yet."
+      ],
+      "sources": ["os"]
+    },
+    "waterworks-flood-gate": {
+      "text": [
+        "The plan of 1893 letters a flood gate here, with a footbridge over it. How often it was shut is not recorded."
+      ],
+      "sources": ["os"]
+    },
+    "vicarage-lane-dairy": {
+      "text": [
+        "Henry Comber, dairyman, is at 38 Vicarage Lane in the directory of 1896. Behind the street the plan shows long low sheds round a yard. They were probably his cowsheds.",
+        "Many West Ham families drank milk from cows kept a street or two away. In June 1904 the health inspector counted 39 cows at this address."
+      ],
+      "sources": ["kellys-1896", "moh1904", "os"]
+    },
+    "carpenters-road-dairy": {
+      "text": [
+        "John Preston, cowkeeper, lived at 71 Carpenters’ Road, beside the railway. The two long sheds in the yard behind were probably for his cows.",
+        "The inspector found 38 cows here in June 1904, in sheds registered for 35."
+      ],
+      "sources": ["kellys-1896", "moh1904", "os"]
+    },
+    "ross-road-dairy": {
+      "text": [
+        "William Billington, cowkeeper, had this narrow yard behind the houses of Ross Road. The long shed was probably his cowshed. In June 1904 it held 30 cows."
+      ],
+      "sources": ["kellys-1896", "moh1904", "os"]
+    },
+    "marsh-cattle": {
+      "text": [
+        "Until shortly before 1905 the land about Temple Mills was “low-lying marsh land, utilized for grazing in the summer and frequently flooded in the winter”, in the words of the health report.",
+        "The kind and number of cattle drawn here are guesses."
+      ],
+      "sources": ["moh1905"]
+    },
+    "watercress-beds": {
+      "text": [
+        "About three acres of watercress grew in these shallow beds beside the Lea. In 1905 the grower said he had worked them for more than 25 years. A steam pump filled them with river water near high tide.",
+        "In 1905 health officials suspected the beds of spreading disease. By the next year’s report they were out of use and being filled in."
+      ],
+      "sources": ["moh1905", "moh1906", "os"]
     }
   }
 }

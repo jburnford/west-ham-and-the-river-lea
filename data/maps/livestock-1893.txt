@@ -1,0 +1,25 @@
+# Dairies, summer cattle and watercress beds. What is known and what is guessed: scenes/livestock/SOURCES.md
+# Ordnance Survey five-foot plan of 1893-96, read by eye. Points are scene metres (x east, z south).
+# The cowsheds themselves are rows of data/maps/west-ham-north-1893.txt.
+
+# herd | id | cows drawn | what they do | where
+herd | temple-mills-south | 17 | graze | -1048,-2212 -912,-2266 -882,-2272 -882,-2216 -1040,-2172
+herd | temple-mills-north | 9 | graze | -1062,-2296 -962,-2338 -934,-2290 -1050,-2242
+herd | carpenters-road | 4 | yard | -548,-903 -542.5,-903 -543,-880 -558,-880
+herd | ross-road | 2 | yard | -418,-222.5 -411.2,-234 -409.8,-233 -415,-224.4
+herd | vicarage-lane | 4 | yard | 581.6,-1154.6 590,-1158.6 597,-1161.4 597.6,-1159.6 589,-1155.4 591,-1150 586,-1147.6
+
+# churns | how many | where they stand in a line
+churns | 5 | -547.5,-899.5 -546,-902.3
+churns | 3 | -418.4,-221.6 -417,-222.4
+churns | 5 | 583.2,-1156.4 586,-1157.8
+
+# rank | north end z | lines between beds, west to east | south end z | the same lines there
+rank | -1993 | -1148,-1141.5,-1134.5,-1128,-1121.5,-1114.5,-1108.5,-1100.5 | -1929 | -1148.6,-1142,-1135.5,-1129,-1122,-1115.5,-1109,-1101.5
+rank | -1928 | -1154.5,-1148.5,-1142,-1135.5,-1129,-1122,-1115.5,-1109,-1101.5 | -1866 | -1156,-1149.5,-1143,-1136.5,-1130,-1123,-1116.5,-1110,-1102.5
+rank | -1865 | -1156,-1149.5,-1143,-1136.5,-1130,-1123,-1116.5,-1110,-1102.5 | -1804 | -1157.5,-1150.5,-1143.5,-1137,-1130.5,-1124,-1117.5,-1111,-1103.5
+
+# pool | north end z | west and east edge | south end z | west and east edge
+pool | -2010.5 | -1144,-1101 | -2003.5 | -1144,-1101
+pool | -1960 | -1153.8,-1149.2 | -1930 | -1154.8,-1149.4
+pool | -1920 | -1158,-1155.4 | -1867 | -1160,-1157
