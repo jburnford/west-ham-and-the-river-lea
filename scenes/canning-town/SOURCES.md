@@ -10,6 +10,10 @@ Photographs and descriptions: `PHOTOGRAPHS_AND_SOURCES.md` in this folder.
   where the plan draws one, its ground-floor bay. The front is the side the street is on.
 - **House types.** Flat-fronted houses have round-arched doors and party walls standing above the slates, as in the photograph of an
   unidentified Canning Town street of about 1890 (*West Ham and the River Lea*, figure 8). Houses with bays follow Silvertown's.
+- **Old Canning Town.** Bidder Street has brick parapets hiding the roofs, with flat arches over the windows, as in a photograph of 1891
+  (en.wikipedia.org, File:Bidder_Street_1891.jpg) and another of the 1930s. The terrace on Stephenson Street north of Ship Street has cement
+  fronts, round-arched doors and a hipped end, as in a photograph of about 1900. Its shops stand at the numbers in trade in Kelly's
+  directory of 1896, counted along the mapped houses. Turner's shop, in the 1891 picture, is not in the directory of 1896.
 - **Streets.** Unmade earth, with no paved footways and no lawns, as in Silvertown.
 - **Landmarks.** Every name is printed on the plan and was matched to its outline by eye. Street names in a title only say where it stands.
 - **Public houses.** 63 are marked P.H. on the plan. Names and addresses come from pubwiki.co.uk, whose index gives no dates. Eight are

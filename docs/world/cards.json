@@ -460,7 +460,23 @@
       "https://www.subbrit.org.uk/sb-sites/stations/s/south_bromley/"
     ],
     "old-ford-wiki": ["Old Ford railway station (Wikipedia)", "https://en.wikipedia.org/wiki/Old_Ford_railway_station"],
-    "canal-wiki": ["Hertford Union Canal (Wikipedia)", "https://en.wikipedia.org/wiki/Hertford_Union_Canal"]
+    "canal-wiki": ["Hertford Union Canal (Wikipedia)", "https://en.wikipedia.org/wiki/Hertford_Union_Canal"],
+    "bfa-010697": [
+      "Britain from Above EPW010697: the Bromley gas works from the air (Historic England)",
+      "https://www.britainfromabove.org.uk/image/EPW010697"
+    ],
+    "graces-bridges": [
+      "River Lea Bridges, Poplar (Grace’s Guide to British Industrial History)",
+      "https://www.gracesguide.co.uk/River_Lea_Bridges,_Poplar"
+    ],
+    "greenway": [
+      "The Greenway, or Bazalgette’s Northern Outfall Sewer (Newham Heritage Month)",
+      "https://www.newhamheritagemonth.org/?p=12493"
+    ],
+    "photo-bidder-1891": [
+      "Bidder Street, 1891, photograph (Wikipedia)",
+      "https://en.wikipedia.org/wiki/File:Bidder_Street_1891.jpg"
+    ]
   },
   "cards": {
     "odams": {
@@ -847,9 +863,10 @@
     "bidder-street": {
       "text": [
         "One of the oldest corners of Canning Town, cut off from the rest by the railway. In 1897 more than a thousand people lived in this street, in 164 houses.",
+        "It was also a street of shops. The directory of 1896 lists greengrocers, bakers, butchers, a milk seller, a fried fish shop and three dealers in old marine stores.",
         "The medical officer of health, Charles Sanders, counted the deaths in these streets that year: 29 or 30 for every thousand people. In the whole borough it was 18. Ten years later investigators still found “old houses inhabited by the very poor”."
       ],
-      "sources": ["moh1897", "study"]
+      "sources": ["moh1897", "study", "kellys-1896", "photo-bidder-1891"]
     },
     "hallsville-road": {
       "text": [
@@ -1548,8 +1565,10 @@
       "sources": ["os"]
     },
     "upton-lane": {
-      "text": ["The road from the Romford Road at Forest Gate to the old hamlet of Upton."],
-      "sources": ["os"]
+      "text": [
+        "Old houses with gardens, fields and orchards once lined this road. By 1907 only one or two were left. Good shops stood at the northern end, and the southern part looked over West Ham Park."
+      ],
+      "sources": ["study"]
     },
     "vicarage-lane": {
       "text": ["The road from the Romford Road to West Ham church."],
@@ -1580,12 +1599,16 @@
       "sources": ["os"]
     },
     "angel-lane": {
-      "text": ["The street from Stratford Broadway to the New Town, over the Great Eastern Railway on a bridge."],
-      "sources": ["os"]
+      "text": [
+        "A narrow street of small shops and stalls. In the evenings and on Saturdays it was “the haunt of costers, cheap-jacks, and hawkers”, and investigators compared it with Petticoat Lane in Whitechapel."
+      ],
+      "sources": ["study"]
     },
     "dames-road": {
-      "text": ["The road from Forest Gate across the edge of Wanstead Flats."],
-      "sources": ["os"]
+      "text": [
+        "Built in 1878 and home mostly to clerks and business men who worked in the City. The shops at the southern end were on one side only, and by 1907 they were hard to let."
+      ],
+      "sources": ["study", "kellys-1896"]
     },
     "capel-road": {
       "text": ["A road of houses along the southern edge of Wanstead Flats."],
@@ -2873,6 +2896,51 @@
         "In 1905 health officials suspected the beds of spreading disease. By the next year’s report they were out of use and being filled in."
       ],
       "sources": ["moh1905", "moh1906", "os"]
+    },
+    "gasworks-dock": {
+      "text": [
+        "Coal barges came in from Bow Creek through a gate and lay here beside the works, close to the retort houses where the coal was heated to make gas.",
+        "The quays stood nearly four metres above the marsh on the other side of the works. A swing bridge crossed the entrance."
+      ],
+      "sources": ["os", "bfa-010697"]
+    },
+    "bow-creek-saltings": {
+      "text": [
+        "Marsh between the gas works and the river. The Ordnance Survey printed its marsh symbol all round this bend, on the ground just above ordinary high tides.",
+        "Below it the map marks bare mud, uncovered twice a day as the tide went out."
+      ],
+      "sources": ["os"]
+    },
+    "west-ham-sewage-works": {
+      "text": [
+        "Most of West Ham’s sewage ended here, a street away from the houses of Canning Town. It settled in these tanks, and the liquid ran out into Bow Creek.",
+        "London’s great sewer had crossed West Ham since the 1860s, but the borough was not allowed to use it. On 23 May 1900 its sewage was at last turned into it, and these tanks were no longer needed."
+      ],
+      "sources": ["moh1900", "os"]
+    },
+    "gas-pipe-bridge": {
+      "text": [
+        "This iron arch of about 1870 carried gas mains over Bow Creek, with a footway on top. The brick piers at its ends stood long after the works they served."
+      ],
+      "sources": ["graces-bridges", "os"]
+    },
+    "little-tommy-lee": {
+      "text": [
+        "An open sewer known as the Little Tommy Lee ran behind Pretoria Road, as an old photograph shows. The road was built later, on the field beside this ditch.",
+        "The network of ditches between here and the creek carried away rain and waste from the low ground. We cannot be sure which of them the photograph shows."
+      ],
+      "sources": ["greenway", "os"]
+    },
+    "stephenson-street": {
+      "text": [
+        "A photograph of about 1900 shows the corner with Ship Street: a plain row with cement fronts, arched doorways straight on to the pavement, and a gas lamp.",
+        "It is one of the few pictures of these streets, and the houses here follow it."
+      ],
+      "sources": ["os"]
+    },
+    "quadrant-street": {
+      "text": ["The sewage works began just behind this street. In 1897 it had 32 houses. By 1900 five of them were gone."],
+      "sources": ["moh1897", "moh1900"]
     }
   }
 }

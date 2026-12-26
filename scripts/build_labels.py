@@ -198,6 +198,12 @@ for key, name, x, y, z, rank in [("old-ford-lock", "Old Ford Lock", -1549, 9, -7
                                  ("vicarage-lane-dairy", "Comber’s dairy", 588, 13, -1160, 2), ("carpenters-road-dairy", "Preston’s cowsheds", -557, 9, -895, 2), ("ross-road-dairy", "Billington’s cowshed", -412, 7, -224, 2),
                                  ("marsh-cattle", "Summer grazing", -960, 8, -2228, 2), ("watercress-beds", "Watercress beds", -1128, 7, -1900, 1)]:
     add(name, "place", x, y, z, rank, key)
+# The banks of Bow Creek (data/maps/bow-creek-1893.txt).
+for key, name, kind, x, y, z, rank in [("gasworks-dock", "Gas works dock", "works", -345, 9, 1240, 1), ("bow-creek-saltings", "Saltings", "place", -400, 6, 1495, 2), ("west-ham-sewage-works", "West Ham sewage works", "works", -40, 9, 1392, 1),
+                                       ("gas-pipe-bridge", "Gas pipe and footbridge", "place", 235, 15, 1837, 2), ("little-tommy-lee", "Little Tommy Lee sewer", "water", 640, 4, 752, 2)]:
+    add(name, kind, x, y, z, rank, key)
+for name, x, z, rank in [("Stephenson Street", 271, 1345, 2), ("Quadrant Street", 97, 1341, 3)]:
+    add(name, "street", x, 5, z, rank)
 add("Entrance to the Victoria Dock", "place", 985, 8, 2816, 2, "victoria-dock-entrance")
 add("Coal depot", "works", 1462, 10, 2700, 1)
 for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1678, 2), ("Victoria Dock Road", 640, 1960, 1), ("Victoria Dock Road", 1000, 2345, 2),

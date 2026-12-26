@@ -21,4 +21,9 @@ for p in plan["places"]:
     assert depth[0] < 0.06, f"{p['name']} is wet before the tide"
     assert p["least"] - 0.03 <= depth.max() <= p["most"] + 0.03, f"{p['name']}: {depth.max():.2f} m, expected {p['least']} to {p['most']}"
     print(p["name"], f"{depth.max():.2f} m")
+# The saltings of Bow Creek lie outside the walls; the gas works behind their bank stood above the tide.
+for name, x, z, wet in [("Saltings", -400, 1490, True), ("Gas works yard", -400, 1300, False)]:
+    i, j = round((x - meta["x0"]) / meta["cell"]), round((z - meta["z0"]) / meta["cell"])
+    most = max(0, (level[:, j, i] - bed[j, i]).max() * meta["unit"])
+    assert (most > 0.6) == wet and (wet or most < 0.05), f"{name}: {most:.2f} m"
 print("tide flood ok")

@@ -18,6 +18,8 @@ import { loadMarshPlants, marshPlants } from './marsh-plants.js';
 import { loadWestHamPark, westHamPark } from './west-ham-park.js';
 import { digLocks, leaLocks } from './lea-locks.js';
 import { livestock } from './livestock.js';
+import { streetStalls } from './street-stalls.js';
+import { bowCreek, digBowCreek, loadBowCreek } from './bow-creek.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
@@ -266,6 +268,8 @@ function populateDestinations() {
     ['West Ham Park', data.westHamPark?.views ?? []],
     ['Locks', data.leaLocks?.views ?? []],
     ['Livestock and cress', data.livestock?.views ?? []],
+    ['Bow Creek', data.bowCreek?.views ?? []],
+    ['Street markets', data.streetStalls?.views ?? []],
     ['Stratford to Plaistow streets', data.northStreets?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
@@ -1396,6 +1400,8 @@ function buildScene() {
   scene.userData.angloFactories = angloFactories({ ...works, data: anglo });
   mark('silvertown-walmsley');
   scene.userData.walmsleyFactories = walmsleyFactories({ ...works, data: walmsley });
+  mark('bow-creek'); // before the plants, which stand on its saltings
+  scene.userData.bowCreek = bowCreek({ THREE, scene, data: data.bowCreek, materials, lite });
   mark('marsh-plants');
   scene.userData.marshPlants = marshPlants({ THREE, scene, data: data.marshPlants, materials, lite });
   mark('west-ham-park');
@@ -1404,6 +1410,8 @@ function buildScene() {
   scene.userData.leaLocks = leaLocks({ THREE, scene, data: data.leaLocks, materials, lite });
   mark('livestock');
   scene.userData.livestock = livestock({ THREE, scene, data: data.livestock, materials, lite });
+  mark('street-stalls');
+  scene.userData.streetStalls = streetStalls({ THREE, scene, data: data.streetStalls, materials, lite });
   mark(null);
   batchStatic();
   const tidalMeshes = [],
@@ -1605,6 +1613,8 @@ try {
     westHamParkData,
     leaLocksData,
     livestockData,
+    bowCreekData,
+    streetStallsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
     loadTerrain(load),
@@ -1657,6 +1667,8 @@ try {
     loadWestHamPark(load),
     load('./data/lea-locks.json'),
     load('./data/livestock.json'),
+    loadBowCreek(load),
+    load('./data/street-stalls.json'),
   ]);
   data = groundPlan;
   data.terrain = terrain;
@@ -1683,7 +1695,10 @@ try {
   applyMainLandscape(data, mainLandscape);
   data.leaLocks = leaLocksData;
   data.livestock = livestockData;
+  data.bowCreek = bowCreekData;
+  data.streetStalls = streetStallsData;
   digLocks(data);
+  digBowCreek(data);
   applyThamesBarking(data, thamesBarkingData);
   applyRoyalDocks(data, royalDocksData);
   applyYards(data, yardsData);

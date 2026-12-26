@@ -134,6 +134,12 @@ pub | - | 2 | 7.4 | os 1013,2613
 shopstreet | Barking Road | 15
 shopstreet | Victoria Dock Road | 14
 shopstreet | Rathbone Street | 10
+# Hermit Road, east side, numbers 4 to 108 in the directory of 1896; the gaps are numbers with no trade
+shopstreet | Hermit Road | 3.5 | 99 | 842,1291 836,1277 819,1235 808,1209
+shopstreet | Hermit Road | 3.5 | 99 | 807,1203 803,1191 805,1166 806,1161
+shopstreet | Hermit Road | 3 | 99 | 807.5,1149.5 807.7,1147.5
+shopstreet | Hermit Road | 3.5 | 99 | 812,1115 814,1096
+shopstreet | Hermit Road | 3.5 | 99 | 816,1084 817,1069 820,1055 819,1043
 
 # Stations: platforms, wooden or brick rooms (lift: how far the floor stands above the ground), footbridges with their stairs.
 platform | Canning Town | up | 385,1597 390.5,1600.5 400,1612 419,1648 423.5,1660 420.5,1662 398,1622
@@ -162,3 +168,25 @@ yard | 1276,1533 1283,1542 1303,1575 1307,1587 1313,1585 1330,1569 1349,1558 135
 wall | 1276,1533 1283,1542 1303,1575 1307,1587 1313,1585 1330,1569 1349,1558 1357,1547 1373,1516
 wall | 1326,1541 1326,1571
 yard | 1022,648 1052,680 1064,661 1090,684 1095,620 1050,618
+
+# Bidder Street, the shopping street of Old Canning Town. Numbers in trade from Kelly's 1896, counted along the mapped houses:
+# west side 26 and 28, 44 to 54, 80, 82 to 106, 118 to 122, 142 to 146, 160; east side 47, 69 and 71, 91, 111, 119.
+shopstreet | Bidder Street | 2.5 | 2 | 264,1578 262,1575
+shopstreet | Bidder Street | 2.5 | 6 | 236,1531 226,1511
+shopstreet | Bidder Street | 2.5 | 1 | 206,1462 206.2,1462.4
+shopstreet | Bidder Street | 2.5 | 13 | 194,1427 180,1382
+shopstreet | Bidder Street | 2.5 | 1 | 175,1363 175.2,1363.6
+shopstreet | Bidder Street | 2.5 | 2 | 171,1344 171,1339
+shopstreet | Bidder Street | 2.5 | 2 | 167,1307 166,1303
+shopstreet | Bidder Street | 2.5 | 1 | 165,1282 165,1282.4
+shopstreet | Bidder Street | 2.5 | 1 | 168,1250 168,1250.4
+shopstreet | Bidder Street | 2.5 | 1 | 238,1511 238.2,1511.4
+shopstreet | Bidder Street | 2.5 | 1 | 209,1443 209.2,1443.4
+shopstreet | Bidder Street | 2.5 | 1 | 196,1403 196.2,1403.4
+shopstreet | Bidder Street | 2.5 | 1 | 176,1278 176,1278.4
+shopstreet | Bidder Street | 2.5 | 1 | 177,1259 177,1259.4
+
+# front | style | reach | line       fronts known from photographs (scenes/canning-town/SOURCES.md)
+# parapet: stock brick, a parapet hiding the roof, flat arches. render: cement render, arched doors, hipped at the open end.
+front | parapet | 9 | 172,1238 170,1286 172,1309 181,1356 191,1402 203,1448 219,1480 233,1513 243,1531 255,1555 274,1586 296,1614 321,1639 347,1657
+front | render | 4 | 267,1343 273,1366 274,1377

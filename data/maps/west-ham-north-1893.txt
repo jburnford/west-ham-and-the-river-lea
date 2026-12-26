@@ -325,6 +325,12 @@ shopstreet | Upper Road | 9 | 18
 shopstreet | Maryland Road | 9 | 25
 shopstreet | Windmill Lane | 9 | 25
 shopstreet | Pelly Road | 9 | 28
+# One side of the street or part of it, by house number in the directory of 1896
+# Dames Road, east side, numbers 2 to 78. Upton Lane: west side 4 to 28; east side 31 to 45, and 61 to 89
+shopstreet | Dames Road | 4 | 38 | 1583,-2446 1561,-2490 1537,-2537 1511,-2583 1489,-2618 1477,-2635 1460,-2651 1444,-2658
+shopstreet | Upton Lane | 4 | 14 | 1665,-1757 1668,-1720 1670,-1692 1673,-1669
+shopstreet | Upton Lane | 4 | 8 | 1704,-1598 1708,-1556
+shopstreet | Upton Lane | 4 | 14 | 1710,-1489 1711,-1452 1714,-1404
 
 building | Nursery glasshouse | plain | 1 | 2 | brick | 3 | glass | os 1895,-45
 building | Nursery glasshouse | plain | 1 | 2 | brick | 3 | glass | os 2054,-2618

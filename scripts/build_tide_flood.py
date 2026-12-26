@@ -21,6 +21,8 @@ from matplotlib.path import Path as Ring
 from numba import njit, prange
 from scipy.ndimage import binary_dilation, distance_transform_edt
 
+from yard_layer import points as marks, read
+
 warnings.filterwarnings("ignore", "Mean of empty slice|All-NaN")
 numba.set_num_threads(min(10, max(1, (os.cpu_count() or 2) - 2)))
 ROOT = File(__file__).resolve().parents[1]
@@ -101,6 +103,11 @@ def terrain():
     for reach in PLAN["walls"]["overtopped"]:
         crest[Ring(reach["ring"]).contains_points(points).reshape(g.shape)] = reach["height"]
     wall = binary_dilation(tidal, np.ones((3, 3)), 4) & ~tidal
+    # The saltings lie outside the walls, and every high tide could reach them (data/maps/bow-creek-1893.txt).
+    for ring, in read("data/maps/bow-creek-1893.txt")["salting"]:
+        outside = Ring(marks(ring)).contains_points(points).reshape(g.shape)
+        wall &= ~outside
+        crest[outside] = -50
     g = np.where(wall, np.maximum(g, crest), g)
     for bank in PLAN["banks"]:
         strip = shapely.LineString(bank["line"]).buffer(5)

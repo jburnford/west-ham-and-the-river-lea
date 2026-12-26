@@ -24,7 +24,10 @@ export function floodPanel({ layer, travel, render, close }) {
     <details><summary>How sure is this?</summary>
       <p>The date, the cause and the depths in some streets come from newspapers of the time. Nobody recorded the exact edge
       of the water. It is worked out here from the shape of the ground and the height of the tide, so read it as a likely
-      picture.</p></details>`;
+      picture.</p>
+      <p>Green does not always mean high ground. Parts of the London bank and of the marshes north of Stratford High Street lay
+      lower than this tide. They stay dry here because their river walls are assumed to have held. No report has been found
+      that says whether they did.</p></details>`;
   document.body.append(panel);
   const $ = (s) => panel.querySelector(s),
     slider = $('input'),

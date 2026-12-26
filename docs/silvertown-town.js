@@ -43,6 +43,9 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
   const { tint, batch, quad, bar, frame, timber, plank, slate, iron, red, trim, glass, dark, steel } = kit;
   const stock = ['#9a8a70', '#8f7f68', '#a19077'].map((c) => tint(m.brick, c)),
     curtain = tint(m.window, '#8d938c'),
+    cement = tint(m.stone, '#a49d8e'),
+    gauged = tint(m.brick, '#7d5f4c'),
+    copings = tint(m.stone, '#8d8778'),
     doors = ['#3d4a3b', '#4a3329', '#2f3a45', '#5a4632'].map((c) => tint(m.wood, c)),
     fence = tint(m.wood, '#94866f'),
     paint = ['#3b2f2a', '#2c3a33', '#4a2b28'].map((c) => tint(m.wood, c)),
@@ -57,34 +60,47 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
   data.houses.forEach((h, n) => {
     if (north) return north.house(h, n);
     const at = frame(h.at, [Math.cos(h.turn), Math.sin(h.turn)], h.y),
-      wall = stock[Math.abs(Math.round(h.at[0] / 41) + Math.round(h.at[1] / 67)) % 3],
+      parapet = h.front === 'parapet',
+      render = h.front === 'render',
+      wall = render ? cement : stock[Math.abs(Math.round(h.at[0] / 41) + Math.round(h.at[1] / 67)) % 3],
       [u0, u1] = h.u,
       [f, b] = h.v,
       w = u1 - u0,
       low = h.foot - h.y,
       eaves = 5.5,
       mid = (f + b) / 2,
-      ridge = eaves + (b - f) * 0.3;
+      ridge = eaves + (b - f) * (parapet ? 0.13 : 0.3);
     // Openings lie just proud of the wall. d is the wall, s which way it faces (-1 the street).
     const pane = (material, a0, a1, y0, y1, d, s) => quad(material, at(a0, y0, d + s * 0.04), at(a1, y0, d + s * 0.04), at(a1, y1, d + s * 0.04), at(a0, y1, d + s * 0.04)); // prettier-ignore
     const sash = (a, y, d, s, wide = 0.95, tall = 1.55) => {
       pane(n % 3 ? glass : curtain, a - wide / 2, a + wide / 2, y, y + tall, d, s);
       if (lite) return;
       pane(trim, a - wide / 2 - 0.08, a + wide / 2 + 0.08, y - 0.14, y, d, s * 1.6);
+      if (parapet && s < 0) pane(gauged, a - wide / 2 - 0.12, a + wide / 2 + 0.12, y + tall, y + tall + 0.24, d, s);
       pane(trim, a - wide / 2, a + wide / 2, y + tall * 0.48, y + tall * 0.54, d, s * 1.5);
     };
     quad(wall, at(u0, low, f), at(u1, low, f), at(u1, eaves, f), at(u0, eaves, f));
     quad(wall, at(u0, low, b), at(u1, low, b), at(u1, eaves, b), at(u0, eaves, b));
+    const o = 0.22,
+      hips = h.open.map((open, k) => (k ? u1 : u0) + (render && open ? (k ? -1 : 1) * Math.min(w * 0.8, mid - f) : 0));
     h.open.forEach((open, k) => {
       if (!open) return;
       const u = k ? u1 : u0;
       quad(wall, at(u, low, f), at(u, low, b), at(u, eaves, b), at(u, eaves, f));
-      tri(wall, at(u, eaves, f), at(u, eaves, b), at(u, ridge, mid));
+      if (render)
+        tri(slate, at(u + (k ? o : -o), eaves - 0.1, f - o), at(u + (k ? o : -o), eaves - 0.1, b + o), at(hips[k], ridge, mid)); // prettier-ignore
+      else tri(wall, at(u, eaves, f), at(u, eaves, b), at(u, ridge, mid));
     });
-    const o = 0.22;
-    for (const e of [f - o, b + o]) quad(slate, at(u0, eaves - 0.1, e), at(u1, eaves - 0.1, e), at(u1, ridge, mid), at(u0, ridge, mid)); // prettier-ignore
+    // A roof of slate; behind a parapet it is low, and starts at the back of the wall.
+    for (const e of [parapet ? f + 0.2 : f - o, b + o]) quad(slate, at(u0 - (render && h.open[0] ? o : 0), eaves - 0.1, e), at(u1 + (render && h.open[1] ? o : 0), eaves - 0.1, e), at(hips[1], ridge, mid), at(hips[0], ridge, mid)); // prettier-ignore
+    if (parapet) {
+      const top = eaves + 0.95;
+      at.block(wall, u0, u1, eaves - 0.05, top, f, f + 0.24);
+      at.block(copings, u0, u1, top, top + 0.09, f - 0.06, f + 0.3);
+      if (!lite) for (const [y, out] of [[top - 0.32, 0.05], [top - 0.2, 0.1]]) at.block(gauged, u0, u1, y, y + 0.12, f - out, f); // prettier-ignore
+    }
 
-    if (data.partyWalls && !h.bay && !lite)
+    if (data.partyWalls && !h.bay && !h.front && !lite)
       for (const [k, u] of [u0, u1].entries()) {
         if (k && !h.open[1]) continue; // each house builds the wall on its left, the last its right too
         const [p, q] = [u - 0.12, u + 0.12];
@@ -108,7 +124,7 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     const c0 = Math.min(stack, stack - side * 0.42),
       c1 = Math.max(stack, stack - side * 0.42);
     at.block(wall, c0, c1, ridge - 0.9, ridge + 1.15, mid - 0.55, mid + 0.55);
-    if (!lite) for (const d of [-0.3, 0.3]) at.block(red, (c0 + c1) / 2 - 0.1, (c0 + c1) / 2 + 0.1, ridge + 1.15, ridge + 1.6, mid + d - 0.1, mid + d + 0.1); // prettier-ignore
+    if (!lite) for (const d of h.front ? [-0.39, -0.13, 0.13, 0.39] : [-0.3, 0.3]) at.block(red, (c0 + c1) / 2 - 0.1, (c0 + c1) / 2 + 0.1, ridge + 1.15, ridge + 1.6, mid + d - 0.1, mid + d + 0.1); // prettier-ignore
 
     // The street front.
     const doorAt = h.bay ? ((h.bay[0] + h.bay[1]) / 2 > (u0 + u1) / 2 ? -1 : 1) : -side,
@@ -124,14 +140,15 @@ export function silvertownTown({ THREE, scene, data, materials: m, box, cylinder
     } else {
       pane(doors[n % 4], door - 0.43, door + 0.43, 0.05, 2.15, f, -1);
       pane(glass, door - 0.43, door + 0.43, 2.2, 2.55, f, -1);
-      if (data.partyWalls && !h.bay) {
+      if (parapet) pane(gauged, door - 0.53, door + 0.53, 2.55, 2.79, f, -1);
+      else if (data.partyWalls && !h.bay) {
         // A round arch of brick over the door, its fanlight inside it.
         const arch = (q, y, k, a) => at(door + Math.cos(a) * q, y + Math.sin(a) * q, f - 0.04 * k);
         const steps = lite ? 0 : 6;
         for (let i = 0; i < steps; i++) {
           const [p, q] = [(i * Math.PI) / steps, ((i + 1) * Math.PI) / steps];
           tri(glass, at(door, 2.54, f - 0.04), arch(0.43, 2.54, 1, p), arch(0.43, 2.54, 1, q));
-          quad(red, arch(0.45, 2.54, 1.6, p), arch(0.62, 2.54, 1.6, p), arch(0.62, 2.54, 1.6, q), arch(0.45, 2.54, 1.6, q)); // prettier-ignore
+          if (!render) quad(red, arch(0.45, 2.54, 1.6, p), arch(0.62, 2.54, 1.6, p), arch(0.62, 2.54, 1.6, q), arch(0.45, 2.54, 1.6, q)); // prettier-ignore
         }
       } else if (!lite) pane(red, door - 0.52, door + 0.52, 2.58, 2.74, f, -1);
       if (h.bay) {

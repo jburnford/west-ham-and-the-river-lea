@@ -28,6 +28,14 @@ const west = readFileSync(new URL('../data/maps/lea-west-1893.txt', import.meta.
   );
 const inWest = (x, z) => west.some((ring) => inRing(x, z, ring));
 assert.ok(labels.length > 100);
+// Places on the creek west of Canning Town: x, z and how far the name may stand from them (data/maps/bow-creek-1893.txt).
+const bowCreek = {
+  'gasworks-dock': [-350, 1235, 60],
+  'bow-creek-saltings': [-395, 1490, 60],
+  'west-ham-sewage-works': [-45, 1385, 60],
+  'gas-pipe-bridge': [235, 1837, 20],
+  'quadrant-street': [95, 1333, 15],
+};
 for (const { id, text, kind, at, rank } of labels) {
   assert.ok(id, `${text} has no id`);
   assert.ok(text && !/undefined|provisional|interpret/i.test(text), `odd name: ${text}`);
@@ -52,6 +60,9 @@ for (const { id, text, kind, at, rank } of labels) {
     );
   } else if (id === 'hertford-union-canal' || (kind !== 'water' && x < 420 && inWest(x, z))) {
     continue; // the London bank
+  } else if (bowCreek[id]) {
+    const [bx, bz, reach] = bowCreek[id];
+    assert.ok(Math.hypot(x - bx, z - bz) < reach, `${text} is away from its place on Bow Creek`);
   } else if (kind !== 'water' && z > 1180 && !works.includes(id) && id !== 'millennium-mills') {
     assert.ok(x > 150 && x < 3700 && z < 3500, text);
   } else if (id === 'millennium-mills') {

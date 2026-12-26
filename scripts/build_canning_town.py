@@ -209,7 +209,7 @@ def build(NAME):
     place = DISTRICTS[NAME]
     REGION = place.region
     inputs, register = Inputs(place.register, BOROUGH, south_railways.PATH, *([WEST_MISSING, WEST_GROUND] if place.west else []), *([north_houses.MISSING, north_houses.MODELLED] if place.north else [])), read(place.register)
-    for kind in ("clear", "platform", "hut", "bridge", "yard", "wall", "pub", "shopstreet", "tower", "avenue", "flats", "chimney", "gasholder", "tank", "dockwall", "gate"):
+    for kind in ("clear", "platform", "hut", "bridge", "yard", "wall", "pub", "shopstreet", "front", "tower", "avenue", "flats", "chimney", "gasholder", "tank", "dockwall", "gate"):
         register.setdefault(kind, [])
     ground = Ground(inputs, YARDS, east=True)
     south, north = inputs.json("docs/data/south-transport.json"), inputs.json("docs/data/north-streets.json")
@@ -326,10 +326,12 @@ def build(NAME):
     shapes = [shapes[i] for i in left] + [p for parts in rowed.values() for p in parts]
     tree = STRtree(shapes)
     turns, touching = frames(shapes, tree)
-    shopping = [(shapely.union_all([l for n, l, _ in streets if n.split(",")[0] == name]), float(reach), int(rest[0]) if rest else 9999) for name, reach, *rest in register["shopstreet"]]
+    # A row with a line of its own holds only the shops along that line: one side of the street, or part of it.
+    shopping = [(LineString(points(rest[1])).intersection(REGION) if len(rest) > 1 else shapely.union_all([l for n, l, _ in streets if n.split(",")[0] == name]), float(reach), int(rest[0]) if rest else 9999) for name, reach, *rest in register["shopstreet"]]
     assert not (lost := [name for name, *_ in register["shopstreet"] if name not in known]), lost
     shopping = [s for s in shopping if not s[0].is_empty]
     is_shop = lambda p: any(l.distance(p) < reach for l, reach, _ in shopping)
+    fronts = [(style, float(reach), LineString(points(line))) for style, reach, line in register["front"]]
     low = []
     if place.north:
         houses, sheds, spare, low = north_houses.raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, [Point(points(p[3][3:] if p[3].startswith("os ") else p[3])[0]) for p in register["pub"]], streets, 1 if place.west else 3)
@@ -343,6 +345,10 @@ def build(NAME):
         v = np.array([-np.sin(h["turn"]), np.cos(h["turn"])])
         # A street on a bank carries its doorsteps with it.
         h["y"] = round(max(h["y"], min(kerb(np.array(h["at"]) + v * h["v"][0]) + 0.02, h["y"] + 2.5)), 2)
+        front = Point(np.array(h["at"]) + v * h["v"][0])
+        for style, reach, line in fronts:  # terraces whose fronts are known from photographs
+            if line.distance(front) < reach and not h["bay"]:
+                h["front"] = style
     # A shape drawn twice in the source, one ring inside another, is raised once, as the larger.
     whole = [Polygon(g.exterior) for _, g in [*spare, *low]]
     nested = {int(a) for a, b in STRtree(whole).query(whole, predicate="intersects").T if a != b and (whole[a].area, a) < (whole[b].area, b) and whole[a].intersection(whole[b]).area > 0.25 * whole[a].area}
