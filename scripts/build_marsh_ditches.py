@@ -1,4 +1,4 @@
-"""Cut the marsh ditches of 1893-96 into the ground between the Lea, the docks and the borough boundary.
+"""Cut the marsh ditches of 1893-96 into the ground: from the Lea to the docks and the borough boundary, and north to Temple Mills.
 
 The last of the layers over the drawn ground (yard_layer.py), before the streets and railways. Each ditch is a channel with
 sloping banks and still water, stopped in a culvert at every street, railway and building.
@@ -71,7 +71,9 @@ def build():
     write(NAME, {
         **common(ground, inputs), "surfaces": surfaces, "water": water_mesh, "groundCuts": ground.cut(NAME, envelope, ("background", "thames", "system", "seam", "dockshore")),
         "envelope": rings(envelope), "yards": [], "buildings": [], **ground.planes(envelope), "metres": round(sum(LineString(points(line)).length for _, line in register["ditch"])),
-        "views": [view("marsh-ditches-east", "The marsh ditches east of Custom House", [2450, 70, 2010], [2680, 0, 1840]),
+        "views": [view("mill-meads-lane", "The lane between the ditches, Mill Meads", [-462, 9, 118], [-428, 0, -30]),
+                  view("stratford-marsh-ditches", "The ditches of Stratford Marsh", [-1010, 32, -560], [-960, 0, -760]),
+                  view("marsh-ditches-east", "The marsh ditches east of Custom House", [2450, 70, 2010], [2680, 0, 1840]),
                   view("hermit-road-ditches", "Ditches east of Hermit Road", [830, 45, 860], [990, 0, 740]),
                   view("docks-cut", "Royal Albert and Victoria Docks Cut", [2260, 30, 2300], [2120, 0, 2276])],
         "limitations": ["Lines and widths are read from the plan of 1893-96 to about one or two metres. Depths, banks and the height of the water are estimates.",
@@ -85,7 +87,7 @@ def build():
 def check():
     d = check_yard(NAME)
     p = np.fromfile(OUT / d["water"]["positionFile"], "<f4").reshape(-1, 3)
-    assert np.isfinite(p).all() and p[:, 1].max() < 2 and d["metres"] > 13000
+    assert np.isfinite(p).all() and p[:, 1].max() < 2 and d["metres"] > 17000
     print("ditches ok:", d["metres"], "m read")
 
 

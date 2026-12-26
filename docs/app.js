@@ -14,6 +14,7 @@ import { thamesIronworks } from './thames-ironworks.js';
 import { loadSilvertownTown, silvertownGround, silvertownTown } from './silvertown-town.js';
 import { leaWest, loadLeaWest } from './lea-west.js';
 import { loadMarshDitches, marshDitches } from './marsh-ditches.js';
+import { loadMarshPlants, marshPlants } from './marsh-plants.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
@@ -1389,6 +1390,8 @@ function buildScene() {
   scene.userData.angloFactories = angloFactories({ ...works, data: anglo });
   mark('silvertown-walmsley');
   scene.userData.walmsleyFactories = walmsleyFactories({ ...works, data: walmsley });
+  mark('marsh-plants');
+  scene.userData.marshPlants = marshPlants({ THREE, scene, data: data.marshPlants, materials, lite });
   mark(null);
   batchStatic();
   const tidalMeshes = [],
@@ -1586,6 +1589,7 @@ try {
     bromleyData,
     poplarData,
     pathsData,
+    marshPlantsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
     loadTerrain(load),
@@ -1634,6 +1638,7 @@ try {
     loadSilvertownTown(load, 'bromley'),
     loadSilvertownTown(load, 'poplar'),
     load('./data/paths.json'),
+    loadMarshPlants(load),
   ]);
   data = groundPlan;
   data.terrain = terrain;
@@ -1668,6 +1673,7 @@ try {
   applyBoroughRailways(data);
   data.northStreets = northStreetsData;
   data.footballGrounds = footballGroundsData;
+  data.marshPlants = marshPlantsData;
   applyNorthStreets(data);
   data.silvertownTown = silvertownTownData;
   data.canningTown = canningTownData;

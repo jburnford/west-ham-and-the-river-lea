@@ -1,0 +1,72 @@
+{
+ "file": "marsh-plants.f32",
+ "columns": [
+  "x",
+  "z",
+  "kind",
+  "height",
+  "turn",
+  "where"
+ ],
+ "count": 32044,
+ "kinds": [
+  "reed",
+  "sedge or rough grass"
+ ],
+ "where": [
+  "ditch",
+  "salting",
+  "rough pasture"
+ ],
+ "places": [
+  {
+   "kind": "salting",
+   "name": "Between Abbey Creek and the Channelsea River",
+   "hectares": 0.94
+  },
+  {
+   "kind": "salting",
+   "name": "Abbey Creek below the Long Wall",
+   "hectares": 0.52
+  },
+  {
+   "kind": "salting",
+   "name": "East bank of the Channelsea River",
+   "hectares": 0.12
+  },
+  {
+   "kind": "salting",
+   "name": "Channelsea River below the Long Wall",
+   "hectares": 0.14
+  },
+  {
+   "kind": "salting",
+   "name": "Between the Channelsea River and the railway",
+   "hectares": 0.21
+  },
+  {
+   "kind": "salting",
+   "name": "Bow Creek, above the gasworks",
+   "hectares": 0.28
+  },
+  {
+   "kind": "salting",
+   "name": "Bow Creek, by the gasworks",
+   "hectares": 0.27
+  },
+  {
+   "kind": "salting",
+   "name": "Pudding Mill River at Marshgate Lane",
+   "hectares": 0.11
+  },
+  {
+   "kind": "rough",
+   "name": "West of the Lea by the bone works",
+   "hectares": 2.34
+  }
+ ],
+ "limitations": [
+  "The plan shows where the ground was marsh or rough pasture. Which plants grew there, how thickly and how tall is a guess.",
+  "No source found so far puts grazing animals on these fields around 1900, so none are drawn."
+ ]
+}

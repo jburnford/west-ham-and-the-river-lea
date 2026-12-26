@@ -43,5 +43,6 @@ def apply_sections(X,Z,height):
  # Fully retain the bank section around ditch ends as well as their middles.
  feather=np.maximum(feather,1-smooth(0,1.5,np.maximum(signed,0)))
  height[active]=height[active]*(1-feather)+profile*feather
- mud[active]=(1-smooth(0,2,np.maximum(signed,0)))*feather
+ # Grass comes down to the edge of the ditch: mud on the sides and the bed only.
+ mud[active]=(1-smooth(-1,.6,signed))*feather
  return height,mud,active

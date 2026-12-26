@@ -297,7 +297,8 @@ function simplifyGround({ mesh, index }, error) {
     if (a !== b && b !== c && a !== c) clean.push(a, b, c);
   }
   if (!clean.length) return null;
-  const w = error * 0.5,
+  // A full change of ground colour (mud to grass) counts as 64 times the error, or ditch mud smears over the fields.
+  const w = error * 64,
     scale = MeshoptSimplifier.getScale(P, 3);
   const [out] = MeshoptSimplifier.simplifyWithAttributes(
     Uint32Array.from(clean),

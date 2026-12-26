@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 load=lambda p:json.loads((ROOT/p).read_text())
 raw,marsh,ditches,parts,protected=geometry()
 meta=load('docs/data/river-network.json');core=load('docs/data/river-terrain.json')
-assert len(meta['marshDitches']['features'])==len(raw['features'])==13
+assert len(meta['marshDitches']['features'])==len(raw['features'])==22
 assert ditches.intersection(protected).area<.001
 for f,p in zip(raw['features'],parts):
  original=LineString(f['route']).buffer(f['width']/2,cap_style=2,join_style=2)
@@ -39,4 +39,4 @@ for bed in load('docs/data/ground-plan.json')['neighbourhood']['garden']['beds']
  footprint=Polygon(bed['footprint']) if 'footprint' in bed else box(bed['x']-bed['width']/2,bed['z']-bed['depth']/2,bed['x']+bed['width']/2,bed['z']+bed['depth']/2)
  assert footprint.intersection(ditches).area<.001,'Allotment over mapped ditch'
 length=sum(LineString(f['route']).length for f in raw['features'])
-print(f'Marsh checks passed: 13 mapped reaches ({length:.0f} m), cut beds, lower marsh, protected river banks, clear allotments and retained path gaps.')
+print(f'Marsh checks passed: 22 mapped reaches ({length:.0f} m), cut beds, lower marsh, protected river banks, clear allotments and retained path gaps.')

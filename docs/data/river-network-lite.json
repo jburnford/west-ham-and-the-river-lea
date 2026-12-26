@@ -4,20 +4,20 @@
  "indexFile": "river-network.lite.u32.bin",
  "sedimentFile": "river-network.lite.silt",
  "landcoverFile": "river-network.lite.cover",
- "vertices": 240570,
- "triangles": 460891,
- "sourceVertices": 931910,
- "sourceTriangles": 1843571,
+ "vertices": 240859,
+ "triangles": 461455,
+ "sourceVertices": 933043,
+ "sourceTriangles": 1845823,
  "targetReduction": 0.75,
  "aggression": 7.0,
  "preserveBorder": true,
  "inputHashes": {
-  "river-network.json": "954a6ff022e277c335a6d79c7293172244df80d6044c3d225f21b1e6a1496c3a",
-  "river-network.f32": "ac73e03168055156f6827bd96a96e7f63125ac97d593bf312b17b5f33b12fd31",
-  "river-network.u32.bin": "7d22cc01e4d73b5fbe6a60a8f4d2ecbd25602fe602e49479595d599a7107eeaa",
-  "main-landscape-1900.json": "8f2400124c849fdcdb84c26f2b2a2bd85e17268fe49d59c6e0811093aeefd82c",
-  "main-landscape-1900.network.f32": "79017e5e03592366aac76d6217d57a273e32b07dfc3c5502d51311bcac75123f",
-  "river-system-1900.json": "649bd45f1f6ad9fca9b10f127406a41c00cbd968d8de6c48c6560497aa85fccd",
-  "terrain-1900.json": "6d16096dfac1d8f60b04928dfd774334b85de3e55a06ee58a60915a21dd97804"
+  "river-network.json": "53b975444e369618ba62ee8648e9922ed3917fd5b16a0435442994d339464da3",
+  "river-network.f32": "5cc3f662cd00845e4e19b5dd100181435ba44f46f2aa038a75095e08ccb9806c",
+  "river-network.u32.bin": "652e7bd13f54bdef4502ef3f06110e1fe7eed02c363cb1c1374443814a96667a",
+  "main-landscape-1900.json": "ec2196b6857b86244f424f6fdf5a20e0a562891dfaee63c2246e494defa4887f",
+  "main-landscape-1900.network.f32": "617bd839f7b55da0674cf2fb55404c42ec25739e88288c64a90c733b8cf5d3e0",
+  "river-system-1900.json": "3b4b96760a0bfb315be76d9e5129514f412d981c8a7ec81f9d9866548c70f02f",
+  "terrain-1900.json": "ef1754cbfc6728215d041d25629ba4f3c7ee6739e2a353b06d91fefedecfd880"
  }
 }

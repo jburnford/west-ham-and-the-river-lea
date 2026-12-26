@@ -11,7 +11,7 @@
     "layer": "os-london-five-foot-1893",
     "userReference": "reference/marsh-ditches/user-map.png"
   },
-  "policy": "Trace blue water features, not every field boundary. Preserve mapped interruptions; sluices and culverts have not been established. Widths, depths, wetness and ground levels are estimates. Ditch pools share the scene low-water datum for visual consistency, not a claim of free hydraulic connection.",
+  "policy": "Trace blue water features, not every field boundary. Preserve mapped interruptions; sluices and culverts have not been established. Widths, depths, wetness and ground levels are estimates. Ditch pools share the scene low-water datum for visual consistency, not a claim of free hydraulic connection. The lane from Abbey Lane to the distillery runs between two ditches: until 25 December 2026 they were drawn as one, on the lane.",
   "marshFootprint": [
     [
       -607.026,
@@ -315,67 +315,30 @@
     },
     {
       "id": "north-diagonal",
-      "width": 6,
-      "sourcePixels": [
-        [
-          548,
-          650
-        ],
-        [
-          580,
-          632
-        ],
-        [
-          595,
-          617
-        ],
-        [
-          665,
-          555
-        ],
-        [
-          699,
-          514
-        ],
-        [
-          710,
-          479
-        ],
-        [
-          718,
-          467
-        ]
-      ],
+      "width": 4.5,
       "route": [
         [
-          -479.341,
-          9.204
+          -400.8,
+          -81.0
         ],
         [
-          -464.334,
-          0.238
+          -410.0,
+          -59.0
         ],
         [
-          -457.384,
-          -7.082
+          -426.0,
+          -39.0
         ],
         [
-          -424.85,
-          -37.441
+          -456.5,
+          -7.0
         ],
         [
-          -409.189,
-          -57.358
-        ],
-        [
-          -404.404,
-          -74.125
-        ],
-        [
-          -400.749,
-          -79.929
+          -480.0,
+          10.5
         ]
-      ]
+      ],
+      "read": "five-foot plan, scene metres, 25 December 2026"
     },
     {
       "id": "abbey-lane-head",
@@ -411,107 +374,65 @@
     },
     {
       "id": "central-spine",
-      "width": 6,
-      "sourcePixels": [
-        [
-          537,
-          660
-        ],
-        [
-          538,
-          677
-        ],
-        [
-          568,
-          765
-        ],
-        [
-          598,
-          853
-        ],
-        [
-          621,
-          908
-        ],
-        [
-          623,
-          947
-        ],
-        [
-          612,
-          997
-        ]
-      ],
+      "width": 4,
       "route": [
         [
-          -484.45,
-          14.097
+          -485.5,
+          13.0
         ],
         [
-          -483.754,
-          22.159
+          -483.5,
+          24.6
         ],
         [
-          -468.327,
-          63.571
+          -468.0,
+          63.0
         ],
         [
-          -452.9,
-          104.982
+          -452.0,
+          105.4
         ],
         [
-          -441.233,
-          130.81
+          -443.0,
+          136.0
         ],
         [
-          -439.776,
-          149.31
+          -444.6,
+          155.4
         ],
         [
-          -444.367,
-          173.204
+          -447.7,
+          174.6
         ]
-      ]
+      ],
+      "read": "five-foot plan, scene metres, 25 December 2026"
     },
     {
       "id": "southern-spine",
-      "width": 5,
-      "sourcePixels": [
-        [
-          612,
-          1010
-        ],
-        [
-          611,
-          1038
-        ],
-        [
-          618,
-          1136
-        ],
-        [
-          640,
-          1230
-        ]
-      ],
+      "width": 3.5,
       "route": [
         [
-          -444.199,
-          179.379
+          -447.7,
+          178.5
         ],
         [
-          -444.312,
-          192.693
+          -447.3,
+          205.4
         ],
         [
-          -439.709,
-          239.155
+          -441.0,
+          240.0
         ],
         [
-          -428.014,
-          283.522
+          -436.0,
+          267.0
+        ],
+        [
+          -430.8,
+          289.0
         ]
-      ]
+      ],
+      "read": "five-foot plan, scene metres, 25 December 2026"
     },
     {
       "id": "west-middle",
@@ -555,203 +476,95 @@
     },
     {
       "id": "middle-cross-drain",
-      "width": 3,
-      "sourcePixels": [
-        [
-          621,
-          908
-        ],
-        [
-          650,
-          908
-        ],
-        [
-          775,
-          876
-        ],
-        [
-          896,
-          845
-        ],
-        [
-          1000,
-          814
-        ],
-        [
-          1096,
-          784
-        ]
-      ],
+      "width": 3.5,
       "route": [
         [
-          -441.233,
-          130.81
+          -432.7,
+          131.5
         ],
         [
-          -427.422,
-          130.433
+          -412.0,
+          126.5
         ],
         [
-          -368.304,
-          113.609
+          -358.5,
+          111.0
         ],
         [
-          -311.079,
-          97.311
+          -324.0,
+          97.7
         ],
         [
-          -261.95,
-          81.234
-        ],
-        [
-          -216.619,
-          65.735
+          -221.0,
+          67.0
         ]
-      ]
+      ],
+      "read": "five-foot plan, scene metres, 25 December 2026"
     },
     {
       "id": "abbey-west-side",
       "width": 4,
-      "sourcePixels": [
-        [
-          906,
-          436
-        ],
-        [
-          925,
-          470
-        ],
-        [
-          959,
-          537
-        ],
-        [
-          1005,
-          616
-        ],
-        [
-          1043,
-          690
-        ],
-        [
-          1090,
-          765
-        ]
-      ],
       "route": [
         [
-          -311.618,
-          -97.097
+          -311.0,
+          -98.5
         ],
         [
-          -302.129,
-          -81.194
+          -285.4,
+          -52.0
         ],
         [
-          -285.068,
-          -49.811
+          -239.0,
+          5.4
         ],
         [
-          -262.136,
-          -12.883
-        ],
-        [
-          -243.079,
-          21.773
-        ],
-        [
-          -219.723,
-          56.788
+          -220.0,
+          56.0
         ]
-      ]
+      ],
+      "read": "five-foot plan, scene metres, 25 December 2026"
     },
     {
       "id": "east-spine",
       "width": 4,
-      "sourcePixels": [
-        [
-          1125,
-          826
-        ],
-        [
-          1120,
-          887
-        ],
-        [
-          1122,
-          1020
-        ],
-        [
-          1128,
-          1174
-        ],
-        [
-          1134,
-          1186
-        ]
-      ],
       "route": [
         [
-          -202.263,
-          85.309
+          -202.7,
+          89.0
         ],
         [
-          -203.853,
-          114.35
+          -204.0,
+          124.6
         ],
         [
-          -201.175,
-          177.502
-        ],
-        [
-          -196.319,
-          250.578
-        ],
-        [
-          -193.306,
-          256.2
+          -195.8,
+          257.0
         ]
-      ]
+      ],
+      "read": "five-foot plan, scene metres, 25 December 2026"
     },
     {
       "id": "east-head-pool",
       "width": 5,
-      "sourcePixels": [
-        [
-          1103,
-          794
-        ],
-        [
-          1119,
-          803
-        ],
-        [
-          1128,
-          811
-        ],
-        [
-          1128,
-          820
-        ]
-      ],
       "route": [
         [
-          -213.155,
-          70.394
+          -218.0,
+          60.0
         ],
         [
-          -205.419,
-          74.461
+          -212.0,
+          69.0
         ],
         [
-          -201.028,
-          78.144
+          -201.5,
+          72.7
         ],
         [
-          -200.912,
-          82.419
+          -200.8,
+          86.0
         ]
-      ]
+      ],
+      "read": "five-foot plan, scene metres, 25 December 2026"
     },
     {
       "id": "west-south",
@@ -830,6 +643,321 @@
         [
           -532.639,
           204.608
+        ]
+      ]
+    },
+    {
+      "id": "lane-east-north",
+      "width": 4,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -343.0,
+          -103.0
+        ],
+        [
+          -364.0,
+          -92.7
+        ],
+        [
+          -374.0,
+          -85.0
+        ],
+        [
+          -389.0,
+          -79.0
+        ],
+        [
+          -397.0,
+          -66.0
+        ],
+        [
+          -400.8,
+          -52.0
+        ],
+        [
+          -427.7,
+          -21.5
+        ],
+        [
+          -450.8,
+          -2.3
+        ],
+        [
+          -472.0,
+          19.0
+        ],
+        [
+          -472.0,
+          28.5
+        ],
+        [
+          -458.5,
+          63.0
+        ],
+        [
+          -442.0,
+          101.5
+        ],
+        [
+          -434.5,
+          135.0
+        ]
+      ]
+    },
+    {
+      "id": "lane-east-south",
+      "width": 4,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -434.5,
+          135.0
+        ],
+        [
+          -432.7,
+          149.6
+        ],
+        [
+          -437.0,
+          174.6
+        ],
+        [
+          -438.5,
+          201.5
+        ],
+        [
+          -433.5,
+          240.0
+        ],
+        [
+          -427.7,
+          267.0
+        ],
+        [
+          -421.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "id": "south-meadow-east",
+      "width": 3.5,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -168.0,
+          254.8
+        ],
+        [
+          -189.5,
+          256.4
+        ],
+        [
+          -201.4,
+          258.3
+        ],
+        [
+          -215.7,
+          260.7
+        ],
+        [
+          -227.6,
+          267.9
+        ],
+        [
+          -234.8,
+          271.0
+        ]
+      ]
+    },
+    {
+      "id": "south-meadow",
+      "width": 3,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -237.6,
+          272.6
+        ],
+        [
+          -249.0,
+          281.0
+        ],
+        [
+          -263.3,
+          287.0
+        ],
+        [
+          -280.0,
+          295.2
+        ],
+        [
+          -296.7,
+          299.5
+        ],
+        [
+          -306.2,
+          297.6
+        ],
+        [
+          -315.7,
+          290.5
+        ],
+        [
+          -334.8,
+          285.7
+        ]
+      ]
+    },
+    {
+      "id": "long-wall-foot",
+      "width": 3.5,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -240.0,
+          387.5
+        ],
+        [
+          -231.5,
+          383.5
+        ],
+        [
+          -225.0,
+          372.5
+        ],
+        [
+          -224.0,
+          360.0
+        ],
+        [
+          -219.0,
+          351.0
+        ],
+        [
+          -212.0,
+          341.0
+        ],
+        [
+          -208.0,
+          329.0
+        ],
+        [
+          -199.5,
+          317.0
+        ],
+        [
+          -188.0,
+          305.0
+        ],
+        [
+          -177.0,
+          293.0
+        ],
+        [
+          -175.0,
+          283.5
+        ],
+        [
+          -178.0,
+          276.5
+        ],
+        [
+          -172.0,
+          264.5
+        ],
+        [
+          -168.0,
+          254.8
+        ]
+      ]
+    },
+    {
+      "id": "abbey-creek-north",
+      "width": 4,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -165.7,
+          53.3
+        ],
+        [
+          -130.0,
+          46.0
+        ],
+        [
+          -90.0,
+          39.0
+        ],
+        [
+          -54.0,
+          36.0
+        ]
+      ]
+    },
+    {
+      "id": "abbey-creek-side",
+      "width": 4,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -55.5,
+          37.0
+        ],
+        [
+          -55.5,
+          66.7
+        ],
+        [
+          -76.7,
+          96.7
+        ],
+        [
+          -85.0,
+          126.7
+        ]
+      ]
+    },
+    {
+      "id": "abbey-creek-pool",
+      "width": 11,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -92.0,
+          131.0
+        ],
+        [
+          -79.0,
+          135.5
+        ]
+      ]
+    },
+    {
+      "id": "abbey-creek-south",
+      "width": 3.5,
+      "read": "five-foot plan, scene metres, 25 December 2026",
+      "route": [
+        [
+          -91.0,
+          138.5
+        ],
+        [
+          -108.3,
+          141.7
+        ],
+        [
+          -116.7,
+          153.3
+        ],
+        [
+          -163.3,
+          246.7
+        ],
+        [
+          -168.3,
+          255.0
         ]
       ]
     }
