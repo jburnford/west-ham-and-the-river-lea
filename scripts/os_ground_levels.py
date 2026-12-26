@@ -138,6 +138,20 @@ def in_stratford_zone(register, p):
     return bool(z) and z[0] <= p[0] <= z[2] and z[1] <= p[1] < z[3]
 
 
+# Readings on made ground, a road ramp or the edge of a railway bank, standing 1 to 3 m above the marsh beside them. They
+# say nothing of the marsh, so each raises only its own spot (LOCAL_LENGTH_M), not a mound 60 m across.
+LOCAL_LENGTH_M = 16.0
+LOCAL_READINGS = {
+    'sh_537822_183647': 'road junction south of the sewer, on the ramp by Carpenters Road',
+    'sh_537820_184002': 'in the top of the hatching of an embankment',
+    'sh_537834_183541': 'works ground at the foot of the railway embankment',
+    'sh_537745_184514': 'higher than the surrounding marsh, likely made ground by the Victoria Park branch',
+    'sh_537808_184484': 'the same made ground',
+    'sh_537870_184603': 'track beside the railway',
+    'sh_537364_184569': 'at the foot of the Great Eastern embankment',
+}
+
+
 def stratford_controls(register):
     """Controls of the Stratford zone correction (task E, F1): every applied reading in the zone, street readings at
     the ground under the road surface."""

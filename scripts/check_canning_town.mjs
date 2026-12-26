@@ -17,7 +17,7 @@ for (const [file, houses, shops, pubs, stations, places, highest = 7] of [
   // prettier-ignore
   ['canning-town', 6500, 200, 63, 2, [[614, 1742], [885, 1942], [1130, 1010], [298, 1438], [989, 2262]]],
   // prettier-ignore
-  ['custom-house', 2300, 80, 10, 1, [[1613, 1898], [1800, 2170], [2480, 2100], [1540, 1030], [1920, 678]]],
+  ['custom-house', 2300, 80, 10, 1, [[1613, 1898], [1800, 2170], [2480, 2100], [1540, 1030], [1920, 678]], 7.1], // the highest stand on the street's climb to its bridge over the outfall sewer
   // prettier-ignore
   ['plaistow', 5200, 350, 16, 0, [[1480, 60], [2050, 240], [430, -300], [1150, -420]], 9],
   // prettier-ignore

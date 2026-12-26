@@ -132,11 +132,34 @@ def marsh_core(points):
 # north of it, so nothing in the core box changes, and it fades out over STRATFORD_FEATHER_M beyond the zone's other
 # sides (the grid's margin).
 os_stratford=osg.stratford_controls(os_register)
+_local=[c for c in os_stratford if c['id'] in osg.LOCAL_READINGS];os_stratford=[c for c in os_stratford if c['id'] not in osg.LOCAL_READINGS]
 _edge=[c for c in os_marsh if c['position'][1]<STRATFORD_ZONE[3]+osg.GRID_MARGIN_M]
 os_strat_corr,os_strat_meta,os_strat_residuals=osg.correction_grid(os_stratford+_edge,marsh_core,_compartment_water,STRATFORD_ZONE,STRATFORD_ZONE[0],length=osg.STRATFORD_LENGTH_M)
+_corr_1=os_strat_corr
+os_strat_corr,_,_=osg.correction_grid(_local,lambda q:marsh_core(q)+osg.sample(_corr_1,os_strat_meta,q),_compartment_water,STRATFORD_ZONE,STRATFORD_ZONE[0],length=osg.LOCAL_LENGTH_M)
+os_strat_corr=_corr_1+os_strat_corr
 def marsh_at(points):
     """marsh_core, plus the Stratford zone correction north of the core box."""
     return marsh_core(points)+np.clip((STRATFORD_ZONE[3]-points[:,1])/STRATFORD_BLEND_M,0,1)*osg.sample(os_strat_corr,os_strat_meta,points)
+# Beyond the marsh the landscape mesh fell to a flat floor at -0.1 m, 2 to 3.5 m under the OS street heights of Stratford
+# town, and dragged the ground east of it down to meet it. There the mesh takes the regional ground instead, brought to
+# the printed heights near it. Only where those heights lie (TOWN_BOXES); elsewhere the floor stays.
+FLOOR=-.1;TOWN_BOXES=[(-1600,-3850,3000,1700),(-1520,880,-1180,1520)];TOWN_FEATHER_M=60.;TOWN_WATER_BATTER=1.5
+_marks=np.array(read('data/maps/borough-ground-heights-1893.json')['heights'],float)
+_mark_tree=cKDTree(_marks[:,:2])
+_mark_step=(_marks[:,2]+os_register['datum']['liverpoolToNewlynFeet'])*os_register['datum']['footMetres']-os_register['datum']['odnMinusSceneYMetres']-sample(filled,_marks[:,:2])
+def floor_at(points):
+    """The ground under the mesh where the marsh does not reach: the regional ground with the printed heights, never below the old floor."""
+    points=np.asarray(points,float);out=np.full(len(points),FLOOR);w=np.zeros(len(points))
+    for x0,z0,x1,z1 in TOWN_BOXES:
+        d=np.minimum.reduce([points[:,0]-x0,x1-points[:,0],points[:,1]-z0,z1-points[:,1]]);w=np.maximum(w,np.clip(d/TOWN_FEATHER_M,0,1))
+    k=np.flatnonzero(w>0)
+    if not len(k):return out
+    q=points[k];d,i=_mark_tree.query(q,8);v=1/(d**2+400);near=np.exp(-(d[:,0]/150)**2)
+    y=sample(filled,q)+near*(v*np.clip(_mark_step[i],-1.5,1.5)).sum(1)/v.sum(1)
+    y=np.minimum(y,.02+shapely.distance(_mapped_water,shapely.points(q))/TOWN_WATER_BATTER)
+    out[k]=FLOOR+w[k]*np.clip((400-d[:,0])/150,0,1)*np.maximum(0,y-FLOOR)  # and only within reach of a printed height
+    return out
 os_premises=osg.premises(os_register);os_streets=osg.streets(os_register)
 records={r['id']:r for r in audit['records']};yard_features=[f for f in meta['laterSurfaceLayers']['features'] if f['kind']==11]
 # Task H north-infill sites (data/maps/north-infill-footprint-alignment.json) that front the tidal water without an OS yard
@@ -837,6 +860,8 @@ for key,description in [('network',network),('system',system)]:
         old=old_historic(p[:,[0,2]],old)
         indices=np.array(system['coreBedCorrections'],dtype=int);old[indices]=np.minimum(-.7,old[indices])
         for i,level in system.get('siltedCoreBedCorrections',[]):old[i]=min(old[i],level)
+    if key=='system':  # its own flat floor in Stratford town
+        flat=np.flatnonzero(abs(old-FLOOR)<.005);old[flat]=floor_at(p[flat][:,[0,2]])
     index_path=ROOT/'docs/data'/description['indexFile'];inputs.append(index_path)
     export_heights(key,p[:,[0,2]],old,triangles=np.fromfile(index_path,'<u4').reshape(-1,3).astype(np.int64))
 p=read('docs/data/'+historic['files']['extension'],True).reshape(-1,3);export_heights('extension',p[:,[0,2]],p[:,1])
@@ -918,7 +943,7 @@ triangles=shapely.get_parts(shapely.constrained_delaunay_triangles(parts));trian
 coords=shapely.get_coordinates(triangles).reshape(-1,4,2)[:,:3,:]
 # Upward scene winding.
 a=coords[:,1]-coords[:,0];b=coords[:,2]-coords[:,0];cross=a[:,0]*b[:,1]-a[:,1]*b[:,0];coords[cross>0]=coords[cross>0][:,[0,2,1]]
-points=coords.reshape(-1,2);heights=raise_to_made_ground('groundMesh',points,surface(points,np.full(len(points),-.1)))
+points=coords.reshape(-1,2);heights=raise_to_made_ground('groundMesh',points,surface(points,floor_at(points)))
 # The page reads these positions as float32; so does the road pass, so a road
 # vertex on a sliver corner falls through (or not) exactly as it does there.
 points=points.astype('<f4').astype(float)

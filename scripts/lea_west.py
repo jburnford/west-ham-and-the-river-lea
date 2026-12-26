@@ -31,7 +31,8 @@ def land_of(rows):
     """The region of the register, less West Ham: below Bromley the borough's edge is the middle of the creek, and its own bank is drawn already."""
     borough = shape(json.loads((ROOT / BOROUGH).read_text())["features"][0]["geometry"])
     borough = shapely.transform(borough, lambda q: np.column_stack([q[:, 0] - E0, N0 - q[:, 1]])).buffer(0)
-    return shapely.union_all([poly(t) for (t,) in rows["region"]]).difference(borough.intersection(box(-1000, 900, 2000, 4000)))
+    beside = shapely.union_all([poly(t) for (t,) in rows["beside"]])
+    return shapely.union_all([poly(t) for (t,) in rows["region"]]).difference(beside).difference(borough.intersection(box(-1000, 900, 2000, 4000)))
 
 
 def weighted(marks, xz, near=12, soft=900):
@@ -53,7 +54,7 @@ class West:
         inputs.paths += [BOROUGH]
         region = land_of(rows)
         self.water = water
-        self.keep = shapely.union_all([poly(t) for (t,) in rows["keep"]])
+        self.keep = shapely.union_all([poly(t) for (t,) in rows["keep"] + rows["beside"]])
         land = region.difference(self.keep).difference(water.difference(self.front).buffer(0.2))
         land = shapely.union_all([g for g in shapely.get_parts(land.buffer(-0.8).buffer(0.8, join_style="mitre")) if g.area > 1500])
         self.envelope = land.intersection(region).buffer(0)
@@ -72,16 +73,19 @@ class West:
         decks = shapely.union_all([LineString([points(a)[0], points(b)[0]]).buffer(float(w) / 2 + 4) for _, a, b, w, *_ in rows["bridge"]])
         self.ramps = [(np.array(points(a)[0]), np.array(points(b)[0]), float(w) / 2, level_of(float(ft))) for _, a, b, w, ft, kind in rows["bridge"] if kind == "road"]
         inside = lambda g, p: shapely.contains_xy(g, *p[:, :2].T)
-        canal = shapely.dwithin(water.intersection(box(-2300, -1800, -1300, -300)), shapely.points(printed[:, :2]), 14)  # its towing path stands on banks that are not drawn
+        canal = shapely.dwithin(water.intersection(box(-2300, -1800, -1560, -300)), shapely.points(printed[:, :2]), 14)  # its towing path stands on banks that are not drawn
         self.natural_marks = np.concatenate([printed[~inside(rail, printed) & ~inside(decks, printed) & ~canal], own[~inside(rail, own)]])
         self.marks = {}
         for name, kind, _, g in self.levelled:
             m = own[inside(g.buffer(2), own)]
             if kind == "quay":
                 m = np.concatenate([m, printed[inside(g, printed)]])
+            if kind == "low":  # the marks on the bridge above are not its own
+                m = m[~inside(shapely.union_all([z[3] for z in self.zones if z[1] == "rail"]), m)]
             assert len(m), f"no level in {name}"
             self.marks[name] = m
-        self.tracked = shapely.union_all([g for _, kind, _, g in self.zones if kind in ("rail", "flat")])
+        self.tracked = shapely.union_all([g for _, kind, _, g in self.zones if kind in ("rail", "low", "flat")])
+        self.low = shapely.union_all([g for _, kind, _, g in self.zones if kind == "low"])
         edge = shapely.boundary(self.envelope)
         rim = shapely.get_coordinates(shapely.segmentize(edge, 8))
         self.wet_edge = shapely.intersection(edge, water.buffer(1.2))
@@ -90,7 +94,8 @@ class West:
         self.old = None  # set by the builder: the ground drawn before, at the seam
 
     def zone(self, name, xz):
-        return weighted(self.marks[name], xz, 8, 1500)
+        # A line that dives under another has its marks close together, and each counts only near by.
+        return weighted(self.marks[name], xz, *((4, 150) if any(name == n and kind == "low" for n, kind, *_ in self.zones) else (8, 1500)))
 
     def railway(self, xz):
         """The level of the railway's own ground, over its bridges too; NaN away from it."""
@@ -157,6 +162,18 @@ class West:
         y[out] = np.where(lo[out] <= hi[out], np.clip(bare[out], lo[out], hi[out]), (lo[out] + hi[out]) / 2)
         road = shapely.contains_xy(self.under, *xz.T)
         y[road] = bare[road]
+        beneath = road & shapely.contains_xy(self.low, *xz.T)
+        y[beneath] = self.low_level(xz[beneath])
+        return y
+
+    def low_level(self, xz):
+        """The level of the lines that pass under others."""
+        xz = np.asarray(xz, float).reshape(-1, 2)
+        y = np.full(len(xz), np.nan)
+        for name, kind, _, g in self.levelled:
+            if kind == "low":
+                on = shapely.dwithin(g, shapely.points(xz), 1.6)
+                y[on] = self.zone(name, xz[on])
         return y
 
     def tracks(self):

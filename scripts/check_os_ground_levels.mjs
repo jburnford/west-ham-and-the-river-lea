@@ -128,7 +128,11 @@ for (const r of register.readings.filter((r) => r.use !== 'none')) {
     drawn = road ?? level(x, z);
   rows.push({ id: r.id, use: r.use, zone: r.zone, residual: drawn - r.sceneY, exception: r.exception });
 }
-const kept = rows.filter((r) => !r.exception),
+// A small rise south of the Victoria Park branch, 16 m across in the model: the 20 m ground mesh cuts its top off.
+// It is left low on purpose; a wider rise would lift marsh that the readings around it show was low.
+const cutOff = { sh_537745_184514: 0.9 };
+for (const r of rows.filter((r) => r.id in cutOff)) assert(Math.abs(r.residual) <= cutOff[r.id], `${r.id}: ${r.residual}`);
+const kept = rows.filter((r) => !r.exception && !(r.id in cutOff)),
   abs = kept.map((r) => Math.abs(r.residual)).sort((a, b) => a - b),
   pct = (q) => abs[Math.min(abs.length - 1, Math.floor(q * abs.length))];
 for (const r of kept)

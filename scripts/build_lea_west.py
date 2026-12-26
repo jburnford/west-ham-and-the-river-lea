@@ -27,13 +27,25 @@ class Tracked:
 
     def __init__(self, west):
         self.west, self.passage = west, Polygon()
+        self.beneath = west.low.difference(shapely.union_all([g for _, kind, _, g in west.zones if kind == "rail"])).buffer(0)
         self.land = west.tracked.intersection(west.land.union(west.under))
         shapely.prepare(self.land)
 
     def surface(self, xz):
         rail = self.west.railway(xz)
-        low = np.isfinite(rail) & (shapely.distance(self.land, shapely.points(np.asarray(xz, float).reshape(-1, 2))) < 1.6)
-        return np.where(low, rail, self.west.surface(xz))
+        xz = np.asarray(xz, float).reshape(-1, 2)
+        on = np.isfinite(rail) & (shapely.distance(self.land, shapely.points(xz)) < 1.6) & ~shapely.contains_xy(self.beneath, *xz.T)
+        return np.where(on, rail, self.west.surface(xz))
+
+    def track_level(self, line, xz):
+        """Along one track: a line that passes under the others keeps its own level there."""
+        y = self.surface(xz)
+        if line.intersection(self.beneath).length > 8 or line.difference(self.west.low).length < 0.2 * line.length:
+            low = self.west.low_level(xz)
+            y = np.where(np.isfinite(low), low, y)
+            for _ in range(6):  # an even change of slope where it leaves the ground of the others
+                y[1:-1] = (y[:-2] + 2 * y[1:-1] + y[2:]) / 4
+        return y
 
 
 def nodes_for(west):
@@ -127,7 +139,7 @@ def grouped(west, s):
     n = np.cross(v[i[:, 1]] - v[i[:, 0]], v[i[:, 2]] - v[i[:, 0]])
     middle = v[i].mean(1)[:, [0, 2]].astype(float)
     kind = np.zeros(len(i), int)
-    for want, code in (("quay", 1), ("rail", 2), ("flat", 2)):
+    for want, code in (("quay", 1), ("rail", 2), ("low", 2), ("road", 2), ("flat", 2)):
         g = shapely.union_all([z[3] for z in west.zones if z[1] == want]).buffer(0.05)
         shapely.prepare(g)
         kind[shapely.contains_xy(g, *middle.T)] = code
@@ -227,11 +239,12 @@ def main():
         centre = next(LineString(points(t)) for n, _, _, t in rows["corridor"] if n == name)
         lines = [g for p in lines for g in shapely.get_parts(p.difference(centre.buffer(4.5, cap_style="flat"))) if g.length > 6] + [centre.offset_curve(o) for o in (-float(half), float(half))]
     lines = mended(lines, yard.land)
+    lines += [LineString(points(t)) for (t,) in rows["passing"]]
     drawn = [smoothed(p) for p in lines] + [c for b in ranges for c in through(b, lines)]
     steel, ties, total, grades, places = [], [], 0.0, [], []
     for c in drawn:
         dense = shapely.get_coordinates(shapely.segmentize(LineString(c), 7))
-        y = yard.surface(dense)
+        y = yard.track_level(LineString(c), dense)
         d = np.r_[0, np.cumsum(np.hypot(*np.diff(dense, axis=0).T))]
         total += d[-1]
         grades += (np.abs(np.diff(y)) / np.maximum(np.diff(d), 1)).tolist()
