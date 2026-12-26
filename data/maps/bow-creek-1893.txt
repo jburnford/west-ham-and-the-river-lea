@@ -86,3 +86,7 @@ shaft | 24 | 2.4 | -4,1465
 # fence | line     the boundary of the works
 fence | -4,1295 -118,1343 -53,1471 -67,1485
 fence | 641,690 640,740 641,790 639,845
+
+# Not on Bow Creek: the marsh between the Great Eastern Railway, the sewer bank and the Waterworks River. The plan shows level ground;
+# the older street layer had left a ridge there, up to 0.8 m high. Levelled to the marsh beside it (2.7 m above Ordnance Datum).
+dig | 0.9 | -668,-568 -645,-584 -630,-572 -613,-557 -605,-545 -601,-532 -596,-520 -595,-508 -591,-500 -595,-490 -593,-465 -592,-445 -640,-442 -652,-480 -656,-520

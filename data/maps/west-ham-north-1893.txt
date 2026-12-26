@@ -204,8 +204,8 @@ building | Post Office sorting office, Plaistow | hall | 1 | 5 | redbrick | 1 | 
 building | Board school, Cave Road | school | 3 | 12.5 | brick | 1 | - | os 2026,232
 building | Sunday School, Barking Road | school | 1 | 5.5 | redbrick | 1 | - | os 2239,138
 building | Congregational Church, Barking Road | church | 1 | 8.5 | redbrick | 1 | - | os 2282,102
-building | East London Cemetery, Nonconformist chapel | church | 1 | 5 | stone | 1 | - | os 945,376
-building | East London Cemetery, Church of England chapel | church | 1 | 5 | stone | 1 | - | os 928,379
+building | East London Cemetery, Church of England chapel | church | 1 | 5 | stone | 1 | - | os 945,376
+building | East London Cemetery, Nonconformist chapel | church | 1 | 5 | stone | 1 | - | os 928,379
 building | Cottage Hospital | house | 2 | 7 | redbrick | 1 | - | os 1462,315
 building | Union Congregational Church, Balaam Street | church | 1 | 9 | stone | 1 | - | 1559.7,366.3 1586.3,360.2 1589.5,372.3 1562.9,379
 building | Balaam Street School, boys | school | 1 | 6.5 | redbrick | 1 | - | os 1550,376
@@ -395,3 +395,5 @@ building | Shed, 38 Vicarage Lane, middle | works | 1 | 2.7 | brick | 1 | - | 59
 building | Shed, 38 Vicarage Lane, north-east | works | 1 | 3.6 | brick | 1 | - | 597.2,-1173 604.6,-1176.8 608.6,-1168.8 600.1,-1164.4
 building | Shed, 38 Vicarage Lane, west | works | 1 | 2.9 | brick | 1 | - | os 580,-1147
 building | Shed, 38 Vicarage Lane, south | works | 1 | 3.2 | brick | 1 | - | os 602,-1156
+# The cemetery lodge is drawn by docs/east-london-cemetery.js.
+clear | 988.5,527 991.5,525.5 1000,525 1001.2,529.3 1003.2,530 1003.8,537 990,540 988.4,533

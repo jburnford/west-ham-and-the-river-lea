@@ -476,7 +476,12 @@
     "photo-bidder-1891": [
       "Bidder Street, 1891, photograph (Wikipedia)",
       "https://en.wikipedia.org/wiki/File:Bidder_Street_1891.jpg"
-    ]
+    ],
+    "parks-elc": [
+      "East London Cemetery (Parks & Gardens UK)",
+      "https://www.parksandgardens.org/places/east-london-cemetery-and-crematorium"
+    ],
+    "rmg-albion": ["Albion memorial, record M4931 (Royal Museums Greenwich)", "https://memorials.rmg.co.uk/m4931"]
   },
   "cards": {
     "odams": {
@@ -2128,8 +2133,12 @@
       "sources": ["vch-nonconformity"]
     },
     "east-london-cemetery": {
-      "text": ["A private cemetery opened in the 1870s, with two chapels."],
-      "sources": ["os"]
+      "text": [
+        "A company founded in 1871 laid out this cemetery for the growing eastern suburbs. It was a private business. In 1896 it had a manager and three chaplains: Church of England, Roman Catholic and Nonconformist.",
+        "In June 1898 a staging collapsed at the launch of HMS Albion at the Thames Ironworks, and 38 people died. A ship’s anchor marks their memorial here. It is not drawn, because its place was not found.",
+        "The drives, chapels, lodge and gate follow the map of the 1890s. The graves and trees are guesses, and no stone stands for a real person."
+      ],
+      "sources": ["parks-elc", "kellys-1896", "rmg-albion", "os"]
     },
     "two-brewers": {
       "text": ["Kelly’s directory of 1896 lists it at 197 High Street, Stratford."],
@@ -2939,7 +2948,9 @@
       "sources": ["os"]
     },
     "quadrant-street": {
-      "text": ["The sewage works began just behind this street. In 1897 it had 32 houses. By 1900 five of them were gone."],
+      "text": [
+        "The sewage works began just behind this street. In 1897 it had 32 houses. By 1900 five of them were gone."
+      ],
       "sources": ["moh1897", "moh1900"]
     }
   }

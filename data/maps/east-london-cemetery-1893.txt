@@ -1,0 +1,44 @@
+# East London Cemetery, Plaistow, read by eye on the Ordnance Survey five-foot plan of 1893-96, 26 December 2026.
+# Metres east of 538900, south of 183209. The plan prints no trees, shrubs or graves here: see scenes/east-london-cemetery/SOURCES.md.
+# ground | outline               the ditch, the sewer bank, Upper Road and the backs of Grange Road
+ground | 742,261 765.5,280 797,293 833,303 854,305 859,292 866,253 881,210 893,182 905,186 1024,266 1041,279 1138,342 1150,383 1169,449 1178,488 1180,502 995,545.5 947,557.5 920,563 748,570 743,522 744,496 741,451 738,428 733,378 733,337 735,267
+# path | name | width | centreline
+path | main drive | 5.5 | 942,398 947,430 955,469 961,500 966,525 968,536 971,552
+path | west drive | 6 | 911,295 888,304.5 861,316 834,328 815,335 802,344 793,355.5 788,369 788,383 792,399 796,419 802,451 807,494
+path | north drive | 6 | 931,293 956,289 984,289.5 1006,298 1022,298.5 1047,306 1062,316 1076,328 1082,346 1088,377 1097.5,424 1100.6,436
+path | north walk | 5.5 | 918,302 928,330 932,355
+path | west avenue | 5.5 | 790,409.5 880,388 913,382
+path | east avenue | 5.5 | 960,370 990,366 1082,348
+path | cross avenue, west | 5.5 | 807,494 819,492 953,467
+path | cross avenue, east | 5.5 | 953,467 963,462 1088,437 1100.6,436
+path | west walk to the wall | 5 | 807,494 813,512 820.5,557
+path | east walk to the wall | 5 | 1100.6,436 1107,470 1114,506
+path | south walk | 2.5 | 963,528.5 920,536 820.5,556.5
+path | way under the sewer | 5 | 1020,298.5 1028,287 1039,272
+path | lodge walk | 3.5 | 971,527 990,521.5 1008,518.5 1013,521.5 1014,527
+# round | name | x,z | outer radius | planted radius     where the drives meet
+round | north round | 918,289 | 13.5 | 7.5
+round | west round | 807.3,494 | 12 | 6.4
+round | east round | 1100.6,436 | 12 | 6.4
+round | round inside the gate | 975,532.5 | 9.5 | 5.2
+round | round the chapels | 936,377 | 24 | 0
+# court | outline               gravel between the gate and the lodge
+court | 963.5,528 966,524 981,525.5 984,530 989,533 989.5,537 981,540 973,542 974.6,551.5 966.8,552.6 964,539
+# plot | outline                planted ground round the chapels, and the slip beside the lodge
+plot | 930.8,365 928,363 924.5,364 920.7,367.6 918.4,372 918,378.7 919.4,384 921.3,386 933,385 933,372 932,368
+plot | 920.7,387.5 931.8,386.6 935,388.7 936.8,391.4 936,393.3 929.7,393.8 924.4,391.4
+plot | 940.3,370 937,366 937,362 939.3,360.7 944.5,360.5 949.8,362.8 954,368.6 955.5,375.5 954.6,381.9 950.9,387.7 945.6,391.4 942.4,391.4 941.7,389.3 943.5,382.4
+plot | 981.5,526.5 1007,520.6 1010.5,522.5 1008,526 1000,526.5 989,528.5 988,532
+# pier | x,z                    the four square piers of the gate, west to east: a side gate, the carriage gate, a side gate
+pier | 966.9,552
+pier | 969.2,551.5
+pier | 973.1,550.7
+pier | 974.8,550.3
+# wall | line                   front wall with railings; the plan draws it double
+wall | 947,557.5 966.5,552.1
+wall | 975.2,550.2 994.5,545.4
+# apron | outline               the curved approach from Grange Road
+apron | 966.9,552.5 974.8,551 976.5,558 980,566 986,573 1000,576.5 1000,580 955,588 953,585 960,581 965.5,575 967.5,566
+# lodge | outline               glass | x,z | x,z | width    glasshouses: two ends and the width
+lodge | 989.4,528 991.5,526.6 999.6,525.8 1000.5,530 1002.6,530.3 1003,536.4 990,538.8 989.2,533.2
+glass | 1024.2,525.2 | 1026,535.6 | 4.4

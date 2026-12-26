@@ -218,5 +218,8 @@ def dress(houses, touching):
             h["wing"] = wing
             # The front garden or area, to the back of the pavement.
             h["forecourt"] = round(float(min(h["room"] - 0.15, 12)), 2) if h["room"] > 1.1 and not h["shop"] else 0
+            # A house far back from any street, or a plain one with much ground before it, stands in a yard, not behind a garden hedge.
+            if h["forecourt"] > 6 and (not h["name"] or h["street"] + h["v"][0] > 24 or own in ("plain", "cottage")):
+                h["forecourt"] = 0
             for k in ("room",):
                 h.pop(k)

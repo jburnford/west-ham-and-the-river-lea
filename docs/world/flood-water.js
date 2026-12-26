@@ -35,7 +35,10 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
   geometry.setAttribute('depth', new THREE.BufferAttribute(depth, 1).setUsage(THREE.DynamicDrawUsage));
   geometry.setAttribute(
     'normal',
-    new THREE.BufferAttribute(new Float32Array(cells.length * 3).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)
+    new THREE.BufferAttribute(
+      new Float32Array(cells.length * 3).map((_, i) => (i % 3 === 1 ? 1 : 0)),
+      3
+    )
   );
   geometry.setIndex(index);
 
@@ -86,7 +89,13 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
           vec3 mud=mix(vec3(.135,.112,.078),vec3(.066,.058,.044),smoothstep(.1,1.6,vDepth));
           mud*=.8+.45*streak;
           outgoingLight=mix(mix(outgoingLight*.55,mud,.7),seen,fresnel);
-          ${onLand ? 'diffuseColor.a=mix(.72,.985,smoothstep(.02,.5,vDepth));' : ''}
+          ${
+            // A film of water has no hard edge: it breaks up over the grass, so the flat facets of the ground do not show.
+            onLand
+              ? `float film=vDepth+(fNoise(p*.45)*.6+fNoise(p*1.7)*.4-.5)*.09;
+          diffuseColor.a=mix(.72,.985,smoothstep(.02,.5,vDepth))*smoothstep(.0,.13,film);`
+              : ''
+          }
           #include <opaque_fragment>`
         );
     };

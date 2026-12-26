@@ -16,6 +16,7 @@ import { leaWest, loadLeaWest } from './lea-west.js';
 import { loadMarshDitches, marshDitches } from './marsh-ditches.js';
 import { loadMarshPlants, marshPlants } from './marsh-plants.js';
 import { loadWestHamPark, westHamPark } from './west-ham-park.js';
+import { eastLondonCemetery, loadEastLondonCemetery } from './east-london-cemetery.js';
 import { digLocks, leaLocks } from './lea-locks.js';
 import { livestock } from './livestock.js';
 import { streetStalls } from './street-stalls.js';
@@ -266,6 +267,7 @@ function populateDestinations() {
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
     ['Football grounds and Boleyn Castle', data.footballGrounds?.views ?? []],
     ['West Ham Park', data.westHamPark?.views ?? []],
+    ['East London Cemetery', data.eastLondonCemetery?.views ?? []],
     ['Locks', data.leaLocks?.views ?? []],
     ['Livestock and cress', data.livestock?.views ?? []],
     ['Bow Creek', data.bowCreek?.views ?? []],
@@ -1406,6 +1408,14 @@ function buildScene() {
   scene.userData.marshPlants = marshPlants({ THREE, scene, data: data.marshPlants, materials, lite });
   mark('west-ham-park');
   scene.userData.westHamPark = westHamPark({ THREE, scene, data: data.westHamPark, materials, lite });
+  mark('east-london-cemetery');
+  scene.userData.eastLondonCemetery = eastLondonCemetery({
+    THREE,
+    scene,
+    data: data.eastLondonCemetery,
+    materials,
+    lite,
+  });
   mark('lea-locks');
   scene.userData.leaLocks = leaLocks({ THREE, scene, data: data.leaLocks, materials, lite });
   mark('livestock');
@@ -1611,6 +1621,7 @@ try {
     pathsData,
     marshPlantsData,
     westHamParkData,
+    eastLondonCemeteryData,
     leaLocksData,
     livestockData,
     bowCreekData,
@@ -1665,6 +1676,7 @@ try {
     load('./data/paths.json'),
     loadMarshPlants(load),
     loadWestHamPark(load),
+    loadEastLondonCemetery(load),
     load('./data/lea-locks.json'),
     load('./data/livestock.json'),
     loadBowCreek(load),
@@ -1711,6 +1723,7 @@ try {
   data.footballGrounds = footballGroundsData;
   data.marshPlants = marshPlantsData;
   data.westHamPark = westHamParkData;
+  data.eastLondonCemetery = eastLondonCemeteryData;
   applyNorthStreets(data);
   data.silvertownTown = silvertownTownData;
   data.canningTown = canningTownData;
