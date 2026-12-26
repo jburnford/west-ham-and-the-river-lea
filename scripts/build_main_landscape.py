@@ -145,6 +145,11 @@ def marsh_at(points):
 # town, and dragged the ground east of it down to meet it. There the mesh takes the regional ground instead, brought to
 # the printed heights near it. Only where those heights lie (TOWN_BOXES); elsewhere the floor stays.
 FLOOR=-.1;TOWN_BOXES=[(-1600,-3850,3000,1700),(-1520,880,-1180,1520)];TOWN_FEATHER_M=60.;TOWN_WATER_BATTER=1.5
+# Stratford town centre and the streets east of it lie outside the marsh outline, so nothing ever drew their ground: the flat
+# placeholder stayed there, 2 to 5 m low, with a step all round. TOWN_GROUND (the outline once held back for them, and a
+# plot by the Limehouse Cut) is meshed like the rest, and the level field covers it.
+TOWN_GROUND=shapely.union_all([Polygon([(-345,-960),(-290,-1090),(-120,-1010),(40,-900),(320,-620),(640,-470),(650,-120),(480,60),(300,0),(60,-300),(-150,-640)]).buffer(1),shapely.box(-345,-956,256,-600),shapely.box(-1415,985,-1215,1375)])
+shapely.prepare(TOWN_GROUND)
 _marks=np.array(read('data/maps/borough-ground-heights-1893.json')['heights'],float)
 _mark_tree=cKDTree(_marks[:,:2])
 _mark_step=(_marks[:,2]+os_register['datum']['liverpoolToNewlynFeet'])*os_register['datum']['footMetres']-os_register['datum']['odnMinusSceneYMetres']-sample(filled,_marks[:,:2])
@@ -877,6 +882,11 @@ east,north=np.meshgrid(np.arange(e0+step/2,e1,step),np.arange(n1-step/2,n0,-step
 unpadded=footprint_tree.query(shapely.points(points),predicate='dwithin',distance=step*np.sqrt(2))
 held=np.unique(unpadded[0][~np.isfinite(footprint_caps[unpadded[1]])]);values[held]=base(points[held],edges=False)
 values=raise_to_made_ground('level',points,values).reshape(shape)
+# The old streets that run on past that reach must not leave the field half way: they stood on a step at its edge.
+_old_roads=shapely.polygons(np.array([t for ts in infra['roadSurfaces'].values() for t in ts]+infra['shoulderTriangles']+infra['pathTriangles'],dtype=float))
+_reach=shapely.union_all(np.r_[shapely.buffer(TOWN_GROUND,80),shapely.buffer(_old_roads[shapely.dwithin(_old_roads,TOWN_GROUND,250)],30)]);shapely.prepare(_reach)
+_town=shapely.intersects(_reach,shapely.points(points))&(support.ravel()<.999)&~shapely.contains_xy(water,points[:,0],points[:,1]);_floor=floor_at(points[_town]);_w=support.ravel()[_town]
+values.reshape(-1)[_town]=_floor+_w*(values.reshape(-1)[_town]-_floor);support.reshape(-1)[_town]=1
 values.astype('<f4').tofile(OUT/'main-landscape-1900.level.f32');files['level']='main-landscape-1900.level.f32';support.astype('<f4').tofile(OUT/'main-landscape-1900.weight.f32');files['weight']='main-landscape-1900.weight.f32'
 # Existing flat placeholder polygons need interior vertices, not just raised edges.
 outline=local(Polygon(meta['regionalMarshBaseline']['config']['outlineBNG']))
@@ -886,7 +896,7 @@ original_base=geometry(system['baseGround']);original_regional=geometry(system['
 # grids are aligned (5 m divides 20 m) and meet along the edge of terrace_mesh, where the fine vertices take the
 # coarse surface (below), so no crack opens along the join.
 zx0,zz0,zx1,zz1=TERRACE_ZONE;terrace_mesh=box(zx0-TERRACE_FEATHER_M,zz0-TERRACE_FEATHER_M,zx1,zz1+TERRACE_FEATHER_M)
-area=original_base.union(original_regional).intersection(outline.union(terrace_mesh)).difference(water)
+area=original_base.union(original_regional).intersection(outline.union(terrace_mesh).union(TOWN_GROUND)).difference(water)
 # The join with the river-network mesh (task E, F1). The network mesh is a rectangle and the river-system mesh stops
 # short of it, irregularly, by up to about 4 m; only the 20 m mesh covered the gap, so a bank crossing the network's
 # edge was drawn there by a 20 m triangle falling from the crest to its water-edge vertex: the Waterworks River bank at

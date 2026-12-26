@@ -15,6 +15,7 @@ import { loadSilvertownTown, silvertownGround, silvertownTown } from './silverto
 import { leaWest, loadLeaWest } from './lea-west.js';
 import { loadMarshDitches, marshDitches } from './marsh-ditches.js';
 import { loadMarshPlants, marshPlants } from './marsh-plants.js';
+import { loadWestHamPark, westHamPark } from './west-ham-park.js';
 import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
@@ -260,6 +261,7 @@ function populateDestinations() {
     ['Stratford Works and Temple Mills', data.stratfordWorks?.views ?? []],
     ['Plaistow, Upton Park and Forest Gate', data.boroughRailways?.views ?? []],
     ['Football grounds and Boleyn Castle', data.footballGrounds?.views ?? []],
+    ['West Ham Park', data.westHamPark?.views ?? []],
     ['Stratford to Plaistow streets', data.northStreets?.views ?? []],
     ['Coal traffic', data.coalTraffic.views],
     ['Bridges', bridgeViews],
@@ -1392,6 +1394,8 @@ function buildScene() {
   scene.userData.walmsleyFactories = walmsleyFactories({ ...works, data: walmsley });
   mark('marsh-plants');
   scene.userData.marshPlants = marshPlants({ THREE, scene, data: data.marshPlants, materials, lite });
+  mark('west-ham-park');
+  scene.userData.westHamPark = westHamPark({ THREE, scene, data: data.westHamPark, materials, lite });
   mark(null);
   batchStatic();
   const tidalMeshes = [],
@@ -1590,6 +1594,7 @@ try {
     poplarData,
     pathsData,
     marshPlantsData,
+    westHamParkData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
     loadTerrain(load),
@@ -1639,6 +1644,7 @@ try {
     loadSilvertownTown(load, 'poplar'),
     load('./data/paths.json'),
     loadMarshPlants(load),
+    loadWestHamPark(load),
   ]);
   data = groundPlan;
   data.terrain = terrain;
@@ -1674,6 +1680,7 @@ try {
   data.northStreets = northStreetsData;
   data.footballGrounds = footballGroundsData;
   data.marshPlants = marshPlantsData;
+  data.westHamPark = westHamParkData;
   applyNorthStreets(data);
   data.silvertownTown = silvertownTownData;
   data.canningTown = canningTownData;

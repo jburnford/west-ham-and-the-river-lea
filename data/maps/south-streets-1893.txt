@@ -32,7 +32,7 @@ Creek Street | 6 | 318,1690 340,1655
 ^Barking Road, station | 18 | 508,1658 567,1620 610,1590 667,1550 707,1517 743,1486
 Barking Road, Public Library to Star Lane | =22 | 707,1514 743,1486 817,1432 884,1382 913,1359 1000,1295 1049,1258 1121,1205 1172,1162 1235,1115 1267,1092 1300,1063
 Barking Road, Plaistow | 18 | 1267,1092 1300,1063 1353,1020 1407,975 1453,938 1500,900 1533,873 1600,838 1657,793 1710,737 1760,687 1813,633 1855,588
-Beckton Road | =17 | 884,1384 920,1400 953,1420 993,1447 1040,1463 1100,1466 1150,1464 1233,1460 1347,1452 1450,1445 1557,1440 1600,1436 1690,1433 1800,1438 1933,1444 2100,1450 2215,1454 2290,1457
+Beckton Road | =17 | 884,1384 920,1400 953,1420 993,1447 1040,1463 1100,1466 1150,1464 1233,1460 1347,1452 1450,1445 1557,1440 1600,1436 1690,1433 1800,1438 1933,1444 2100,1450 2215,1454 2290,1458 2350,1463 2467,1469 2560,1472 2650,1475 2785,1480 2901,1485 3000,1489
 # Malmesbury Road to Hermit Road
 Malmesbury Road | 9 | 327,1180 328,1200 330,1267 334,1303 348,1357 363,1407 383,1443 410,1460 447,1470 497,1480 543,1487 573,1489 600,1487 623,1477 650,1457 673,1438 703,1420 733,1398 767,1373 815,1346
 Avondale Road | 8 | 332,1273 387,1272 431,1269
@@ -45,9 +45,16 @@ Liverpool Road | 8 | 480,1175 485,1270 493,1377 497,1480
 Dale Road | 8 | 532,1180 535,1257 538,1297 543,1373 548,1487
 Clifton Road | 8 | 585,1193 590,1290 595,1357 600,1400 602,1486
 # Tracks over the marsh
-Malmesbury Road, laid out? | =8 | 327,1180 322,1118
-Percy Road, laid out? | =8 | 430,1225 428,1200
-Dale Road, laid out? | =8 | 532,1180 530,1165
+Malmesbury Road, laid out? | =8 | 327,1180 322,1115
+Percy Road, laid out? | =8 | 430,1225 428,1200 425,1113
+Dale Road, laid out? | =8 | 532,1180 530,1160
+Liverpool Road, laid out? | =8 | 480,1175 478,1134
+Clifton Road, laid out? | =8 | 585,1193 584,1182
+# Star Lane was open field west of Baron Road when the plan was surveyed. The later 1:12,500 sheet carries it past the board school
+# to Manor Road, south of the ditch. It is drawn here as a dirt road because the school (on the plan) and the streets laid out
+# towards it need a way in; the year it was made is not known.
+Star Lane, west? | =9 | 262,1114 322,1115 380,1115 425,1113 452,1122 478,1134 530,1160 584,1182 610,1191 633,1211
+School lane, Star Lane? | =5 | 425,1113 422,1092
 # (A track from Manor Road to the marsh school is on the plan at 259,1040 to 447,998; the Memorial Grounds of 1897 were laid over it.)
 Prospect Farm track? | =5 | 71,1046 130,1061 195,1074 207,1090 211,1100
 Path across the marsh? | =4 | 130,757 120,800 100,900 85,960 71,1046 71,1130

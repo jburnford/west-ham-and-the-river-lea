@@ -56,6 +56,15 @@
       "Farewell, Boleyn Ground (FourFourTwo, 2016)",
       "https://www.fourfourtwo.com/features/farewell-boleyn-ground-charting-rise-ex-castle-made-kings-e13"
     ],
+    "park-trail": [
+      "West Ham Park History Trail (City of London, 2008)",
+      "https://www.cityoflondon.gov.uk/things-to-do/green-spaces/west-ham-park"
+    ],
+    "park-register": ["West Ham Park (Parks and Gardens UK)", "https://www.parksandgardens.org/places/west-ham-park"],
+    "wellcome-upton": [
+      "Upton House, birthplace of Joseph Lister (Wellcome Collection)",
+      "https://wellcomecollection.org/works/rvj98zvq"
+    ],
     "velodromes": [
       "Canning Town Memorial Grounds (Old Velodromes)",
       "https://oldvelodromes.co.uk/HTML%20tracks/315.html"
@@ -1825,7 +1834,25 @@
       "sources": ["vch-growth", "study"]
     },
     "west-ham-park": {
-      "text": ["The largest park in the borough, on the south side of Ham Park Road."],
+      "text": [
+        "In the 1760s the Quaker doctor John Fothergill filled these grounds with rare plants from around the world. The banker Samuel Gurney bought them in 1812.",
+        "In the 1870s his grandson John Gurney offered the estate for a public park. The Gurney family, the City of London and local subscribers paid for it, and it opened on 20 July 1874.",
+        "Every tree here stands where the map of the 1890s marks one. Their kinds and heights are guesses."
+      ],
+      "sources": ["park-trail", "park-register", "os"]
+    },
+    "ham-house": {
+      "text": [
+        "Dr Fothergill’s house, later the Gurneys’, stood here until 1872. It had once been called Upton House, like the one across the lane. A cairn and drinking fountains mark the place."
+      ],
+      "sources": ["park-register", "os"]
+    },
+    "park-bandstand": {
+      "text": ["Put up in 1882. The map gives its place and its eight sides; its look here is a guess."],
+      "sources": ["park-register", "os"]
+    },
+    "park-refreshment-house": {
+      "text": ["The map draws an eight-sided building with a covered edge all round. The rest is a guess."],
       "sources": ["os"]
     },
     "town-hall": {
@@ -2032,8 +2059,10 @@
       "sources": ["vch-churches"]
     },
     "upton-house": {
-      "text": ["A country house of 1731 that became the vicarage of St Peter’s."],
-      "sources": ["vch-houses"]
+      "text": [
+        "A country house of 1731 that became the vicarage of St Peter’s. Joseph Lister, who brought antiseptics into surgery, was born here in 1827."
+      ],
+      "sources": ["vch-houses", "wellcome-upton"]
     },
     "st-mary-s-church-plaistow": {
       "text": ["A large brick church by Arthur Blomfield, finished in 1894. It replaced a small one of 1830."],

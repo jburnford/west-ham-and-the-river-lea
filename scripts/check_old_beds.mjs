@@ -19,14 +19,24 @@ for (const [name, rows] of Object.entries(raised)) {
   for (const i of [0, -1])
     if (kept(name, before.at(i)[s]))
       assert.equal(after.at(i)[2], before.at(i)[2], `${name} still meets its neighbours`);
+  // The lift adds points of its own: the old line is read between its points.
+  const old = (d) => {
+    const j = Math.min(Math.max(1, before.findIndex((q) => q[s] >= d)), before.length - 1),
+      [a, b] = [before[j - 1], before[j]];
+    return a[2] + (b[2] - a[2]) * Math.min(1, Math.max(0, (d - a[s]) / (b[s] - a[s] || 1)));
+  };
   let most = 0,
     grade = 0;
   after.forEach((q, i) => {
     if (!kept(name, q[s])) return;
     const [d, lift] = rows.reduce((a, b) => (Math.abs(b[0] - q[s]) < Math.abs(a[0] - q[s]) ? b : a));
     if (Math.abs(d - q[s]) < 1.6) most = Math.max(most, Math.abs(lift));
-    if (i && kept(name, after[i - 1][s]) && q[s] - after[i - 1][s] > 1)
-      grade = Math.max(grade, Math.abs(q[2] - after[i - 1][2]) / (q[s] - after[i - 1][s]));
+    if (i && kept(name, after[i - 1][s]) && q[s] - after[i - 1][s] > 1) {
+      const run = q[s] - after[i - 1][s],
+        now = Math.abs(q[2] - after[i - 1][2]) / run,
+        was = Math.abs(old(q[s]) - old(after[i - 1][s])) / run;
+      if (now > was + 1e-6) grade = Math.max(grade, now); // the lift itself; a steeper old climb is not its doing
+    }
   });
   assert.ok(most > top - 0.15, `${name} is moved ${most} m of ${top} m`);
   assert.ok(grade < 1 / 38, `${name} climbs at 1 in ${(1 / grade).toFixed(0)}`);

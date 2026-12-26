@@ -133,7 +133,8 @@ def outlines(name):
     missing = [Polygon(r).buffer(0) for r in json.loads((ROOT / WEST_MISSING).read_text())["rings"]] if west else north_houses.missing() if north else []
     borough = shapely.transform(shape(json.loads((ROOT / BOROUGH).read_text())["features"][0]["geometry"]), lambda p: np.column_stack([p[:, 0] - E0, N0 - p[:, 1]])).buffer(0)
     shapely.prepare(borough)
-    shapes = [g for g in [*footprints(), *missing] if g.area >= 3 and not g.buffer(-0.3).is_empty and near.intersects(g) and borough.contains(g.centroid) != west and not SILVERTOWN.contains(g.centroid)]
+    thin = lambda g: g.length > 60 and 2 * g.area / g.length < 1  # a wall or a line of the map, not a building
+    shapes = [g for g in [*footprints(), *missing] if g.area >= 3 and not thin(g) and not g.buffer(-0.3).is_empty and near.intersects(g) and borough.contains(g.centroid) != west and not SILVERTOWN.contains(g.centroid)]
     lead = list(range(len(shapes)))
 
     def top(i):

@@ -35,7 +35,7 @@ JOIN = 130  # metres over which the new ground meets the old
 SPAN = 5.2  # half the length of a bridge beyond the tracks is at least this
 # The ground replaced: east and north of the marsh, and west of Bow above the Limehouse Cut.
 # Older lines the ground covers in places, and the stretch that may be lifted: clear of the pass under the main line.
-RAISED = (("North London / Victoria Park branch connection", 300, 1700), ("Abbey Mills junction curve", 0, 300))
+RAISED = (("North London / Victoria Park branch connection", 300, 1700), ("Abbey Mills junction curve", 0, 300), ("Great Eastern Railway, Woolwich branch", 150, 440))
 REGIONS = [box(-1500, -6500, 7200, 1750), box(-6500, -2700, -700, 2600)]
 
 
@@ -147,7 +147,7 @@ def build():
     # What is replaced: the flat plain, wherever no shaped ground already lies over it.
     planes = shapely.union_all([polygons(ground.last[k]) for k in ("replacementBaseGround", "replacementRegionalGround")]).buffer(0)
     region = shapely.union_all(REGIONS)
-    keep = shapely.union_all([Polygon(points(r[0])) for r in rows["keep"]])
+    keep = shapely.union_all([Polygon(points(r[0])) for r in rows.get("keep", [])])
     plain = planes.intersection(region)
     drawn = ground.everything()
     lo, hi = drawn[:, :, [0, 2]].min(1), drawn[:, :, [0, 2]].max(1)
@@ -260,7 +260,7 @@ def build():
             out = shapely.distance(site, shapely.points(xz[near]))
             f = works.surface(xz[near]) - 0.1
             cut = np.where(out == 0, np.minimum(y[near], f - 0.6), np.clip(y[near], f - out / SLOPE, f + out / SLOPE))
-            y[near] += (cut - y[near]) * tie[near]
+            y[near] += (cut - y[near]) * np.where(out == 0, 1, tie[near])  # under the works even the rim gives way
         return np.where(np.isfinite(bed), np.minimum(y, y + (bed - y) * tie), y)  # the bank of one line never lies on the next
 
     # The mesh: fine along the lines and their bridges, coarse away from them.

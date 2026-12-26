@@ -65,6 +65,7 @@ class West:
         self.under = shapely.union_all([g for _, g, _ in self.unders])
         self.zones = [(name, kind, float(slope), poly(t)) for name, kind, slope, t in rows["zone"]]
         self.zones += [(name, "rail", float(slope), LineString(points(t)).buffer(float(half), cap_style="flat", join_style="mitre")) for name, slope, half, t in rows["corridor"]]
+        self.lines = {name: LineString(points(t)) for name, _, _, t in rows["corridor"]}
         everywhere = np.array(inputs.json(HEIGHTS)["heights"])
         printed = np.column_stack([everywhere[:, :2], level_of(everywhere[:, 2])])
         own = np.array([[*points(at)[0], level_of(float(ft.strip("~")))] for at, ft in rows["mark"]])
@@ -82,6 +83,11 @@ class West:
                 m = np.concatenate([m, printed[inside(g, printed)]])
             if kind == "low":  # the marks on the bridge above are not its own
                 m = m[~inside(shapely.union_all([z[3] for z in self.zones if z[1] == "rail"]), m)]
+            if name in self.lines and len(m) > 1:  # nor those of a road beneath: off the climb by more than a storey
+                s = np.argsort(shapely.line_locate_point(self.lines[name], shapely.points(m[:, :2])))
+                m = m[s]
+                y = m[:, 2]
+                m = m[~np.r_[False, (y[1:-1] < np.minimum(y[:-2], y[2:]) - 2.5), False]]
             assert len(m), f"no level in {name}"
             self.marks[name] = m
         self.tracked = shapely.union_all([g for _, kind, _, g in self.zones if kind in ("rail", "low", "flat")])
@@ -94,6 +100,11 @@ class West:
         self.old = None  # set by the builder: the ground drawn before, at the seam
 
     def zone(self, name, xz):
+        if name in self.lines:  # an even climb from mark to mark along the line
+            m, line = self.marks[name], self.lines[name]
+            s = shapely.line_locate_point(line, shapely.points(m[:, :2]))
+            o = np.argsort(s)
+            return np.interp(shapely.line_locate_point(line, shapely.points(np.asarray(xz, float).reshape(-1, 2))), s[o], m[o, 2])
         # A line that dives under another has its marks close together, and each counts only near by.
         return weighted(self.marks[name], xz, *((4, 150) if any(name == n and kind == "low" for n, kind, *_ in self.zones) else (8, 1500)))
 

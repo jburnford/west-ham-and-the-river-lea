@@ -46,11 +46,11 @@
     "data/maps/silvertown-anglo-shoreline.geojson": "7a268fcbf4192c60c210a026fc9a642c545ce88ee5bd8fca353127f413ede9c0",
     "data/maps/thames-victoria-lock-shoreline.geojson": "55de35b3763a7c0ad9a6fc56b91b0b82ec8819deff642998aafa65283872c142",
     "docs/data/river-system-1900.json": "3b4b96760a0bfb315be76d9e5129514f412d981c8a7ec81f9d9866548c70f02f",
-    "docs/data/main-landscape-1900.json": "ec2196b6857b86244f424f6fdf5a20e0a562891dfaee63c2246e494defa4887f",
+    "docs/data/main-landscape-1900.json": "341f59691da54660639d4fd45b0f181f4a42f6f736ba1b729be3751dfc1bb95f",
     "docs/data/regional-footprints/index.json": "60feb6ed537800b0074c5a5fa42c92680b50293b32bd000385c8e158a3663285",
-    "docs/data/main-landscape-1900.background.f32": "239e3119e9ad128ce152d1ead45f697f4b46f1e988b698b6c9812d69074c679d",
+    "docs/data/main-landscape-1900.background.f32": "327b4219bbaa90b2d65965ed212c0b892659aad62981a10745bceae1c8331925",
     "docs/data/river-system-1900.f32": "cb69d4889cec51b5ddc567c79693e9ccb41bfb3f9e508228b85f825bcbe686a6",
-    "docs/data/main-landscape-1900.system.f32": "a434c0a2fdbd534ae798f7b8724a87f793008096a70a958c7170e3050e485402",
+    "docs/data/main-landscape-1900.system.f32": "e5bca9592173c4143a9cb6ef2c07702dc8dfdc38b984992cc91b7deaa6b280ea",
     "docs/data/river-system-1900.u32.bin": "09e1a7176da8497153c5896fc9714e7d35307022997c2a19d3b7788ea36db67c",
     "docs/data/terrain-1900.json": "ef1754cbfc6728215d041d25629ba4f3c7ee6739e2a353b06d91fefedecfd880"
   },
@@ -9925,147 +9925,147 @@
   ],
   "groundCuts": {
     "background": {
-      "sourceVertices": 741144,
-      "sourceTriangles": 247048,
+      "sourceVertices": 806478,
+      "sourceTriangles": 268826,
       "dropTriangleRanges": [
         [
-          61783,
+          63773,
           7
         ],
         [
-          62070,
+          64060,
           7
         ],
         [
-          62088,
+          64078,
           7
         ],
         [
-          62098,
+          64088,
           25
         ],
         [
-          62386,
+          64376,
           12
         ],
         [
-          62404,
+          64394,
           1
         ],
         [
-          62407,
+          64397,
           14
         ],
         [
-          62438,
+          64428,
           3
         ],
         [
-          62681,
+          64671,
           12
         ],
         [
-          62694,
+          64684,
           18
         ],
         [
-          62719,
+          64709,
           4
         ],
         [
-          62968,
+          64958,
           18
         ],
         [
-          62989,
+          64979,
           3
         ],
         [
-          63235,
+          65225,
           18
         ],
         [
-          63497,
+          65487,
           8
         ],
         [
-          66346,
+          68336,
           8
         ],
         [
-          66569,
+          68559,
           12
         ],
         [
-          66796,
+          68786,
           14
         ],
         [
-          67024,
+          69014,
           15
         ],
         [
-          67256,
+          69246,
           15
         ],
         [
-          67490,
+          69480,
           21
         ],
         [
-          67725,
+          69715,
           21
         ],
         [
-          67959,
+          69949,
           23
         ],
         [
-          68194,
+          70184,
           26
         ],
         [
-          68429,
+          70419,
           24
         ],
         [
-          68661,
+          70651,
           26
         ],
         [
-          68893,
+          70883,
           24
         ],
         [
-          69122,
+          71112,
           26
         ],
         [
-          69351,
+          71341,
           27
         ],
         [
-          69579,
+          71569,
           27
         ],
         [
-          69805,
+          71795,
           27
         ],
         [
-          70029,
+          72019,
           27
         ],
         [
-          70251,
+          72241,
           68
         ],
         [
-          70512,
+          72502,
           111
         ],
         [
-          70816,
+          72806,
           84
         ]
       ],

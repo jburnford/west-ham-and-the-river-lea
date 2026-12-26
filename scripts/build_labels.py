@@ -189,7 +189,8 @@ for key, name, kind, x, y, z, rank in [("silvertown-gasworks", "Silvertown gas w
                                        ("constance-street", "Constance Street", "street", 3190, 5, 2990, 2)]:
     add(name, kind, x, y, z, rank, key)
 for key, name, x, y, z, rank in [("boleyn-ground", "Boleyn Ground (from 1904)", 2674, 14, -205, 1), ("boleyn-castle", "Boleyn Castle", 2520, 24, -262, 1), ("boleyn-tower", "Anne Boleyn’s Tower", 2515, 25, -214, 2),
-                               ("memorial-grounds", "Memorial Grounds", 346, 10, 931, 1)]:
+                               ("memorial-grounds", "Memorial Grounds", 346, 10, 931, 1),
+                               ("ham-house", "Site of Ham House", 1370, 13, -881, 3), ("park-bandstand", "Bandstand", 1221.5, 17, -887, 3), ("park-refreshment-house", "Refreshment House", 1293, 18, -897.5, 3)]:
     add(name, "place", x, y, z, rank, key)
 add("Entrance to the Victoria Dock", "place", 985, 8, 2816, 2, "victoria-dock-entrance")
 add("Coal depot", "works", 1462, 10, 2700, 1)

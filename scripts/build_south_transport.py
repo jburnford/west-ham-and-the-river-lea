@@ -186,7 +186,25 @@ def build():
     print("level crossings", [(c["name"], round(c["level"], 2), len(c["tracks"])) for c in crossings])
 
     def mesh(g, height, lift, step, name):
-        nodes = [shapely.get_coordinates(shapely.segmentize(g, step))]
+        """The surface draped over the ground; where a bank or a step in the ground would show through, it takes more points."""
+        x0, z0, x1, z1 = g.bounds
+        probes = np.stack(np.meshgrid(np.arange(x0, x1, 2.5), np.arange(z0, z1, 2.5)), -1).reshape(-1, 2)
+        shapely.prepare(g)
+        probes = probes[shapely.contains_xy(g, *probes.T)]
+        want, extra = height(probes) + lift, np.empty((0, 2))
+        for turn in range(4):
+            out = drape(g, height, lift, step, name, extra)
+            v = np.fromfile(OUT / out["positionFile"], "<f4").reshape(-1, 3)
+            drawn = sampler(v[np.fromfile(OUT / out["indexFile"], "<u4").reshape(-1, 3)].astype(float))(probes)
+            poor = np.isfinite(drawn) & ((want - drawn > lift - 0.06) | (drawn - want > 0.35))
+            print(name, "mesh", out["triangles"], "triangles;", int(poor.sum()), "of", len(probes), "places off the ground, most", round(float(np.max(np.where(np.isfinite(drawn), want - drawn, 0))), 2))
+            if turn == 3 or not poor.any():
+                return out
+            extra = np.concatenate([extra, *[probes[poor] + d for d in ((0, 0), (1.2, 0), (-1.2, 0), (0, 1.2), (0, -1.2))]])
+            extra = extra[shapely.contains_xy(g, *extra.T)]
+
+    def drape(g, height, lift, step, name, extra):
+        nodes = [shapely.get_coordinates(shapely.segmentize(g, step)), extra]
         x0, z0, x1, z1 = g.bounds
         grid = np.stack(np.meshgrid(np.arange(x0, x1, step), np.arange(z0, z1, step)), -1).reshape(-1, 2)
         shapely.prepare(g)

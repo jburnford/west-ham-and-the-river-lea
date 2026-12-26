@@ -148,7 +148,7 @@ building | Steam laundry | works | 1 | 6 | brick | 1 | - | os 1722,-1524
 building | Ursuline Convent | house | 3 | 9.5 | brick | 1 | - | os 1729,-1332
 building | Ursuline Convent school | school | 2 | 8 | brick | 1 | - | os 1733,-1310
 building | Ursuline Convent, east building | school | 2 | 8 | brick | 1 | - | os 1817,-1327
-building | Upton House, St Peter's Vicarage | house | 3 | 9 | brick | 1 | - | os 1513,-1026
+building | Upton House, St Peter's Vicarage | house | 2 | 8.5 | redbrick | 1 | - | os 1513,-1026
 building | St Antony's Roman Catholic Church | church | 1 | 11.5 | brick | 1 | ridge=26,-5 | 1624.2,-1041.4 1641.2,-1044.2 1667.6,-1049.7 1670.4,-1040.3 1674.8,-1038.2 1674.2,-1031 1672.6,-1025.5 1667.6,-1021.6 1636.2,-1016.8 1637.4,-1022.6 1635.6,-1033.4 1626,-1035
 building | St Antony's Church, friars' choir | church | 1 | 8.5 | brick | 1 | - | 1606.7,-1028.5 1635.2,-1033.2 1637,-1023 1632.4,-1016.8 1612.5,-1011 1611.5,-1018.6 1608.3,-1019
 building | Franciscan Monastery, Upton | hall | 3 | 10 | brick | 1 | - | os 1668,-995
@@ -375,3 +375,8 @@ building | School, Stratford High Street | school | 2 | 9 | brick | 1 | - | os -
 
 # The yard of the sheds south of Abbey Lane, inside the boundaries the plan draws, and open to the lane.
 yard | -396,-159 -417,-158 -441,-168 -449,-151 -478,-124 -472,-112 -440,-126 -408,-145
+# West Ham Park: its bandstand, refreshment house and urinals are drawn by build_west_ham_park.py
+clear | 1213.5,-895 1229.5,-895 1229.5,-879 1213.5,-879
+clear | 1281,-910 1305,-910 1305,-886 1281,-886
+clear | 1275.5,-865 1287.5,-865 1287.5,-853 1275.5,-853
+clear | 837.5,-791 845.5,-791 845.5,-783 837.5,-783
