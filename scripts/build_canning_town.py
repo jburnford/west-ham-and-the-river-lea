@@ -334,7 +334,15 @@ def build(NAME):
     fronts = [(style, float(reach), LineString(points(line))) for style, reach, line in register["front"]]
     low = []
     if place.north:
+        # The rivers: the old core's channels are in the first ground plan, the rest in the river system.
+        channels = inputs.json("docs/data/ground-plan.json")["rivers"] + inputs.json("docs/data/factory-buildings.json")["westContext"]["rivers"]
+        system = inputs.json("docs/data/river-system-1900.json")
+        wet = [Polygon(p[0], p[1:]).buffer(0) for c in channels for p in c["polygons"]] + [polygons(system[k]) for k in ("waterPolygons", "tidalWaterPolygons")]
+        wet = shapely.union_all(wet).intersection(REGION.buffer(80))
         houses, sheds, spare, low = north_houses.raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, [Point(points(p[3][3:] if p[3].startswith("os ") else p[3])[0]) for p in register["pub"]], streets, 1 if place.west else 3)
+        for h in houses:  # no garden hedge reaches over the water
+            if h["forecourt"] and north_houses.garden(h).distance(wet) < 1:
+                h["forecourt"] = 0
     else:
         houses, sheds, spare = raise_houses(shapes, used, turns, touching, tree, road, floor, is_shop)
     high = shapely.union_all([l for n, l, _ in streets if n == "Stratford High Street"]) if place.north and not place.west else Polygon()
@@ -407,11 +415,8 @@ def build(NAME):
         flags = [Polygon([q[:2] for q in t]) for t in infra["shoulderTriangles"] + infra["pathTriangles"]]
         flags = [flags[i] for i in np.unique(STRtree(flags).query(old, predicate="dwithin", distance=14)[1])] if old else []
         cut = cut.union(shapely.union_all(shapely.buffer(flags, 0.02)))
-    if place.north:  # no trodden earth on the rivers: the old core's channels are in the first ground plan, the rest in the river system
-        channels = inputs.json("docs/data/ground-plan.json")["rivers"] + inputs.json("docs/data/factory-buildings.json")["westContext"]["rivers"]
-        system = inputs.json("docs/data/river-system-1900.json")
-        wet = [Polygon(p[0], p[1:]).buffer(0) for c in channels for p in c["polygons"]] + [polygons(system[k]) for k in ("waterPolygons", "tidalWaterPolygons")]
-        cut = cut.union(shapely.union_all(wet).intersection(REGION.buffer(80)).buffer(3))
+    if place.north:  # no trodden earth on the rivers
+        cut = cut.union(wet.buffer(3))
     snap = lambda g: shapely.set_precision(g, 0.001)
     town, cut = snap(town), snap(cut)
     earth = town.buffer(12, quad_segs=3).buffer(-8.5, quad_segs=3).union(town.buffer(3, quad_segs=3)).intersection(REGION.buffer(60)).difference(cut).buffer(-0.3).buffer(0.3)

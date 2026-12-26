@@ -89,7 +89,12 @@ def cells(a):
 def terrain():
     ground, water = drawn()
     # Docks and basins stand behind their gates. Ditches and mill ponds are not part of the flood: their surface counts as ground.
+    # So does the water that the locks hold up (scripts/build_water_levels.py), as high as it is.
     dock, tidal = water > 2.2, (water > -90) & (water < 0.2)
+    j, i = np.nonzero(dock)
+    held = shapely.union_all([shapely.Polygon(p[0], p[1:]).buffer(STEP) for pound in json.loads((ROOT / "docs/data/water-levels.json").read_text())["pounds"] for p in pound["polygons"]])
+    shapely.prepare(held)
+    dock[j, i] = ~shapely.contains_xy(held, X0 + (i + 0.5) * STEP, Z0 + (j + 0.5) * STEP)
     still = (water > -90) & ~dock & ~tidal
     g = ground.copy()
     g[dock] = np.maximum(g[dock], 3.9)

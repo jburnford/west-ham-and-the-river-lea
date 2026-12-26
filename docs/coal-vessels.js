@@ -388,7 +388,7 @@ export function coalVessels({ THREE, scene, spec, materials, tideLow, waterLevel
       mode = v.water;
     const g = new THREE.Group();
     g.name = v.label;
-    g.position.set(v.x, mode === 'tidal' ? tideLow : waterLevel, v.z);
+    g.position.set(v.x, mode === 'tidal' ? tideLow : waterLevel(v.x, v.z), v.z);
     g.rotation.y = (v.heading * Math.PI) / 180;
     g.userData.vesselId = v.id;
     fleet.add(g);
@@ -775,7 +775,7 @@ export function coalVessels({ THREE, scene, spec, materials, tideLow, waterLevel
     const start = vesselPoint(a.vessel, 0, a.form.length * 0.43);
     const end = vesselPoint(b.vessel, 0, -b.form.length * 0.43);
     const mode = a.vessel.water;
-    const y = mode === 'tidal' ? tideLow : waterLevel;
+    const y = mode === 'tidal' ? tideLow : waterLevel(a.vessel.x, a.vessel.z);
     rope(
       fleet,
       [

@@ -18,6 +18,7 @@ import { loadMarshPlants, marshPlants } from './marsh-plants.js';
 import { loadWestHamPark, westHamPark } from './west-ham-park.js';
 import { eastLondonCemetery, loadEastLondonCemetery } from './east-london-cemetery.js';
 import { digLocks, leaLocks } from './lea-locks.js';
+import { holdWater, stillLevel, waterLevels } from './water-levels.js';
 import { livestock } from './livestock.js';
 import { streetStalls } from './street-stalls.js';
 import { bowCreek, digBowCreek, loadBowCreek } from './bow-creek.js';
@@ -1103,7 +1104,7 @@ function buildScene() {
     spec: data.coalTraffic,
     materials,
     tideLow: data.riverNetwork.tide.low,
-    waterLevel: data.riverSystem.waterLevel,
+    waterLevel: (x, z) => stillLevel(data, x, z),
     lite,
   });
   mark('waterfront');
@@ -1418,6 +1419,8 @@ function buildScene() {
   });
   mark('lea-locks');
   scene.userData.leaLocks = leaLocks({ THREE, scene, data: data.leaLocks, materials, lite });
+  mark('water-levels');
+  scene.userData.waterLevels = waterLevels({ THREE, scene, data: data.waterLevels, materials });
   mark('livestock');
   scene.userData.livestock = livestock({ THREE, scene, data: data.livestock, materials, lite });
   mark('street-stalls');
@@ -1626,6 +1629,7 @@ try {
     livestockData,
     bowCreekData,
     streetStallsData,
+    waterLevelsData,
   ] = await Promise.all([
     load('./data/ground-plan.json'),
     loadTerrain(load),
@@ -1681,6 +1685,7 @@ try {
     load('./data/livestock.json'),
     loadBowCreek(load),
     load('./data/street-stalls.json'),
+    load('./data/water-levels.json'),
   ]);
   data = groundPlan;
   data.terrain = terrain;
@@ -1709,6 +1714,8 @@ try {
   data.livestock = livestockData;
   data.bowCreek = bowCreekData;
   data.streetStalls = streetStallsData;
+  data.waterLevels = waterLevelsData;
+  holdWater(data);
   digLocks(data);
   digBowCreek(data);
   applyThamesBarking(data, thamesBarkingData);

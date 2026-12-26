@@ -54,7 +54,7 @@ def build():
               "views": [{"id": "old-ford-lock", "name": "Old Ford Lock", "position": [-1532, 13, -728], "target": [-1548, 1, -778], "fov": 60},
                         {"id": "bow-lock", "name": "Bow Tidal Lock", "position": [-590, 16, 905], "target": [-618, 1, 862], "fov": 60}],
               "limitations": ["Old Ford Lock is moved 2.25 metres east and the Hertford Union lock about a metre, on to the water as it is drawn.",
-                              "The rivers and canals above the tide are drawn at one level, so the gates do not hold back the head of water that they did.",
+                              "The levels of the water that the gates hold back are estimates (data/maps/water-levels-1893.txt).",
                               "Gates are drawn shut. Their height, planking and balance beams follow common canal practice, not a survey."]}
     (OUT / f"{NAME}.json").write_text(json.dumps(result, separators=(",", ":"), ensure_ascii=False) + "\n")
     print("lea locks:", len(locks), "places,", sum(len(l["gates"]) for l in locks), "pairs of gates")

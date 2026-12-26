@@ -131,6 +131,13 @@ def raise_houses(shapes, used, turns, touching, tree, road, floor, shopping, pub
     return houses, sheds, spare, low
 
 
+def garden(h):
+    """The ground between a house and its front hedge."""
+    u, front, back = np.array([np.cos(h["turn"]), np.sin(h["turn"])]), h["v"][0], h["v"][0] - h["forecourt"]
+    v = np.array([-u[1], u[0]])
+    return Polygon([np.array(h["at"]) + u * a + v * b for a, b in ((h["u"][0], front), (h["u"][1], front), (h["u"][1], back), (h["u"][0], back))])
+
+
 def choose_shops(houses, shopping, pubs):
     """As many shops in each street as Kelly's lists tradesmen there, on flat fronts at the pavement, those nearest a public house first."""
     doors = [Point(h["at"][0] + np.sin(h["turn"]) * -h["v"][0], h["at"][1] + np.cos(h["turn"]) * h["v"][0]) for h in houses]

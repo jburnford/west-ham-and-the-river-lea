@@ -11,7 +11,7 @@ assert.deepEqual(
 );
 let pairs = 0;
 for (const { name, coping, gates, bridges } of locks) {
-  assert.ok(coping > 1.5 && coping < 3.2, `${name}: coping at ${coping}`);
+  assert.ok(coping > 1.5 && coping < 4.8, `${name}: coping at ${coping}`);
   for (const { line, wet } of gates) {
     const [a, apex, b] = line,
       [p, q] = [far(a, apex), far(apex, b)];

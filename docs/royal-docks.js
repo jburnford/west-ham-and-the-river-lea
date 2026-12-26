@@ -213,7 +213,7 @@ export function royalDocks({ THREE, scene, data, coalTraffic, materials, box, cy
     materials,
     lite,
     tideLow: data.tideLow,
-    waterLevel: data.waterLevel,
+    waterLevel: () => data.waterLevel,
     spec: {
       ...coalTraffic,
       vessels,

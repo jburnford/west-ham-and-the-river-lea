@@ -30,7 +30,14 @@ const water = {
 };
 const scene = new THREE.Scene();
 const materials = Object.fromEntries(['iron', 'wood', 'coal'].map((k) => [k, new THREE.MeshStandardMaterial()]));
-const result = coalVessels({ THREE, scene, spec, materials, tideLow: network.tide.low, waterLevel: system.waterLevel });
+const result = coalVessels({
+  THREE,
+  scene,
+  spec,
+  materials,
+  tideLow: network.tide.low,
+  waterLevel: () => system.waterLevel,
+});
 assert.equal(result.vessels, 12);
 assert.equal(result.collier, 2);
 assert.equal(result.transfers, 3);
@@ -80,7 +87,7 @@ const lite = coalVessels({
   spec,
   materials,
   tideLow: -2,
-  waterLevel: 0.06,
+  waterLevel: () => 0.06,
   lite: true,
 });
 assert.equal(lite.vessels, result.vessels);
