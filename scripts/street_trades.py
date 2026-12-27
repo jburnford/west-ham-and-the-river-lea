@@ -1,5 +1,5 @@
-"""Shops, pubs and works in each Canning Town street, from Kelly's Suburban Directory (Northern Suburbs), 1896."""
-import csv, difflib, re
+"""Shops, pubs, works and listed householders in each West Ham street, from Kelly's Suburban Directory (Northern Suburbs), 1896."""
+import collections, csv, difflib, functools, re
 from street_register import TWINS, ALIAS, tidy
 D = '/home/jic823/oe_sources/london_directories/parsed_kelly_draft/'
 # Headings the page breaks over two lines were read as two streets.
@@ -7,7 +7,7 @@ HEAD = {'to grange road': 'hermit road', 'dock rd to rathbone street': 'hallsvil
         'nance road': 'malmesbury road', 'dock road': None, 'pitt street|64': 'hemsworth street'}
 TWIN_HEAD = {'edward street': 'Edward Street', 'edward st 27 shirley st': 'Edward Street, Canning Town', 'george st 86 victoria dck rd': 'George Street, Canning Town',
              'church street': 'Church Street', 'union street': 'Union Street, Tidal Basin', 'junction street': 'Junction Street'}
-WORDS = [(r'\bmt dl\b', 'meat dealer'), (r'\bfishmngcr\b', 'fishmonger'), (r'\bhabrdshr\b', 'haberdasher'), (r'\bshopk(ee)?p?e?rs?\b|\bshpkpr\b|\bshopkepr\b|\bshopkr\b|\bshopkeep\b|\bshopkeepr\b', 'shopkeeper'), (r'\bbeer re?t(ai|)?l?e?r?\b|\bbeer rtlr\b|\bbeer retailr\b', 'beer retailer'), (r'\bgr(ee)?n?gro?ce?r?\b(?!ies)|\bgreengro\b|\bgreengrcr\b|\bgrngrocer\b|\bgreengrocr\b', 'greengrocer'),
+WORDS = [(r'\bgrngcr\b|\bgrngrocr\b|\bgrngrcr\b', 'greengrocer'), (r'\bcontctr\b|\bcontrctr\b', 'contractor'), (r'\bmnfrs\b|\bmfrs\b', 'manufacturers'), (r'\bmnfr\b|\bmfr\b', 'manufacturer'), (r'\bphtgrphrs\b', 'photographers'), (r'\bphtgrphr\b', 'photographer'), (r'\bmidwf\b', 'midwife'), (r'\bdpr\b', 'draper'), (r'\banylst\b', 'analyst'), (r'\bof mus$', 'of music'), (r'\bcolormn\b', 'colourman'), (r'\bcowkprs\b', 'cowkeepers'), (r'\bpropr\b|\bproprtr\b', 'proprietor'), (r'\bjobmstr\b|\bjob master & c\b', 'job master'), (r'\bhorse slighter\b', 'horse slaughterer'), (r'\bshoeingsmth\b', 'shoeing smith'), (r'\bmkr\b', 'maker'), (r'\bcorn merch\b', 'corn merchant'), (r'\bveteriny\b', 'veterinary'), (r'\bpurv\b', 'purveyor'), (r'\bgrn?gcrs\b|\bgrngrcrs\b', 'greengrocers'), (r'\bgrngro\b|\bgrngrcr\b', 'greengrocer'), (r'\bmn\b', 'man'), (r'\bretrlr\b', 'retailer'), (r'\barchit\b', 'architect'), (r'\bmedcl\b', 'medical'), (r'\bsmth\b', 'smith'), (r'\bdrsma\b|\bdrssmkr\b', 'dressmaker'), (r'\bagts\b', 'agents'), (r'\bagt\b', 'agent'), (r'\bnewsagt\b', 'newsagent'), (r'\bstr\b', 'store'), (r'\bmarne\b', 'marine'), (r'\bmt dl\b', 'meat dealer'), (r'\bfishmngcr\b', 'fishmonger'), (r'\bhabrdshr\b', 'haberdasher'), (r'\bshopk(ee)?p?e?rs?\b|\bshpkpr\b|\bshopkepr\b|\bshopkr\b|\bshopkeep\b|\bshopkeepr\b', 'shopkeeper'), (r'\bbeer re?t(ai|)?l?e?r?\b|\bbeer rtlr\b|\bbeer retailr\b', 'beer retailer'), (r'\bgr(ee)?n?gro?ce?r?\b(?!ies)|\bgreengro\b|\bgreengrcr\b|\bgrngrocer\b|\bgreengrocr\b', 'greengrocer'),
          (r'\bc(o)?nf(e)?ct(io)?ne?r\b|\bconfectionr\b|\bcnfctnr\b|\bconfctnr\b', 'confectioner'), (r'\btob(a)?c+o?n+i?st\b|\btobconst\b|\btobaccnst\b', 'tobacconist'), (r'\bhair ?dress?e?r\b', 'hairdresser'), (r'\bfishmongr\b|\bfishmngr\b', 'fishmonger'),
          (r'\brms\b', 'rooms'), (r'\bho\b', 'house'), (r'\bshp\b', 'shop'), (r'\bdlr\b|\bdealr\b|\bdler\b', 'dealer'), (r'\bdlrs\b', 'dealers'), (r'\bma\b', 'maker'), (r'\bboot ?ma(k(e)?r)?\b|\bbootmkr\b', 'boot maker'), (r'\bmers\b', 'merchants'), (r'\bmer\b|\bmerchnt\b|\bmercht\b', 'merchant'),
          (r'\bprovsn\b|\bprovn\b|\bprov\b', 'provision'), (r'\bdrapr\b', 'draper'), (r'\bpawnbrkr\b', 'pawnbroker'), (r'\bmillnr\b', 'milliner'), (r'\bmidwfe\b', 'midwife'), (r'\bdr(e)?ss ?ma\b|\bdressma\b|\bdrssma\b', 'dressmaker'), (r'\bchndlr\b|\bchandlr\b', 'chandler'), (r'\bbrkrs\b', 'brokers'), (r'\bbrkr\b', 'broker'),
@@ -26,10 +26,11 @@ def full(w):
     if len(fit) == 1: return fit[0]
     near = difflib.get_close_matches(l, VOCAB, 1, .86)
     return near[0] if near and near[0][0] == l[0] and l + 's' != near[0] and l != near[0] + 's' else w
+SHORT = {'supt': 'superintendent', 'surg': 'surgeon', 'phys': 'physician', 'fncy': 'fancy', 'plumb': 'plumber', 'fishmng': 'fishmonger', 'fishmngtr': 'fishmonger', 'cnfctr': 'confectioner', 'remvr': 'remover', 'wrkr': 'worker', 'workrs': 'workers', 'genl': 'general', 'aptrmnts': 'apartments', 'aprtnms': 'apartments', 'aptmts': 'apartments', 'aptmnts': 'apartments', 'bricklyr': 'bricklayer', 'wardrb': 'wardrobe', 'swpr': 'sweeper', 'chmsts': 'chemists', 'tbcnst': 'tobacconist', 'tbcnsts': 'tobacconists', 'glss': 'glass', 'wrtr': 'writer', 'watchmkr': 'watch maker', 'colr': 'colour', 'slsmn': 'salesman', 'engnr': 'engineer', 'engrs': 'engineers', 'gdnr': 'gardener', 'pict': 'picture', 'manfr': 'manufacturer', 'manfrs': 'manufacturers', 'wtch': 'watch', 'btma': 'boot maker', 'coff': 'coffee', 'lndrss': 'laundress', 'chmny': 'chimney', 'crpt': 'carpet', 'tunr': 'tuner', 'clnr': 'cleaner', 'manfng': 'manufacturing', 'hattsr': 'hatter'}
 def trade(t):
     t = re.sub(r'\s+', ' ', t.replace('.', ' ')).strip(' ,;')
     for a, b in WORDS: t = re.sub(a, b, t, flags=re.I)
-    return ' '.join(full(w) for w in re.sub(r'\s*&c$', '', t).strip().split(' '))
+    return ' '.join(SHORT.get(w.lower()) or full(w) for w in re.sub(r'\s*&c$', '', t).strip().split(' '))
 def person(n):
     n = re.sub(r'\s+', ' ', n).strip(' ,.;')
     return re.sub(r'\b([A-Z][a-z]{1,6})\.?(?=[ ,]|$)', lambda m: FIRST.get(m[1], m[0]) if m.start() else m[0], n)
@@ -38,13 +39,105 @@ def rows(f): return csv.DictReader(open(D + f + '.tsv'), delimiter='\t', quoting
 def number(n):
     m = re.match(r'\d+', n or ''); return int(m[0]) if m else 9999
 
+# --- the rest of the borough ---
+PLACES = {'STRATFORD': ['Stratford', 'West Ham', 'Forest Gate'], 'WEST HAM': ['West Ham', 'Upton', 'Plaistow', 'Upton Park', 'Stratford', 'Forest Gate'], 'PLAISTOW': ['Plaistow', 'Upton Park', 'Custom House', 'West Ham', 'Canning Town', 'Upton', None],
+          'FOREST GATE': ['Forest Gate', 'Upton', 'Upton Park', 'Stratford', 'West Ham'], 'UPTON AND UPTON PARK': ['Upton', 'Upton Park', 'Forest Gate', 'West Ham', 'Plaistow'], 'CANNING TOWN': ['Custom House', 'Canning Town', 'Plaistow', 'Silvertown'], 'SILVERTOWN': ['Silvertown']}
+END = [('st', 'street'), ('str', 'street'), ('rd', 'road'), ('la', 'lane'), ('sq', 'square'), ('cres', 'crescent'), ('gro', 'grove'), ('ter', 'terrace'), ('avnu', 'avenue'), ('av', 'avenue'), ('ave', 'avenue'), ('pl', 'place'), ('gdns', 'gardens')]
+SPELT = {'upton 1a': 'upton lane', 'manby road': 'manbey road', 'manby grove': 'manbey grove', 'manby street': 'manbey street', 'tuomarsh lane': 'tunmarsh lane', 'pragnell street': 'pragell street', 'phillip street': 'philip street', "masons road": 'freemasons road',
+         'prince regent lane': 'prince regents lane', 'adamsons road': 'adamson road', 'grafton road nth': 'grafton road', 'west ham lane': 'west ham lane'}
+FULL = re.compile(r"(\d+[A-Za-z]?),? (?:& \d+[A-Za-z]? )?([A-Z][A-Za-z'’. ]{2,28}? (?:st|street|rd|road|la|lane|sq|square|cres|crescent|gro|grove|ter|terrace|avenue|av|place|pl))\b", re.I)
+@functools.lru_cache(None)
+def spelt(h):
+    h = re.split(r' (?:from|to|east side|west side|north side|south side)\b|\(', key(h))[0].strip()
+    for a, b in END: h = re.sub(rf'\b{a}$', b, h)
+    h = re.sub(r'\brd\b', 'road', h.replace('upton 1a', 'upton la').replace('sebort', 'sebert').replace('lansdown ', 'lansdowne ')); h = re.sub(r'\bla\b', 'lane', h); h = re.sub(r'(?<=\w )st\b', 'street', h); h = re.sub(r'\bnth\b', 'north', h)
+    h = re.sub(r'(?<=\w )gro\b', 'grove', h); h = re.sub(r'(?<=\w )(?:av|avnu)\b', 'avenue', h)
+    m = re.match(r'(.+? (?:street|road|lane|square|crescent|grove|terrace|avenue|place|gardens|park|yard)(?! (?:street|road|lane|square|crescent|avenue|place|gardens)\b))( north| south| east| west)?\b', h); h = (m[1] + (m[2] or '')) if m else h
+    return SPELT.get(h, h)
+def beyond(streets, out, add):
+    """Streets outside the first (Canning Town) set. A run of names the alphabetical half puts in another street is moved or left out."""
+    by = collections.defaultdict(list)
+    for s in streets:
+        if s['key'] in PILOT and s['key'] not in EAST: continue
+        for n in {tidy(s['name']).replace("'", '')} | set(ALIAS.get(s['name'], [])): by[key(n)].append(s)
+    names = set(by); alone = {n: v[0] for n, v in by.items()}
+    @functools.lru_cache(None)
+    def find(h, place, text=''):
+        c = by.get(spelt(h)) or by.get(re.sub(' (north|south)$', '', spelt(h))) or []
+        if place == 'PLAISTOW' and spelt(h) == 'barking road': return c[0]
+        if not c:
+            b = next((b for b in sorted(names, key=len, reverse=True) if spelt(h).startswith(b + ' ')), None) or next(iter(difflib.get_close_matches(spelt(h), names, 1, .93)), None); c = by.get(b, [])
+        near = [s for s in c if s.get('area') in PLACES[place] and (s.get('area') or s['key'] in EAST)]
+        if not near:       # not on the plan: the directory says which part of the borough it was in
+            c = [s for s in c if not s['lines'] and not s.get('area')]
+            if len(c) == 1: c[0]['said'] = place
+            return c[0] if len(c) == 1 else None
+        c = near
+        best = min(PLACES[place].index(s.get('area')) for s in c); c = [s for s in c if PLACES[place].index(s.get('area')) == best]
+        if len(c) == 2 and place == 'STRATFORD' and text: c = [min(c, key=lambda s: s['z']) if re.search('New ?town|Waddington', text) else max(c, key=lambda s: s['z'])]
+        return c[0] if len(c) == 1 else None
+    says = collections.defaultdict(set)
+    for r in rows('kellys_suburban_north_1896_p2'):
+        if r['kind'] != 'entry': continue
+        who = r['name'].split()
+        for no, st in FULL.findall(r['address'] + ' ' + r['locality']) if who else []: says[(who[0].lower().strip(',.'), no.upper())].add(spelt(st))
+    runs, last, text = [], None, ''
+    for r in rows('kellys_suburban_north_1896_p1'):
+        if r['place'] not in PLACES or r['kind'] not in ('entry', 'cross_street', 'street_heading'): continue
+        if r['place'] == 'SILVERTOWN':
+            m = re.search(r"^(.*?)[ ,]*(?:(\d+[A-Za-z]?)(?: & \d+)?,? )?([A-Z][A-Za-z'’]+(?: [A-Z][a-z]+)* (?:street|road|st|rd|terrace))\b\.?$", (r['trade'] + ' ' + r['address']).strip()) if r['kind'] == 'entry' else None
+            m = m or (re.search(r"^(.*?)[ ,]*(?:(\d+[A-Za-z]?),? )?([A-Z][A-Za-z'’]+(?: [A-Z][a-z]+)* (?:street|road|st|rd))\b\.?$", r['name']) if r['kind'] == 'entry' else None)
+            s = m and find(m[3], 'SILVERTOWN')
+            if s:
+                name, job = (r['name'], m[1]) if r['trade'] else (m[1], '')
+                j = re.match(r"^((?:[A-Z][\w'’.&()]*,? ?)+?) ((?:[a-z].*))$", name)
+                if j: name, job = j[1], (j[2] + ' ' + job).strip()
+                runs.append((s, 'SILVERTOWN', [{**r, 'house_no': m[2] or '', 'name': name, 'trade': job, 'address': ''}], r['street']))
+            continue
+        if r['kind'] == 'street_heading': last, text = None, r['entry_text']
+        if r['kind'] != 'entry': continue
+        k = (r['place'], r['street'])
+        if k != last or not runs: runs.append((find(r['street'], r['place'], text), r['place'], [], r['street'])); last = k
+        runs[-1][2].append(r)
+    moved = lost = 0
+    for s, place, L, head in runs:
+        home = spelt(head) if place != 'SILVERTOWN' else None; tag = []
+        for r in L:
+            got = says.get((r['name'].split()[0].lower().strip(',.') if r['name'].split() else '', r['house_no'].strip().upper()), set())
+            tag.append(None if not got or not home else home if home in got or any(g.startswith(home[:6]) or difflib.SequenceMatcher(None, g, home).ratio() > .8 for g in got) else sorted(got)[0] if len(got) == 1 else None)
+        where = [s] * len(L); i = 0
+        while i < len(L):      # three in a row, or a tail, that the other half gives to one other street
+            if tag[i] and tag[i] != home:
+                j, n, end = i, 0, i
+                while j < len(L) and tag[j] in (None, tag[i]):
+                    if tag[j]: n += 1; end = j
+                    j += 1
+                if n >= 3 or n == 2 and j == len(L):
+                    if j == len(L): end = j - 1
+                    to = find(tag[i], place); moved += to is not None; lost += to is None
+                    where[i:end + 1] = [to] * (end + 1 - i); i = end + 1; continue
+            i += 1
+        for r, w in zip(L, where):
+            n = r['name'].strip()
+            if not w or not n or re.search(r'PILLAR|LETTER BOX|\.{3}|here |^[a-z(]|^\W|COMMERCIAL|PRIVATE RES', n) or len(n) > 64 or re.search(r', [a-z]+.* [A-Z]', n): continue
+            note = r['address'].strip(); job = r['trade'] if not note or r['trade'] else note
+            m = re.match(r"^([a-z][^A-Z]{4,}) ([A-Z][\w'’]+ (?:Mrs|Miss|[A-Z][a-z]+)\b[^,]*), ([a-z].+)$", job)
+            add(w['key'], {'no': r['house_no'].strip(), 'name': person(n), 'trade': trade(m[1] if m else job) if not note or r['trade'] else note}, 'p1', r['printed_page'])
+            if m: add(w['key'], {'no': '', 'name': person(m[2]), 'trade': trade(m[3])}, 'p1', r['printed_page'])
+    names = {'STRATFORD': 'Stratford', 'WEST HAM': 'West Ham', 'PLAISTOW': 'Plaistow', 'FOREST GATE': 'Forest Gate', 'UPTON AND UPTON PARK': 'Upton', 'CANNING TOWN': 'Canning Town', 'SILVERTOWN': 'Silvertown'}
+    for s in streets:
+        if s.get('said'): s['area'] = names[s['said']]
+    return runs, moved, lost, find
+
+PILOT = set(); EAST = {'Barking Road', 'Braemar Road', 'Croydon Road', 'King Street, Plaistow', 'Philip Street, Plaistow', 'Union Road, Plaistow', 'Constance Street, Plaistow'}   # printed under Plaistow
+
 def load(streets):
-    base = {}
+    base = {}; every = streets; streets = [s for s in streets if 'area' not in s]; PILOT.clear(); PILOT.update(s['key'] for s in streets)
     for s in streets:
         if s['key'] in TWINS: continue
         for n in [tidy(s['name'])] + ALIAS.get(s['name'], []): base[n] = s['key']
     base.update({'sabbarton street': 'Sabberton Street', 'morecambe street': 'Morecombe Street', 'lansdown road': 'Lansdowne Road', 'st lukes square': "St Luke's Square", 'st johns road': "St John's Road"})
-    known = {s['key'] for s in streets}
+    known = {s['key'] for s in every}
     out = {}
     def add(k, r, src, page):
         if k not in known: return
@@ -80,6 +173,7 @@ def load(streets):
         for a, c in ((' st', ' street'), (' rd', ' road'), (' la', ' lane'), (' sq', ' square'), (' cres', ' crescent')):
             if b.endswith(a): b = b[:-len(a)] + c
         if b in base and r['name'].strip(): add(base[b], {'no': m[1], 'name': person(r['name']), 'trade': trade(r['trade'])}, 'p2', r['printed_page'])
+    load.report = beyond(every, out, add)
     for k in out: out[k].sort(key=lambda r: (number(r['no']), r['no'], r['name']))
     return out
 

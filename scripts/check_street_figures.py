@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); import street_register
 ROOT = Path(__file__).resolve().parent.parent
 N = r"(\d{1,3}|[-—–―_.]+|I|l|i)"
 def n(t): return 1 if t in ('I', 'l', 'i') else int(t) if t.isdigit() else 0
-S, _ = street_register.load(); tally = Counter(); out = {}; show = []
+S, _ = street_register.load(True); tally = Counter(); out = {}; show = []
 texts = {}
 for s in S:
     for y, rs in s['years'].items():
@@ -19,7 +19,8 @@ for s in S:
         elif y <= 1902: rx = rf"(?<![\d]){N} {nm}[ .…]* {N} {N}(?= )"; want = (r['houses'] or 0, r['infectious'] or 0, r['other'] or 0); pick = lambda m: (n(m[1]), n(m[2]), n(m[3]))
         elif y <= 1908: rx = rf"(?<![\d]){N} {N} {N} {nm}"; want = (r['houses'] or 0, r['infectious'] or 0, r['other'] or 0); pick = lambda m: (n(m[1]), n(m[2]), n(m[3]))
         else: rx = rf"(?<![\d]){N} {N} {N} {N} {nm}"; want = (r['houses'] or 0, r['infectious'] or 0, r['other'] or 0, r.get('infants') or 0); pick = lambda m: tuple(n(m[i]) for i in range(1, 5))
-        got = [pick(m) for m in re.finditer(rx, t)]
+        rx = re.compile(rx); spots = [m.start() for m in re.finditer(re.escape(base).replace("'", "['’]?"), t)]   # look only where the name stands
+        got = list({m.start(): pick(m) for i in spots for m in rx.finditer(t, max(0, i - 40), i + len(base) + 70)}.values())
         if not got: tally['line not found in the second reading'] += 1; continue
         if want in got: tally['agree'] += 1; out.setdefault(y, {})[s['key']] = 'agree'
         else: tally['differ'] += 1; out.setdefault(y, {})[s['key']] = got; show.append((y, s['key'], want, got[:3]))

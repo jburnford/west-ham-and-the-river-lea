@@ -48,3 +48,6 @@ section > .source { margin-top: 12px; }
   .years .bar { display: none; }
   .street thead th { font-size: 14px; }
 }
+#animals p + p, #animals ul + p { margin-top: 12px; }
+.part h2 span { font-weight: 400; color: var(--second); }
+.planbox { margin: 10px 0; }
