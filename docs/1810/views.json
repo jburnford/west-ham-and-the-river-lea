@@ -1,5 +1,5 @@
 {
- "about": "Viewpoints of the 1810 world. shared = the identifier, position and target used in the 1900 world, unchanged, so that ?view=<id> opens the same place at both dates.",
+ "about": "Viewpoints of the 1810 world. shared = the identifier, position and target used in the 1900 world, unchanged, so that ?view=<id> opens the same place at both dates. later = the story in the 1900 world to link to instead. upright = another aim (and position) for a phone held upright, where the subject would be cut off. first = names placed before the others.",
  "views": [
   {
    "id": "sewer-origin",
@@ -16,7 +16,8 @@
     300
    ],
    "fov": 62,
-   "note": "The start of the 1900 world, on top of the sewer bank. In 1810 there is no bank: you hang in the air over the Channelsea, the Abbey mill and open marsh."
+   "note": "In 1900 the sewer bank crosses here. In 1810 there is no bank: you hang in the air over the Channelsea, Abbey Mill and open marsh.",
+   "later": "boulevard"
   },
   {
    "id": "abbey",
@@ -33,7 +34,14 @@
     -13
    ],
    "fov": 62,
-   "note": "In 1900 the pumping station and the sewer bank fill this view."
+   "note": "In 1900 the pumping station and the sewer bank fill this view.",
+   "upright": {
+    "target": [
+     -25,
+     0,
+     -30
+    ]
+   }
   },
   {
    "id": "three-mills",
@@ -50,7 +58,14 @@
     401
    ],
    "fov": 62,
-   "note": "The House Mill of 1776 still stands. The Clock Mill was rebuilt in 1815 to 1817; the mill before it is a guess."
+   "note": "The House Mill of 1776 still stands. The lane ran along its front, and the water left the wheels underneath. The mill beside it was rebuilt in 1815 to 1817; the one shown is a guess.",
+   "upright": {
+    "target": [
+     -592,
+     0,
+     398
+    ]
+   }
   },
   {
    "id": "high-street",
@@ -67,7 +82,7 @@
     -50
    ],
    "fov": 62,
-   "note": "The turnpike is the only built line across the marsh."
+   "note": "The turnpike is the only built road across Stratford Marsh."
   },
   {
    "id": "channelsea-east",
@@ -84,7 +99,7 @@
     -210
    ],
    "fov": 65,
-   "note": ""
+   "note": "The Channelsea runs down from Stratford, past the calico grounds, to Abbey Mill, where the tide met it."
   },
   {
    "id": "temple-mills-path-banks",
@@ -186,7 +201,7 @@
     -700
    ],
    "fov": 70,
-   "note": ""
+   "note": "The parish of West Ham from high above Plaistow Level. Bow Creek and the Lea are on the left, with villages and fields on the higher ground and open marsh below."
   },
   {
    "id": "temple-mill",
@@ -272,17 +287,17 @@
    "id": "river-wall",
    "name": "The river wall by Bow Creek mouth",
    "position": [
-    908,
-    5.6,
-    2792
+    925,
+    12,
+    2795
    ],
    "target": [
-    1130,
-    0.2,
-    3100
+    985,
+    0,
+    2895
    ],
    "fov": 66,
-   "note": "Move the tide to see why the wall is there."
+   "note": "Move the tide to see why the wall is there: high water stands above the grazing land behind it. The slider is an illustration, not a measured tide of 1810."
   },
   {
    "id": "bow-creek",
@@ -298,7 +313,7 @@
     2020
    ],
    "fov": 62,
-   "note": ""
+   "note": "The Lea reaches the Thames in two wide bends. The new docks lie to the left of them."
   },
   {
    "id": "plaistow-street",
@@ -330,7 +345,14 @@
     -560
    ],
    "fov": 62,
-   "note": "The sheet draws three back rivers north of the High Street. Chapman and André drew four in 1777."
+   "note": "The sheet draws three back rivers north of the High Street. Chapman and André drew four in 1777.",
+   "later": "back-rivers",
+   "first": [
+    "Pudding Mill River",
+    "City Mill River",
+    "Waterworks River",
+    "Channelsea River"
+   ]
   },
   {
    "id": "forest-edge",
@@ -430,7 +452,19 @@
     -240
    ],
    "fov": 60,
-   "note": "Luke Howard, who named the clouds, moved his chemical works here from Plaistow about 1805. The building is a guess."
+   "note": "Luke Howard, who named the clouds, moved his chemical works here from Plaistow about 1805. The building is a guess.",
+   "upright": {
+    "position": [
+     -716,
+     34,
+     -150
+    ],
+    "target": [
+     -728,
+     2,
+     -262
+    ]
+   }
   },
   {
    "id": "east-india-docks",
@@ -498,7 +532,20 @@
     388
    ],
    "fov": 62,
-   "note": "Built in 1776 and mended after a fire in 1802. Four water wheels worked beneath it."
+   "note": "Built in 1776 and mended after a fire in 1802. Four water wheels worked beneath it, and the water left under the lane. The arches are a guess.",
+   "upright": {
+    "position": [
+     -578,
+     12,
+     436
+    ],
+    "target": [
+     -606,
+     4,
+     388
+    ]
+   },
+   "later": "three-mills"
   }
  ]
 }

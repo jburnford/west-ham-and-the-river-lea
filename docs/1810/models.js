@@ -59,7 +59,7 @@ export function buildings() {
   def('works', 24, 8, (m) => { m.box(-12, 12, F, 5.4, -4, 4, W, 1); m.gable(-12, 12, -4, 4, 5.4, 8.8, 0.3, TILE); for (const f of [1, -1]) for (let x = -10.5; x <= 10.6; x += 3) { m.window(x, 3.4, 1.7, 1.3, 4 * f, f); if (Math.abs(x) > 2) m.window(x, 0.9, 1.5, 1.4, 4 * f, f); } m.door(0, 2.4, 2.9, 4, '#3a3027'); m.chimney(8, -1.5, 7, 11.6, 1.2, 1.2); for (let x = -9; x < 6; x += 5) m.box(x - 1.2, x + 1.2, 8.1, 9.5, -0.9, 0.9, '#6b5a49'); });
   def('warehouse', 60, 18, (m) => { m.box(-30, 30, F, 15, -9, 9, W, 1); m.hip(-30, 30, -9, 9, 15, 19, 0.3, '#7b726a'); for (const f of [1, -1]) for (let x = -27; x <= 27.1; x += 4.5) for (let y = 1; y < 14; y += 3) (Math.round(x / 4.5) % 4 === 0) ? m.window(x, y, 1.7, 2.2, 9 * f, f, '#3b3026', '#6b5a49') : m.window(x, y + 0.3, 1.1, 1.4, 9 * f, f); });
   def('tidemill', 34, 14, (m) => { m.box(-17, 17, -3, 11.5, -7, 7, W, 1); m.gable(-17, 17, -7, 7, 11.5, 17.5, 0.4, TILE); for (const f of [1, -1]) for (let x = -14.5; x <= 14.6; x += 3.6) for (const y of [1.2, 4, 6.7, 9.2]) m.window(x, y, 1.05, 1.35, 7 * f, f); for (const x of [-9, 0, 9]) for (const f of [1, -1]) { m.box(x - 0.9, x + 0.9, 12.3, 14.3, f > 0 ? 3.4 : -5.7, f > 0 ? 5.7 : -3.4, '#c9c2b0'); m.window(x, 12.7, 0.9, 1.1, 5.7 * f, f); } m.box(-1.3, 1.3, 9.4, 14.6, 7, 9.1, '#c9bfa8', 2, true); for (const x of [-11, -5, 5, 11]) for (const f of [1, -1]) { const z = 7.06 * f, a = [x - 1.6, -2.6, z], b = [x + 1.6, -2.6, z], c = [x + 1.6, 0.35, z], d = [x - 1.6, 0.35, z]; f > 0 ? m.quad(a, b, c, d, '#1d1d1a') : m.quad(b, a, d, c, '#1d1d1a'); } });
-  def('watermill', 20, 10, (m) => { m.box(-10, 10, -2.5, 7.4, -5, 5, W, 1); m.gable(-10, 10, -5, 5, 7.4, 12.4, 0.35, TILE); for (const f of [1, -1]) for (let x = -8; x <= 8.1; x += 3.2) for (const y of [1, 3.6, 5.8]) m.window(x, y, 0.95, 1.15, 5 * f, f); m.box(-1.1, 1.1, 6.8, 10.6, 5, 6.7, '#cfc7b4', 2, true); m.chimney(8.6, 0, 11, 14); const R = 2.7; for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283, b = a + 0.12, z0 = 5.3, z1 = 6.8, y = 0.2; const P = (r, t, z) => [-5 + r * Math.cos(t), y + r * Math.sin(t), z]; m.quad(P(R, a, z1), P(1.2, a, z1), P(1.2, a, z0), P(R, a, z0), '#4a3f33'); m.quad(P(1.2, a, z1), P(R, a, z1), P(R, a, z0), P(1.2, a, z0), '#4a3f33'); m.quad(P(R, a, z1), P(R, a + 0.45, z1), P(R - 0.35, a + 0.45, z1), P(R - 0.35, a, z1), '#5a4c3c'); } });
+  def('watermill', 20, 10, (m) => { m.box(-10, 10, -4.6, 7.4, -5, 5, W, 1); m.gable(-10, 10, -5, 5, 7.4, 12.4, 0.35, TILE); for (const f of [1, -1]) for (let x = -8; x <= 8.1; x += 3.2) for (const y of [1, 3.6, 5.8]) m.window(x, y, 0.95, 1.15, 5 * f, f); m.box(-1.1, 1.1, 6.8, 10.6, 5, 6.7, '#cfc7b4', 2, true); m.chimney(8.6, 0, 11, 14); const R = 2.7; for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283, b = a + 0.12, z0 = 5.3, z1 = 6.8, y = 0.2; const P = (r, t, z) => [-5 + r * Math.cos(t), y + r * Math.sin(t), z]; m.quad(P(R, a, z1), P(1.2, a, z1), P(1.2, a, z0), P(R, a, z0), '#4a3f33'); m.quad(P(1.2, a, z1), P(R, a, z1), P(R, a, z0), P(1.2, a, z0), '#4a3f33'); m.quad(P(R, a, z1), P(R, a + 0.45, z1), P(R - 0.35, a + 0.45, z1), P(R - 0.35, a, z1), '#5a4c3c'); } });
   def('church', 36, 17, (m) => {
     const S = '#bdb6a4', S2 = '#aaa392', LEAD = '#81827d';
     m.box(-18, -10.5, F, 21, -3.75, 3.75, S); for (const [x, z] of [[-18, -3.75], [-18, 3.75], [-10.5, -3.75], [-10.5, 3.75]]) m.box(x - 0.55, x + 0.55, F, 17, z - 0.55, z + 0.55, S2);
@@ -148,18 +148,30 @@ function abbeyMill(m) {
   m.box(9, 21.6, 1, 1.18, 3.4, 5.1, OAK, 2, true); for (const z of [3.5, 5]) { strut(m, [9, 2.25, z], [21.6, 2.25, z], 0.12); for (let x = 9; x < 21.8; x += 2.5) strut(m, [x, 1.1, z], [x, 2.35, z], 0.14); }
   for (let x = 13.6; x < 22; x += 0.42) m.box(x, x + 0.36, 0, 2.7, 1.9, 1.98, '#93a1a3', 2, true);
 }
+// a wall towards +z (f = 1) or -z (f = -1) with open arches: holes [x, width, springing, rise], dark a little way in
+function arches(m, x0, x1, y0, y1, z, deep, holes, col, f = 1) {
+  const V = (x, y, zz) => [x * f, y, zz * f], N = 10, H = holes.map(([x, w, sp, rise]) => ({ x: x * f, w, sp, rise })).sort((a, b) => a.x - b.x), a0 = f > 0 ? x0 : -x1, a1 = f > 0 ? x1 : -x0; let at = a0;
+  const face = (a, b, ya, yb) => m.quad(V(a, ya, z), V(b, yb, z), V(b, y1, z), V(a, y1, z), col);
+  for (const h of H) {
+    const l = h.x - h.w / 2, r = h.x + h.w / 2, top = (x) => h.sp + h.rise * Math.sqrt(Math.max(0, 1 - ((2 * (x - h.x)) / h.w) ** 2)), b = z - deep; face(at, l, y0, y0); at = r;
+    m.quad(V(l, y0, z), V(l, y0, b), V(l, h.sp, b), V(l, h.sp, z), '#5f5141'); m.quad(V(r, y0, b), V(r, y0, z), V(r, h.sp, z), V(r, h.sp, b), '#5f5141');
+    for (let i = 0; i < N; i++) { const p = l + (h.w * i) / N, q = l + (h.w * (i + 1)) / N; face(p, q, top(p), top(q)); m.quad(V(p, top(p), z), V(p, top(p), b), V(q, top(q), b), V(q, top(q), z), '#54473a'); m.quad(V(p, y0, b), V(q, y0, b), V(q, top(q), b), V(p, top(p), b), '#14161a'); const k = 0.28, u = (t) => h.x + (t - h.x) * (1 + (2 * k) / h.w), o = (t) => top(t) + k; m.quad(V(p, top(p), z + 0.05), V(q, top(q), z + 0.05), V(u(q), o(q), z + 0.05), V(u(p), o(p), z + 0.05), '#a8553c'); }
+  }
+  face(at, a1, y0, y0);
+}
 // The House Mill, 1776, mended after a fire in 1802 (it still stands). South front of stock brick (+z), boarded behind; three floors, two more in a steep roof.
 // Size from the survey of the 1890s; three storeys, two lofts, iron wall plates and four wheels from the House Mill Trust and its literature.
+// Height 0 is the lane in front of it. The races run from the pond behind, under mill and lane, to arches in the causeway wall; their number there and their form are a guess.
 function houseMill(m) {
-  const BR = '#b59a6c', TRIM = '#d8d2c2', PALE = '#c9c4b4', SL = '#6d6a68';
-  m.box(-13, 13, -2.6, 9.6, -8.5, 8.5, BR); boardBox(m, -13.04, 13.04, 2.2, 9.6, -8.62, -7.2, PALE, false);
+  const BR = '#b59a6c', TRIM = '#d8d2c2', PALE = '#c9c4b4', SL = '#6d6a68', WALL = '#8f7a5c', race = [[-9.2, 3.2], [-3, 2.5], [3, 2.5], [9, 2.5]];
+  m.box(-13, 13, -5.2, 9.6, -8.5, 8.5, BR);
+  arches(m, -14.4, 23, -5.2, 0.05, 17.6, 1.2, race.map(([x, w]) => [x, w, -2.1, 0.85]), WALL); m.box(-14.4, 23, 0.05, 0.27, 17.05, 17.7, '#b3a78e', 2, true); m.box(-14.4, 23, -0.1, 0.05, 15.8, 17.1, '#9d927b');
+  arches(m, -12, 12, -5.2, -0.45, 10.3, 1.6, race.map(([x, w]) => [x, w, -1.75, 0.75]), WALL, -1); m.box(-12.1, 12.1, -0.45, -0.25, -10.4, -8.5, '#6b5c49'); for (const x of [-12, 12]) m.box(x - 0.15, x + 0.15, -5.2, -0.45, -10.3, -8.5, WALL); boardBox(m, -13.04, 13.04, 2.2, 9.6, -8.62, -7.2, PALE, false);
   m.gable(-13, 13, -8.5, 8.5, 9.6, 17, 0.35, SL, BR);
   for (const f of [1, -1]) {
     for (let i = 0; i < 8; i++) for (const y of [0.9, 3.95, 7]) { const x = -11.4 + i * 3.257; if (f > 0 && y < 1 && (i === 2 || i === 5)) continue; m.window(x, y, 1.2, 1.65, (f > 0 ? 8.5 : 8.68) * f, f, '#27313a', TRIM); }
     // dormers of the two lofts
     for (const [y, z, xs] of [[10.6, 6.6, [-9, -3, 3, 9]], [13.6, 3.2, [-6, 0, 6]]]) for (const x of xs) { m.box(x - 0.95, x + 0.95, y - 0.6, y + 1.5, Math.min(z * f, (z - 2.4) * f), Math.max(z * f, (z - 2.4) * f), PALE); m.window(x, y, 1.15, 1.15, z * f, f); m.box(x - 1.15, x + 1.15, y + 1.5, y + 1.66, Math.min((z + 0.2) * f, (z - 2.8) * f), Math.max((z + 0.2) * f, (z - 2.8) * f), SL); }
-    // the four wheel races, dark under low arches
-    for (const [x, w] of [[-9.2, 3.4], [-3, 2.4], [3, 2.4], [9, 2.4]]) { const z = 8.72 * f, q = [[x - w / 2, -2.5, z], [x + w / 2, -2.5, z], [x + w / 2, -0.35, z], [x - w / 2, -0.35, z]]; m.quad(...(f > 0 ? q : q.reverse()), '#1f2225'); const t = [[x - w / 2, -0.35, z], [x + w / 2, -0.35, z], [x, 0.2, z]]; m.tri(...(f > 0 ? t : t.reverse()), '#1f2225'); }
   }
   for (const x of [-4.9, 4.9]) m.door(x, 1.5, 2.3, 8.5, '#4b4336');
   // iron plates that tie the floor beams, two rows; date stone in the middle
@@ -209,7 +221,7 @@ export function vessels() {
 }
 export function bridge(b, bed) { // along local x, water passes under in z
   const m = new Mesh(), L = b.span + 9, w = b.w / 2, col = { iron: '#4d5a5c', stone: '#b3a98f', brick: '#96664f', dam: '#a59a84', culvert: '#96664f' }[b.kind] || '#6b5a46', hump = b.kind === 'iron' ? 0.6 : b.kind === 'stone' ? 0.75 : b.kind === 'brick' ? 0.35 : 0, N = 28, deck = (x) => hump * (1 - (2 * x / L) ** 2);
-  const n = b.kind === 'iron' ? 5 : b.kind === 'stone' ? 3 : b.kind === 'dam' ? 4 : 1, lv = b.level ?? -1, foot = lv - b.top - 1.6;
+  const n = b.arches ? b.arches : b.kind === 'iron' ? 5 : b.kind === 'stone' ? 3 : b.kind === 'dam' ? 4 : 1, lv = b.level ?? -1, foot = lv - b.top - 1.6;
   if (b.kind === 'timber') { m.box(-L / 2, L / 2, -0.32, 0, -w, w, '#75644d', 2, true); for (let x = -L / 2; x < L / 2; x += 0.9) m.box(x, x + 0.06, 0, 0.012, -w, w, '#4b3f31'); for (let x = -b.span / 2; x <= b.span / 2 + 0.1; x += b.span / 4) for (const z of [-w + 0.2, w - 0.2]) m.box(x - 0.16, x + 0.16, foot, -0.3, z - 0.16, z + 0.16, '#54483a'); for (const z of [-w, w]) { for (let x = -L / 2; x <= L / 2; x += 2) m.box(x - 0.07, x + 0.07, -0.2, 1.15, z - 0.07, z + 0.07, '#75644d'); m.box(-L / 2, L / 2, 1.02, 1.14, z - 0.05, z + 0.05, '#83725a', 2, true); m.box(-L / 2, L / 2, 0.52, 0.62, z - 0.04, z + 0.04, '#83725a', 2, true); } return m.build(); }
   const pw = b.span / n, half = pw * 0.41, top = (x) => { const k = Math.round((x + b.span / 2) / pw - 0.5); if (k < 0 || k >= n) return null; const c = (k + 0.5) * pw - b.span / 2, u = (x - c) / half; if (Math.abs(u) >= 0.999) return null; const s = Math.max(0.7, -foot - 1.6 - 0.45), h = b.kind === 'dam' ? s * 0.55 : s; return foot + 1.4 + (h + 0.2) * Math.sqrt(1 - u * u); };
   const X = []; for (let i = 0; i <= N * n * 2; i++) X.push(-L / 2 + (L * i) / (N * n * 2));
