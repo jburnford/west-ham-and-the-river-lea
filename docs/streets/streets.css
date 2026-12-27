@@ -1,0 +1,50 @@
+/* Street pages: the site's own styles, plus tables and the traced plan. */
+.street { padding-top: 28px; }
+.street h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.02em; margin: 6px 0 8px; }
+.street section { padding-top: clamp(44px, 6vw, 68px); }
+.street section h2 { margin-bottom: 14px; font-size: clamp(26px, 3.2vw, 34px); }
+.street section > p { max-width: 68ch; }
+.crumb { font-size: 16px; }
+.head { margin-top: 22px; align-items: start; }
+.head .lead { margin-top: 0; }
+.near { margin-top: 18px; max-width: 68ch; }
+figure { margin: 0; }
+figcaption, .street .source { font-size: 15px; color: var(--second); }
+figcaption { margin-top: 8px; }
+section > .source { margin-top: 12px; }
+.plan { display: block; width: 100%; height: auto; background: var(--raised); border-radius: 4px; }
+.plan path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.plan .st { stroke: var(--rule); stroke-width: calc(9px * var(--k)); }
+.plan.all .st { stroke-width: calc(5px * var(--k)); }
+.plan .me { stroke: var(--london); stroke-width: calc(12px * var(--k)); }
+.plan .hit { stroke: transparent; stroke-width: calc(24px * var(--k)); }
+.plan a:is(:hover, :focus-visible) .st { stroke: var(--accent); }
+.plan text { fill: var(--body); text-anchor: middle; font-family: 'Atkinson Next', Arial, sans-serif; pointer-events: none; paint-order: stroke; stroke: var(--raised); stroke-width: calc(3px * var(--k)); }
+.street .facts div { grid-template-columns: 8.6em 1fr; }
+.facts.numbers dd { overflow-wrap: anywhere; }
+.facts.numbers b { color: var(--title); }
+.plain { padding-left: 1.1em; max-width: 68ch; }
+.plain li { margin: 8px 0; }
+.scroll { overflow-x: auto; margin-top: 18px; }
+.street table { border-collapse: collapse; }
+.street :is(th, td) { text-align: left; vertical-align: top; padding: 8px 22px 8px 0; border-top: 1px solid var(--rule); }
+.street thead th { border-top: 0; vertical-align: bottom; font-size: 15px; line-height: 1.25; color: var(--second); max-width: 11em; }
+.list td:first-child, .years :is(td, th) { font-variant-numeric: tabular-nums; }
+.years { width: 100%; max-width: 860px; }
+.years .bar { width: 30%; min-width: 90px; padding-right: 0; vertical-align: middle; }
+.bar i { display: block; height: 10px; background: var(--london); border-radius: 2px; }
+.find { margin: 28px 0 12px; }
+.find label { display: block; font-weight: 700; color: var(--title); margin-bottom: 6px; }
+.find input { width: 100%; max-width: 460px; min-height: 54px; padding: 8px 18px; font: 400 21px 'Atkinson Next', Arial, sans-serif; color: var(--title); background: var(--raised); border: 3px solid var(--ring); border-radius: 28px; }
+.streets { list-style: none; padding: 0; margin-top: 26px; columns: 3 270px; column-gap: 40px; }
+.streets li { break-inside: avoid; padding: 7px 0; border-top: 1px solid var(--rule); }
+.streets a { font-weight: 700; text-decoration: none; }
+.streets a:hover { text-decoration: underline; }
+.streets span { display: block; font-size: 15px; color: var(--second); }
+[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .street .facts div { grid-template-columns: 1fr; gap: 2px; }
+  .street :is(th, td) { padding-right: 12px; }
+  .years .bar { display: none; }
+  .street thead th { font-size: 14px; }
+}

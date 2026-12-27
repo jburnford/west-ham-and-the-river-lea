@@ -1148,7 +1148,10 @@ try {
     views.set(view.id, view);
     list.append(new Option(view.name, view.id));
   }
-  const asked = views.get(params.get('view')),
+  // A street page links to its own spot: ?at=eye x,y,z,target x,y,z in scene metres.
+  const spot = (params.get('at') || '').split(',').map(Number);
+  const place = spot.length === 6 && spot.every(Number.isFinite) && { position: spot.slice(0, 3), target: spot.slice(3), fov: 62 };
+  const asked = place || views.get(params.get('view')),
     story = STORIES.findIndex((s) => s.id === params.get('story')),
     pose = crashed && memory.get('pose');
   if (asked) travel(asked);
@@ -1159,7 +1162,8 @@ try {
   } else travel(OPENING);
   await open();
   loadNames();
-  if (story < 0) welcome();
+  if (story < 0 && !place) welcome();
+  if (place && params.get('name')) say(params.get('name').slice(0, 60));
   if (pose?.feet && !asked && story < 0)
     await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
 } catch (error) {
