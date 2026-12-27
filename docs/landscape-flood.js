@@ -282,7 +282,7 @@ export async function installLandscapeFlood({ THREE, scene, load, render, travel
       <p>Hollows smaller than ${meta.volume.parameters.minAreaHa} ha or shallower than ${meta.volume.parameters.minDepthMetres * 100} cm are filled. The Abbey Mill gates are shut against the tide; the Thames frontage is treated as walled. Buildings remain visible; indoor flooding is not calculated. Heights use the provisional ODN reference.</p>
       <a href="./lower-lea-region.html">Regional expansion: Lea Bridge to the Thames</a><br>
       <a href="./data/landscape-flood-1900.json">Surface provenance</a> · <a href="./flood-demo.html">Local drainage experiment</a>
-    </details><a class="flood-exit" href="./">Return to normal landscape</a>`;
+    </details><a class="flood-exit" href="./panorama.html">Return to normal landscape</a>`;
   document.querySelector('.stage').append(panel);
   document.body.classList.add('is-flood-view');
   if (embedded) {

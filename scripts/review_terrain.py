@@ -22,7 +22,7 @@ async def review():
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-        await page.goto('http://127.0.0.1:4173/')
+        await page.goto('http://127.0.0.1:4173/panorama.html')
         await page.wait_for_function('window.panoramaReview?.ready === true',timeout=90000)
         # Hide overlays only in these review exports so the terrain is unobstructed.
         await page.add_style_tag(content='.view-top,.view-bottom { visibility:hidden !important; }')

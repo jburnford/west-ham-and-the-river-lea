@@ -41,7 +41,7 @@ async def review(url, quick=False, sewer_only=False, drainage_only=False, manor_
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-            await page.goto(f'{url}/?river-review&quality=full&terrainEpoch={epoch}&mainLandscape=baseline')
+            await page.goto(f'{url}/panorama.html?river-review&quality=full&terrainEpoch={epoch}&mainLandscape=baseline')
             await page.wait_for_function('Boolean(window.riverNetworkReview)',timeout=180000)
             print(f'Terrain scene ready ({epoch})',flush=True)
             for name,view in views.items():

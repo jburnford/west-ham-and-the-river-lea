@@ -37,5 +37,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 port = int(sys.argv[1]) if sys.argv[1:] else 4391
 docs = Path(__file__).resolve().parents[1] / 'docs'
-print(f'http://127.0.0.1:{port}/home.html')
+print(f'http://127.0.0.1:{port}/')
 ThreadingHTTPServer(('127.0.0.1', port), partial(Handler, directory=str(docs))).serve_forever()

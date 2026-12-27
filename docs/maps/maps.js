@@ -384,7 +384,7 @@ const standpoint = L.circleMarker([51.5318, -0.0037], {
   fillOpacity: 1,
 }).addTo(map);
 standpoint.bindPopup(
-  `<b>Panorama</b><h3>Above the Channelsea</h3><div>The Northern Outfall Sewer crossing, the standpoint of the 3D view.</div><a class="place-link" href="../">Stand on the crossing</a>`
+  `<b>Panorama</b><h3>Above the Channelsea</h3><div>The Northern Outfall Sewer crossing, the standpoint of the 3D view.</div><a class="place-link" href="../world/?story=boulevard">Stand on the crossing</a>`
 );
 
 /* ---------- Modern reference ---------- */

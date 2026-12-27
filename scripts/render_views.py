@@ -45,7 +45,7 @@ async def main():
         page.set_default_timeout(900000)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
-        await page.goto(f'{url}/?river-review=1&quality={quality}')
+        await page.goto(f'{url}/panorama.html?river-review=1&quality={quality}')
         await page.wait_for_function('window.panoramaReview?.ready === true && typeof window.riverNetworkReview === "function"')
         if '--all-destinations' in sys.argv or arg('destinations'):
             views = await page.evaluate("import('./district-navigation.js').then((m) => m.districtViews)")

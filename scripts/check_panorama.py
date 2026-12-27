@@ -20,7 +20,7 @@ async def check():
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: console_errors.append(m.text) if m.type == 'error' else None)
         page.on('request', lambda r: remote.append(r.url) if not r.url.startswith('http://127.0.0.1:4173/') else None)
-        await page.goto('http://127.0.0.1:4173/')
+        await page.goto('http://127.0.0.1:4173/panorama.html')
         await page.wait_for_function('window.panoramaReview?.ready === true', timeout=600000)
         initial = await page.evaluate('window.panoramaReview')
         assert initial['camera'][1] == 9
@@ -145,7 +145,7 @@ async def check():
             HTMLCanvasElement.prototype.getContext = function(type, ...args) {
                 return type.startsWith('webgl') ? null : original.call(this, type, ...args);
             };""")
-        await fallback.goto('http://127.0.0.1:4173/')
+        await fallback.goto('http://127.0.0.1:4173/panorama.html')
         await fallback.wait_for_selector('#plan svg', state='attached')
         assert 'could not open' in await fallback.locator('#loading').inner_text()
         assert await fallback.locator('[data-side="north"]').is_disabled()

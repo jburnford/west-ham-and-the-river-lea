@@ -41,7 +41,7 @@ async def snapshot(label, url, quality):
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-        await page.goto(f'{url}/?quality={quality}')
+        await page.goto(f'{url}/panorama.html?quality={quality}')
         await page.wait_for_function('window.panoramaReview?.ready === true', timeout=600000)
         # Let the arrival tween settle so the camera pose is deterministic.
         await page.wait_for_function('window.panoramaReview?.tweening === false', timeout=60000)

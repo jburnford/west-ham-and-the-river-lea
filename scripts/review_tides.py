@@ -17,7 +17,7 @@ async def main():
         page=await browser.new_page(viewport={'width':1440,'height':1000},reduced_motion='reduce')
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-        await page.goto('http://127.0.0.1:4175/?river-review&quality=full&view=wall-vista')
+        await page.goto('http://127.0.0.1:4175/panorama.html?river-review&quality=full&view=wall-vista')
         await page.wait_for_function('Boolean(window.riverNetworkReview)',timeout=180000)
         assert not await page.evaluate('panoramaReview.tide.playing'),'Must start paused, including reduced-motion preference'
         await page.locator('.tide-controls summary').click()

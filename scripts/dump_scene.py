@@ -53,7 +53,7 @@ async def main():
         page.on('pageerror', lambda e: errors.append(str(e)))
         # The page reports a failed scene as a warning and stays open: stop rather than wait for it.
         page.on('console', lambda m: errors.append(m.text) if ' unavailable:' in m.text else None)
-        await page.goto(f'http://127.0.0.1:{port}/?export=1&quality={quality}')
+        await page.goto(f'http://127.0.0.1:{port}/panorama.html?export=1&quality={quality}')
         while not await page.evaluate('window.panoramaReview?.ready === true && Boolean(window.sceneExport)'):
             if errors:
                 raise SystemExit('Page errors:\n  ' + '\n  '.join(errors))

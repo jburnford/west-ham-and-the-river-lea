@@ -18,7 +18,7 @@ async def main():
         page = await browser.new_page(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-        await page.goto('http://127.0.0.1:4175/?quality=full')
+        await page.goto('http://127.0.0.1:4175/panorama.html?quality=full')
         await page.wait_for_function('window.panoramaReview?.ready', timeout=180000)
         await page.wait_for_function('!window.panoramaReview.tweening')
         start = await page.evaluate('panoramaReview.camera')
@@ -54,13 +54,13 @@ async def main():
         await page.keyboard.press('Home')
         assert await page.evaluate('panoramaReview.movement.mode') == 'bridge'
         assert await page.evaluate('panoramaReview.camera') == start
-        await page.goto('http://127.0.0.1:4175/?quality=full&view=wall-vista')
+        await page.goto('http://127.0.0.1:4175/panorama.html?quality=full&view=wall-vista')
         await page.wait_for_function('window.panoramaReview?.ready && panoramaReview.movement.mode === "district"', timeout=180000)
         assert await page.evaluate('panoramaReview.camera') == [-625,6,-262]
         assert await page.evaluate('panoramaReview.fov') == 48
         assert await page.locator('#destination').input_value() == 'wall-vista'
         # Restore the ordinary entry state before testing bridge reset below.
-        await page.goto('http://127.0.0.1:4175/?quality=full')
+        await page.goto('http://127.0.0.1:4175/panorama.html?quality=full')
         await page.wait_for_function('window.panoramaReview?.ready && !panoramaReview.tweening', timeout=180000)
         # Narrow touch layout, same loaded scene; real touch pad controls.
         await page.set_viewport_size({'width': 390, 'height': 844})

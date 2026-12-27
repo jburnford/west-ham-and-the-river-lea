@@ -6,7 +6,7 @@ import { STORIES } from '../docs/world/stories.js';
 const docs = new URL('../docs/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, docs), 'utf8');
 const words = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const home = read('home.html');
+const home = read('index.html');
 const stops = home.split('<li class="stop" ').slice(1);
 assert.equal(stops.length, STORIES.length);
 STORIES.forEach((story, i) => {
@@ -21,7 +21,7 @@ STORIES.forEach((story, i) => {
   }
   assert.ok(existsSync(new URL(`home/${story.id}.webp`, docs)), `${story.id} has no picture`);
 });
-for (const page of ['home.html', 'about.html'])
+for (const page of ['index.html', 'about.html'])
   for (const [, link] of read(page).matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
     if (/^https?:/.test(link)) continue;
     const [path, id] = link.split('#');

@@ -71,7 +71,7 @@ async def main():
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-        await page.goto(f'{url}/?export=1&quality={quality}')
+        await page.goto(f'{url}/panorama.html?export=1&quality={quality}')
         await page.wait_for_function('window.panoramaReview?.ready === true && Boolean(window.sceneExport)')
         layers = await page.evaluate('window.sceneExport.layers()')
         origin = await page.evaluate('window.sceneExport.origin')

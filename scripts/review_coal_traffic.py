@@ -21,7 +21,7 @@ async def review(args):
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
         detail_query = '&river-review=1' if args.details else ''
-        await page.goto(f'{args.url}/?quality={args.quality}&view=coal-transfer{detail_query}')
+        await page.goto(f'{args.url}/panorama.html?quality={args.quality}&view=coal-transfer{detail_query}')
         await page.wait_for_function('window.panoramaReview?.ready && !panoramaReview.tweening', timeout=300000)
         print('Coal scene built.', flush=True)
         await page.add_style_tag(content='.view-top,.view-bottom {visibility:hidden !important}')

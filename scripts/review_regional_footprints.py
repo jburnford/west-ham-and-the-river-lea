@@ -15,7 +15,7 @@ async def review():
         page=await browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1)
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-        await page.goto('http://127.0.0.1:4175/?view=west-ham-region&quality=full')
+        await page.goto('http://127.0.0.1:4175/panorama.html?view=west-ham-region&quality=full')
         await page.wait_for_function('window.panoramaReview?.regionalFootprints?.overviewReady',timeout=180000)
         await page.wait_for_timeout(2500)
         reports={}
