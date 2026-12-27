@@ -1,5 +1,5 @@
 {
- "about": "Viewpoints of the 1810 world. shared = the identifier, position and target used in the 1900 world, unchanged, so that ?view=<id> opens the same place at both dates. later = the story in the 1900 world to link to instead. upright = another aim (and position) for a phone held upright, where the subject would be cut off. first = names placed before the others.",
+ "about": "Viewpoints of the 1810 world. shared = the identifier, position and target used in the 1900 world, unchanged, so that ?view=<id> opens the same place at both dates. later = the story in the 1900 world to link to instead. upright = another aim (and position) for a phone held upright, where the subject would be cut off. first = names placed before the others. tour = the five early stories the page opens with, in order: the view each one opens at, its short text, the longer text behind \"Read more\", sources, places to go and see, and a tide height if the story needs one.",
  "views": [
   {
    "id": "sewer-origin",
@@ -221,19 +221,31 @@
   },
   {
    "id": "bow-bridge",
-   "name": "Bow Bridge, on foot",
+   "name": "Bow Bridge, from the water",
    "position": [
-    -1078,
-    8.2,
-    168
+    -1061,
+    2.1,
+    81
    ],
    "target": [
-    -1010,
-    2.5,
-    70
+    -1038,
+    2.6,
+    113
    ],
-   "fov": 64,
-   "note": "The bridge is typical: the sheet shows only the road carried over the river."
+   "fov": 62,
+   "note": "The medieval bridge, with the wider roadway of 1741 to 1743 built in front of its older arches. It was replaced in the 1830s. The sizes are a guess.",
+   "upright": {
+    "position": [
+     -1069,
+     2.1,
+     64
+    ],
+    "target": [
+     -1047,
+     2.6,
+     113
+    ]
+   }
   },
   {
    "id": "stratford-broadway",
@@ -285,19 +297,31 @@
   },
   {
    "id": "river-wall",
-   "name": "The river wall by Bow Creek mouth",
+   "name": "The river wall by the Thames",
    "position": [
-    925,
-    12,
-    2795
+    1285,
+    7.5,
+    3252
    ],
    "target": [
-    985,
-    0,
-    2895
+    1350,
+    1,
+    3276
    ],
    "fov": 66,
-   "note": "Move the tide to see why the wall is there: high water stands above the grazing land behind it. The slider is an illustration, not a measured tide of 1810."
+   "note": "Move the tide to see why the wall is there: high water stands above the grazing land behind it. The slider is an illustration, not a measured tide of 1810.",
+   "upright": {
+    "position": [
+     1240,
+     16,
+     3215
+    ],
+    "target": [
+     1350,
+     0,
+     3284
+    ]
+   }
   },
   {
    "id": "bow-creek",
@@ -314,6 +338,34 @@
    ],
    "fov": 62,
    "note": "The Lea reaches the Thames in two wide bends. The new docks lie to the left of them."
+  },
+  {
+   "id": "old-villages",
+   "name": "The villages above the marsh",
+   "shared": false,
+   "position": [
+    560,
+    75,
+    -150
+   ],
+   "target": [
+    380,
+    0,
+    -800
+   ],
+   "fov": 62,
+   "note": "West Ham, Plaistow and Stratford stood on dry gravel. The marsh begins at the foot of the slope.",
+   "first": [
+    "Stratford",
+    "West Ham"
+   ],
+   "upright": {
+    "target": [
+     323,
+     0,
+     -800
+    ]
+   }
   },
   {
    "id": "plaistow-street",
@@ -546,6 +598,95 @@
     ]
    },
    "later": "three-mills"
+  }
+ ],
+ "tour": [
+  {
+   "view": "calico-grounds",
+   "title": "Calico and clean water",
+   "text": "Clean water drew calico printers to the Lea. Printed cotton had to be washed and bleached, which took running water and open ground. In 1747 the calico grounds covered 81 acres of marsh between Stratford and Abbey Mill. By 1811 the trade employed 360 people.",
+   "more": [
+    "Calico printing followed silk weaving into West Ham in the late 1600s. William Sherwin of West Ham took out a patent in 1676, and may have been the first calico printer in England.",
+    "In 1699 a calico printer and two bleachers were said to have built sluices and dams in the Channelsea, the stream beside these grounds. The river was already being altered to suit the trade.",
+    "Several of the early printers were French. Others hired Irish workers. In 1750 Richard Newman, a printer here, had an anonymous letter threatening his life unless he dismissed his Irish labourers, “as the English are starving for want of work”.",
+    "In 1796 two printers employed about 260 people, and a third had just taken premises in Angel Lane, Stratford. Soon after 1811 the local printers began to turn from calico to silk.",
+    "What is a guess here: the edges of the grounds, the buildings, and the rows of cloth on the grass."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Industries, pp. 76-89. Jim Clifford, West Ham and the River Lea (2017), introduction and chapter 1.",
+   "also": [
+    "abbey",
+    "painted-mill"
+   ]
+  },
+  {
+   "view": "river-wall",
+   "tide": 1.4,
+   "title": "Marsh, cattle and ague",
+   "text": "More than half the parish lay lower than an ordinary spring tide. Walls held the river out, and ditches drained the grass that fattened cattle for London. The marsh was known for sickness too. In 1857 Henry Morley wrote that it could “give ague to men, give grass to beasts”. Ague was an old word for malarial fevers.",
+   "more": [
+    "The tide is shown high here, so that you can compare the river with the grazing land behind the wall. Move the slider to see it fall.",
+    "In 1563 about five and a half miles of river wall protected West Ham. Stratford Abbey had owned more than half of the land behind it, and had done most to keep out the water. After the abbey closed in the 1530s the work passed to a court of sewers, which looked after walls, ditches and sluices. In 1612 or 1613 floods broke into the West Marsh.",
+    "Cattle had been fattened and slaughtered here for London since the Middle Ages. In 1734 it was said that the largest ox ever bred in England had been fattened on Old Tunmarsh, near Plaistow. On the drier fields the main crop was potatoes: 575 of the 1,026 acres sown in 1801. Irish migrants did much of that work.",
+    "Morley wrote about fifty years after the date of this map, when houses were going up beside foul ditches. He reported that ague was one of the most common diseases of the district, and that the parish surgeon had caught it. Malaria remained a threat along the Thames Estuary until the middle of the century. We have not yet found an account of ague in West Ham from about 1810."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Marshes and sea defences, pp. 93-96, and Agriculture, pp. 74-76. Jim Clifford, West Ham and the River Lea (2017), chapters 1 and 3, which quotes Morley’s article in Household Words.",
+   "also": [
+    "marsh-lane",
+    "thames-silvertown-rivers"
+   ]
+  },
+  {
+   "view": "howard-allen",
+   "title": "Luke Howard comes to the river",
+   "text": "In 1805 Luke Howard moved his chemical works from Plaistow to the City Mills at Stratford. He had begun it in 1797 with William Allen. Howard is now better known as the man who named the clouds. His firm stayed here for more than a century, and other chemical works followed it to the Lea.",
+   "more": [
+    "Tide mills had stood here since the Middle Ages. This one belonged to the City of London, as part of the property that paid for the upkeep of London Bridge. Over the centuries it fulled cloth, ground corn and made gunpowder.",
+    "By 1738 the main buildings were in ruins. John Rochester took the lease, and by 1742 he claimed to have spent nearly £4,000 on rebuilding. Howard rented only part of the mill at first. In 1818 other tenants were still grinding corn.",
+    "The accounts do not agree about Allen. One says that the partnership ended in 1805, another that Howard and Allen took the lease together. None of the sources used here says why the works moved.",
+    "Howard lived for a time in Balaam Street, Plaistow. His firm, Howards and Sons, left the City Mills in 1914.",
+    "What is a guess here: the look of the works. We have found no picture of it at this date."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Industries, pp. 76-89, Ancient mills, pp. 89-93, and Domestic buildings, pp. 50-57. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "also": [
+    "back-rivers",
+    "plaistow-street"
+   ]
+  },
+  {
+   "view": "old-villages",
+   "title": "The villages above the marsh",
+   "text": "The old villages stood on dry gravel at the edge of the marsh. West Ham gathered round its church, Plaistow round three streets, and Stratford along the road to London. Rich Londoners kept large houses here. In 1801 the whole parish had 6,485 people. By 1911 it had 289,030.",
+   "more": [
+    "Stratford grew fastest, because it stood on the main road. In 1722 Daniel Defoe said that it had more than doubled in twenty or thirty years, though he probably exaggerated. By the 1740s there were houses almost all the way from Channelsea Bridge to the Broadway. The old forest gaol still stood on the green. In 1815 it was in use as shops, houses and a chapel.",
+    "Plaistow seems to have been the largest village in the 1740s. A survey of 1742 lists 152 houses, 119 of them with timber frames and 33 of brick. By about 1780 there were only 159. From about 1806 its Whit Monday fair drew large crowds, until a local campaign ended it in 1809.",
+    "West Ham village had the parish church. Half a mile to the west, by the Channelsea, was the site of Stratford Abbey, founded in 1135. The abbey once controlled most of the parish. It was closed in the 1530s, but its gatehouse stood until about 1825.",
+    "Upton, to the east, was a place of large houses in wide grounds.",
+    "What is a guess here: the look of every house. The place, length and side of each row come from the Ordnance Survey sheet of 1805."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Introduction, pp. 43-50, Domestic buildings, pp. 50-57, Markets and fairs, pp. 93-96, and the account of the abbey, pp. 112-114.",
+   "also": [
+    "stratford-broadway",
+    "west-ham-church",
+    "plaistow-street"
+   ]
+  },
+  {
+   "view": "bow-bridge",
+   "title": "Bridges on the London road",
+   "text": "Queen Maud, wife of Henry I, had the first Bow Bridge built between 1100 and 1118. In 1810 a medieval bridge still carried the main road from London into Essex. Its middle arch had been rounded to let barges through. That year a new iron bridge crossed the Lea near its mouth, on the way to a new road over the marsh.",
+   "more": [
+    "The outer arches of Bow Bridge were pointed. Between 1741 and 1743 the bridge was widened on both sides, with higher round arches built in front of the old ones. It was still too narrow for the traffic, and was replaced between 1835 and 1839.",
+    "Five bridges carried the road over the Lea and its branches between Bow and Stratford. The three in the middle were kept up by the owners of the mills. St Michael’s Bridge had been rebuilt in 1790 with a single stone arch.",
+    "Shortly before 1814 a committee from the City of London came to inspect its bridges, and put the City’s mark on the wrong one. The owners of the other bridge kept quiet, because theirs was larger and cost more to repair. The mistake was never put right, and the two bridges ended up with each other’s names.",
+    "Bow Bridge and Channelsea Bridge had been the abbey’s to repair. After it closed the duty was disputed for more than a century, until in 1691 it fell to the landowners who held the abbey’s old lands. Travellers paid at a toll-gate on the High Street, which is not shown here yet.",
+    "The Iron Bridge was built in 1810 by the trust that ran the Commercial Road. Its road across the marsh to East Ham and Barking followed about 1812.",
+    "What is a guess here: the size of the arches and the height of the bridge."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Rivers, bridges, wharfs and docks, pp. 57-61, and Introduction, pp. 43-50.",
+   "also": [
+    "high-street",
+    "iron-bridge"
+   ]
   }
  ]
 }

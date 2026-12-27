@@ -219,7 +219,37 @@ export function vessels() {
   const barge = new Mesh(); hull(barge, 18, 4.6, 1.6, 0.7, '#3a332b', '#54432f'); barge.box(-6, 3, 1, 1.75, -1.6, 1.6, '#a98f5a'); pole(barge, [4, 0.6, 0], [4, 11.5, 0], 0.17, '#7d6547'); pole(barge, [4, 2, 0.1], [-5.5, 11, 0.1], 0.1, '#6b5740'); for (const f of [1, -1]) { const a = [3.8, 2.6, 0.02 * f], b = [3.8, 9.6, 0.02 * f], c = [-5.2, 10.7, 0.5], d = [-4.6, 2.9, 0.9]; f > 0 ? barge.quad(d, a, b, c, '#8a5638') : barge.quad(a, d, c, b, '#8a5638'); }
   return [ship.build(), barge.build()];
 }
+// Bow Bridge before 1835: the medieval bridge of three arches, the outer two pointed and the middle one rounded to clear barges,
+// and in front of it on each side the widening of 1741 to 1743: higher round arches carried on the cutwaters. The sizes are a guess.
+function bowBridge(b) {
+  const m = new Mesh(), L = b.span + 9, w = b.w / 2, wi = w - 1.1, hump = 1.15, P = 0.95, foot = b.level - b.top - 2, sp = b.level - b.top - 0.15, OLD = '#8b7f66', NEW = '#e2d8bd', RING = '#d0c7b0', DARK = '#5d5344';
+  const deck = (x) => hump * (1 - ((2 * x) / L) ** 2), A = [[-10.9, 6.6], [0, 9], [10.9, 6.6]].map(([c, s]) => ({ c, a: s / 2 })), at = (x) => A.find((o) => Math.abs(x - o.c) < o.a);
+  const round = (o, x, crown) => { const h = crown - sp, R = (o.a * o.a + h * h) / (2 * h); return h >= o.a ? sp + h * Math.sqrt(Math.max(0, 1 - ((x - o.c) / o.a) ** 2)) : crown - R + Math.sqrt(Math.max(0, R * R - (x - o.c) ** 2)); };
+  const outer = (x, o) => round(o, x, deck(o.c) - 0.5), inner = (x, o) => { const crown = deck(o.c) - (o.c ? 1.05 : 0.95); if (!o.c) return round(o, x, crown); const R = o.a * 1.9, q = (t) => Math.sqrt(Math.max(0, R * R - (Math.abs(t) + R - o.a) ** 2)); return sp + ((crown - sp) * q(x - o.c)) / q(0); };
+  const X = [-L / 2]; for (const o of A) { const n = 14; for (let i = 0; i <= n; i++) X.push(o.c + o.a * -Math.cos((Math.PI * i) / n)); } X.push(L / 2);
+  const wall = (x0, x1, y0, y1, t0, t1, z, col) => (z > 0 ? m.quad([x0, y0, z], [x1, y1, z], [x1, t1, z], [x0, t0, z], col, 1) : m.quad([x1, y1, z], [x0, y0, z], [x0, t0, z], [x1, t1, z], col, 1));
+  for (let i = 0; i < X.length - 1; i++) {
+    const p = X[i], q = X[i + 1], o = at((p + q) / 2), n = o ? 1 : 8;
+    for (let j = 0; j < n; j++) { // short pieces, so that the hump is a curve
+      const x0 = p + ((q - p) * j) / n, x1 = p + ((q - p) * (j + 1)) / n, d0 = deck(x0), d1 = deck(x1), u0 = o ? outer(x0, o) : foot, u1 = o ? outer(x1, o) : foot, v0 = o ? inner(x0, o) : foot, v1 = o ? inner(x1, o) : foot;
+      for (const s of [1, -1]) {
+        wall(x0, x1, u0, u1, d0 + P, d1 + P, s * w, NEW);
+        if (o) { wall(x0, x1, v0, v1, u0, u1, s * wi, OLD); m.quad([x0, u0, s * w], [x0, u0, s * wi], [x1, u1, s * wi], [x1, u1, s * w], DARK); wall(x0, x1, u0, u1, u0 + 0.36, u1 + 0.36, s * (w + 0.04), RING); wall(x0, x1, v0, v1, v0 + 0.3, v1 + 0.3, s * (wi + 0.04), '#c2b697'); }
+        const a = [x0, d0 + P, s * w], b1 = [x1, d1 + P, s * w], c = [x1, d1 + P, s * (w - 0.35)], e = [x0, d0 + P, s * (w - 0.35)]; s > 0 ? m.quad(a, b1, c, e, '#cbc2ab') : m.quad(e, c, b1, a, '#cbc2ab'); wall(x0, x1, d0, d1, d0 + P, d1 + P, -s * (w - 0.35), NEW);
+      }
+      if (o) m.quad([x0, v0, -wi], [x1, v1, -wi], [x1, v1, wi], [x0, v0, wi], '#463e33');
+      m.quad([x0, d0 + 0.02, w - 0.35], [x1, d1 + 0.02, w - 0.35], [x1, d1 + 0.02, -w + 0.35], [x0, d0 + 0.02, -w + 0.35], '#a89a7e');
+    }
+  }
+  for (const o of A) for (const s of [1, -1]) { const x = o.c + s * o.a; s > 0 ? m.quad([x, foot, w], [x, foot, -w], [x, sp, -w], [x, sp, w], DARK) : m.quad([x, foot, -w], [x, foot, w], [x, sp, w], [x, sp, -w], DARK); }
+  for (const x of [-6.05, 6.05]) for (const s of [1, -1]) { // cutwaters with sloping tops
+    const h = 1.35, z0 = s * w, z1 = s * (w + 1.5), y = sp + 0.75, l = [x - h, foot, z0], r = [x + h, foot, z0], t = [x, foot, z1], up = (v, k) => [v[0], k, v[2]], peak = [x, y + 0.9, z0];
+    if (s > 0) { m.quad(l, t, up(t, y), up(l, y), NEW); m.quad(t, r, up(r, y), up(t, y), NEW); m.tri(up(l, y), up(t, y), peak, RING); m.tri(up(t, y), up(r, y), peak, RING); } else { m.quad(t, l, up(l, y), up(t, y), NEW); m.quad(r, t, up(t, y), up(r, y), NEW); m.tri(up(t, y), up(l, y), peak, RING); m.tri(up(r, y), up(t, y), peak, RING); }
+  }
+  return m.build();
+}
 export function bridge(b, bed) { // along local x, water passes under in z
+  if (b.name === 'Bow Bridge') return bowBridge(b);
   const m = new Mesh(), L = b.span + 9, w = b.w / 2, col = { iron: '#4d5a5c', stone: '#b3a98f', brick: '#96664f', dam: '#a59a84', culvert: '#96664f' }[b.kind] || '#6b5a46', hump = b.kind === 'iron' ? 0.6 : b.kind === 'stone' ? 0.75 : b.kind === 'brick' ? 0.35 : 0, N = 28, deck = (x) => hump * (1 - (2 * x / L) ** 2);
   const n = b.arches ? b.arches : b.kind === 'iron' ? 5 : b.kind === 'stone' ? 3 : b.kind === 'dam' ? 4 : 1, lv = b.level ?? -1, foot = lv - b.top - 1.6;
   if (b.kind === 'timber') { m.box(-L / 2, L / 2, -0.32, 0, -w, w, '#75644d', 2, true); for (let x = -L / 2; x < L / 2; x += 0.9) m.box(x, x + 0.06, 0, 0.012, -w, w, '#4b3f31'); for (let x = -b.span / 2; x <= b.span / 2 + 0.1; x += b.span / 4) for (const z of [-w + 0.2, w - 0.2]) m.box(x - 0.16, x + 0.16, foot, -0.3, z - 0.16, z + 0.16, '#54483a'); for (const z of [-w, w]) { for (let x = -L / 2; x <= L / 2; x += 2) m.box(x - 0.07, x + 0.07, -0.2, 1.15, z - 0.07, z + 0.07, '#75644d'); m.box(-L / 2, L / 2, 1.02, 1.14, z - 0.05, z + 0.05, '#83725a', 2, true); m.box(-L / 2, L / 2, 0.52, 0.62, z - 0.04, z + 0.04, '#83725a', 2, true); } return m.build(); }

@@ -111,7 +111,7 @@ const TR = trees(); {
 }
 const afloat = []; { const v = arr('ship'), G = vessels(); for (let i = 0; i < v.length; i += 5) { const m = new THREE.Mesh(G[v[i]], houseMat); m.position.set(v[i + 1], 1.45, v[i + 2]); m.rotation.y = -v[i + 3]; m.castShadow = true; scene.add(m); if (v[i + 4]) afloat.push(m); } }
 { const add = (g, x, y, z, a) => { const m = new THREE.Mesh(g, houseMat); m.position.set(x, y, z); m.rotation.y = a; m.castShadow = m.receiveShadow = true; scene.add(m); }; for (const w of W.dockwalls) add(dockWall(w), 0, 0, 0, 0); const [x, z, y] = W.gate; add(dockGate(), x, y, z, Math.PI / 2); }
-for (const b of W.bridges) if (b.kind !== 'culvert') { const m = new THREE.Mesh(bridge(b), houseMat); m.position.set(b.x, b.top, b.z); m.rotation.y = -b.dir; m.castShadow = m.receiveShadow = true; scene.add(m); }
+for (const b of W.bridges) if (b.kind !== 'culvert') { if (b.kind !== 'timber') SOLID.push({ x: b.x, z: b.z, c: Math.cos(b.dir), s: Math.sin(b.dir), w: b.span / 2 + 4, d: b.w / 2, top: b.top + 1.7 }); const m = new THREE.Mesh(bridge(b), houseMat); m.position.set(b.x, b.top, b.z); m.rotation.y = -b.dir; m.castShadow = m.receiveShadow = true; scene.add(m); }
 {
   const G = windmills(); for (const [x, z, y, , kind, turn] of W.windmills) { const m = new THREE.Mesh(G[kind], houseMat); m.position.set(x, y, z); m.rotation.y = 0.35 - turn; m.castShadow = m.receiveShadow = true; scene.add(m); }
   const c = arr('cloth'), l = [], tone = ['#f4f1e6', '#ece6d4', '#e2dac2', '#f7f5ee']; for (let i = 0; i < c.length; i += 5) l.push([c[i], c[i + 4] + 0.12, c[i + 1], c[i + 2], c[i + 3], 1, 1, new THREE.Color(tone[i % 4])]); scatter(l, cloth(), null, houseMat, 500, 1e9, l.length);
@@ -160,33 +160,49 @@ const look = (p, t) => { const d = new THREE.Vector3(...t).sub(new THREE.Vector3
 // An upright screen is widened to about 40 degrees across, and the subject is centred in the space the panels leave free
 const fovFor = (v) => { const a = innerWidth / innerHeight; return a < 1 ? Math.min(80, Math.max(v.fov, 114.6 * Math.atan(0.364 / a))) : v.fov; };
 function frame() { const w = innerWidth, h = innerHeight, t = $('#top').getBoundingClientRect(), b = $('#bar').getBoundingClientRect(); if (w < 700 && h > w && b.top > t.bottom) camera.setViewOffset(w, h, 0, Math.round(h / 2 - (t.bottom + b.top) / 2), w, h); else camera.clearViewOffset(); }
-let cur = null, moved = false; const pose = { p: new THREE.Vector3(), y: 0, t: 0 };
-function go(v, quick) {
-  cur = v; $('#note').textContent = v.note || ''; $('#view').value = v.id; fold(true);
+let cur = null, moved = false, tour = null, last5 = null, lent = null; const pose = { p: new THREE.Vector3(), y: 0, t: 0 };
+function go(v, quick, stop = null) { // stop: the number of an early story, or null when the reader chooses places freely
+  cur = v; tour = stop; if (stop !== null) last5 = stop; panel(); fold(true);
+  const T = stop === null ? undefined : VJ.tour[stop].tide; if (T !== undefined) { lent ??= +$('#tide').value; $('#tide').value = T; setTide(T); } else if (lent !== null) { $('#tide').value = lent; setTide(lent); lent = null; }
   $('#later').href = '../world/' + (v.later ? '?story=' + v.later : v.shared ? '?view=' + v.id : ''); $('#later').textContent = v.later ? 'See this place about 1900' : v.shared ? 'See this same view about 1900' : 'See the landscape about 1900';
   st.walk = false; $('#walk').setAttribute('aria-pressed', 'false'); const aim = innerWidth < innerHeight && v.upright ? { ...v, ...v.upright } : v, [y, p] = look(aim.position, aim.target), P = new THREE.Vector3(...aim.position), f = fovFor(v); P.y = Math.max(P.y, groundAt(P.x, P.z) + 1.65); pose.p.copy(P); pose.y = y; pose.t = p; frame();
-  if (v.id) { const u = new URL(location); u.searchParams.set('view', v.id); history.replaceState(0, '', u); }
+  address();
   if (quick || matchMedia('(prefers-reduced-motion: reduce)').matches) { camera.position.copy(P); st.yaw = y; st.pitch = p; camera.fov = f; camera.updateProjectionMatrix(); fly = null; }
   else { let dy = y - st.yaw; dy -= Math.round(dy / 6.28318) * 6.28318; fly = { t: 0, a: camera.position.clone(), b: P, y0: st.yaw, dy, p0: st.pitch, p1: p, f0: camera.fov, f1: f, lift: Math.min(260, camera.position.distanceTo(P) * 0.09) }; }
 }
+function address() { if (!cur.id) return; const u = new URL(location); u.searchParams.delete('view'); u.searchParams.delete('stop'); tour === null ? u.searchParams.set('view', cur.id) : u.searchParams.set('stop', tour + 1); history.replaceState(0, '', u); }
+// ---- five early stories, and the panel that shows either a story or a place
+function panel() {
+  const s = tour === null ? null : VJ.tour[tour], on = !!s; $('#top').classList.toggle('on', on); for (const e of ['#tour', '#bread', '#steps']) $(e).hidden = !on; for (const e of ['#view', '#start']) $(e).hidden = on;
+  $('#hint').hidden = moved || on; $('#note').textContent = (s ? s.text : cur.note) || ''; $('#view').value = cur.id; $('#start').textContent = last5 === null ? 'Five early stories' : `Return to story ${last5 + 1} of ${VJ.tour.length}`;
+  if (s) { $('#count').textContent = `Early stories, ${tour + 1} of ${VJ.tour.length}`; $('#stop').textContent = s.title; $('#prev').disabled = !tour; $('#next').textContent = tour === VJ.tour.length - 1 ? 'Explore' : 'Next'; }
+}
+const place = (id) => VJ.views.find((v) => v.id === id), story = (i, quick) => go(place(VJ.tour[i].view), quick, i), leave = () => { tour = null; panel(); fold(true); address(); };
+$('#prev').onclick = () => { if (tour) story(tour - 1); if (!tour) $('#next').focus(); }; $('#next').onclick = () => { if (tour < VJ.tour.length - 1) return story(tour + 1); last5 = null; leave(); $('#view').focus(); }; $('#leave').onclick = () => { leave(); $('#view').focus(); }; $('#start').onclick = () => { story(last5 ?? 0); $('#next').focus(); };
+$('#bread').onclick = () => {
+  const s = VJ.tour[tour], add = (to, tag, text) => { const e = document.createElement(tag); e.textContent = text; $(to).append(e); return e; }; $('#rtitle').textContent = s.title; $('#rtext').replaceChildren(); $('#near').replaceChildren(); for (const p of s.more) add('#rtext', 'p', p); $('#sources').textContent = s.sources;
+  $('#rnear').hidden = !s.also; for (const id of s.also || []) add('#near', 'button', place(id).name).onclick = () => { shut(); go(place(id)); $('#start').focus(); }; keys.clear(); $('#read').hidden = false; $('#read').scrollTop = 0; $('#rtitle').focus();
+};
+const shut = () => { $('#read').hidden = true; $('#bread').focus(); }; $('#rclose').onclick = shut;
+const dialog = () => !$('#about').hidden || !$('#read').hidden;
 // the introduction: open at each new place, folded away on a small screen once the reader sets off
-function fold(open) { $('#more').hidden = !open; $('#intro').hidden = !open || (moved && innerWidth < 700); const b = $('#fold'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide' : 'Show'; b.setAttribute('aria-label', (open ? 'Hide' : 'Show') + ' the note on this place'); }
+function fold(open) { $('#more').hidden = !open; $('#intro').hidden = !open || tour !== null || (moved && innerWidth < 700); const b = $('#fold'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide' : 'Show'; b.setAttribute('aria-label', (open ? 'Hide' : 'Show') + ' the note on this place'); }
 $('#fold').onclick = () => fold($('#more').hidden);
 function setOff() { fly = null; if (!moved) { moved = true; $('#hint').hidden = true; fold(!$('#more').hidden); } if (innerWidth < 700 && !$('#more').hidden) fold(false); }
-$('#back').onclick = () => { go(cur); $('#c').focus({ preventScroll: true }); };
+$('#back').onclick = () => { go(cur, false, tour); $('#c').focus({ preventScroll: true }); };
 for (const v of VJ.views) { const o = document.createElement('option'); o.value = v.id; o.textContent = v.name; $(v.shared ? '#shared' : '#own').append(o); }
 $('#view').onchange = (e) => go(VJ.views.find((v) => v.id === e.target.value));
 const toggle = (id, f) => ($(id).onclick = (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); f(on); });
 toggle('#bnames', (on) => (showNames = on));
 toggle('#walk', (on) => { st.walk = on; setOff(); }); toggle('#bsheet', (on) => { const i = $('#sheet img'); if (!i.src) i.src = i.dataset.src; $('#sheet').hidden = !on; });
-toggle('#babout', (on) => { $('#about').hidden = !on; keys.clear(); (on ? $('#about h2') : $('#babout')).focus(); }); $('#about button').onclick = () => $('#babout').click();
-const setTide = (y) => { U.tide.value = y; for (const m of tideMeshes) m.position.y = y; for (const m of afloat) m.position.y = Math.max(y, -1.1); dirty = 0; }; $('#tide').oninput = (e) => setTide(+e.target.value);
+toggle('#babout', (on) => { $('#read').hidden = true; $('#about').hidden = !on; keys.clear(); (on ? $('#about h2') : $('#babout')).focus(); }); $('#about button').onclick = () => $('#babout').click();
+const setTide = (y) => { U.tide.value = y; for (const m of tideMeshes) m.position.y = y; for (const m of afloat) m.position.y = Math.max(y, -1.1); dirty = 0; }; $('#tide').oninput = (e) => { lent = null; setTide(+e.target.value); };
 const cv = $('#c'), ptr = new Map(); let pinch = 0;
 cv.onpointerdown = (e) => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); fly = null; pinch = 0; }; cv.onpointerup = cv.onpointercancel = (e) => { ptr.delete(e.pointerId); pinch = 0; };
 const ahead = (d) => { const c = camera.getWorldDirection(V3); if (st.walk) { c.y = 0; c.normalize(); } camera.position.addScaledVector(c, d); }, pace = () => (st.walk ? 5 : Math.max(9, (camera.position.y - groundAt(camera.position.x, camera.position.z)) * 0.9));
 cv.onpointermove = (e) => { const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]); setOff(); if (ptr.size === 1) { const k = (camera.fov / 57.3 / innerHeight) * 1.15; st.yaw += dx * k; st.pitch = Math.max(-1.5, Math.min(1.2, st.pitch + dy * k)); } else { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) ahead(((d - pinch) / innerHeight) * pace() * 4); pinch = d; } };
 cv.addEventListener('wheel', (e) => { e.preventDefault(); setOff(); ahead(-Math.sign(e.deltaY) * Math.min(1, Math.abs(e.deltaY) / 100) * pace() * 0.35); }, { passive: false });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#about').hidden) return $('#babout').click(); if (e.target.matches('select,input') || !$('#about').hidden) return; keys.add(e.key.toLowerCase()); if (e.key.startsWith('Arrow')) e.preventDefault(); }); addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && dialog()) return $('#read').hidden ? $('#babout').click() : shut(); if (e.target.matches('select,input') || dialog()) return; keys.add(e.key.toLowerCase()); if (e.key.startsWith('Arrow')) e.preventDefault(); }); addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 document.querySelectorAll('[data-k]').forEach((b) => { b.onpointerdown = (e) => { b.setPointerCapture(e.pointerId); keys.add(b.dataset.k); }; b.onpointerup = b.onpointercancel = () => keys.delete(b.dataset.k); b.onkeydown = (e) => e.key === 'Enter' && keys.add(b.dataset.k); b.onkeyup = () => keys.delete(b.dataset.k); });
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; if (cur) { frame(); if (!fly) camera.fov = fovFor(cur); } camera.updateProjectionMatrix(); } addEventListener('resize', resize); resize();
 const SG = W.sheetgrid; function sheetPx(x, z) { const g = SG.px, u = Math.max(0, Math.min(g[0].length - 1.001, (x - SG.x0) / SG.step)), v = Math.max(0, Math.min(g.length - 1.001, (z - SG.z0) / SG.step)), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return [0, 1].map((k) => (g[j][i][k] * (1 - a) + g[j][i + 1][k] * a) * (1 - b) + (g[j + 1][i][k] * (1 - a) + g[j + 1][i + 1][k] * a) * b); }
@@ -200,7 +216,8 @@ function step(now) {
   camera.position.x = Math.max(-3100, Math.min(3400, camera.position.x)); camera.position.z = Math.max(-3900, Math.min(4100, camera.position.z)); const g = groundAt(camera.position.x, camera.position.z); if (st.walk) { const e = Math.max(g, U.tide.value - 0.4) + 1.65; camera.position.y += (e - camera.position.y) * Math.min(1, dt * 6); } camera.position.y = Math.min(2600, Math.max(Math.max(g, -0.5) + 1.2, camera.position.y));
   camera.rotation.set(st.pitch, st.yaw, 0); camera.updateMatrixWorld(); if (tick++ % 6 === 0) { lod(); plant(); survey(); const away = cur && !fly && (camera.position.distanceTo(pose.p) > 1 || Math.abs(st.yaw - pose.y) % 6.28318 > 0.12 || Math.abs(st.pitch - pose.t) > 0.12); if ($('#back').hidden === !!away) $('#back').hidden = !away; $('#where').textContent = `${Math.round(camera.position.y - g)} m above the ground`; if (!$('#sheet').hidden) { const [x, z] = sheetPx(camera.position.x, camera.position.z), k = 100 / 1020; $('#dot').style.left = (x - 440) * k + '%'; $('#dot').style.top = ((z - 3440) / 1260) * 100 + '%'; $('#dot').style.transform = `rotate(${-st.yaw}rad)`; } } shade(); renderer.render(scene, camera); drawNames();
 }
-setTide(0.35); go(VJ.views.find((v) => v.id === Q.get('view')) || VJ.views.find((v) => v.id === 'back-rivers'), true); $('#load').remove();
-window.world1805 = { go: (id) => { go(VJ.views.find((v) => v.id === id), true); dirty = 0; tick = 0; tuftAt.x = 1e9; step(performance.now()); }, names: (id) => { go(VJ.views.find((v) => v.id === id), true); camera.rotation.set(st.pitch, st.yaw, 0); camera.updateMatrixWorld(); survey(); drawNames(); }, at: (p, t, fov = 62) => { go({ position: p, target: t, fov, id: '' }, true); dirty = 0; tick = 0; tuftAt.x = 1e9; step(performance.now()); step(performance.now()); }, setTide, info: () => renderer.info.render, ids: VJ.views.map((v) => v.id), groundAt, camera, stop: () => renderer.setAnimationLoop(null) };
+setTide(0.35); place(Q.get('view')) ? go(place(Q.get('view')), true) : story(Math.max(0, Math.min(VJ.tour.length, Math.floor(+Q.get('stop')) || 1) - 1), true);
+const named = (id) => (id.startsWith('stop-') ? story(+id.slice(5) - 1, true) : go(place(id), true)); $('#load').remove();
+window.world1805 = { go: (id) => { named(id); dirty = 0; tick = 0; tuftAt.x = 1e9; step(performance.now()); }, names: (id) => { named(id); camera.rotation.set(st.pitch, st.yaw, 0); camera.updateMatrixWorld(); survey(); drawNames(); }, at: (p, t, fov = 62) => { go({ position: p, target: t, fov, id: '' }, true); dirty = 0; tick = 0; tuftAt.x = 1e9; step(performance.now()); step(performance.now()); }, setTide, info: () => renderer.info.render, ids: [...VJ.views.map((v) => v.id), ...VJ.tour.map((s, i) => `stop-${i + 1}`)], groundAt, camera, stop: () => renderer.setAnimationLoop(null) };
 if (!Q.has('shot')) renderer.setAnimationLoop(step); else step(performance.now());
 document.documentElement.dataset.ready = '1';
