@@ -7,12 +7,14 @@ import { tideControls } from '../tides.js';
 import { districtBounds, viewPose } from '../district-navigation.js';
 import { floodCover, worldMaterials } from './materials.js';
 import { createStream, fetchRetry } from './stream.js';
+import { chimneySmoke, cornerShade, dressMaterials, paneSizes, smokyLight, smokyLook } from './smoky.js';
 import { STORIES } from './stories.js';
 import { createLabels } from './labels.js';
 import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
+const smoky = params.get('look') === 'smoky'; // on trial: see smoky.js
 const host = $('#view'),
   rad = Math.PI / 180;
 
@@ -196,7 +198,12 @@ async function build() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(state.fov, 1, 0.15, 9000);
-  lighting(THREE, renderer, scene, { shadowMapSize: settings.shadow || 256, softShadows: tier === 'full' });
+  const anisotropy = Math.min(tier === 'full' ? 8 : 4, renderer.capabilities.getMaxAnisotropy()),
+    shade = { shadowMapSize: settings.shadow || 256, softShadows: tier === 'full' };
+  const look = smoky && (await smokyLook({ full: tier === 'full', anisotropy }));
+  if (look) smokyLight(renderer, scene, look, shade);
+  else lighting(THREE, renderer, scene, shade);
+  const haze = scene.fog.density;
   renderer.shadowMap.enabled = settings.shadow > 0;
   const key = scene.children.find((o) => o.isDirectionalLight),
     keyOffset = key.position.clone().sub(key.target.position);
@@ -229,8 +236,9 @@ async function build() {
     surfaces,
     images,
     yardAtlas: yards,
-    anisotropy: Math.min(tier === 'full' ? 8 : 4, renderer.capabilities.getMaxAnisotropy()),
+    anisotropy,
   });
+  if (look) dressMaterials({ materials, world, surfaces, look });
 
   let dead = false,
     frame = 0,
@@ -259,6 +267,7 @@ async function build() {
     world,
     materials,
     settings,
+    onMesh: look ? paneSizes : undefined,
     onChange() {
       reflectAge = 99;
       reshade();
@@ -266,6 +275,8 @@ async function build() {
     },
   });
 
+  const corners = look && tier === 'full' && cornerShade(renderer);
+  const drift = look && chimneySmoke(scene, look, tier === 'full' ? 26 : 15);
   const smoke = world.smoke.map((s) => {
     const map = new THREE.Texture(images[s.map.file.replace('.png', '')]);
     map.needsUpdate = true;
@@ -303,7 +314,8 @@ async function build() {
     );
     camera.lookAt(forward.add(camera.position));
     camera.updateMatrixWorld();
-    scene.fog.density = 0.00065 / (1 + Math.max(0, eye[1] - 400) / 260);
+    if (drift) drift(now);
+    scene.fog.density = haze / (1 + Math.max(0, eye[1] - 400) / 260);
     if (!streamedFrom || Math.hypot(...eye.map((v, i) => v - streamedFrom[i])) > 12) {
       streamedFrom = eye;
       stream.look(eye);
@@ -329,7 +341,8 @@ async function build() {
     }
     clearTimeout(settle);
     if (moving && reflectAge) settle = setTimeout(invalidate, 160);
-    renderer.render(scene, camera);
+    if (corners) corners.render(scene, camera);
+    else renderer.render(scene, camera);
     labels?.place(camera, walker.mode === 'walk');
     // If the device cannot keep up, spend fewer pixels rather than drop frames.
     if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
@@ -430,6 +443,7 @@ async function build() {
       observer.disconnect();
       tideControl.pause();
       stream.dispose();
+      if (corners) corners.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },

@@ -10,6 +10,7 @@ export default [
     ignores: [
       'docs/vendor/**',
       'docs/data/**',
+      'docs/1810/**',
       'node_modules/**',
       'exports/**',
       'reference/**',

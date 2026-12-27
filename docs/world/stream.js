@@ -92,7 +92,7 @@ export async function fetchRetry(url, { tries = 4, signal } = {}) {
   }
 }
 
-export function createStream({ scene, world, materials, settings, onChange, base = './data/' }) {
+export function createStream({ scene, world, materials, settings, onChange, onMesh, base = './data/' }) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   const parents = buildParents(world),
@@ -133,6 +133,7 @@ export function createStream({ scene, world, materials, settings, onChange, base
           g.deleteAttribute(from);
         }
       }
+      onMesh?.(mesh, group);
       for (const a of [...Object.values(g.attributes), g.index])
         if (a.isInterleavedBufferAttribute) a.data.onUpload(release);
         else a.onUpload(release);
