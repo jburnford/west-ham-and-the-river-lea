@@ -42,7 +42,7 @@ def when(d):
 
 streets, _ = street_register.load()
 # A year is left out when Wellcome's separate reading of the line has the same houses but other deaths.
-CHECKED = json.loads((ROOT / 'data/streets/checked.json').read_text()); PEOPLE = json.loads((ROOT / 'data/streets/people-1900.json').read_text())
+CHECKED = json.loads((ROOT / 'data/streets/checked.json').read_text()); PEOPLE = {y: json.loads((ROOT / f'data/streets/people-{y}.json').read_text()) for y in (1897, 1900)}
 disputed = 0
 for s in streets:
     for y in list(s['years']):
@@ -50,14 +50,27 @@ for s in streets:
         if got != 'agree' and (y < 1898 or any(g[0] == (r.get('houses') or 0) for g in got)): del s['years'][y]; disputed += 1
 streets = [s for s in streets if s['years']]
 trades = street_trades.load(streets)
+for t in (t for v in trades.values() for t in v if 'kept by &' in t['trade']): t['name'] += t['trade'].split('kept by')[1]; t['trade'] = 'public house'
 WORDS = {f'{k}:river-angell-004': f'The top of the great tide of that day was measured at {h} above the level of the street.' for k, h in (('Bidder Street', '12 feet'), ('Stephenson Street', '12 feet'), ('Victoria Dock Road', '9 feet 3 inches'))}
+# Plainer words for claims that lean on their neighbours in the notes.
+PLAIN = {'health-moh1910-003': 'Eight people caught typhus in Poplar, Sabberton, Smith and Sidney Streets, and one died. They were the first group of cases since the borough was made.',
+         'health-moh1908-015': "A bad year for measles, which killed 223 people in the borough. It spread worst through three groups of schools, and Clarkson Street was one.",
+         'land-moh1907-001': 'A cowkeeper in Thomas Street had cows out on pasture at Leyes Road and Tunmarsh Lane, on the marsh to the east.',
+         'health-moh1899-010': 'Five linked cases of typhoid in one family ran from Clarence Road to Stephenson Street and Ernest Road. The medical officer said that taking the first patient to hospital would have saved the rest.',
+         'health-moh1895-003': 'Nelson Street was the centre of an outbreak of small-pox, which followed hop-pickers home from Kent.',
+         'health-dickens-016': 'Alfred Dickens, a government inspector, was told that cholera had been very bad in Roscoe Street, where a foul ditch ran behind the houses.',
+         'work-mansfield-019': 'The Mansfield House settlement opened a shared home for eight men at 314 Barking Road, above a shop.'}
+def says(k, c): return WORDS.get(k + ':' + str(c.get('id'))) or PLAIN.get(c.get('id')) or c['says']
 stories = json.loads((ROOT / 'data/streets/stories.json').read_text())
 for k in stories: assert any(s['key'] == k for s in streets), k
-labels = json.loads((ROOT / 'docs/world/labels.json').read_text()); cards = json.loads((ROOT / 'docs/world/cards.json').read_text())['cards']
+labels = json.loads((ROOT / 'docs/world/labels.json').read_text()); CARDS = json.loads((ROOT / 'docs/world/cards.json').read_text()); cards = CARDS['cards']
 
 def seg(p, a, b):
     L = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2; t = max(0, min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L)) if L else 0
     return math.dist(p, (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+def far(A, B, d=40):
+    f = lambda L, i, g: g(p[i] for l in L for p in l)
+    return any(f(A, i, min) > f(B, i, max) + d or f(B, i, min) > f(A, i, max) + d for i in (0, 1))
 def off(p, lines): return min(seg(p, a, b) for l in lines for a, b in zip(l, l[1:]))
 def gap(A, B): return min(min(off(p, B) for l in A for p in l), min(off(p, A) for l in B for p in l))
 def length(l): return sum(math.dist(a, b) for a, b in zip(l, l[1:]))
@@ -69,12 +82,28 @@ def middle(l):
         d += s
 
 LONG = {'Barking Road', 'Victoria Dock Road'}
+# These cards say the same as the dated events on the page.
+SAID = {'Hermit Road', 'Fisher Street'}
+def label_of(s): return next((b['id'] for b in labels if b['kind'] == 'street' and b['text'].replace('’', "'") == s['name'] and off((b['at'][0], b['at'][2]), s['lines']) < 60), None)
+def an(w): return ('an ' if w[0] in 'aeiou' else 'a ') + w
+def listing(x): return x[0] if len(x) == 1 else ', '.join(x[:-1]) + ' and ' + x[-1]
+# Trades the directory prints in full, in words a reader knows.
+CLEAR = '''baker|butcher|grocer|greengrocer|confectioner|tobacconist|hairdresser|fishmonger|fried fish shop|boot maker|boot repairer|dressmaker|tailor|draper|chandler|chandler's shop|dairyman|dairy|cowkeeper|laundry|coffee rooms|dining rooms|pawnbroker|chemist|newsagent|stationer|ironmonger|oilman|corn dealer|coal dealer|marine store dealer|furniture dealer|undertaker|builder|plumber|watch maker|surgeon|midwife|blacksmith|wheelwright|umbrella maker|cheesemonger|hosier|milliner|photographer|beer retailer|carpenter|cooper|sweep|chimney sweep|clothier|outfitter|bootmaker|piano-forte teacher'''.split('|')
+def shops_line(shops):
+    pubs = [t for t in shops if t.get('pub')]; rest = [t for t in shops if not t.get('pub')]
+    got = Counter(t['trade'].lower().replace('’', "'") for t in rest); got = sorted((w for w in got if w in CLEAR), key=lambda w: (w == 'beer retailer', CLEAR.index(w)))[:4]
+    if not shops: return ''
+    if len(shops) == 1 and not pubs: return 'The directory of 1896 lists one business here' + (f': {an(got[0])}.' if got else '.')
+    out = f"The directory of 1896 lists {len(shops)} shops{', pubs' if pubs else ''} and other businesses here" + (f', among them {listing([an(w) for w in got])}.' if got else '.')
+    if 1 <= len(pubs) <= 3: out += (' The pub was the ' if len(pubs) == 1 else ' The pubs were the ') + listing([t['name'] for t in pubs]) + '.'
+    return out
+
 for s in streets:
     s['where'] = s['where'] or ('Old Canning Town' if s['x'] < 335 else 'Canning Town')
-    place = 'Canning Town' if s['where'] in ('by Shirley Street', 'by Morgan Street', 'Barking Road') else s['where']
+    place = 'Canning Town' if s['where'].startswith('by ') or s['where'] == 'Barking Road' else s['where']
     s['place'] = place; s['title'] = f"{s['name']}, {place}"
     slug = re.sub(r'[^a-z0-9]+', '-', re.sub(r"['’]", '', (s['name'] + ' ' + (s['where'] if s['key'] in street_register.TWINS else place)).lower())).strip('-')
-    s['slug'] = slug if 'canning-town' in slug or 'tidal' in slug else slug + '-canning-town'
+    s['slug'] = slug if re.search('canning-town|tidal', slug) else slug + '-canning-town'
     s['metres'] = sum(map(length, s['lines']))
 assert len({s['slug'] for s in streets}) == len(streets)
 
@@ -149,7 +178,7 @@ for s in streets:
     h1901 = next((row[y]['houses'] for y in sorted(row, key=lambda y: abs(y - 1901)) if row[y].get('houses')), None)
     shops = trades.get(k, []); pubs = [t for t in shops if t.get('pub')]
     deaths = sum((r['infectious'] or 0) + (r['other'] or 0) for r in row.values())
-    near = sorted((q for q in streets if q is not s and gap(s['lines'], q['lines']) < 14), key=lambda q: q['name'])
+    near = sorted((q for q in streets if q is not s and not far(s['lines'], q['lines']) and gap(s['lines'], q['lines']) < 14), key=lambda q: q['name'])
     p = []
     lead = f"{name} was a street in {s['place']}, in the County Borough of West Ham" + (f", with about {h1901} houses in the early 1900s." if h1901 else '.') if k not in LONG else f"{name} was one of the main roads of Canning Town, in the County Borough of West Ham."
     if s['where'].startswith('by ') or s['where'] == 'Barking Road': lead += f" There was more than one {name} in the borough. This is the one {s['where'] if s['where'].startswith('by ') else 'off the Barking Road'}."
@@ -169,7 +198,11 @@ for s in streets:
     S = stories.get(k, []); S = sorted((claims[i] if isinstance(i, str) else i for i in S), key=lambda c: re.sub(r'\D', '', str(c['date']))[:4])
     if S:
         jump.append('What happened here')
-        p.append('      <section id="stories"><h2>What happened here</h2><dl class="facts">' + ''.join(f'<div><dt>{e(when(c["date"]))}</dt><dd>{e(WORDS.get(k + ':' + str(c.get('id')), c['says']))} <span class="source">{cite(c)}.</span></dd></div>' for c in S) + '</dl></section>')
+        p.append('      <section id="stories"><h2>What happened here</h2><dl class="facts">' + ''.join(f'<div><dt>{e(when(c["date"]))}</dt><dd>{e(says(k, c))} <span class="source">{cite(c)}.</span></dd></div>' for c in S) + '</dl></section>')
+    lid = label_of(s); card = cards.get(lid) if lid else None
+    if card and k not in SAID:
+        words = card['text'][:1] if k == 'Stephenson Street' else card['text']
+        p.append('      <section id="about"><h2>About the street</h2>' + ''.join(f'<p>{e(w)}</p>' for w in words) + '<p class="source">' + '; '.join(f'<a href="{e(CARDS["sources"][x][1])}">{e(CARDS["sources"][x][0])}</a>' for x in card['sources']) + '.</p></section>')
     B = [(b, cards.get(b['id'])) for b in labels if b['kind'] in ('place', 'works') and off((b['at'][0], b['at'][2]), s['lines']) < 24 and s['metres'] < 1500]
     B = [(b, c) for b, c in B if 'station' not in b['text'].lower() or 'fire' in b['text'].lower()]
     B = [(b, c) for b, c in B if not any(re.sub(r'\W', '', t['name'].lower()).startswith(re.sub(r'\W', '', b['text'].lower())[:9]) for t in shops)]
@@ -181,8 +214,15 @@ for s in streets:
         <p>Surnames come first, as the directory prints them. It lists people in trade and a few better-off householders. Most families in the street are not in it.</p>
         <div class="scroll"><table class="list"><thead><tr><th>No.</th><th>Name</th><th>Trade</th></tr></thead><tbody>{rows}</tbody></table></div>
         <p class="source"><a href="https://specialcollections.le.ac.uk/digital/collection/p16445coll4">Kelly’s Suburban Directory, 1896</a>, University of Leicester Special Collections. Read by machine, so a name may be misspelt.</p></section>''')
-    P = PEOPLE.get(k)
-    if P: p.append(f'''      <section id="people"><h2>How many people lived here</h2><p>In 1900 the Medical Officer of Health and the health visitors went from door to door. In {e(name)} they counted <strong>{P["people"]:,} people in {P["houses"]} houses</strong>, about {P["people"] / P["houses"]:.0f} to a house. Of these, {P["children"]:,} were children under 13. The report warns that some families may have given too low a number.</p><p class="source"><a href="{REPORT[1900]}">Medical Officer of Health, report for 1900</a>.</p></section>''')
+    P7, P0 = PEOPLE[1897].get(k), PEOPLE[1900].get(k); first = P7 or P0
+    part = bool(first and first['houses'] and houses and first['houses'] < .62 * min(houses))
+    said = lambda P: f"<strong>{P['people']:,} {'people in ' + str(P['houses']) + (' houses' if P['houses'] > 1 else ' house') if P['houses'] else 'people'}</strong>" + (f", about {P['people'] / P['houses']:.0f} to a house" if P['houses'] else '') + f". Of these, {P['children']:,} were children under 13."
+    if first:
+        q = []
+        if P7: q.append(f"In 1897 the Medical Officer of Health had the people counted from house to house. In {e(name)} there were {said(P7)}")
+        if P0: q.append(("In 1900 the count was made again, and found " if P7 else f"In 1900 the Medical Officer of Health and the health visitors went from door to door. In {e(name)} they counted ") + said(P0) + ' The report for 1900 warns that some families may have given too low a number.')
+        if part: q.append(f'The count seems to leave out some of the houses. The street had about {h1901}.')
+        p.append(f'''      <section id="people"><h2>How many people lived here</h2><p>{' '.join(q)}</p><p class="source">{' and '.join(f'<a href="{REPORT[y]}">Medical Officer of Health, report for {y}</a>' for y, P in ((1897, P7), (1900, P0)) if P)}.</p></section>''')
     good = [y for y in row if row[y].get('houses') and y in borough]
     a = sum((row[y]['infectious'] or 0) + (row[y]['other'] or 0) for y in good); hs = sum(row[y]['houses'] for y in good)
     # Which columns this street's rows carry.
@@ -215,6 +255,24 @@ for s in streets:
         </ul></section>''')
     top_trades = [t for t, _ in Counter(t['trade'] for t in shops if t['trade'] and not t.get('pub')).most_common(3)]
     desc = f"{s['title']}, about 1900: " + ', '.join(x for x in [f'about {h1901} houses' if h1901 else '', f'{len(shops)} shops and businesses in 1896' if len(shops) > 1 else '', 'health and housing records year by year', 'a map and a 3D view'] if x) + '. For family and local historians.'
+    # The short version, for the card that opens from the street's name in the landscape.
+    brief, src = [], []
+    told = ' '.join(card['text']) if card else ''
+    if first and '1897' not in told:
+        y = 1897 if P7 else 1900
+        brief.append(f"In {y} a count from house to house found {first['people']:,} people here" + (f" in {plural(first['houses'], 'house')}, about {first['people'] / first['houses']:.0f} to a house." if first['houses'] else '.') + (' It seems to leave out some of the houses.' if part else '')); src.append([f'Annual Report of the Medical Officer of Health, West Ham, for {y} (Wellcome Collection)', REPORT[y]])
+    elif not card and h1901: brief.append(f'A street of about {plural(h1901, "house")} in the early 1900s.' if k not in LONG else ''); src.append(['Annual reports of the Medical Officer of Health, West Ham (Wellcome Collection)', REPORT[1903]])
+    fit = [c for c in S if len(says(k, c)) < 260]
+    fit = [c for c in fit if c.get('id') != 'land-sewmap-006']
+    if fit and not (card and (k in SAID or len(card['text']) > 1)):
+        c = fit[-1]; m = re.search(r'href="([^"]+)">(.+?)</a>', cite(c)); w = when(c['date'])
+        brief.append(f"{w[0].upper() + w[1:]}: {says(k, c)}"); src.append([html.unescape(m[2]), html.unescape(m[1])] if m else [html.unescape(cite(c)), None])
+    if shops and 'directory' not in told: brief.append(shops_line(shops)); src.append(CARDS['sources']['kellys-1896'])
+    if not card and len(brief) < 3 and len(good) >= 8 and hs > 30 * len(good) and 4 < r1 < 30 and round(r1) != round(r2):
+        brief.append(f'Each year about {r1:.0f} people died here for every 100 houses. Across the borough’s streets it was about {r2:.0f}. Many houses held more than one family.')
+        if not any('Medical' in x[0] for x in src): src.append(['Annual reports of the Medical Officer of Health, West Ham (Wellcome Collection)', REPORT[1903]])
+    if not brief and not card: brief.append('A short street with few records of its own. We have its entries in the health reports.'); src.append(['Annual reports of the Medical Officer of Health, West Ham (Wellcome Collection)', REPORT[1903]])
+    s['card'] = {'id': 'street-' + s['slug'], 'name': lid, 'text': name.replace("'", '’'), 'at': [round(mx), 5, round(mz)], 'words': [w.replace("'", '’') for w in brief if w], 'sources': src, 'more': s['slug'], 'metres': s['metres']}
     s['desc'] = desc; s['shops'] = len(shops); s['stories'] = len(S); s['houses'] = h1901
     (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']}: a street history, 1896 to 1914", desc, '\n'.join(p), s['slug'] + '.html'))
 
@@ -249,6 +307,7 @@ script = '''
       sift();
     </script>'''
 (OUT / 'index.html').write_text(page('Find a street in Canning Town: street histories about 1900', f'Look up {len(streets)} streets in Canning Town, West Ham, as they were about 1900: shops, pubs, houses, health records, floods, maps and a 3D view. For family and local historians.', body, '', script))
+(ROOT / 'docs/world/streets.json').write_text(json.dumps([{x: v for x, v in s['card'].items() if v is not None and x != 'metres'} for s in order], ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"') + '\n')
 urls = ['', 'world/', '1810/', 'maps/', 'about.html', 'streets/'] + [f"streets/{s['slug']}.html" for s in order]
 (ROOT / 'docs/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print(disputed, 'disputed years left out;', len(streets), 'pages;', sum(s['shops'] for s in streets), 'directory entries;', sum(len(s['years']) for s in streets), 'street-years;', sum(1 for s in streets if s['stories']), 'streets with stories; start with', [s['name'] for s in rich])

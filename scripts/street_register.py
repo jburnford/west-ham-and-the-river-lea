@@ -27,7 +27,12 @@ TWINS = {'Charlotte Street, west': ('Charlotte Street', 'Old Canning Town', ['ol
          'Edward Street, Canning Town': ('Edward Street', 'by Shirley Street', ['ct']), 'Edward Street': ('Edward Street', 'by Morgan Street', ['barking road', 'b r', 'br', 'hud']),
          'New Road': ('New Road', 'Old Canning Town', ['old']), 'Junction Street': ('Junction Street', 'Old Canning Town', ['old', 'ct', '']),
          'George Street, Canning Town': ('George Street', 'Canning Town', ['ct']), 'Arthur Street, Canning Town': ('Arthur Street', 'Tidal Basin', ['tb']),
-         'Church Street': ('Church Street', 'Barking Road', ['barking road', 'b r', 'br', 'ct', 'n']), 'Union Street, Tidal Basin': ('Union Street', 'Tidal Basin', ['tb'])}
+         'Church Street': ('Church Street', 'Barking Road', ['barking road', 'b r', 'br', 'ct', 'n']), 'Union Street, Tidal Basin': ('Union Street', 'Tidal Basin', ['tb']),
+         # The reports count these, north of the Barking Road, with Plaistow.
+         'King Street, Plaistow': ('King Street', 'by Star Lane', ['p']), 'Constance Street, Plaistow': ('Constance Street', 'by Star Lane', ['p']),
+         'Union Road': ('Union Road', 'by Croydon Road', ['p']), 'Philip Street': ('Philip Street', 'by Star Lane', ['p']), 'Cross Street': ('Cross Street', 'by Star Lane', ['ct'])}
+# From 1900 the reports muddle the two Constance Streets (this one and Silvertown's): use only the years before.
+UNTIL = {'Constance Street, Plaistow': 1899}
 ALIAS = {'Morecombe Street': ['morecambe street'], 'Lansdowne Road': ['lansdown road'], "Hudson's Road": ['hudson road'], 'Sabberton Street': ['sabbarton street'],
          'Lea Street': ['lee street']}
 # The bare name in these cases is ours: the other street of the name is always labelled, or was gone after 1896.
@@ -38,8 +43,9 @@ def same(a, b): return abs(a - b) <= max(2, .12 * max(a, b))
 
 def in_pilot(x, z):
     if x < 440: return 1150 < z < 1760          # between the railway and Bow Creek
-    if z < 1255: return x < 960 and z > 930      # Hermit Road and Malmesbury Road side
-    return x < 1420 and z < 2660 and not (x > 1190 and z < 1480)
+    if z < 1255 and x < 960: return z > 930      # Hermit Road and Malmesbury Road side
+    if z < 1480: return x < 1350 and z > 915    # Croydon Road and Star Lane side
+    return x < 1420 and z < 2660
 
 def load():
     g = json.loads((ROOT / 'data/maps/south-streets-1893.geojson').read_text())
@@ -79,6 +85,7 @@ def load():
                 if c in codes + ['']:
                     for y, rs in Y.items():
                         if y not in years and len(Y) <= 3 and rs[0].get('houses') and any(same(rs[0]['houses'], h) for h in ours): years[y] = rs
+        for y in [y for y in years if y > UNTIL.get(key, 9999)]: del years[y]
         # A house count unlike the years on both sides means the line was misread: leave that year out.
         years = {y: [r for r in rs if r.get('houses') or r['infectious'] or r['other'] ] for y, rs in sorted(years.items())}
         years = {y: rs for y, rs in years.items() if rs}

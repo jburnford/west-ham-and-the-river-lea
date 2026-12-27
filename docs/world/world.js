@@ -715,8 +715,8 @@ function openCard(item, focus = true) {
   $('#card-sources').replaceChildren(
     ...card.sources.map((s) => {
       const li = make('li', {}),
-        [textContent, href] = cards.sources[s];
-      li.append(make('a', { textContent, href, target: '_blank', rel: 'noopener' }));
+        [textContent, href] = Array.isArray(s) ? s : cards.sources[s];
+      li.append(href ? make('a', { textContent, href, target: '_blank', rel: 'noopener' }) : textContent);
       return li;
     })
   );
@@ -734,7 +734,9 @@ function openCard(item, focus = true) {
   $('#card-go').hidden = !views.has(`factory-${item.id}`);
   $('#card-stop').hidden = n < 0 || n === stop;
   if (n >= 0) $('#card-stop').textContent = `Tour stop ${n + 1}: ${STORIES[n].name}`;
-  $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden;
+  $('#card-more').hidden = !card.more;
+  if (card.more) $('#card-more').href = `../streets/${card.more}.html`;
+  $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden && !card.more;
   $('#card').hidden = false;
   document.body.classList.add('is-reading');
   $('.card-text').scrollTop = 0;
@@ -770,6 +772,21 @@ async function loadNames() {
       ['./labels.json', './cards.json'].map(async (f) => (await fetchRetry(f)).json())
     );
     cards = words;
+    // Every street with a page of its own: a name to press, a short card, and the way to the page.
+    const streets = await fetchRetry('./streets.json')
+      .then((r) => r.json())
+      .catch(() => []);
+    for (const { id, name, text, at, words: brief, sources, more } of streets) {
+      const card = cards.cards[name];
+      if (card) {
+        card.text = [...card.text, ...brief];
+        card.sources = [...card.sources, ...sources];
+        card.more = more;
+      } else {
+        cards.cards[id] = { text: brief, sources, more };
+        list.push({ id, text, kind: 'street', at, rank: 3 });
+      }
+    }
     labels = createLabels({
       host,
       list,
@@ -1150,7 +1167,8 @@ try {
   }
   // A street page links to its own spot: ?at=eye x,y,z,target x,y,z in scene metres.
   const spot = (params.get('at') || '').split(',').map(Number);
-  const place = spot.length === 6 && spot.every(Number.isFinite) && { position: spot.slice(0, 3), target: spot.slice(3), fov: 62 };
+  const place = spot.length === 6 &&
+    spot.every(Number.isFinite) && { position: spot.slice(0, 3), target: spot.slice(3), fov: 62 };
   const asked = place || views.get(params.get('view')),
     story = STORIES.findIndex((s) => s.id === params.get('story')),
     pose = crashed && memory.get('pose');

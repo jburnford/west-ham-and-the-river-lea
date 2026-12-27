@@ -541,8 +541,24 @@ body:not(.is-ready) #labels {
   gap: 8px;
   padding: 8px 18px 16px;
 }
-.card-row button {
+.card-row :is(button, a) {
   flex: 1 0 auto;
+}
+#card-more {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--amber);
+  border-radius: 6px;
+}
+#card-more[hidden] {
+  display: none;
 }
 .is-touring #card {
   left: auto;
