@@ -1,8 +1,8 @@
 """Write one page for each West Ham street, and the street finder, into docs/streets.
 
-Order: read_street_tables.py (reports -> data/streets/tables.json), then this.
+Order: read_street_tables.py (reports -> data/streets/tables.json), read_cow_tables.py, place_street_finds.py (the corpus search), then this.
 Names of people prosecuted are never shown; the reports are linked instead (Jim's ruling, 27 December 2026)."""
-import csv, glob, html, json, math, re
+import csv, glob, html, json, math, re, sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 import yaml
@@ -71,6 +71,29 @@ PLAIN = {'health-moh1910-003': 'Eight people caught typhus in Poplar, Sabberton,
 def says(k, c): return WORDS.get(k + ':' + str(c.get('id'))) or PLAIN.get(c.get('id')) or c['says']
 stories = json.loads((ROOT / 'data/streets/stories.json').read_text())
 for k in stories: assert any(s['key'] == k for s in streets), k
+# Facts from the corpus search, with their sources.
+FINDS = json.loads((ROOT / 'data/streets/finds.json').read_text())
+BOOKS = {'Alfred_L_Dickens': SOURCE['dickens-1855'], 'WHBH_meeting': SOURCE['whlb-minutes-1875'].replace(', 23 November 1875', ', November 1875'), 'westhamstudy': SOURCE['howarth-wilson-1907'], 'Mansfield_House_Report_1894': SOURCE['mansfield-report-1894'],
+         'Mansfield_House_Magazine_Vol_I_': 'Mansfield House Magazine, March 1894', 'Mansfield_House_Minute': SOURCE['mansfield-minutes-1890-1896'], 'Mansfield_House_Report_Sixth': 'Mansfield House settlement, sixth annual report', 'Minutebook_for_women': 'Canning Town Women’s Settlement, minute book',
+         'Mansfield_House_Magazine_Vol_V': 'Mansfield House Magazine, March 1898', 'Mansfield_House_Magazine_Loose': 'Mansfield House Magazine', 'West_Ham_Council_Minutes_1898': 'West Ham Council minutes, 1898', 'Distreess': 'West Ham Distress Committee, papers, 1905 to 1906', 'A127': 'West Ham Public Health Committee, minutes, 1905 to 1906',
+         'Lee_Conservancy_Board': 'Lee Conservancy Board, papers, 1908 to 1912', 'ELWC': 'East London Waterworks Company, engineering papers', 'West_Ham_sewage': 'Papers on West Ham sewage and flood relief, 1930s', 'W004': 'West Ham Health Week, official guide book, 1926'}
+def find_source(f):
+    m = re.search(r'Medical Officer of Health · (\d{4})|MOH_(\d{4})', f['source'])
+    if m:
+        y = int(m[1] or m[2]); u = REPORT.get(y) or LATER.get(y); return f"Medical Officer of Health, report for {y if y != 1920 else '1920 and 1921'}", u
+    if f['source'].startswith('Newspapers'): return {'1881': 'Stratford Express, January 1881', '1897': 'Newspaper report, December 1897'}.get(f['date'][:4], f"Newspaper report, {f['date'][:4]}"), None
+    return next(v for k, v in BOOKS.items() if f['source'].startswith(k)), None
+db = sqlite3.connect('file:/home/jic823/west-ham-deep-dives/resources/corpus-search/WestHam.sqlite?mode=ro', uri=True); LATER = {}
+for title, name in db.execute("select title, name || ' ' || path || ' ' || source from catalogue where title like '%Medical Officer of Health ·%'"):
+    m = re.search(r'· (\d{4})$', title); b = re.search(r'(b\w{8})', name or '')
+    if m and b and works.get(b[1]): LATER[int(m[1])] = works[b[1]]
+MONTHS = 'January February March April May June July August September October November December'.split()
+def told_when(d): return when(d) if re.fullmatch(r'\d{4}-(0\d|1[0-2])(-\d\d)?', d) else re.sub(r'(\d{4}) ?[-–] ?(\d\d+)', lambda m: f"{m[1]} to {m[2] if len(m[2]) == 4 else m[1][:2] + m[2]}", d)
+def sort_date(d):
+    y = re.search(r'\d{4}', str(d)); m = re.search(r'\d{4}-(\d\d)', str(d)); return int(y[0]) if y else 0, int(m[1]) if m and int(m[1]) < 13 else next((i + 1 for i, w in enumerate(MONTHS) if w in str(d)), 0)
+def alike(a, b):
+    f = lambda x: set(re.findall(r'[a-z]{4,}|\d{2,}', x.lower())) - {'street', 'road', 'lane', 'council', 'houses', 'this', 'were', 'with', 'that', 'from', 'here'}
+    A, B = f(a), f(b); return len(A & B) / max(1, min(len(A), len(B)))
 labels = json.loads((ROOT / 'docs/world/labels.json').read_text()); CARDS = json.loads((ROOT / 'docs/world/cards.json').read_text()); cards = CARDS['cards']
 
 def seg(p, a, b):
@@ -193,6 +216,7 @@ def numbers(t):
         if part in ('<b>', '</b>', '**'): bold = part == '<b>' or (part == '**' and not bold); continue
         out += [(n, bold) for n in re.findall(r'\b\d{1,4}[a-zA-Z]?\b', part)]
     return out
+twice = []
 by_length = sorted(streets, key=lambda q: -q['metres'])
 for s in streets:
     k, name, yrs = s['key'], s['name'], s['years']
@@ -227,10 +251,16 @@ for s in streets:
     if near: p.append('        <p class="near"><strong>Streets it met or passed:</strong> ' + ', '.join(f'<a href="{q["slug"]}.html">{e(q["name"])}</a>' for q in near) + '.</p>')
     p.append('      </div>' + (f'<figure>{svg(s, by_length)}<figcaption>Traced from the Ordnance Survey plan of 1893 to 1896. Choose a street to go to its page.</figcaption></figure>' if s['lines'] else '') + '</div>')
     jump = []
-    S = stories.get(k, []); S = sorted((claims[i] if isinstance(i, str) else i for i in S), key=lambda c: re.sub(r'\D', '', str(c['date']))[:4])
+    S = [dict(claims[i] if isinstance(i, str) else i, score=5) for i in stories.get(k, [])]
+    for c in S: c['words'], c['cited'], c['when'] = says(k, c), cite(c), when(c['date'])
+    for f in sorted(FINDS.get(k, []), key=lambda f: -f['score']):
+        if any(sort_date(c['date'])[0] == sort_date(f['date'])[0] and alike(c['words'], f['says']) > .5 for c in S): twice.append((k, f['id'])); continue
+        name_, u = find_source(f); w = told_when(f['date']); S.append({'date': f['date'], 'score': f['score'], 'words': f['says'], 'when': w[0].upper() + w[1:], 'cited': f'<a href="{e(u)}">{e(name_)}</a>' if u else e(name_)})
+    S.sort(key=lambda c: sort_date(c['date']))
     if S:
-        jump.append('What happened here')
-        p.append('      <section id="stories"><h2>What happened here</h2><dl class="facts">' + ''.join(f'<div><dt>{e(when(c["date"]))}</dt><dd>{e(says(k, c))} <span class="source">{cite(c)}.</span></dd></div>' for c in S) + '</dl></section>')
+        jump.append('What happened here'); best = sorted(S, key=lambda c: -c['score'])[:12] if len(S) > 14 else S
+        rows = lambda L: '<dl class="facts">' + ''.join(f'<div><dt>{e(c["when"])}</dt><dd>{e(c["words"])} <span class="source">{c["cited"]}.</span></dd></div>' for c in L) + '</dl>'
+        p.append('      <section id="stories"><h2>What happened here</h2>' + rows([c for c in S if c in best]) + (f'<details><summary>{plural(len(S) - len(best), "more event")}</summary>' + rows([c for c in S if c not in best]) + '</details>' if len(best) < len(S) else '') + '</section>')
     lid = label_of(s); card = cards.get(lid) if lid else None
     if card and k not in SAID:
         words = card['text'][:1] if k == 'Stephenson Street' else card['text']
@@ -326,11 +356,10 @@ for s in streets:
         y = 1897 if P7 else 1900
         brief.append(f"In {y} a count from house to house found {first['people']:,} people here" + (f" in {plural(first['houses'], 'house')}, about {first['people'] / first['houses']:.0f} to a house." if first['houses'] else '.') + (' It seems to leave out some of the houses.' if part else '')); src.append([f'Annual Report of the Medical Officer of Health, West Ham, for {y} (Wellcome Collection)', REPORT[y]])
     elif not card and h1901: brief.append(f'A street of about {plural(h1901, "house")} in the early 1900s.' if k not in LONG else ''); src.append(['Annual reports of the Medical Officer of Health, West Ham (Wellcome Collection)', REPORT[1903]])
-    fit = [c for c in S if len(says(k, c)) < 260]
-    fit = [c for c in fit if c.get('id') != 'land-sewmap-006']
+    fit = [c for c in S if len(c['words']) < 260 and c.get('id') != 'land-sewmap-006' and c['score'] >= 4 and 1850 < sort_date(c['date'])[0] < 1938]
     if fit and not (card and (k in SAID or len(card['text']) > 1)):
-        c = fit[-1]; m = re.search(r'href="([^"]+)">(.+?)</a>', cite(c)); w = when(c['date'])
-        brief.append(f"{w[0].upper() + w[1:]}: {says(k, c)}"); src.append([html.unescape(m[2]), html.unescape(m[1])] if m else [html.unescape(cite(c)), None])
+        c = max(fit, key=lambda c: (1885 <= sort_date(c['date'])[0] <= 1914, c['score'], sort_date(c['date']))); m = re.search(r'href="([^"]+)">(.+?)</a>', c['cited']); w = c['when']
+        brief.append(f"{w[0].upper() + w[1:]}: {c['words']}"); src.append([html.unescape(m[2]), html.unescape(m[1])] if m else [html.unescape(c['cited']), None])
     if shops and 'directory' not in told: brief.append(shops_line(shops)); src.append(CARDS['sources']['kellys-1896'])
     if cow_line and 'cow' not in told and 'dair' not in told:
         brief.append(cow_line); y = C and max(C, key=lambda y: C[y]) if cow and cow['cows'] else 1900
@@ -343,7 +372,7 @@ for s in streets:
     if not s['lines']: s['card'] = None
     else: s['card'] = {'id': 'street-' + s['slug'], 'name': lid, 'text': name.replace("'", '’'), 'at': [round(mx), 5, round(mz)], 'words': [w.replace("'", '’') for w in brief if w], 'sources': src, 'more': s['slug'], 'metres': s['metres']}
     s['desc'] = desc; s['shops'] = len(shops); s['stories'] = len(S); s['houses'] = h1901
-    (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']}: a street history, 1896 to 1914", desc, '\n'.join(p), s['slug'] + '.html'))
+    (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']}: a street history", desc, '\n'.join(p), s['slug'] + '.html'))
 
 order = sorted(streets, key=lambda s: (s['name'], s['where']))
 PARTS = ['Canning Town', 'Custom House', 'Silvertown', 'Plaistow', 'West Ham', 'Stratford', 'Forest Gate', 'Upton', 'Upton Park', 'Not placed']
@@ -391,4 +420,4 @@ script = '''
 urls = ['', 'world/', '1810/', 'maps/', 'about.html', 'streets/'] + [f"streets/{s['slug']}.html" for s in order]
 (ROOT / 'docs/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print(disputed, 'disputed years left out;', len(streets), 'pages;', sum(s['shops'] for s in streets), 'directory entries;', sum(len(s['years']) for s in streets), 'street-years;', sum(1 for s in streets if s['stories']), 'streets with stories; start with', [s['name'] for s in rich])
-print('missing report links', [y for y in YEARS if not REPORT[y]])
+print(len(twice), 'finds already told:', twice[:40]); print('missing report links', [y for y in YEARS if not REPORT[y]])
