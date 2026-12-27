@@ -41,6 +41,7 @@ export function stratfordWorks({ THREE, scene, data, materials: m, box, cylinder
   /* ---------- Ground, walls and tracks ---------- */
   const cinder = roadMaterial(THREE, m, 'cinder');
   cinder.color.set('#8a929c');
+  cinder.userData.track = 'bed';
   if (data.surfaces.yard) {
     const { yard, passage, banks } = data.surfaces,
       flat = yard.indices.length - yard.steep * 3;

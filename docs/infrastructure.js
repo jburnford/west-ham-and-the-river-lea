@@ -12,6 +12,7 @@ import {
   railwayBridges,
   railwayWalls,
 } from './railway-bridges.js';
+import { plainMesh, railMeshes } from './south-transport.js';
 // Original code-generated paving: no modern blacktop or painted road markings.
 // Surface assignment is provisional, not a claim about street adoption records.
 export function roadMaterial(THREE, m, kind) {
@@ -255,7 +256,10 @@ export function infrastructure({ THREE, scene, materials: m, data, box, level })
   });
   // The main landscape's railway works keep embankment off drawn water and building footprints,
   // close raised line ends and add brick abutment, wing and retaining faces (railway-bridges.js).
-  const railworks = {};
+  const railworks = {},
+    rails = [],
+    sleepers = [];
+  ballast.userData.track = 'bed';
   for (const railway of infra.railways) {
     const works = railwayWorks(railway, data.mainLandscape),
       kept = onPieces(railway),
@@ -304,8 +308,13 @@ export function infrastructure({ THREE, scene, materials: m, data, box, level })
       g.rotation.z = Math.atan2(by - ay, length);
       box(g, 0, 0, 0, run, 0.24, 8.6, ballast);
       for (const track of [-1.8, 1.8]) {
-        for (const rail of [-0.718, 0.718]) box(g, 0, 0.33, track + rail, run, 0.13, 0.09, m.iron);
-        for (let x = -run / 2; x < run / 2; x += 2.5) box(g, x, 0.24, track, 0.22, 0.18, 2.4, m.wood);
+        const [ux, uz] = [(bx - ax) / length, (bz - az) / length],
+          at = (t) => [ax + (bx - ax) * t - uz * track, az + (bz - az) * t + ux * track, ay + (by - ay) * t];
+        rails.push(...at(0).map((v, k) => v + (k === 2 ? 0.46 : 0)), ...at(1).map((v, k) => v + (k === 2 ? 0.46 : 0)));
+        for (let d = 0.5; d < length; d += 1) {
+          const [x, z, y] = at(d / length);
+          sleepers.push(x, z, y + 0.27, Math.atan2(uz, ux));
+        }
       }
     }
     for (const [index, crossing] of railway.crossings.entries()) {
@@ -333,7 +342,18 @@ export function infrastructure({ THREE, scene, materials: m, data, box, level })
       }
     }
   }
-  const railBridges = railwayBridges({ THREE, scene, materials: m, railways: infra.railways, level, box, ballast });
+  const railBridges = railwayBridges({
+    THREE,
+    scene,
+    materials: m,
+    railways: infra.railways,
+    level,
+    box,
+    ballast,
+    rails,
+    sleepers,
+  });
+  railMeshes(THREE, m, plainMesh(THREE, scene), 'First railways', new Float32Array(rails), new Float32Array(sleepers));
   return {
     roadRoutes: infra.roads.length,
     roadBridges: infra.roadBridges.length,

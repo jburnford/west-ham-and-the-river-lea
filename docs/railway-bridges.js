@@ -231,7 +231,7 @@ export function bridgeFrame(railway) {
   return { a, u, n, at: (s, o, y) => [a[0] + u[0] * s + n[0] * o, y, a[1] + u[1] * s + n[1] * o] };
 }
 
-export function railwayBridges({ THREE, scene, materials: m, railways, level, box, ballast }) {
+export function railwayBridges({ THREE, scene, materials: m, railways, level, box, ballast, rails, sleepers }) {
   const batch = createTriangleBatcher(),
     iron = m.iron,
     brick = m.brick.clone(),
@@ -341,9 +341,10 @@ export function railwayBridges({ THREE, scene, materials: m, railways, level, bo
     scene.add(group);
     box(group, 0, h, 0, length, 0.24, 8.6, ballast);
     for (const track of [-1.8, 1.8]) {
-      for (const rail of [-0.718, 0.718]) box(group, 0, h + 0.33, track + rail, length, 0.13, 0.09, iron);
-      for (let x = -length / 2 + 1.25; x < length / 2; x += 2.5)
-        box(group, x, h + 0.24, track, 0.22, 0.18, 2.4, m.wood);
+      const on = (t) => [mid[0] + f.u[0] * t - f.u[1] * track, mid[2] + f.u[1] * t + f.u[0] * track];
+      rails.push(...on(-length / 2), h + 0.46, ...on(length / 2), h + 0.46);
+      for (let t = 0.5 - length / 2; t < length / 2; t += 1)
+        sleepers.push(...on(t), h + 0.27, Math.atan2(f.u[1], f.u[0]));
     }
     review.push({
       id,

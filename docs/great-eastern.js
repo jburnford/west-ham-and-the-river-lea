@@ -1,4 +1,6 @@
 // Mapped plan alignment; railway levels and construction details are interpreted.
+import { plainMesh, railMeshes } from './south-transport.js';
+
 export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballast }) {
   const earth = m.ground.clone();
   earth.userData = {};
@@ -63,18 +65,6 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
   const half = r.crestHalfWidth - 0.2,
     bridgeHalf = r.crestHalfWidth - 0.1;
   strip(stations, -half, half, 0, 0.18, ballastMaterial);
-  for (let track = 0; track < r.tracks; track++) {
-    const offset = (track - (r.tracks - 1) / 2) * r.trackSpacing;
-    for (const side of [-1, 1])
-      strip(
-        stations,
-        offset + (side * r.gauge) / 2 - 0.038,
-        offset + (side * r.gauge) / 2 + 0.038,
-        0.33,
-        0.46,
-        railMaterial
-      );
-  }
   function at(distance) {
     const i = Math.min(stations.length - 2, Math.max(0, Math.floor((distance / r.length) * (stations.length - 1))));
     const a = stations[i],
@@ -82,29 +72,24 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
       t = Math.min(1, Math.max(0, (distance - a[5]) / (b[5] - a[5])));
     return a.map((v, j) => v + (b[j] - v) * t);
   }
-  // Shared sleeper geometry avoids thousands of independent meshes at startup.
-  const count = Math.floor(r.length / 0.75) + 1;
-  const sleepers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.15, 2.6), m.wood, count * r.tracks);
-  const dummy = new THREE.Object3D();
-  let index = 0;
-  for (let n = 0; n < count; n++) {
-    const s = at(n * 0.75);
-    if (!drawn(s[5])) continue;
-    for (let track = 0; track < r.tracks; track++) {
-      const offset = (track - (r.tracks - 1) / 2) * r.trackSpacing;
-      dummy.position.fromArray(point(s, offset, 0.255));
-      dummy.rotation.set(0, Math.atan2(s[3], s[4]), 0);
-      dummy.updateMatrix();
-      sleepers.setMatrixAt(index++, dummy.matrix);
+  // Rails and sleepers as everywhere else: along the line, x, z and the height of the rail top.
+  const rails = [],
+    sleepers = [],
+    offsets = Array.from({ length: r.tracks }, (_, k) => (k - (r.tracks - 1) / 2) * r.trackSpacing);
+  for (const offset of offsets) {
+    const place = (s, high) => {
+      const [x, y, z] = point(s, offset, high);
+      return [x, z, y];
+    };
+    for (let i = 1; i < stations.length; i++)
+      if (drawn(stations[i - 1][5]) && drawn(stations[i][5]))
+        rails.push(...place(stations[i - 1], 0.46), ...place(stations[i], 0.46));
+    for (let d = 0.5; d < r.length; d += 1) {
+      const s = at(d);
+      if (drawn(s[5])) sleepers.push(...place(s, 0.27), Math.atan2(-s[3], s[4]));
     }
   }
-  sleepers.count = index;
-  sleepers.userData.keepIndexed = true;
-  sleepers.castShadow = true;
-  sleepers.receiveShadow = true;
-  sleepers.instanceMatrix.needsUpdate = true;
-  sleepers.computeBoundingSphere();
-  scene.add(sleepers);
+  railMeshes(THREE, m, plainMesh(THREE, scene), r.name, new Float32Array(rails), new Float32Array(sleepers));
   const walls = [];
   for (const [a, b] of r.retainingEdges) {
     const lowA = [a[0], -0.1, a[2]],
@@ -149,7 +134,7 @@ export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballas
     length: r.length,
     tracks: r.tracks,
     bridges: r.bridges.length,
-    sleepers: index,
+    sleepers: sleepers.length / 4,
     sewerCrossing: r.sewerCrossing,
   };
 }

@@ -30,6 +30,7 @@ export function leaWest({ THREE, scene, data, materials: m, box, cylinder, beam,
     quay = tint(m.stone, '#8f8a7d'),
     slope = m.ground.clone();
   cinder.color.set('#8a929c');
+  cinder.userData.track = 'bed';
   slope.color.set('#85856a');
   let from = 0;
   for (const [group, count] of ground.groups) {

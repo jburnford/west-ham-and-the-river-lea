@@ -122,6 +122,7 @@ export function boroughRailways({ THREE, scene, data, materials: m, sewerTop, jo
   land(banks, m.land, 'Main lines — banks');
   const cinder = roadMaterial(THREE, m, 'cinder');
   cinder.color.set('#8d877b');
+  cinder.userData.track = 'bed';
   mesh(ballast.positions, cinder, 'Main lines — ballast', ballast.indices);
   railMeshes(THREE, m, mesh, 'Main lines', data.railsData, data.sleepersData);
 

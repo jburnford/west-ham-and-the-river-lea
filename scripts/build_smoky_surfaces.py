@@ -2,7 +2,7 @@
 """Surfaces and sky for the smoky look of the world (docs/world/smoky.js).
 
 Sources are CC0 photographs from polyhaven.com, 1K JPG (2K HDR for the sky), kept outside the repository:
-yellow_brick, roof_slates_03, weathered_planks, grass_ground, dirt, snow_field_puresky.
+yellow_brick, roof_slates_03, weathered_planks, grass_ground, dirt, gravel_floor_03, snow_field_puresky.
 Colour maps are evened out and stripped of most of their own tint, because each building carries its colour from the
 palette. Usage: build_smoky_surfaces.py SOURCE_FOLDER
 """
@@ -63,6 +63,7 @@ surface('slate', 'roof_slates_03', 1.0, crop=crop, contrast=1.15)
 surface('planks', 'weathered_planks', 1.0, contrast=0.9)
 surface('grass', 'grass_ground', 0.0, mean=0.075, contrast=1.35)
 surface('earth', 'dirt', 0.9, contrast=1.25)
+surface('ash', 'gravel_floor_03', 0.6, mean=0.105, contrast=1.1)
 
 # The sky: the photograph's clouds, sinking into the same haze that covers the distance (HAZE, GLOW in smoky.js).
 sky = cv2.imread(str(SRC / 'sky.hdr'), -1)[..., ::-1]
@@ -92,7 +93,7 @@ cv2.imwrite(str(OUT / 'sky-light.webp'), (srgb(lit) * 255).round().astype(np.uin
     json.dumps(
         {
             'licence': 'CC0, polyhaven.com',
-            'assets': ['yellow_brick', 'roof_slates_03', 'weathered_planks', 'grass_ground', 'dirt', 'snow_field_puresky'],
+            'assets': ['yellow_brick', 'roof_slates_03', 'weathered_planks', 'grass_ground', 'dirt', 'gravel_floor_03', 'snow_field_puresky'],
             'slateHeightMetres': round(3 * (crop[1] - crop[0]) / 1024, 4),
             'note': 'Modern photographs used as materials. They are not pictures of West Ham.',
         },

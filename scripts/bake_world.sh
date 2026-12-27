@@ -10,3 +10,4 @@ if [ "$1" != "--tiles" ]; then
 fi
 python3 scripts/bake_world_images.py .world-bake docs/world/data
 node --max-old-space-size=14000 scripts/bake_tiles.mjs .world-bake docs/world/data
+python3 scripts/build_track.py .world-bake/full docs/world/track

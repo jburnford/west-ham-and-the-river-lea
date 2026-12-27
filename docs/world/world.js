@@ -8,6 +8,7 @@ import { districtBounds, viewPose } from '../district-navigation.js';
 import { floodCover, worldMaterials } from './materials.js';
 import { createStream, fetchRetry } from './stream.js';
 import { chimneySmoke, cornerShade, dressMaterials, paneSizes, smokyLight, smokyLook } from './smoky.js';
+import { createTrack } from './track.js';
 import { STORIES } from './stories.js';
 import { createLabels } from './labels.js';
 import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
@@ -275,6 +276,15 @@ async function build() {
     },
   });
 
+  const track =
+    look &&
+    createTrack({
+      scene,
+      look,
+      reach: { full: 140, phone: 80, light: 45 }[tier],
+      lift: settings.near0 ? 0 : 0.11, // the tiles underfoot are then the lighter ones
+      onChange: () => invalidate(),
+    });
   const corners = look && tier === 'full' && cornerShade(renderer);
   const drift = look && chimneySmoke(scene, look, tier === 'full' ? 26 : 15);
   const smoke = world.smoke.map((s) => {
@@ -320,6 +330,7 @@ async function build() {
       streamedFrom = eye;
       stream.look(eye);
     }
+    if (track) track.look(eye);
     // The shadowed square follows the reader in steps, so shadows do not swim.
     const spot = [Math.round(eye[0] / 60) * 60, Math.round(eye[2] / 60) * 60];
     if (settings.shadow && (!shadowFrom || Math.hypot(spot[0] - shadowFrom[0], spot[1] - shadowFrom[1]) > 110)) {
@@ -444,6 +455,7 @@ async function build() {
       tideControl.pause();
       stream.dispose();
       if (corners) corners.dispose();
+      if (track) track.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },

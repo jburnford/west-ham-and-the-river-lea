@@ -26,12 +26,17 @@ export async function loadSouthTransport(load) {
 }
 
 // Rails and sleepers as flat strips; also used by borough-railways.js.
+// Every length of track in the scene, for the track drawn close to the reader (scripts/build_track.py, world/track.js).
+export const trackLines = [];
 export function railMeshes(THREE, m, mesh, name, r, s) {
+  trackLines.push({ name, rails: r, sleepers: s });
   const steel = m.iron.clone();
   steel.color.set('#5d605d');
   steel.side = THREE.DoubleSide;
   const timber = m.wood.clone();
   timber.color.set('#5f574a');
+  steel.userData.track = 'rail';
+  timber.userData.track = 'sleeper';
   const rails = [];
   for (let i = 0; i < r.length; i += 6) {
     const [ax, az, ay, bx, bz, by] = r.subarray(i, i + 6),
@@ -184,6 +189,7 @@ export function southTransport({ THREE, scene, data, materials: m }) {
   const mesh = plainMesh(THREE, scene);
   const ballast = roadMaterial(THREE, m, 'cinder');
   ballast.color.set('#8d877b');
+  ballast.userData.track = 'bed';
   const { road, ballast: bed, plots } = data.surfaces;
   // Unmade roads: bare earth from one house front to the other, with no paved footway.
   const dirt = dirtMaterial(THREE, m);

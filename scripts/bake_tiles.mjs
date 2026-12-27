@@ -10,7 +10,7 @@
 //
 //   node --max-old-space-size=14000 scripts/bake_tiles.mjs .world-bake docs/world/data
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
@@ -42,8 +42,10 @@ function read(path, type) {
 }
 
 /* ---------- Materials: one group per shading behaviour, colours in a palette ---------- */
-const palette = [],
-  groups = [];
+// Numbers already given out are kept, so that a tile whose contents did not change keeps its file.
+const before = existsSync(join(target, 'world.json')) ? JSON.parse(readFileSync(join(target, 'world.json'))) : null;
+const palette = before?.palette ?? [],
+  groups = (before?.groups ?? []).map((g) => ({ key: JSON.stringify(g), ...g }));
 function colourIndex(rgb) {
   const c = rgb.map((v) => Math.round(v * 1e5) / 1e5);
   let i = palette.findIndex((p) => p.every((v, k) => v === c[k]));
@@ -61,6 +63,7 @@ function groupOf(m, record) {
     alphaTest: m.alphaTest,
     polygonOffset: m.polygonOffset,
     program: m.program,
+    track: f.track, // rail, sleeper or bed: drawn better close to the reader (docs/world/track.js)
     weathered,
     wall: ['brick', 'wood'].includes(f.surface),
     wet: Boolean(f.wetBed),

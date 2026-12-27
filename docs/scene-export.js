@@ -179,6 +179,13 @@ export function installSceneExport({ THREE, scene, origin, revision, surfaces, d
       if (o.isInstancedMesh) await post(`m${i}.instances`, array(o.instanceMatrix));
       records.push(record);
     }
+    const { trackLines } = await import('./south-transport.js');
+    await post(
+      'track.json',
+      new Blob([
+        JSON.stringify(trackLines.map((t) => ({ name: t.name, rails: [...t.rails], sleepers: [...t.sleepers] }))),
+      ])
+    );
     await post('contact.png', await new Promise((resolve) => surfaces.contactMap.image.toBlob(resolve, 'image/png')));
     const yard = surfaces.materials.land.userData.yardBounds;
     return {

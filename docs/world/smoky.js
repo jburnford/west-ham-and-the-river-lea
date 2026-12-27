@@ -2,6 +2,7 @@
 // On trial: used only when the address has ?look=smoky. The weather and the soot are interpretation, not measurement.
 // Sky and textures are made by scripts/build_smoky_surfaces.py, which must use the same HAZE, GLOW and SUN.
 import * as THREE from '../vendor/three/three.module.js';
+import { byReach } from './track.js';
 
 const SUN = new THREE.Vector3(0.68, 0.375, 0.63).normalize(); // a winter morning: low in the south-east
 const HAZE = [0.395, 0.385, 0.36],
@@ -46,7 +47,7 @@ const picture = (name, colour) =>
 
 export async function smokyLook({ full, anisotropy }) {
   const tag = full ? '' : '-half',
-    names = ['brick', 'slate', 'planks', 'grass', 'earth'];
+    names = ['brick', 'slate', 'planks', 'grass', 'earth', 'ash'];
   const [chimneys, sky, light, ...maps] = await Promise.all([
     fetch(`${FOLDER}chimneys.json`).then((r) => (r.ok ? r.json() : [])),
     picture(`sky${tag}`, true),
@@ -153,6 +154,18 @@ export function dressMaterials({ materials, world, surfaces, look }) {
     const material = materials[i],
       kind = g.map?.kind;
     if (g.shared) return;
+    // Rails and sleepers in the tiles are flat strips: near by, track.js draws the real thing.
+    if (g.track === 'rail' || g.track === 'sleeper') byReach(material, false);
+    if (g.track === 'bed') {
+      use(material, sets.ash, 2.5, 2.5, 0.9);
+      material.color.set('#a8a29a');
+      material.envMapIntensity = 0.7;
+      chain(material, 'smoky-ash', (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace('diffuseColor.rgb*=paintColour;', '');
+        if (g.weathered) surface(shader, `${SOOT} diffuseColor.rgb*=.74+.42*sootPatch+.18*sootDistrict;`);
+      });
+      return;
+    }
     if (kind === 'brick') {
       use(material, sets.brick, 2, 2, 0.9);
       chain(material, 'smoky-brick', (shader) =>
@@ -198,6 +211,11 @@ export function dressMaterials({ materials, world, surfaces, look }) {
         shader.fragmentShader = `uniform sampler2D turf;\n${shader.fragmentShader}`;
         surface(shader, `${TURF} diffuseColor.rgb=mix(diffuseColor.rgb,turfColour,.72);`);
       });
+    } else if (g.roughness === 0.32 && g.metalness === 0.1 && !g.map) {
+      // Still water in the ditches: peaty, and dark unless seen at a low angle.
+      material.color.set('#4a4a3c');
+      material.metalness = 0;
+      material.roughness = 0.16;
     } else if (g.roughness === 0.34 && g.map) {
       // Works windows already have their bars painted on: only dull the glass.
       material.color.set('#a39c8c');
