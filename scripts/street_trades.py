@@ -54,13 +54,46 @@ def spelt(h):
     h = re.sub(r'(?<=\w )gro\b', 'grove', h); h = re.sub(r'(?<=\w )(?:av|avnu)\b', 'avenue', h)
     m = re.match(r'(.+? (?:street|road|lane|square|crescent|grove|terrace|avenue|place|gardens|park|yard)(?! (?:street|road|lane|square|crescent|avenue|place|gardens)\b))( north| south| east| west)?\b', h); h = (m[1] + (m[2] or '')) if m else h
     return SPELT.get(h, h)
+TOWNS = [('stratf|strtf', 'STRATFORD'), ('plaist', 'PLAISTOW'), ('forest g', 'FOREST GATE'), ('upton', 'UPTON AND UPTON PARK'), ('west ham', 'WEST HAM'), ('silvert|silvrt', 'SILVERTOWN'), ('canning|victoria d', 'CANNING TOWN')]
+PLACE = re.compile(r"(?:(\d+[A-Za-z]?(?: ?(?:&|to) ?\d+)?),? )?\b([A-Z][A-Za-z'’. ]{2,28}? (?:street|st|road|rd|lane|la|square|sq|crescent|cres|grove|gro|terrace|ter|avenue|av|place|pl)|(?:The )?(?:Grove|Broadway|Portway|Green))\b\.?,? *([A-Z][A-Za-z.' ]+)")
+PLAIN_NAME = {}
+jumps = []
+# What the machine left of longer entries: officers' names, letters after a name, and bits of headings.
+SCRAP = re.compile(r"^(Ann|Committee|Lim(ited)?|Ltd|Co\. \(branch\)|Limited \(branch\)|Stores Limited|Friendly Society \(brnch\.\)|Gibbons|Samuel Barclay|Samuel Higgs|Benjamin Fielder|Fielder|Henry William Dyne|James Kingston Balls|James Woodward|Henry William Clarke|Henry Simmons|James Henry|James Manifold|John Lowe|Station|Railway|London|Lond|Society|School|Boys|Thomas|Jane|Henry|Berry|Knight|Massey|Peacock Limited|Bennett|Dawkins|Tuckwell|Fennell|Linsley|Stephenson|Shakspeare|Langley|Kemp|George Macallan|Watson Kidd|Hospital|Church|CHURCH|CHAPEL|ROOM|HAM TERRACE|MARKET|\d+|[A-Z]\. ?(Foulger|Good|Duncan|Usher|dental surgeons)|F\.A\. Edwards|F\.I\.C|M\.[AB]|M\.R\.C\.S\. Eng|Angell M\.I\.C\.E|Offices \(F.*|Thomas'\]|From the .*|Now (numbered|called) .*|See [A-Z ]+|.*continued|.*[A-Z]{3} ?:|RIVER SIDE|FIRE ALARM POST|TOWN HALL CHAMBERS.*|Grove crescent)$")
+POST = re.compile(r"^(OFFICE|Office|POST|Post)\b(?!.*[Cc]lerk).*|^POST & .*")
+SAID = {'manufactr': 'manufacturer', 'manufacturng': 'manufacturing', 'ironmngtrs': 'ironmongers', 'hattr': 'hatter', 'httrs': 'hatters', 'auctnr': 'auctioneer', 'auctnrs': 'auctioneers', 'laundrss': 'laundress', 'laundrs': 'laundress', 'ndrss': 'laundress', 'temprnc': 'temperance', 'manufactrs': 'manufacturers', 'manufrs': 'manufacturers', 'manufctrs': 'manufacturers', 'manfctrs': 'manufacturers', 'mfnctrs': 'manufacturers', 'manufr': 'manufacturer', 'manufctrng': 'manufacturing', 'tbecnst': 'tobacconist', 'tbennst': 'tobacconist', 'tobecnst': 'tobacconist', 'tobaccnsts': 'tobacconists', 'tobccnsts': 'tobacconists',
+        'refrshmnt': 'refreshment', 'rfrshmnt': 'refreshment', 'linendrpr': 'linen draper', 'linendrprs': 'linen drapers', 'confr': 'confectioner', 'conftr': 'confectioner', 'confctur': 'confectioner', 'confctnrs': 'confectioners', 'retlr': 'retailer', 'retalr': 'retailer', 'rtrlr': 'retailer', 'managr': 'manager', 'mangr': 'manager', 'varnsh': 'varnish', 'contrs': 'contractors', 'contractr': 'contractor', 'wtchmkr': 'watch maker', 'wtchma': 'watch maker', 'wchma': 'watch maker', 'musicslr': 'music seller', 'paprhngr': 'paperhanger', 'paperhngr': 'paperhanger', 'harnss': 'harness', 'carpnter': 'carpenter', 'carpentr': 'carpenter', 'landscp': 'landscape',
+        'chiropdst': 'chiropodist', 'attendnt': 'attendant', 'rmvr': 'remover', 'elctrc': 'electric', 'elctrcn': 'electrician', 'engr': 'engineer', 'ngnrs': 'engineers', 'engrvr': 'engraver', 'gnrl': 'general', 'slctr': 'solicitor', 'solicitr': 'solicitor', 'solicttr': 'solicitor', 'solict': 'solicitor', 'slctrs': 'solicitors', 'solctrs': 'solicitors', 'bldrs': 'builders', 'nrsrymn': 'nurseryman', 'nsrymn': 'nurseryman', 'surgns': 'surgeons', 'surgs': 'surgeons', 'inspctr': 'inspector', 'monumntl': 'monumental', 'mnntl': 'monumental', 'cheesemngr': 'cheesemonger', 'cheesemongr': 'cheesemonger', 'cheesmgr': 'cheesemonger', 'tailrss': 'tailoress', 'brickmkr': 'brickmaker', 'mlnr': 'milliner',
+        'furnshr': 'furnisher', 'frnshng': 'furnishing', 'furnishrs': 'furnishers', 'husefrnshrs': 'house furnishers', 'drssrs': 'dressers', 'pntr': 'painter', 'dctrts': 'decorators', 'doctrs': 'decorators', 'dctr': 'decorator', 'decttr': 'decorator', 'apartmts': 'apartments', 'embrdr': 'embroiderer', 'frntr': 'furniture', 'pawnbrk': 'pawnbroker', 'pwnbro': 'pawnbroker', 'hbdshr': 'haberdasher', 'habdshrs': 'haberdashers', 'gingr': 'ginger', 'greengrgr': 'greengrocer', 'grngcrer': 'greengrocer', 'mechncl': 'mechanical', 'wheelwrgrt': 'wheelwright', 'mtrn': 'matron', 'gasfittr': 'gasfitter', 'pictr': 'picture', 'brwrs': 'brewers', 'brushmfr': 'brush manufacturer', 'cutlr': 'cutler', 'cuttr': 'cutter',
+        'wrkrs': 'workers', 'clthrs': 'clothiers', 'clothrs': 'clothiers', 'wrdrob': 'wardrobe', 'wrdrb': 'wardrobe', 'boilr': 'boiler', 'sellr': 'seller', 'shorthnd': 'shorthand', 'pianfrte': 'pianoforte', 'supertndnt': 'superintendent', 'booksellr': 'bookseller', 'chemsts': 'chemists', 'polshr': 'polisher', 'frnch': 'french', 'crndlr': 'corn dealer', 'distlrs': 'distillers', 'swprs': 'sweepers', 'msns': 'masons', 'mstr': 'master', 'chdldr': 'chandler', 'sclptr': 'sculptor', 'insrnce': 'insurance', 'pstrycook': 'pastrycook', 'removl': 'removal', 'wareho': 'warehouse', 'princpl': 'principal', 'commsn': 'commission', 'travlng': 'travelling', 'vaccintr': 'vaccinator', 'mas': 'makers', 'insur': 'insurance', 'gds': 'goods', 'dr': 'dealer', 'sec': 'secretary', 'mapls': 'principals', 'attdnt': 'attendant'}
+SMALL = {'Of', 'And', 'The', 'For', 'To'}
+def neat(out):
+    for k, L in out.items():
+        keep = []
+        for r in L:
+            n, job = r['name'].replace(' —', ''), r['trade']
+            if not r['no'] and SCRAP.match(n) and 'public house' not in job: continue
+            if POST.match(n) and not r['no']: n, job = 'Post office', ''
+            job = ' '.join(re.sub(r"[A-Za-z]+", lambda m: SAID.get(m[0], m[0]), w) for w in job.split(' '))
+            if n.count('(') > n.count(')'):      # the bracket was cut in two between the name and the trade
+                n, who = (x.strip(' ,') for x in n.rsplit('(', 1)); role, _, rest = job.partition(')')
+                role = role.strip(' ,;').replace(' man', ' manager'); role = 'manager' if role == 'man' else role
+                job = rest.strip(' ,;&') or f'{who}, {role}'.strip(' ,')
+            elif ')' in job and '(' not in job[:job.index(')')]: job = job.split(')', 1)[1].strip(' ,;&') or ''
+            job = re.sub(r', man$', ', manager', job)
+            if re.search('[A-Z]{4}', n): n = ' '.join(w if re.fullmatch(r'(G\.?|E\.?|R\.?|N\.?|W\.?|&)', w) else 'Church' if w in ('CH', 'CH.') else w[:1] + w[1:].lower() if w[:1].isalpha() else w[:2] + w[2:].lower() for w in n.split(' ')); n = ' '.join(w.lower() if i and w in SMALL else w for i, w in enumerate(n.split(' ')))
+            if any(o['name'] == n and not (o['no'] and r['no']) for o in keep): continue
+            keep.append({**r, 'name': n, 'trade': job, **({'place': True} if n == 'Post office' or re.search('Chapel|Church|Hall|Rooms?$|School', n) else {})})
+        out[k] = keep
 def beyond(streets, out, add):
     """Streets outside the first (Canning Town) set. A run of names the alphabetical half puts in another street is moved or left out."""
     by = collections.defaultdict(list)
     for s in streets:
         if s['key'] in PILOT and s['key'] not in EAST: continue
         for n in {tidy(s['name']).replace("'", '')} | set(ALIAS.get(s['name'], [])): by[key(n)].append(s)
-    names = set(by); alone = {n: v[0] for n, v in by.items()}
+    names = set(by); PLAIN_NAME.clear()
+    for s in streets:      # the first set of streets, by their Canning Town address
+        if s['key'] in PILOT and s['key'] not in TWINS: PLAIN_NAME.update({(key(n), 'CANNING TOWN'): s for n in [tidy(s['name']).replace("'", '')] + ALIAS.get(s['name'], [])})
     @functools.lru_cache(None)
     def find(h, place, text=''):
         c = by.get(spelt(h)) or by.get(re.sub(' (north|south)$', '', spelt(h))) or []
@@ -81,7 +114,7 @@ def beyond(streets, out, add):
         if r['kind'] != 'entry': continue
         who = r['name'].split()
         for no, st in FULL.findall(r['address'] + ' ' + r['locality']) if who else []: says[(who[0].lower().strip(',.'), no.upper())].add(spelt(st))
-    runs, last, text = [], None, ''
+    runs, last, text, jump = [], None, '', None
     for r in rows('kellys_suburban_north_1896_p1'):
         if r['place'] not in PLACES or r['kind'] not in ('entry', 'cross_street', 'street_heading'): continue
         if r['place'] == 'SILVERTOWN':
@@ -96,6 +129,11 @@ def beyond(streets, out, add):
             continue
         if r['kind'] == 'street_heading': last, text = None, r['entry_text']
         if r['kind'] != 'entry': continue
+        # A heading read as a shop: "Broadway, High street", then the shops of the Broadway.
+        if jump and jump[0] != (r['place'], r['street']): jump = None
+        if not r['house_no'].strip() and re.match(r"(Broadway|Portway|(The )?Grove|[A-Z][a-z']+( [A-Z][a-z]+)? (road|street|lane|rd|st))$", r['name'].strip()) and re.search(r'\b(street|road|lane|rd|st|la|Cross)\b', r['trade'] + ' ' + r['address']):
+            jump = ((r['place'], r['street']), r['name'].strip()); jumps.append((r['place'], r['street'], r['name'], r['trade'] + ' ' + r['address'], r['printed_page'])); continue
+        if jump: r = {**r, 'street': jump[1]}
         k = (r['place'], r['street'])
         if k != last or not runs: runs.append((find(r['street'], r['place'], text), r['place'], [], r['street'])); last = k
         runs[-1][2].append(r)
@@ -124,6 +162,25 @@ def beyond(streets, out, add):
             m = re.match(r"^([a-z][^A-Z]{4,}) ([A-Z][\w'’]+ (?:Mrs|Miss|[A-Z][a-z]+)\b[^,]*), ([a-z].+)$", job)
             add(w['key'], {'no': r['house_no'].strip(), 'name': person(n), 'trade': trade(m[1] if m else job) if not note or r['trade'] else note}, 'p1', r['printed_page'])
             if m: add(w['key'], {'no': '', 'name': person(m[2]), 'trade': trade(m[3])}, 'p1', r['printed_page'])
+    # Firms and shops the street pages miss, most of them works printed without a house number.
+    for r in rows('kellys_suburban_north_1896_p2'):
+        if r['section'] != 'commercial' or r['kind'] != 'entry' or not r['name'].strip(): continue
+        # In some entries the address has run into the trade: "printing ink manfrs. Sugar House la. Stratford".
+        at, does = r['address'].replace('Sugar Ha.', 'Sugar House'), r['trade'].strip()
+        if not at.strip():
+            q = re.match(r"^(.*?[a-z)][.,]?) ((?:\d+[A-Za-z]?,? )?[A-Z][A-Za-z'. ]+)$", does.replace('Sugar Ha.', 'Sugar House'))
+            if q: does, at = q[1].strip(' .,'), q[2]
+        for m in PLACE.finditer(at):
+            place = next((p for q, p in TOWNS if re.match(q, m[3].strip(), re.I)), None); s = place and (find(m[2], place) or PLAIN_NAME.get((spelt(m[2]), place)))
+            if not s: continue
+            n, job = r['name'].strip(), does
+            if n == 'Harrison' and 'horse sla' in r['address']: n, job = 'Harrison, Barber & Co. Limited', 'horse slaughterers'
+            if '(' in n and ')' not in n: inside_, n = n.split('(', 1)[1], n.split('(')[0]; job = re.sub(r'^(manager|mgr\.?|sec\.?|man\.?|F\.C\.S\.).*', '', job) or ('works' if re.search('Co\\b|Lim', n) else '')
+            job = re.sub(r'\(.*$', '', job).strip(' ,;'); n = n.strip(' ,;'); w = re.split(r'\W', n)[0].lower()
+            L = out.get(s['key'], []); no = m[1] or ''
+            if not w or len(n) > 60 or not job and not re.search('Co\\b|Lim|School|Club|Church|Office', n): continue
+            if any(o['name'].lower().startswith(w[:5]) or no and o['no'] == no for o in L): continue
+            out.setdefault(s['key'], []).append({'no': no, 'name': person(n), 'trade': trade(job), 'src': 'p2', 'page': r['printed_page']})
     names = {'STRATFORD': 'Stratford', 'WEST HAM': 'West Ham', 'PLAISTOW': 'Plaistow', 'FOREST GATE': 'Forest Gate', 'UPTON AND UPTON PARK': 'Upton', 'CANNING TOWN': 'Canning Town', 'SILVERTOWN': 'Silvertown'}
     for s in streets:
         if s.get('said'): s['area'] = names[s['said']]
@@ -173,7 +230,7 @@ def load(streets):
         for a, c in ((' st', ' street'), (' rd', ' road'), (' la', ' lane'), (' sq', ' square'), (' cres', ' crescent')):
             if b.endswith(a): b = b[:-len(a)] + c
         if b in base and r['name'].strip(): add(base[b], {'no': m[1], 'name': person(r['name']), 'trade': trade(r['trade'])}, 'p2', r['printed_page'])
-    load.report = beyond(every, out, add)
+    load.report = beyond(every, out, add); neat(out)
     for k in out: out[k].sort(key=lambda r: (number(r['no']), r['no'], r['name']))
     return out
 

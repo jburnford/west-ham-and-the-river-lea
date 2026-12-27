@@ -56,8 +56,9 @@ BEASTS = json.loads((ROOT / 'data/streets/animals.json').read_text())
 INSTITUTION = re.compile(r"[A-Z]{4,}|School|Church|Chapel|Hall\b|Mission|Board|Lim(ited|\.)|\bCo\b|Bro(ther)?s\b|& Sons?\b|Works|Club|Station|Hospital|Society|Institut|Convent|Office|Company|Bank\b|Dispensary|Library|Orphan|Home\b|Union|Association|Depôt|Baths|Laundry|Stables|Yard|Tavern|Hotel|Fund|Lodge of|Court\b")
 homes = {}
 for k in trades:   # people the directory lists with no trade were householders, not shops
-    homes[k] = [t for t in trades[k] if not t['trade'] and not t.get('pub') and not INSTITUTION.search(t['name'].partition(' ')[2]) and not re.search('[A-Z]{4,}', t['name'])]; trades[k] = [t for t in trades[k] if t not in homes[k]]
-streets = [s for s in streets if s['years'] or trades.get(s['key']) or homes.get(s['key']) or s['key'] in COWS]
+    homes[k] = [t for t in trades[k] if not t['trade'] and not t.get('pub') and not t.get('place') and not INSTITUTION.search(t['name'].partition(' ')[2]) and not re.search('[A-Z]{4,}', t['name'])]; trades[k] = [t for t in trades[k] if t not in homes[k]]
+FINDS = json.loads((ROOT / 'data/streets/finds.json').read_text())
+streets = [s for s in streets if s['years'] or trades.get(s['key']) or homes.get(s['key']) or s['key'] in COWS or s['key'] in FINDS]
 for t in (t for v in trades.values() for t in v if 'kept by &' in t['trade']): t['name'] += t['trade'].split('kept by')[1]; t['trade'] = 'public house'
 WORDS = {f'{k}:river-angell-004': f'The top of the great tide of that day was measured at {h} above the level of the street.' for k, h in (('Bidder Street', '12 feet'), ('Stephenson Street', '12 feet'), ('Victoria Dock Road', '9 feet 3 inches'))}
 # Plainer words for claims that lean on their neighbours in the notes.
@@ -72,12 +73,12 @@ def says(k, c): return WORDS.get(k + ':' + str(c.get('id'))) or PLAIN.get(c.get(
 stories = json.loads((ROOT / 'data/streets/stories.json').read_text())
 for k in stories: assert any(s['key'] == k for s in streets), k
 # Facts from the corpus search, with their sources.
-FINDS = json.loads((ROOT / 'data/streets/finds.json').read_text())
 BOOKS = {'Alfred_L_Dickens': SOURCE['dickens-1855'], 'WHBH_meeting': SOURCE['whlb-minutes-1875'].replace(', 23 November 1875', ', November 1875'), 'westhamstudy': SOURCE['howarth-wilson-1907'], 'Mansfield_House_Report_1894': SOURCE['mansfield-report-1894'],
          'Mansfield_House_Magazine_Vol_I_': 'Mansfield House Magazine, March 1894', 'Mansfield_House_Minute': SOURCE['mansfield-minutes-1890-1896'], 'Mansfield_House_Report_Sixth': 'Mansfield House settlement, sixth annual report', 'Minutebook_for_women': 'Canning Town Women’s Settlement, minute book',
          'Mansfield_House_Magazine_Vol_V': 'Mansfield House Magazine, March 1898', 'Mansfield_House_Magazine_Loose': 'Mansfield House Magazine', 'West_Ham_Council_Minutes_1898': 'West Ham Council minutes, 1898', 'Distreess': 'West Ham Distress Committee, papers, 1905 to 1906', 'A127': 'West Ham Public Health Committee, minutes, 1905 to 1906',
          'Lee_Conservancy_Board': 'Lee Conservancy Board, papers, 1908 to 1912', 'ELWC': 'East London Waterworks Company, engineering papers', 'West_Ham_sewage': 'Papers on West Ham sewage and flood relief, 1930s', 'W004': 'West Ham Health Week, official guide book, 1926'}
 def find_source(f):
+    if f['source'].startswith('vch6-'): return 'Victoria County History of Essex, vol. 6', 'https://www.british-history.ac.uk/vch/essex/vol6/' + f['source'][5:-4]
     m = re.search(r'Medical Officer of Health · (\d{4})|MOH_(\d{4})', f['source'])
     if m:
         y = int(m[1] or m[2]); u = REPORT.get(y) or LATER.get(y); return f"Medical Officer of Health, report for {y if y != 1920 else '1920 and 1921'}", u
@@ -88,6 +89,10 @@ for title, name in db.execute("select title, name || ' ' || path || ' ' || sourc
     m = re.search(r'· (\d{4})$', title); b = re.search(r'(b\w{8})', name or '')
     if m and b and works.get(b[1]): LATER[int(m[1])] = works[b[1]]
 MONTHS = 'January February March April May June July August September October November December'.split()
+VCH_PART = {"43-50": "Introduction", "50-57": "Domestic buildings", "57-61": "Rivers, bridges, wharfs and docks", "61-63": "Transport and postal services", "64-67": "Worthies, entertainments, sports and pastimes", "68-74": "Manors and estates", "74-76": "Agriculture", "76-89": "Industries", "89-93": "Ancient mills", "93-96": "Markets and fairs, marshes and forest", "96-112": "Local government and public services", "112-114": "Stratford Abbey", "112": "Parliamentary representation", "114-123": "Churches", "123-141": "Roman Catholicism, Nonconformity and Judaism", "141-144": "Philanthropic institutions", "144-157": "Education", "157-163": "Charities"}
+def vch_foot(seen):
+    L = sorted((re.search(r'href="([^"]+)"', c)[1] for c in seen), key=lambda u: int(re.search(r'pp?(\d+)[^/]*$', u)[1]))
+    return '<p class="source">From the Victoria County History of Essex, volume 6 (1973), in our own words. Read it in full: ' + ', '.join(f'<a href="{u}">{e(VCH_PART[re.search(r"pp?([-0-9]+)$", u)[1]])}</a>' for u in L) + '.</p>'
 def told_when(d): return when(d) if re.fullmatch(r'\d{4}-(0\d|1[0-2])(-\d\d)?', d) else re.sub(r'(\d{4}) ?[-–] ?(\d\d+)', lambda m: f"{m[1]} to {m[2] if len(m[2]) == 4 else m[1][:2] + m[2]}", d)
 def sort_date(d):
     y = re.search(r'\d{4}', str(d)); m = re.search(r'\d{4}-(\d\d)', str(d)); return int(y[0]) if y else 0, int(m[1]) if m and int(m[1]) < 13 else next((i + 1 for i, w in enumerate(MONTHS) if w in str(d)), 0)
@@ -234,6 +239,7 @@ for s in streets:
     began = min(yrs) if yrs else None
     if not s['lines']: lead += ' We have not found it on the Ordnance Survey plan of the 1890s, so we cannot show it on the map.' + (f' It first appears in the health report for {began}, and may have been built about then.' if began and began >= 1898 and not shops and not owners else '')
     if shops: lead += f" In 1896 the directory listed {plural(len(shops), 'shop, pub, business or institution', 'shops, pubs, businesses and institutions')} here."
+    if k in street_register.OTHER: lead += ' It was ' + ' and '.join(f'{w} called {n}' if w in ('later', 'once', 'earlier', 'at first') else f'called {n} {w}' for w, n in street_register.OTHER[k]) + '.'
     twins = [q for q in same_name[name] if q is not s]
     if s['lines']:
         l = max(s['lines'], key=length); (mx, mz), (ux, uz) = middle(l); lb = label_of(s)
@@ -254,13 +260,16 @@ for s in streets:
     S = [dict(claims[i] if isinstance(i, str) else i, score=5) for i in stories.get(k, [])]
     for c in S: c['words'], c['cited'], c['when'] = says(k, c), cite(c), when(c['date'])
     for f in sorted(FINDS.get(k, []), key=lambda f: -f['score']):
-        if any(sort_date(c['date'])[0] == sort_date(f['date'])[0] and alike(c['words'], f['says']) > .5 for c in S): twice.append((k, f['id'])); continue
-        name_, u = find_source(f); w = told_when(f['date']); S.append({'date': f['date'], 'score': f['score'], 'words': f['says'], 'when': w[0].upper() + w[1:], 'cited': f'<a href="{e(u)}">{e(name_)}</a>' if u else e(name_)})
+        if any(sort_date(c['date'])[0] == sort_date(f['date'])[0] and alike(c['words'], f['says']) > .5 and not ('kind' in f and c.get('from') == f['id'].split(':')[0]) for c in S): twice.append((k, f['id'])); continue
+        name_, u = find_source(f); w = told_when(f['date']); S.append({'from': f['id'].split(':')[0], 'date': f['date'], 'score': f['score'], 'kind': f.get('kind'), 'words': f['says'], 'when': w[0].upper() + w[1:], 'cited': f'<a href="{e(u)}">{e(name_)}</a>' if u else e(name_)})
     S.sort(key=lambda c: sort_date(c['date']))
-    if S:
-        jump.append('What happened here'); best = sorted(S, key=lambda c: -c['score'])[:12] if len(S) > 14 else S
-        rows = lambda L: '<dl class="facts">' + ''.join(f'<div><dt>{e(c["when"])}</dt><dd>{e(c["words"])} <span class="source">{c["cited"]}.</span></dd></div>' for c in L) + '</dl>'
-        p.append('      <section id="stories"><h2>What happened here</h2>' + rows([c for c in S if c in best]) + (f'<details><summary>{plural(len(S) - len(best), "more event")}</summary>' + rows([c for c in S if c not in best]) + '</details>' if len(best) < len(S) else '') + '</section>')
+    rows = lambda L, each=True: '<dl class="facts">' + ''.join(f'<div><dt>{e(c["when"])}</dt><dd>{e(c["words"])}' + (f' <span class="source">{c["cited"]}.</span>' if each else '') + '</dd></div>' for c in L) + '</dl>'
+    for sid, head, more, kinds in (('stories', 'What happened here', 'event', None), ('works', 'Works and industry', 'entry', ('works',)), ('institutions', 'Churches, schools and public buildings', 'entry', ('church', 'school', 'building'))):
+        L = [c for c in S if (c.get('kind') in kinds if kinds else c.get('kind') not in ('works', 'church', 'school', 'building'))]
+        if not L: continue
+        best = sorted(L, key=lambda c: -c['score'])[:12] if len(L) > 14 else L; rest = [c for c in L if not any(c is b for b in best)]
+        each = any(not str(c.get('from')).startswith('vch') for c in L); seen = sorted({c['cited'] for c in L})   # one source for the whole list is named once, at its foot
+        p.append(f'      <section id="{sid}"><h2>{head}</h2>' + rows([c for c in L if any(c is b for b in best)], each) + (f'<details><summary>{plural(len(rest), "more " + more, "more entries" if more == "entry" else None)}</summary>' + rows(rest, each) + '</details>' if rest else '') + ('' if each else vch_foot(seen)) + '</section>')
     lid = label_of(s); card = cards.get(lid) if lid else None
     if card and k not in SAID:
         words = card['text'][:1] if k == 'Stephenson Street' else card['text']
@@ -371,14 +380,14 @@ for s in streets:
     src = [x for i, x in enumerate(src) if x not in src[:i]]
     if not s['lines']: s['card'] = None
     else: s['card'] = {'id': 'street-' + s['slug'], 'name': lid, 'text': name.replace("'", '’'), 'at': [round(mx), 5, round(mz)], 'words': [w.replace("'", '’') for w in brief if w], 'sources': src, 'more': s['slug'], 'metres': s['metres']}
-    s['desc'] = desc; s['shops'] = len(shops); s['stories'] = len(S); s['houses'] = h1901
+    s['desc'] = desc; s['was'] = ' and '.join(n for _, n in street_register.OTHER.get(k, [])); s['shops'] = len(shops); s['stories'] = len(S); s['houses'] = h1901
     (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']}: a street history", desc, '\n'.join(p), s['slug'] + '.html'))
 
 order = sorted(streets, key=lambda s: (s['name'], s['where']))
 PARTS = ['Canning Town', 'Custom House', 'Silvertown', 'Plaistow', 'West Ham', 'Stratford', 'Forest Gate', 'Upton', 'Upton Park', 'Not placed']
 def item(s):
-    alt = ' '.join(street_register.ALIAS.get(s['name'], []))
-    extra = ' · '.join(x for x in [s['where'] if s['key'] in street_register.TWINS or s['where'] not in ('Canning Town', '', 'in ' + s['place']) else '', f"{s['houses']} houses" if s['houses'] else '', plural(s['shops'], 'business', 'businesses') if s['shops'] else ''] if x)
+    alt = ' '.join(street_register.ALIAS.get(s['name'], []) + [n for _, n in street_register.OTHER.get(s['key'], [])])
+    extra = ' · '.join(x for x in ['also ' + s['was'] if s['was'] else '', s['where'] if s['key'] in street_register.TWINS or s['where'] not in ('Canning Town', '', 'in ' + s['place']) else '', f"{s['houses']} houses" if s['houses'] else '', plural(s['shops'], 'business', 'businesses') if s['shops'] else ''] if x)
     return f'<li data-find="{e((s["name"] + " " + s["where"] + " " + alt).lower().replace(chr(39), "").replace("’", ""))}"><a href="{s["slug"]}.html">{e(s["name"])}</a> <span>{e(extra)}</span></li>'
 rich = [s for q in ('Bidder Street', 'Abbey Road @ wh', 'High Street @ s', 'Angel Lane @ s', 'Constance Street @ sil', 'Balaam Street @ p', 'Romford Road @ fg') for s in streets if s['key'] == q]
 def district(d):

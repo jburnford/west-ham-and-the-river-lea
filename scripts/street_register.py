@@ -34,7 +34,7 @@ TWINS = {'Charlotte Street, west': ('Charlotte Street', 'Old Canning Town', ['ol
          'Union Road': ('Union Road', 'by Croydon Road', ['p']), 'Philip Street': ('Philip Street', 'by Star Lane', ['p']), 'Cross Street': ('Cross Street', 'by Star Lane', ['ct'])}
 # From 1900 the reports muddle the two Constance Streets (this one and Silvertown's): use only the years before.
 UNTIL = {'Constance Street, Plaistow': 1899}
-ALIAS = {'Morecombe Street': ['morecambe street'], 'Lansdowne Road': ['lansdown road'], "Hudson's Road": ['hudson road'], 'Sabberton Street': ['sabbarton street'],
+ALIAS = {'Butchers Hedge Lane': ['butcher road', 'butchers road'], 'Chandler Avenue': ['chandlers avenue'], 'Morecombe Street': ['morecambe street'], 'Lansdowne Road': ['lansdown road'], "Hudson's Road": ['hudson road'], 'Sabberton Street': ['sabbarton street'],
          'Lea Street': ['lee street']}
 # The bare name in these cases is ours: the other street of the name is always labelled, or was gone after 1896.
 BARE = {'Catherine Street', 'Merton Street', 'Junction Street'}
@@ -117,8 +117,8 @@ def zone(x, z):
     return 's'
 # Where the district rule or the reports need a hand: (name, zone) -> report codes. [] means the rows cannot be told apart.
 HAND = {('Argyle Road', 'ch'): ['ch'], ('Campbell Road', 'p'): [], ('Napier Road', 'wh'): ['p'], ('Leonard Street', 'sil'): ['sil'], ('Philip Street', 'ch'): ['ct', 'ch'], ('Percy Road', 'p'): ['u', 'wh'], ('Harold Road', 'up'): ['u', 'p', 'wh'], ('Union Street', 's'): ['s', 'stratford marsh }'],
-        ('Queen Street', 's'): ['s'], ("Queen's Road", 'up'): ['p'], ('Western Road', 'up'): ['p'], ('Junction Road', 'up'): ['p'], ('Junction Road', 'wh'): ['fg'], ('Junction Road', 's'): ['fg'], ('John Street', 'wh'): ['p'], ('Union Road', 'wh'): ['s', 'vicarage lane'], ('Channelsea Road', 's'): ['burford road'], ('West Road', 'up'): [], ('West Road', 'u'): [], ('Eastern Road', 's'): ['west ham lane'], ('Eastern Road', 'wh'): ['west ham lane'], ('Morton Road', 'wh'): ['wh', 'ct'], ('Plaistow Road', 'p'): ['p'], ('Plaistow Road', 'wh'): ['p'], ("Howard's Road", 'fg'): ['s', 'fg'], ('Florence Road', 'up'): ['u'], ('Florence Road', 'p'): ['p'],
-        ('Merton Road', 'wh'): ['p', 'grange road'], ('Merton Road', 'p'): ['grange road'], ('Junction Road', 'u'): ['fg'], ('Newton Road', 's'): ['s', 's n t', 'snt'], ('Preston Road', 's'): ['s'], ('Albert Road', 'fg'): ['fg', 's'], ('Leonard Road', 'fg'): ['fg', 's']}
+        ('Queen Street', 's'): ['s'], ("Queen's Road", 'up'): ['p'], ('Western Road', 'up'): ['p'], ('Junction Road', 'up'): ['p'], ('Junction Road', 'wh'): ['fg'], ('Junction Road', 's'): ['fg'], ('John Street', 'wh'): ['p'], ('Union Road', 'wh'): ['s', 'vicarage lane'], ('Channelsea Road', 's'): ['burford road'], ('West Road', 'up'): [], ('West Road', 'u'): ['p'], ('Eastern Road', 's'): ['west ham lane'], ('Eastern Road', 'wh'): ['west ham lane'], ('Morton Road', 'wh'): ['wh', 'ct'], ('Plaistow Road', 'p'): ['p'], ('Plaistow Road', 'wh'): ['p'], ("Howard's Road", 'fg'): ['s', 'fg'], ('Florence Road', 'up'): ['u'], ('Florence Road', 'p'): ['p'],
+        ('Merton Road', 'wh'): ['p', 'grange road'], ('Merton Road', 'p'): ['grange road'], ('Ethel Road', 'p'): ['p', 'barking road'], ('Junction Road', 'u'): ['fg'], ('Newton Road', 's'): ['s', 's n t', 'snt'], ('Preston Road', 's'): ['s'], ('Albert Road', 'fg'): ['fg', 's'], ('Leonard Road', 'fg'): ['fg', 's']}
 PLACED = {'West Street @ s': (['sd n t'], 30), 'South Street @ s': (['sd n t'], 30), 'Queen Street @ s': (['sd n t', 'snt', 's n t'], 67), 'North Street @ s': (['sd n t'], None), 'West Street @ s -370': (['s'], 36), 'South Street @ s -335': (['s'], 18), 'Queen Street @ s 17': (['s'], 18), 'North Street @ s -373': (['s'], 20)}
 OWNER = {('Cecil Road', 'wh'): False, ('William Street', 's', 'Stratford Marsh'): False}
 # Silvertown's Constance Street is muddled with Plaistow's in the reports for 1900 to 1907.
@@ -188,19 +188,49 @@ def rest(pilot, rows):
         out.append({'key': k, 'name': n, 'where': None, 'area': AREA[area], 'x': round(x), 'z': round(z), 'lines': g['lines'], 'years': years, 'dropped': dropped, 'doubtful': doubtful})
     return out
 
+NAMED = {'mcdonald road': 'McDonald Road', 'st thomas road': "St Thomas's Road", 'barbers road': "Barber's Road", 'reeves court': "Reeve's Court", 'wardens road': "Warden's Road", 'burtons court': "Burton's Court", 'deans court': "Dean's Court", 'woodwards gardens': "Woodward's Gardens", 'wiltons yard': "Wilton's Yard"}
+KNOWN = {('constance street', 'p'), ('constance street', 'sil')}    # on their pages, for the years that can be told apart
+# Streets with facts of their own that the rules below would pass over: too few years in the reports, or built later.
+WANTED = {n: a for a, L in {
+    'ch': 'Rosetta Road, Maplin Road, Brindisi Terrace', 'ct': 'Radland Road, Gainsborough Road, Mona Street, Tant Avenue, Chandler Avenue, Eldon Road, Blake Road, Caxton Street North, Silvertown Way, Bowman Avenue, Wharf Place, Dartmouth Terrace',
+    'wh': "Memorial Avenue, Baker's Row, New Plaistow Road", 's': "Barber's Road, Crow's Road, Tramway Avenue, Pudding Mill Lane, Welfare Road, Wells Street, Wood's Yard, Rabbit Hutch Row", 'p': "Barclay Road, Savage Gardens, Pinnock's Place",
+    'sil': 'Boxley Street, Holt Road', 'fg': 'Whitehall Place, Balmoral Road', 'u': 'Gipsy Lane'}.items() for n in L.split(', ')}
+# Other names of the same street, most of them from the Victoria County History: when, and the name.
+OTHER = {'High Street @ p': [('once', 'Cordwainer Street')], "Prince Regent's Lane @ ch": [('in 1667', 'Trinity Marsh Lane')], 'Tunmarsh Lane @ up': [('at its north end, in 1869', 'Hook End Lane')], 'Second Avenue @ p': [('at first', 'Avenel Road')], 'Third Avenue @ p': [('at first', 'Lennox Street')],
+         'West Ham Lane @ s': [('in the 1740s', 'Stratford Lane')], 'Abbey Road @ wh': [('in the 1740s', 'Abbey Lane')], 'Manor Road @ p': [('in part, until the later 1800s', 'Marsh Lane')], 'Vicarage Lane @ wh': [('in the 1740s', 'Ass House Lane or Jackass Lane')], 'Plashet Road @ u': [('earlier', 'Plashet Lane')],
+         'Green Street @ up': [('at its northern end', 'Gipsy Lane')], 'Victoria Road @ fg': [('at first', 'Vale Road')], 'Freemasons Road @ ch': [('in the 1740s', 'Green Lane'), ('for part of the 1800s', 'Dirty Lane')], 'Butchers Hedge Lane @ ch': [('later', 'Butchers Road')], 'Roscoe Street': [('later', 'Ruscoe Road')],
+         'Victoria Dock Road': [('in part, until 1887', 'Liliput Road')], 'Barking Road': [('at first', 'New Road')], 'Station Street @ s': [('earlier', 'Great North Street and Little North Street')], 'Gift Lane @ wh': [('earlier', 'Little Lane')], 'Khedive Road @ u': [('later', "St Antony's Road")], 'Wilberforce Street': [('later', 'Killip Close')],
+         'Chapel Street @ fg': [('later', 'Chapter Street')], 'Charles Street @ p': [('later', 'Colne Street')], 'Frederick Road @ ch': [('later', 'Bridgeland Road')], 'Cobbold Road @ fg': [('later', 'Clinton Road')], 'Tenby Road @ s': [('later', 'Oxford Road')]}
 def unplaced(known, rows):
-    """Streets the reports list for years that we cannot find on the plan: mostly built after it."""
-    names = {b for s in known for b in [tidy(s['name'])] + ALIAS.get(s['name'], [])}; out = []
+    """Streets the reports list for years that we cannot find on the plan: mostly built after it, or sharing a name with one that is."""
+    by = collections.defaultdict(list)
+    for s in known:
+        for b in [tidy(s['name'])] + ALIAS.get(s['name'], []): by[b].append(s)
+    ident = lambda r: (r['source'], r.get('page'), r['street'], r.get('houses'), r['infectious'], r['other'])
+    used = {ident(r) for s in known for v in s['years'].values() for r in v}; out = []
+    full = {b: {y for Y in D.values() for y in Y} for b, D in rows.items()}
     for b, D in rows.items():
-        if b in names or re.search(r'hospital|almshouse|cottages|buildings|park$|forty|mills$|bakers row', b) or not re.search(r'(road|street|lane|avenue|place|court|terrace|square|grove|gardens|yard|alley|row|point)$', b): continue
+        want = next((n for n in WANTED if tidy(n).replace("'", '') == b), None)
+        if not want and (re.search(r'hospital|almshouse|cottages|buildings|park$|forty|mills$|bakers row', b) or not re.search(r'(road|street|lane|avenue|place|court|terrace|square|grove|gardens|yard|alley|row|point)$', b)): continue
         cows = next((n for n in COWS if tidy(n) == b), None)
-        if (sum(len(Y) for Y in D.values()) < 7 and not cows and not b.startswith('clegg')) or not cows and difflib.get_close_matches(b, names, 1, .88): continue
-        named = [c for c in D if c in AREA]
-        if len(named) > 1: continue
-        n = re.sub(r"(^|[ ])([a-z])", lambda m: m[1] + m[2].upper(), b); k = f'{n} @ unplaced'
-        years, dropped, doubtful = years_of(rows, k, n, named + ['']  , False)
-        if cows: named = [COWS[cows]]; n = cows; years = years_of(rows, k, n, named + [''], False)[0]
-        if len(years) >= 6 or cows: out.append({'key': k, 'name': n, 'where': None, 'area': AREA[named[0]] if named else None, 'x': None, 'z': None, 'lines': [], 'years': years, 'dropped': dropped, 'doubtful': doubtful})
+        # A name nearly like a street we have is a misreading of it, unless the reports print both in the same years.
+        if not cows and not want and b not in by and any(len(full[b] & full.get(n, set())) < 3 for n in difflib.get_close_matches(b, by, 3, .88)): continue
+        n = NAMED.get(b) or re.sub(r"(^|[ ])([a-z])", lambda m: m[1] + m[2].upper(), b).replace("Jamess", "James's").replace('Queens ', "Queen's ").replace('Kings ', "King's ")
+        groups = [c for c in D if c in AREA] or ['']
+        if b not in by and len(groups) == 1: todo = [(groups[0], groups + [''], False)]
+        else: todo = [(c, [c], True) for c in groups if c]
+        if want: n, todo = want, [(WANTED[want], [WANTED[want], '', 'tb', 'cust'], False)]
+        if cows: n, todo = cows, [(COWS[cows], [COWS[cows], ''], False)]
+        for c, codes, twin in todo:
+            if (b, c) in KNOWN or b in by and not any(ident(r) not in used and (r.get('houses') or r['infectious'] or r['other']) for v in D[c].values() for r in v): continue
+            k = f'{n} @ {c + " " if b in by or len(groups) > 1 else ""}unplaced'
+            years, dropped, doubtful = years_of(rows, k, n, codes, twin); years = {y: v for y, v in years.items() if ident(v[0]) not in used}
+            if not want and (len(years) < 6 and not cows) or not want and not any(r.get('houses') for v in years.values() for r in v): continue
+            home = next((s for s in by.get(b, []) if s.get('area') == AREA.get(c) and len(s['years']) < 3), None)
+            if home: home['years'] = years; continue
+            out.append({'key': k, 'name': n, 'where': None, 'area': AREA.get(c), 'x': None, 'z': None, 'lines': [], 'years': years, 'dropped': dropped, 'doubtful': doubtful})
+    for n, a in WANTED.items():
+        if tidy(n).replace("'", '') not in rows and tidy(n) not in by: out.append({'key': f'{n} @ unplaced', 'name': n, 'where': None, 'area': AREA[a], 'x': None, 'z': None, 'lines': [], 'years': {}, 'dropped': [], 'doubtful': []})
     return out
 
 def load(everything=False):
@@ -226,7 +256,9 @@ def load(everything=False):
         more = rest(out, rows); out += more
         for s in more:   # a second New Street, by Bidder Street, was joined to the Stratford one
             if s['key'] == 'New Street @ s': s['lines'] = [l for l in s['lines'] if l[0][1] < 0]; s['x'], s['z'] = -280, -646
-        out += unplaced(out, rows)
+        out += unplaced(out, rows); at = {s['key']: s for s in out}
+        for new, old in (('Colne Street @ unplaced', 'Charles Street @ p'), ('Oxford Road @ unplaced', 'Tenby Road @ s')):   # renamed in 1909 and 1901: the reports change name in that year
+            at[old]['years'] = {**at[new]['years'], **at[old]['years']}; at[old]['years'] = dict(sorted(at[old]['years'].items())); out.remove(at[new])
     return out, rows
 
 if __name__ == '__main__':
