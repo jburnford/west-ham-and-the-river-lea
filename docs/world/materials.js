@@ -25,6 +25,46 @@ function railwayEarth(shader) {
     );
 }
 
+// Ditches, streets and railways stand a little too high in distant tiles (scripts/bake_tiles.mjs), high enough to come up
+// through a shallow flood. While one is on, they are hidden wherever their true height lies under its water.
+export const floodCover = {
+  floodOn: { value: 0 },
+  floodMap: { value: null }, // red: height of the water, green: its depth, in the packed units of the flood
+  floodPlace: { value: new THREE.Vector4() }, // west and north edge, 1 / width, 1 / height
+  floodHeight: { value: new THREE.Vector2() }, // scene height of zero, metres for a full byte
+};
+function hideUnderFlood(material, lift) {
+  const before = material.onBeforeCompile,
+    key = material.customProgramCacheKey();
+  material.onBeforeCompile = (shader, renderer) => {
+    before?.call(material, shader, renderer);
+    Object.assign(shader.uniforms, floodCover, { lift: { value: lift } });
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vUnderFlood;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvUnderFlood=(modelMatrix*vec4(position,1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        varying vec3 vUnderFlood; uniform sampler2D floodMap; uniform vec4 floodPlace; uniform vec2 floodHeight;
+        uniform float floodOn; uniform float lift;`
+      )
+      .replace(
+        '#include <clipping_planes_fragment>',
+        `#include <clipping_planes_fragment>
+        if (floodOn > .5) {
+          vec2 at=(vUnderFlood.xz-floodPlace.xy)*floodPlace.zw;
+          if (all(greaterThan(at,vec2(0.))) && all(lessThan(at,vec2(1.)))) {
+            vec2 water=texture2D(floodMap,at).rg;
+            if (water.g > .003 && vUnderFlood.y-lift < floodHeight.x+water.r*floodHeight.y) discard;
+          }
+        }`
+      );
+  };
+  material.customProgramCacheKey = () => `under-flood-${key}`;
+  return material;
+}
+
 export function worldMaterials({ world, surfaces, images, yardAtlas, anisotropy }) {
   const colours = { value: world.palette.map((c) => new THREE.Vector3(...c)) };
   const textures = new Map();
@@ -95,6 +135,6 @@ export function worldMaterials({ world, surfaces, images, yardAtlas, anisotropy 
       material.onBeforeCompile = railwayEarth;
       material.customProgramCacheKey = () => 'railway-earth';
     }
-    return paint(material);
+    return g.lift ? hideUnderFlood(paint(material), g.lift) : paint(material);
   });
 }

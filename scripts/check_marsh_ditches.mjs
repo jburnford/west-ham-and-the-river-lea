@@ -53,6 +53,12 @@ for (let i = 0; i < water.length; i += 15) {
 }
 assert.ok(wet < 3, `${wet} points of ditch water lie in a street`);
 for (const { id } of ditches.views) assert.ok(world.views.some((v) => v.id === id), `${id} is not in the Go to list`); // prettier-ignore
+// Distant tiles raise the ditch water by up to 1.7 m. Each raised group must say by how much, or it shows through a flood.
+for (const lift of [0.2, 1.7])
+  assert.ok(
+    world.groups.some((g) => g.lift === lift && g.roughness === 0.32),
+    `no ditch water marked as raised by ${lift} m`
+  );
 console.log(
   `marsh ditches: ${(ditches.metres / 1000).toFixed(1)} km read, water below its banks and off the streets ok`
 );

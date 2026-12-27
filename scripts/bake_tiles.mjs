@@ -604,7 +604,19 @@ const far = (b) => {
   const d = [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
   return d[1] >= FAR_MIN_WIDTH && d[2] >= FAR_MIN_LENGTH;
 };
-const lifted = (m, by) => ({ ...m, parts: undefined, position: m.position.map((v, i) => (i % 3 === 1 ? v + by : v)) });
+// The group remembers the lift, so that a flood can hide what is really under its water (docs/world/materials.js).
+const liftedGroup = (index, lift) => {
+  const { key: _key, ...g } = groups[index],
+    key = JSON.stringify({ ...g, lift });
+  const i = groups.findIndex((x) => x.key === key);
+  return i < 0 ? groups.push({ key, ...g, lift }) - 1 : i;
+};
+const lifted = (m, by) => ({
+  ...m,
+  parts: undefined,
+  group: liftedGroup(m.group, by),
+  position: m.position.map((v, i) => (i % 3 === 1 ? v + by : v)),
+});
 for (const m of lite.meshes) {
   place(level1, m.laid ? lifted(m, m.laid[1]) : m, TILE);
   place(level2, m.laid ? lifted(m, m.laid[2]) : m, TILE * PARENT, far);

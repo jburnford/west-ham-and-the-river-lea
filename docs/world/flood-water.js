@@ -1,6 +1,6 @@
 // The tide flood in the open world: water surfaces worked out beforehand (scripts/build_tide_flood.py), drawn as one sheet
 // that runs on past its own edge, so that the ground itself makes the shoreline.
-export async function createFlood({ THREE, scene, renderer, fetchData, config, odn, onWater }) {
+export async function createFlood({ THREE, scene, renderer, fetchData, config, odn, onWater, cover }) {
   const packed = await fetchData(config.file);
   const raw = new Uint8Array(
     await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
@@ -109,6 +109,14 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
   sheet.visible = false;
   scene.add(sheet);
 
+  // The same surface as a small picture, for hiding what distant tiles raise above it (materials.js).
+  const map = new Uint8Array(size * 2),
+    picture = new THREE.DataTexture(map, w, h, THREE.RGFormat);
+  picture.minFilter = picture.magFilter = THREE.LinearFilter;
+  cover.floodMap.value = picture;
+  cover.floodPlace.value.set(config.x0 - cell / 2, config.z0 - cell / 2, 1 / (w * cell), 1 / (h * cell));
+  cover.floodHeight.value.set(metres(0), 255 * config.unit);
+
   let level = 0,
     hour = null;
   function set(at) {
@@ -123,7 +131,10 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
         y = a[c] + (b[c] - a[c]) * f;
       position[i * 3 + 1] = metres(y);
       depth[i] = Math.max(0, (y - bed[c]) * config.unit);
+      map[c * 2] = Math.round(y);
+      map[c * 2 + 1] = Math.max(0, Math.round(y - bed[c]));
     }
+    picture.needsUpdate = true;
     geometry.attributes.position.needsUpdate = geometry.attributes.depth.needsUpdate = true;
     level = config.river[n - 1] + (config.river[n] - config.river[n - 1]) * f;
     onWater(level, river);
@@ -149,6 +160,7 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
     },
     show(open) {
       sheet.visible = open;
+      cover.floodOn.value = open ? 1 : 0;
       if (!open) onWater(null, null);
     },
     tick(seconds) {
@@ -182,6 +194,8 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
       scene.remove(sheet);
       geometry.dispose();
       target.dispose();
+      picture.dispose();
+      cover.floodOn.value = 0;
     },
   };
 }

@@ -5,7 +5,7 @@ import { lighting } from '../lighting.js';
 import { realism } from '../realism.js';
 import { tideControls } from '../tides.js';
 import { districtBounds, viewPose } from '../district-navigation.js';
-import { worldMaterials } from './materials.js';
+import { floodCover, worldMaterials } from './materials.js';
 import { createStream, fetchRetry } from './stream.js';
 import { STORIES } from './stories.js';
 import { createLabels } from './labels.js';
@@ -407,6 +407,7 @@ async function build() {
         odn: world.odnMinusSceneY,
         fetchData: async (file) => (await fetchRetry(`../data/${file}`)).arrayBuffer(),
         onWater: setWater,
+        cover: floodCover,
       }));
     },
     tide: tideControl,
