@@ -3,7 +3,7 @@
 // Outlines and tracks follow the OS five-foot plan. Heights, roofs and the vehicles are reconstructions.
 import { factoryBuildings } from './factory-buildings.js';
 import { roadMaterial } from './infrastructure.js';
-import { plainMesh, railMeshes } from './south-transport.js';
+import { dirtMaterial, plainMesh, railMeshes } from './south-transport.js';
 import { yardKit } from './yard-layer.js';
 
 export async function loadStratfordWorks(load) {
@@ -56,9 +56,11 @@ export function stratfordWorks({ THREE, scene, data, materials: m, box, cylinder
   }
   railMeshes(THREE, m, mesh, name, data.railsData, data.sleepersData);
 
-  // The pass under the main line: walls, girders and a parapet over each mouth.
-  if (data.passage) {
-    const { corners: c, top, bed } = data.passage,
+  if (data.surfaces.subways)
+    mesh(data.surfaces.subways.positions, dirtMaterial(THREE, m), `${name} — road under the line`, data.surfaces.subways.indices); // prettier-ignore
+  // The pass under the main line, and the streets under it: walls, girders and a parapet over each mouth.
+  for (const pass of [data.passage, ...(data.subways ?? [])].filter(Boolean)) {
+    const { corners: c, top, bed } = pass,
       at = (i, y) => [c[i][0], y, c[i][1]];
     quad(cinder, at(0, top[0]), at(1, top[1]), at(2, top[2]), at(3, top[3]));
     quad(iron, at(0, top[0] - 0.75), at(1, top[1] - 0.75), at(2, top[2] - 0.75), at(3, top[3] - 0.75));

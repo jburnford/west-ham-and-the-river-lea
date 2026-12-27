@@ -24,7 +24,7 @@ from scipy.ndimage import binary_dilation, distance_transform_edt
 from yard_layer import points as marks, read
 
 warnings.filterwarnings("ignore", "Mean of empty slice|All-NaN")
-numba.set_num_threads(min(10, max(1, (os.cpu_count() or 2) - 2)))
+numba.set_num_threads(min(10, max(1, len(os.sched_getaffinity(0)) - 2)))
 ROOT = File(__file__).resolve().parents[1]
 SCENE = ROOT / ".world-bake/full"
 OUT = ROOT / "docs/data"
@@ -63,14 +63,16 @@ def fill(grid, p, index, x0, z0, s):
 
 
 def drawn():
-    """Highest drawn ground and water at every sample, metres ODN (below -90 where nothing is drawn)."""
+    """Highest drawn ground and water at every sample, metres ODN (below -90 where nothing is drawn), and where the ground is a works yard."""
     scene = json.loads((SCENE / "scene.json").read_text())
-    ground, water = np.full((H * K, W * K), -99.0, np.float32), np.full((H * K, W * K), -99.0, np.float32)
+    ground, water, yards = (np.full((H * K, W * K), -99.0, np.float32) for _ in range(3))
     for r in scene["records"]:
         m = scene["materials"][r["material"]]
         wet = m["shared"] in ("water", "tidalWater")
         bank = m["flags"].get("surface") == "grass" and r["layer"] in ("infrastructure", "sewer", "south-transport", "lea-west")
-        if r["instances"] or r["name"].startswith("Provisional regional") or not (wet or bank or m["shared"] == "land"):
+        # The yards of the riverside works stand on made ground, drawn over the river of the main map. The Stratford Market cutting is a hole in it.
+        yard = "— yards" in r["name"] or "— made ground" in r["name"] or r["name"].endswith("cutting — floor")
+        if r["instances"] or r["name"].startswith("Provisional regional") or not (wet or bank or yard or m["shared"] == "land"):
             continue
         p = np.fromfile(SCENE / f"m{r['i']}.position", "<f4").reshape(-1, 3).astype(float)
         matrix = np.array(r["matrix"], float).reshape(4, 4).T
@@ -78,8 +80,9 @@ def drawn():
         index = np.fromfile(SCENE / f"m{r['i']}.index", TYPES[r["index"]["type"]]).astype(np.int64) if r.get("index") else np.arange(len(p))
         if r.get("range") and r.get("index"):
             index = index[r["range"][0] : r["range"][0] + r["range"][1]]
-        fill(water if wet else ground, p, index, X0, Z0, STEP)
-    return ground + ODN, water + ODN
+        fill(water if wet else yards if yard else ground, p, index, X0, Z0, STEP)
+    made = yards > -90
+    return np.where(made, yards, ground) + ODN, water + ODN, made
 
 
 def cells(a):
@@ -87,10 +90,11 @@ def cells(a):
 
 
 def terrain():
-    ground, water = drawn()
+    ground, water, yards = drawn()
     # Docks and basins stand behind their gates. Ditches and mill ponds are not part of the flood: their surface counts as ground.
     # So does the water that the locks hold up (scripts/build_water_levels.py), as high as it is.
-    dock, tidal = water > 2.2, (water > -90) & (water < 0.2)
+    # A works yard covers the river that the main map draws beneath it.
+    dock, tidal = water > 2.2, (water > -90) & (water < 0.2) & ~yards
     j, i = np.nonzero(dock)
     held = shapely.union_all([shapely.Polygon(p[0], p[1:]).buffer(STEP) for pound in json.loads((ROOT / "docs/data/water-levels.json").read_text())["pounds"] for p in pound["polygons"]])
     shapely.prepare(held)

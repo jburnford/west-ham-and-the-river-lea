@@ -67,7 +67,7 @@ pair | great-eastern-west | 0:-3.6 3400:-3.6
 pair | great-eastern-west | 0:3.6 3400:3.6
 line | tilbury-west | London, Tilbury and Southend Railway, Bromley to Stepney | way127 -way113 | =-834,690.9 | 2300 | 0:=7.092 30:31 275:44 566:49 700:49 900:47 2300:47
 pair | tilbury-west | 0:0 2300:0
-bridge | tilbury-west | St Leonard's Street | 12 | 47.3 | 12 | 0 | road
+bridge | tilbury-west | St Leonard's Street | 12 | 47.3 | 12 | -1 | road
 line | north-london-west | North London Railway, Victoria Park | -way87 -way299 | =-1700,-1376.1 | 3000 | 0:=5.5 440:45 700:47 3000:50
 pair | north-london-west | 0:0 3000:0
 # (The town of Stratford, once held back here as "keep", now has ground of its own: TOWN_GROUND in build_main_landscape.py.)
@@ -82,5 +82,5 @@ under | great-eastern-west | Fairfield Road | -1605,25 | -1578,80 | 11
 under | tilbury-west | Campbell Road | -1410,695 | -1388,765 | 10
 under | tilbury-west | Burdett Street? | -1302,700 | -1300,755 | 9
 under | tilbury-west | Devons Road | -1113,700 | -1096,752 | 11
-under | bow-extension | Bow Road | -1690,392 | -1620,370 | 18
+under | bow-extension | Bow Road | -1690,400 | -1610,376 | 25
 under | bow-extension | Fairfield Road | -1592,54 | -1562,101 | 11

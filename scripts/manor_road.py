@@ -34,7 +34,7 @@ def evidence():
                          'distance':line.project(Point(convert(c['pixel']))),
                          'heightODN':odn,'heightScene':odn-datum['odnMinusSceneYMetres']})
     inputs=[CONFIG,sidecar,sidecar.replace('.json','.png'),*spec['readers'],'data/maps/terrain-epochs.json']
-    return {**spec,'route':route,'controls':controls,'railRoute':list(map(convert,spec['railway']['pixels'])),
+    return {**spec,'route':route,'controls':controls,'railRoute':spec['railway'].get('sceneRoute') or list(map(convert,spec['railway']['pixels'])),
             'verticalReference':datum,'inputHashes':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in inputs}}
 
 def road_trace(spec):
@@ -47,9 +47,11 @@ def align_railway(rail,spec):
     old=LineString(rail['route']);new=spec['railRoute'];join=spec['railway']['joinLengthMetres']
     start=max(0,old.project(Point(new[0]))-join)
     end=min(old.length,old.project(Point(new[-1]))+join)
-    route=[*substring(old,0,start).coords,*new,*substring(old,end,old.length).coords]
+    # The retraced line may run to the end of this railway; nothing of the old line is then left beyond it.
+    rest=[] if spec['railway'].get('sceneRouteEndsLine') else substring(old,end,old.length).coords
+    route=[*substring(old,0,start).coords,*new,*rest]
     return {**rail,'route':list(map(list,route)),
-            'evidence':rail['evidence']+' Local alignment beside Manor Road retraced from 1890s map; 80 m approach joins interpreted. Formation height unchanged.'}
+            'evidence':rail['evidence']+f' Local alignment beside Manor Road retraced from 1890s map; {join:g} m approach joins interpreted. Formation height unchanged.'}
 
 def profile(spec,X,Z):
     line=LineString(spec['route']);ps=points(X,Z)

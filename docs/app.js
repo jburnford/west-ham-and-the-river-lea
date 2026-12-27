@@ -26,7 +26,16 @@ import { riverYard } from './victoria-wharves.js';
 import { loadSouthTransport, southTransport } from './south-transport.js';
 import { footballGrounds, loadFootballGrounds } from './football-grounds.js';
 import { applyNorthStreets, loadNorthStreets, northStreets } from './north-streets.js';
+import {
+  applyMarketCutting,
+  cutMarketBaseGround,
+  loadMarketCutting,
+  marketCutting,
+  marketGround,
+  seatBookingOffice,
+} from './market-cutting.js';
 import { loadStratfordWorks, stratfordWorks } from './stratford-works.js';
+import { applySewerWorks, loadSewerWorks, sewerWorks } from './sewer-works.js';
 import { applyBoroughRailways, boroughRailways, loadBoroughRailways } from './borough-railways.js';
 import { factoryYards, loadYardAtlas } from './factory-yards.js';
 import { housingDetails } from './housing.js';
@@ -1231,22 +1240,16 @@ function buildScene() {
     scene.add(group);
     return { group, length };
   }
-  for (let i = 1; i < sewer.route.length; i++) {
-    const a = sewer.route[i - 1],
-      b = sewer.route[i],
-      steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3);
-    for (let j = 0; j < steps; j++) {
-      const p = a.map((v, k) => v + ((b[k] - v) * j) / steps),
-        q = a.map((v, k) => v + ((b[k] - v) * (j + 1)) / steps);
-      const { group, length } = routeSegment(p, q),
-        ha = cover(...p),
-        hb = cover(...q);
-      // Enclosed cover remains below the carriageway at High Street.
-      group.position.y = (ha + hb) / 2;
-      group.rotation.z = Math.atan2(hb - ha, length);
-      box(group, 0, -0.5, 0, length, 0.48, a[0] > 1100 ? 8.4 : sewer.crestWidth, materials.stone);
-    }
-  }
+  // One slab from end to end: separate boxes left a wedge open at every bend.
+  scene.userData.sewerWorks = sewerWorks({
+    THREE,
+    scene,
+    data: data.sewerWorks,
+    sewer,
+    cover,
+    level: terrain.level,
+    materials,
+  });
   // Join the parapets at bends so walking closer does not reveal gaps between segments.
   scene.userData.sewerCrossing = sewerCrossing({
     THREE,
@@ -1323,6 +1326,7 @@ function buildScene() {
   });
   scene.userData.northStreets = northStreets({ THREE, scene, data: data.northStreets, materials });
   mark('stratford-works');
+  scene.userData.marketCutting = marketCutting({ THREE, scene, data: data.marketCutting, materials });
   scene.userData.stratfordWorks = stratfordWorks({
     THREE,
     scene,
@@ -1606,7 +1610,9 @@ try {
     yardsData,
     southTransportData,
     boroughRailwaysData,
+    sewerWorksData,
     stratfordWorksData,
+    marketCuttingData,
     northStreetsData,
     footballGroundsData,
     silvertownTownData,
@@ -1662,7 +1668,9 @@ try {
     ),
     loadSouthTransport(load),
     loadBoroughRailways(load),
+    loadSewerWorks(load),
     loadStratfordWorks(load),
+    loadMarketCutting(load),
     loadNorthStreets(load),
     loadFootballGrounds(load),
     loadSilvertownTown(load),
@@ -1725,7 +1733,12 @@ try {
   data.boroughRailways = boroughRailwaysData;
   data.stratfordWorks = stratfordWorksData;
   if (data.mainLandscape) cutGround(data, stratfordWorksData.groundCuts);
+  data.marketCutting = marketCuttingData;
+  applyMarketCutting(data);
   applyBoroughRailways(data);
+  cutMarketBaseGround(data);
+  data.sewerWorks = sewerWorksData;
+  applySewerWorks(data);
   data.northStreets = northStreetsData;
   data.footballGrounds = footballGroundsData;
   data.marshPlants = marshPlantsData;
@@ -1738,6 +1751,7 @@ try {
   data.plaistow = plaistowData;
   data.upton = uptonData;
   data.stratford = stratfordData;
+  seatBookingOffice(data);
   data.newTown = newTownData;
   data.forestGate = forestGateData;
   data.hackneyWick = hackneyWickData;
@@ -1758,6 +1772,7 @@ try {
     ...yardGround(data.yards),
     data.boroughRailways && data.boroughRailways.surfaces.ground,
     ...Object.values(data.stratfordWorks?.surfaces ?? {}),
+    ...marketGround(data.marketCutting),
   ]);
   data.neighbourhood.terraces = housing.rows.filter((r) => r.group === 'district');
   data.southwest.rows = housing.rows.filter((r) => r.group === 'southwest');
@@ -1866,5 +1881,5 @@ try {
   $('#map-open').disabled = true;
   $('#map-open-2').disabled = true;
   $('#minimap').disabled = true;
-  console.warn(error.message);
+  console.warn('Landscape data unavailable:', error.stack || error.message);
 }

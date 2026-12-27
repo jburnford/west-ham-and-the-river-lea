@@ -52,7 +52,7 @@ async def main():
         page.set_default_timeout(1500000)
         page.on('pageerror', lambda e: errors.append(str(e)))
         # The page reports a failed scene as a warning and stays open: stop rather than wait for it.
-        page.on('console', lambda m: errors.append(m.text) if '3D view unavailable' in m.text else None)
+        page.on('console', lambda m: errors.append(m.text) if ' unavailable:' in m.text else None)
         await page.goto(f'http://127.0.0.1:{port}/?export=1&quality={quality}')
         while not await page.evaluate('window.panoramaReview?.ready === true && Boolean(window.sceneExport)'):
             if errors:

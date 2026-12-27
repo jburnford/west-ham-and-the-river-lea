@@ -5,7 +5,7 @@ Source: data/maps/stratford-yards-1893.txt.
 """
 import numpy as np
 import shapely
-from shapely.geometry import Polygon
+from shapely.geometry import LineString, Polygon
 
 import trace_north_streets  # noqa: F401  (sets the area the mapped buildings are read for)
 from yard_layer import buildings, level_of, points, read
@@ -27,6 +27,15 @@ class Yard:
         self.marks = np.array([[*points(at)[0], level_of(float(ft.split()[0]))] for at, ft in self.rows["mark"]])
         self.lows = [(np.array(points(at)[0]), poly(t)) for _, at, t in self.rows["low"]]
         self.passage = poly(self.rows["passage"][0][0])
+        self.subways = []  # streets through the bank: name, corners (one mouth, then the other), level of the road
+        for name, way, width, feet in self.rows.get("subway", []):
+            a, b = np.array(points(way), float)
+            inside = shapely.get_coordinates(max(shapely.get_parts(LineString([a, b]).intersection(self.land)), key=lambda g: g.length))
+            a, b = inside[0], inside[-1]
+            u = (b - a) / np.hypot(*(b - a))
+            n = np.array([-u[1], u[0]]) * float(width) / 2
+            a, b = a - u * 1.5, b + u * 1.5
+            self.subways.append((name, np.array([a - n, a + n, b + n, b - n]), level_of(float(feet))))
         self.seams = []
         for at, y in self.rows.get("seam", []):
             p = np.array(points(at))

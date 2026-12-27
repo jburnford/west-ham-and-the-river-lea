@@ -3,7 +3,7 @@ import { plainMesh, railMeshes } from './south-transport.js';
 
 export function greatEastern({ THREE, scene, m, railway: r, box, surface, ballast }) {
   const earth = m.ground.clone();
-  earth.userData = {};
+  earth.userData = { surface: 'grass' };
   earth.onBeforeCompile = (shader) => {
     shader.vertexShader = 'varying vec3 railGround;\n' + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace(

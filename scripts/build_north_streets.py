@@ -36,6 +36,10 @@ KEPT = {"Abbey Lane", "Three Mills Wall lane", "Mill Mead riverbank path", "Mill
         "Imperial Street", "Warton Road northern section", "Pumping station approach", "Abbey northern access", "Abbey northwest service access", "Abbey front loop", "Abbey southern access"}
 SETTS = {"High Street, Stratford, by the Broadway", "Broadway"}  # the tramway's street goes on in stone, as west of it
 PARAPETS = {"Water Lane Bridge": [-13.5, 17.6]}  # the street along the cutting passes over the north end of this bridge
+# Climbs between brick walls with a parapet, where the plan draws double lines along both sides and no hachures.
+FACED = {"Abbey Road, high road", "Road to the chemical works"}
+PARAPET, COPING = 1.1, 0.35
+EDGE = 0.6  # the outline is simplified and its corners rounded: points this far outside a climbing street still belong to it
 UNDER = {"Manor Road"}  # it goes through the sewer's bank and under the Tilbury line
 
 
@@ -124,7 +128,7 @@ def build():
         if not b["foot"] and all(e.intersection(area).area > 0.1 * e.area for e in ends):
             joined.append(b["name"])
             approaches += ends
-            ramps.append((shapely.union_all(ends).buffer(0.1), c, a, t0, t1, b["deck"]))
+            ramps.append((shapely.union_all(ends).buffer(EDGE), c, a, t0, t1, b["deck"]))
         openings.append(plan(t0, t1, w + (1 if b["foot"] or b["line"] == "lea-west" else 24)))
     corridors = []
     for line in rails["lines"]:
@@ -149,7 +153,7 @@ def build():
         xz = np.asarray(xz, float).reshape(-1, 2)
         y = ground_level(xz)
         for n, (p, path, over) in climbs.items():
-            on = shapely.contains_xy(strips[n].buffer(0.05), *xz.T)
+            on = shapely.contains_xy(strips[n].buffer(EDGE), *xz.T)
             if on.any():
                 s = shapely.line_locate_point(path, shapely.points(xz[on]))
                 along = shapely.line_locate_point(path, shapely.points(p[:, :2]))
@@ -169,7 +173,7 @@ def build():
         return y
 
     # Where the roads go.
-    kept = shapely.union_all([LineString(r["route"]).buffer(r["width"] / 2 + 1.1, cap_style="flat", join_style="mitre") for r in infra["roads"] if r["name"] in KEPT])
+    kept = shapely.union_all([LineString(r["route"]).buffer(r["width"] / 2 + 1.1, cap_style="flat", join_style="mitre") for r in infra["roads"] if r["name"] in KEPT]).difference(strips["High Street, Stratford, by the Broadway"])
     rivers = shapely.union_all([polygons(inputs.json("docs/data/river-system-1900.json")[k]) for k in ("waterPolygons", "tidalWaterPolygons")])
     road = area.union(shapely.union_all(approaches)).buffer(2.5, quad_segs=3).buffer(-2.5, quad_segs=3)
     south = inputs.json("docs/data/south-transport.json")
@@ -177,7 +181,7 @@ def build():
     over_rail = shapely.union_all([strips[n] for n, c in climbs.items() if c[2] == "railway"])
     under = shapely.union_all([strips[n] for n in UNDER])
     walled = shapely.union_all([strips[n] for n, c in climbs.items() if c[2] == "wall"])
-    shut = shapely.union_all(openings).difference(walled).difference(shapely.union_all(approaches)).union(corridor.difference(over_rail).difference(strips["Abbey Road"]).difference(strips["High Street, Stratford, by the Broadway"]).difference(walled).difference(shapely.union_all(approaches)).difference(under.intersection(shapely.box(255, 235, 290, 268))))
+    shut = shapely.union_all(openings).difference(walled).difference(shapely.union_all(approaches)).union(corridor.difference(over_rail).difference(strips["High Street, Stratford, by the Broadway"]).difference(walled).difference(shapely.union_all(approaches)).difference(under.intersection(shapely.box(255, 235, 290, 268))))
     crossing_sewer = shapely.union_all([strips[n] for n, c in climbs.items() if c[2] == "sewer"] + [under])
     p = shapely.get_coordinates(shapely.segmentize(sewer.intersection(road), 4))
     high = p[sewer_top(p) - ground_level(p) > 1.0]
@@ -201,6 +205,18 @@ def build():
     houses = fixed + [p for k, p in plans.items() if k not in housing["gone"]]
     built = shapely.union_all([houses[i] for i in STRtree(houses).query(road, predicate="intersects")])
     road = road.difference(shapely.union_all(decks).union(shut).union(steep).union(kept).union(rivers.buffer(0.4)).union(built.buffer(0.1)).union(southern))
+    # Where a climbing street leaves one that stays low, the ground between them is a bank, not a fold in the road.
+    forks = []
+    for n in climbs:
+        ring = shapely.get_coordinates(shapely.segmentize(strips[n].boundary, 1))
+        step = np.roll(ring, -1, axis=0) - np.roll(ring, 1, axis=0)
+        out = np.column_stack([step[:, 1], -step[:, 0]]) / np.maximum(np.hypot(*step.T), 1e-6)[:, None]
+        out = np.where(shapely.contains_xy(strips[n], *(ring + 0.3 * out).T)[:, None], -out, out)
+        beside = ring + out * (EDGE + 0.6)
+        rise = road_level(ring) - road_level(beside)
+        k = (rise > 0.6) & shapely.contains_xy(road, *beside.T)
+        forks.append(shapely.union_all(shapely.buffer(shapely.points(ring[k]), 0.8 + (0 if n in FACED else BANK) * rise[k])).difference(strips[n]))
+    road = road.difference(shapely.union_all(forks))
     road = shapely.simplify(road, 0.1).buffer(0)
     road = shapely.union_all([g for g in shapely.get_parts(road) if g.area > 60])
 
@@ -244,7 +260,8 @@ def build():
     solids = {"earth": [], "girder": [], "brick": []}
     quad = lambda kind, a, b, c, d: solids[kind].extend([a, b, c, a, c, d])
     solid = road.union(shapely.union_all(decks)).buffer(0.6)
-    hill = road.intersection(raised.buffer(0.1))
+    hill = road.intersection(raised.buffer(EDGE))
+    faced = shapely.union_all([strips[n] for n in FACED]).buffer(EDGE + 0.4)
     for g in shapely.get_parts(hill):
         if g.geom_type != "Polygon":
             continue
@@ -258,7 +275,7 @@ def build():
             corner /= np.maximum(np.hypot(*corner.T), 0.6)[:, None]
             top, base = road_level(c) + LIFT, ground_level(c)
             rise = np.maximum(0, top - base)
-            wall = shapely.contains(walled.buffer(1), shapely.points(c))
+            wall = shapely.contains(walled.buffer(1).union(faced), shapely.points(c))
             foot = c + corner * (np.where((rise > 0.3) & ~wall, rise * BANK, 0))[:, None]
             low = np.minimum(ground_level(foot), base) - 0.25
             middle = shapely.points((c[1:] + c[:-1]) / 2)
@@ -266,6 +283,13 @@ def build():
             inner = shapely.contains(solid, shapely.points((c[1:] + c[:-1]) / 2 + out * 0.8))
             for i in np.flatnonzero((rise[1:] + rise[:-1] > 0.7) & ~inner):
                 p, q = [c[i][0], top[i], c[i][1]], [c[i + 1][0], top[i + 1], c[i + 1][1]]
+                if wall[i] and wall[i + 1] and shapely.contains(faced, middle[i]):
+                    side = "girder" if bridge[i] else "brick"
+                    lift = lambda v, h: [v[0], v[1] + h, v[2]]
+                    back = lambda v, h: [v[0] - out[i][0] * COPING, v[1] + h, v[2] - out[i][1] * COPING]
+                    quad(side, p, q, lift(q, PARAPET), lift(p, PARAPET))
+                    quad(side, back(q, 0), back(p, 0), back(p, PARAPET), back(q, PARAPET))
+                    quad(side, lift(p, PARAPET), lift(q, PARAPET), back(q, PARAPET), back(p, PARAPET))
                 if bridge[i]:
                     quad("girder", [p[0], p[1] - 0.9, p[2]], [q[0], q[1] - 0.9, q[2]], q, p)
                 else:

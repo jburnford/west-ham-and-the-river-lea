@@ -86,12 +86,15 @@ mark | -570,-2840 | 25 ~
 mark | -310,-1220 | 19.5 ~
 mark | -305,-1140 | 16.2 ~
 mark | -275,-1060 | 17.4 ~
-mark | -245,-985 | 21.5 ~
+mark | -258,-1003 | 16.2 ~ (street beside the fence 16.0, 27 December 2026)
+mark | -245,-985 | 15.4 ~
 seam | -1242,-1371 | 3.0
 seam | -104,-1489 | 4.38
 
 low | Fork Junction | -403,-1237 | -399,-1241 -407,-1233 -432,-1249 -455,-1262 -480,-1268 -540,-1277 -600,-1274 -600,-1293 -557,-1303 -592,-1400 -505,-1450 -463,-1410 -447.5,-1350 -436,-1308 -420,-1281 -408,-1265 -398,-1251
 low | Stratford Station, Low Level | -373,-1209.5 | -369,-1213 -376.5,-1206 -368,-1197 -354,-1181 -332,-1149 -306,-1093 -293,-1056 -285,-1015 -262,-985 -238,-985 -250,-1030 -268,-1072 -286,-1095 -309,-1135 -325,-1160 -345,-1187
+# subway | street | centreline under the railway | width m | road level under it, feet : 13.4 ft is printed just beyond; the dip under the girders is estimated.
+subway | Carpenters Road | -600,-854 -634,-906 | 10 | 12.6
 passage | -399,-1241 -407,-1233 -376.5,-1206 -369,-1213
 track | low | -430,-1262.6 -412,-1248.2 -404.4,-1241 -390,-1227 -374.6,-1213.6 -366,-1205.6
 track | low | -432,-1258.6 -414,-1243.6 -406,-1236.4 -392,-1223.6 -376,-1209.6 -364,-1198
@@ -203,6 +206,8 @@ chimney | Oil gas works chimney | 16 | -396.5,-1262 | square
 bridge | Footbridge over the High Meads Loop | -571,-1946 | -545,-1925 | 5
 bridge | Footbridge, Stratford Station | -356,-1339 | -312,-1329 | 5.2
 bridge | Footbridge, Stratford Station, main line | -312,-1326 | -289,-1315 | 5.2
+# Abbey Road's old crossing: the plan stops the road at the fences and has this bridge on its south side. Ground 13.5 ft.
+bridge | Footbridge, Abbey Road? | 143.5,-203.5 | 172,-220 | 5 | 1.75
 
 stock | wagons | 0.5 | -780,-2470 -870,-2470 -1140,-2740 -1100,-2830 -1050,-2830 -790,-2560
 stock | wagons | 0.42 | -480,-1190 -560,-1125 -780,-1140 -780,-1100 -620,-1090 -560,-1100 -500,-1130 -470,-1160

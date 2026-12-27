@@ -150,9 +150,13 @@ def main():
         ring = lows.buffer(out, join_style="mitre")
         nodes.append(along(ring.boundary, step))
     nodes.append(grid(lows, 5))
-    nodes = [n[shapely.contains_xy(land, *n.T) & ~shapely.contains_xy(yard.passage, *n.T)] for n in nodes]
-    surfaces = {"yard": drape(land.difference(yard.passage), np.concatenate(nodes), yard.surface, "yard"),
+    under = shapely.union_all([Polygon(c) for _, c, _ in yard.subways])
+    nodes = [n[shapely.contains_xy(land, *n.T) & ~shapely.contains_xy(yard.passage.union(under), *n.T)] for n in nodes]
+    surfaces = {"yard": drape(land.difference(yard.passage).difference(under), np.concatenate(nodes), yard.surface, "yard"),
                 "passage": drape(yard.passage, grid(yard.passage, 3), lambda p: np.full(len(p), stratford_yard.BED), "passage")}
+    if yard.subways:
+        floor = lambda p: np.array([y for _, _, y in yard.subways])[np.argmin([shapely.distance(Polygon(c), shapely.points(p)) for _, c, _ in yard.subways], 0)]
+        surfaces["subways"] = drape(under.intersection(land), grid(under.intersection(land), 3), floor, "subways")
     split_steep(surfaces["yard"])
 
     # Outside it, banks fall to the ground as drawn; walls where a street, a house or water comes too near.
@@ -232,16 +236,18 @@ def main():
     stock = place_stock(rows, [c for c, k in drawn if k is None], yard, shapes, platforms)
     here = lambda t: [round(v, 2) for v in points(t)[0]]
     y_at = lambda t, r=0.0: round(float(yard.surface(np.array(here(t)) + r * np.array([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]])).max()), 2)
+    feet = lambda at, g: float(g[0]) if g else y_at(at)  # a bridge away from the works brings its own ground
     fittings = {
         "boxes": [{"name": n, "at": here(at), "along": here(d), "size": [float(l), float(w)], "floor": float(f), "ground": y_at(at)} for n, at, d, l, w, f in rows["box"]],
         "tables": [{"at": here(at), "diameter": float(d), "ground": y_at(at)} for at, d in rows["table"]],
         "holders": [{"name": n, "at": here(at), "diameter": float(d), "height": float(h), "ground": y_at(at, float(d) / 2)} for n, at, d, h in rows["holder"]],
-        "footbridges": [{"name": n, "from": here(a), "to": here(b), "deck": round(max(y_at(a), y_at(b)) + float(h), 2), "ground": [y_at(a), y_at(b)]} for n, a, b, h in rows["bridge"]]}
+        "footbridges": [{"name": n, "from": here(a), "to": here(b), "deck": round(max(feet(a, g), feet(b, g)) + float(h), 2), "ground": [feet(a, g), feet(b, g)]} for n, a, b, h, *g in rows["bridge"]]}
     rim_p = shapely.get_coordinates(yard.passage.exterior)[:4]
     view = lambda i, n, position, target: {"id": i, "name": n, "position": position, "target": target, "fov": 60}
     result = {**common(ground, inputs), "surfaces": surfaces, "envelope": rings(land), "yards": rings(land), "shaped": rings(shaped.intersection(land.buffer(20))), "groundCuts": cuts, "walls": [],
               "skirts": np.round(skirts, 2).tolist(), "buildings": ranges, "chimneys": chimneys(NAME, register, lambda x, z: round(float(yard.surface(np.array([[x, z]]))[0]), 3)),
               "plan": plan, "rails": len(steel), "sleepers": len(ties), "trackMetres": round(total), "platforms": platforms, **fittings, "stock": stock,
+              "subways": [{"name": n, "corners": np.round(c, 2).tolist(), "top": np.round(yard.level(c), 2).tolist(), "bed": round(y, 2)} for n, c, y in yard.subways],
               "passage": {"corners": np.round(rim_p, 2).tolist(), "top": np.round(yard.level(rim_p), 2).tolist(), "bed": stratford_yard.BED},
               "views": [view("stratford-works-air", "Stratford Works from the south-east", [-40, 150, -1330], [-300, 0, -1590]),
                         view("stratford-engine-sheds", "The engine sheds", [-700, 42, -1440], [-585, 4, -1590]),
@@ -282,7 +288,7 @@ def place_stock(rows, lines, yard, shapes, platforms, kinds=KINDS):
     """Rakes of vehicles on the sidings: a share of the track in each area, clear of points, buildings and one another."""
     tree = STRtree([LineString(c) for c in lines])
     solid = STRtree(shapes)
-    cut = shapely.union_all([yard.passage.buffer(6), *[polygons(p["parts"]) for p in platforms]])
+    cut = shapely.union_all([yard.passage.buffer(6), *[Polygon(c).buffer(2) for _, c, _ in yard.subways], *[polygons(p["parts"]) for p in platforms]])
     out, taken = [], []
     for n, (kind, share, area) in enumerate(rows["stock"]):
         rng = np.random.default_rng(zlib.crc32(f"{kind}{n}".encode()))

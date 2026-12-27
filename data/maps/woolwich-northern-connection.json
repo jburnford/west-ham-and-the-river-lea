@@ -1950,5 +1950,60 @@
       "reference/footprint-model-alignment/stratford-station-rail-native.png",
       "reference/footprint-model-alignment/stratford-station-rail-after.png"
     ]
+  },
+  "lineLevels": {
+    "formation": [
+      [
+        0,
+        8.5
+      ],
+      [
+        60,
+        8.5
+      ],
+      [
+        182,
+        3.1
+      ],
+      [
+        300,
+        2.3
+      ],
+      [
+        351,
+        2.0
+      ],
+      [
+        450,
+        -0.75
+      ],
+      [
+        565,
+        -0.75
+      ],
+      [
+        690,
+        1.72
+      ],
+      [
+        780,
+        1.68
+      ],
+      [
+        900,
+        1.62
+      ],
+      [
+        980,
+        1.64
+      ],
+      [
+        1043.7,
+        1.78
+      ]
+    ],
+    "earthEnds": 351,
+    "evidence": "OS five-foot plan, 1893-96, read 27 December 2026. 18.0 ft beside the rails at the Channelsea bridge (-369,-1085). High Street, Stratford crosses over the line on Stratford Bridge (21.7 ft on the tramway, bench mark 23.95 ft on the parapet), with stairs down from the booking office to the platforms, so the rails lie in a cutting there: about 13 ft 4 in beneath the girders is assumed. South of the station the line has no slopes beside it and Bridge Road, close alongside, reads 13.5 to 12.0 ft: the rails are at the level of the ground (12.5 ft) as far as the level crossing at Abbey Road (13.5 ft). The line was first drawn on a bank 4 m high all the way, which the plan does not show.",
+    "estimated": "Gradients between the readings, and the depth of the cutting."
   }
 }

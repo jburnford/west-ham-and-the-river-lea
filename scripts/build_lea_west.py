@@ -28,6 +28,7 @@ class Tracked:
     def __init__(self, west):
         self.west, self.passage = west, Polygon()
         self.beneath = west.low.difference(shapely.union_all([g for _, kind, _, g in west.zones if kind == "rail"])).buffer(0)
+        self.subways = []
         self.land = west.tracked.intersection(west.land.union(west.under))
         shapely.prepare(self.land)
 

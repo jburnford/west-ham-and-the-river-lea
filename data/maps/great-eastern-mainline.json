@@ -141,6 +141,13 @@
   "crestHalfWidth": 8.1,
   "baseHalfWidth": 26,
   "formationHeight": 8.5,
+  "roadsUnder": [
+    {
+      "name": "Old Ford Road",
+      "outline": [[-1470, -84], [-1452, -96], [-1427, -66], [-1403, -54], [-1365, -49], [-1365, -31], [-1414, -44], [-1438, -59]],
+      "evidence": "OS five-foot plan, 1893-96: the road passes under the line between abutments about 12 m apart, with corners at (-1438,-59), (-1427,-66), (-1403,-54) and (-1414,-45). 20.0 ft on the road at the south end. Carried on past both ends to clear the foot of the bank."
+    }
+  ],
   "sewerFormationHeight": 11.5,
   "evidence": "Corridor traced from the georeferenced OS map, behind East London Soap Works and City Mills toward Stratford. Four continuous running tracks are an initial representation, not a completed siding/junction diagram. Heights, slopes, bridge architecture and track spacing interpreted; local rise clears the existing model sewer crest.",
   "furtherSource": "https://mail.gersociety.org.uk/files-emporium-home/gers-downloadable-files?limit=50&order=DESC&page=12&sort=rating",

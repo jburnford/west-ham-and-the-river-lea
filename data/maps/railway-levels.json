@@ -712,32 +712,72 @@
           368.63
         ],
         [
-          104.48,
-          380.92
+          75,
+          373
         ],
         [
-          153.43,
-          407.74
+          91.9,
+          377.3
         ],
         [
-          193.6,
-          444.4
+          110.9,
+          383.6
         ],
         [
-          221.84,
-          484.98
+          129.4,
+          390.9
         ],
         [
-          241.57,
-          523.39
+          147.4,
+          398.8
         ],
         [
-          250.97,
-          558.5
+          165.5,
+          408.6
         ],
         [
-          252.23,
-          604.61
+          181.6,
+          420.2
+        ],
+        [
+          196.1,
+          433.9
+        ],
+        [
+          209.6,
+          448.7
+        ],
+        [
+          221,
+          464.3
+        ],
+        [
+          231.2,
+          481.9
+        ],
+        [
+          240.7,
+          499.9
+        ],
+        [
+          249.1,
+          518
+        ],
+        [
+          255.7,
+          537
+        ],
+        [
+          260.8,
+          556.3
+        ],
+        [
+          264.4,
+          572
+        ],
+        [
+          266.6,
+          585.0
         ]
       ],
       "priorRoute": [
@@ -778,7 +818,7 @@
           604.61
         ]
       ],
-      "routeEvidence": "First point moved 1.8 m onto the retraced LT&SR (the projection of the prior junction point), so the curve leaves the LT&SR on its centreline at Upper Abbey Mills Junction; the rest of the trace is unchanged.",
+      "routeEvidence": "Middle of the two running lines read from the OS five-foot plan (1893-96), 27 December 2026, by matching the four drawn rails every 10 m from x 92 to the junction. The first trace ran up to 15 m inside the curve and ended on the sidings west of the junction. The first point stays on the retraced LT&SR at Upper Abbey Mills Junction.",
       "profile": [
         [
           0.0,
@@ -786,9 +826,9 @@
           "LT&SR formation at Upper Abbey Mills Junction (LT&SR chainage 634.8)"
         ],
         [
-          408.4,
-          -0.498,
-          "Woolwich branch formation at Lower Abbey Mills Junction (branch chainage 1011.2)"
+          399.4,
+          -0.4445,
+          "Woolwich branch formation at Lower Abbey Mills Junction (branch chainage 990.2)"
         ]
       ],
       "controls": [
@@ -853,7 +893,7 @@
       "segments": [
         {
           "from": 0,
-          "to": 408.4,
+          "to": 399.4,
           "kind": "low bank",
           "evidence": "Mapped: two tracks from Upper to Lower Abbey Mills Junction with a narrow stippled bank on the outside of the curve and marsh 4.5-4.9 ft inside it. No rail level is given. Interpolated: linear between the two junction levels (falling about 1:200), so both junctions meet at one level; the bank height above the marsh falls from about 2 m to nothing."
         }
@@ -864,13 +904,18 @@
       "profile": [
         [
           0.0,
-          5.5,
-          "northern connection formation (unchanged, outside the box)"
+          1.78,
+          "level with the ground beside Bridge Road, 12.0 to 13.5 ft (was held at 5.5)"
         ],
         [
           70.0,
-          5.5,
-          "east depot junction (data/maps/east-depot-junctions.json branchJoin), held at the northern connection level"
+          2.05,
+          "east depot junction, level with the ground"
+        ],
+        [
+          110.0,
+          2.3,
+          "ground by the moated site, 14.4 to 14.8 ft"
         ],
         [
           176.0,
@@ -918,7 +963,7 @@
           "sh_539114_182437"
         ],
         [
-          1324.0,
+          1310.7,
           -0.912,
           "level to the route end"
         ]
@@ -1339,7 +1384,7 @@
         },
         {
           "from": 176.0,
-          "to": 1324.0,
+          "to": 1310.7,
           "kind": "at-grade",
           "evidence": "Mapped: no embankment hatching along the branch in the core box; a level crossing at Abbey Road (S.B.); the walled band and the Northern Outfall Sewer aqueduct carried over the line; Manor Road beside it at 5.3-8.4 ft; Lower Abbey Mills Junction with the curve; Manor Road carried over the line on a bridge at about chainage 1262. Measured: the crossing rail level 13.5 ft and the ground readings listed. Interpreted: formation 0.1 m above the ground readings, linear between them."
         }

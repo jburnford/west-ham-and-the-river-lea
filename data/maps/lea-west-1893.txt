@@ -247,8 +247,12 @@ box | Bow Goods Junction | -1211,-279 | 0.87,-0.5 | 8 | 3.6 | 3.2
 mark | -1480,-290 | ~28.5
 mark | -1330,-265 | ~28.5
 mark | -1430,-80 | ~31
+# The road under the line there: 20.0 ft is printed at its south end; these carry that level through to the climb on the north.
+mark | -1424,-56 | ~20.2
+mark | -1438,-68 | ~20.8
 # --- Roads and water under the railways
-under | White Post Lane | -2106,-1240 -2100,-1252 -2050,-1272 -2045,-1259 | 1.1
+under | Old Ford Road | -1470,-84 -1452,-96 -1427,-66 -1403,-54 -1365,-49 -1365,-31 -1414,-44 -1438,-59 | 1.0
+under | White Post Lane | -2106,-1234 -2101,-1249 -2050,-1268 -2044,-1254 | 1.1
 under | Hertford Union Canal | -1970,-938 -1958,-952 -1915,-975 -1905,-958 -1938,-926 -1955,-908 | 1.2
 under | Wick Lane | -1952,-845 -1944,-856 -1900,-812 -1908,-802 | 1.0
 under | Devons Road | -1118,701 -1107.5,698 -1090.5,750 -1101,753 | 0.8
@@ -263,6 +267,7 @@ bridge | Footbridge, Carmen Street | -1014,1772 | -990,1766 | 3 | 27 | foot
 bridge | Willis Street | -978,1968 | -954,1959 | 12 | 26.5 | road
 bridge | Bridge, Sherwood Street? | -966,2016 | -940,2007 | 10 | 25.5 | road
 bridge | Grundy Street | -958,2062 | -930,2052 | 11 | 25 | road
+bridge | Susannah Street | -953,2145 | -924,2136 | 11 | 23 | road
 bridge | East India Dock Road | -956,2205 | -912,2199 | 24 | 23 | road
 bridge | High Street, Poplar | -892,2457 | -842,2459 | 13 | 20.3 | road
 bridge | Preston's Road | -595,2551 | -566,2591 | 11 | 19.5 | road

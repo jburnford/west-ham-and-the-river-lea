@@ -2,7 +2,7 @@
   "geometryEpoch": "1900",
   "observationEpoch": "1890s",
   "mosaic": "m18_131075_87146",
-  "name": "Manor Road \u2014 drainage crossing",
+  "name": "Manor Road — drainage crossing",
   "pixels": [
     [
       131,
@@ -90,8 +90,184 @@
         694
       ]
     ],
-    "joinLengthMetres": 80,
-    "heightStatus": "Inherited 5.5 m scene formation remains provisional; nearby S.P. symbols are signal posts, not height readings."
+    "joinLengthMetres": 30,
+    "heightStatus": "Inherited 5.5 m scene formation remains provisional; nearby S.P. symbols are signal posts, not height readings.",
+    "sceneRoute": [
+      [
+        232.2,
+        20
+      ],
+      [
+        236.3,
+        40
+      ],
+      [
+        240.2,
+        60
+      ],
+      [
+        243.2,
+        80
+      ],
+      [
+        246,
+        100
+      ],
+      [
+        248.2,
+        120
+      ],
+      [
+        249.9,
+        140
+      ],
+      [
+        251.3,
+        170
+      ],
+      [
+        252.2,
+        200
+      ],
+      [
+        252.3,
+        240
+      ],
+      [
+        252.8,
+        280
+      ],
+      [
+        254,
+        300
+      ],
+      [
+        255.4,
+        340
+      ],
+      [
+        256.6,
+        360
+      ],
+      [
+        257.9,
+        380
+      ],
+      [
+        259.2,
+        400
+      ],
+      [
+        260.4,
+        425
+      ],
+      [
+        261.3,
+        445
+      ],
+      [
+        262.1,
+        465
+      ],
+      [
+        262.9,
+        485
+      ],
+      [
+        263.7,
+        505
+      ],
+      [
+        264.4,
+        525
+      ],
+      [
+        265.2,
+        545
+      ],
+      [
+        266,
+        565
+      ],
+      [
+        266.6,
+        585
+      ],
+      [
+        266.7,
+        605
+      ],
+      [
+        266.2,
+        620
+      ],
+      [
+        265.3,
+        635
+      ],
+      [
+        264.5,
+        650
+      ],
+      [
+        263.7,
+        665
+      ],
+      [
+        262.8,
+        685
+      ],
+      [
+        261.8,
+        705
+      ],
+      [
+        260.6,
+        725
+      ],
+      [
+        259.4,
+        745
+      ],
+      [
+        258.2,
+        765
+      ],
+      [
+        256.5,
+        790
+      ],
+      [
+        255.6,
+        805
+      ],
+      [
+        254.6,
+        820
+      ],
+      [
+        253.7,
+        835
+      ],
+      [
+        252.8,
+        850
+      ],
+      [
+        251.8,
+        867
+      ],
+      [
+        250.7,
+        885
+      ],
+      [
+        249.5,
+        905
+      ]
+    ],
+    "sceneRouteEvidence": "Middle of the two running lines read from the OS five-foot plan (1893-96) at 8 px to the metre, 27 December 2026, from the outfall sewer to the Manor Road bridge at Canning Town, where the southern railways take it on: up to 13 m from the line first drawn, which stood in Manor Road. The older pixels are kept for the record.",
+    "sceneRouteEndsLine": true
   },
   "endPolicy": "Bounded review section, not historical road termini. Rounded ground transitions extend 6.1 m beyond ends; end heights held within transitions."
 }

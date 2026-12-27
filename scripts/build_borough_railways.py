@@ -32,6 +32,7 @@ SLOPE = 1.6  # sides of cuttings and banks, metres out for each metre of height
 # Lines the ground of Stratford Works takes over (build_stratford_works.py), and over which metres they come down to it.
 JOINED = (("Great Eastern Railway — main line", 800, None), ("Great Eastern Railway — Woolwich branch northern connection", None, 466), ("North London / Victoria Park branch connection", None, None))
 JOIN = 130  # metres over which the new ground meets the old
+BEYOND = {"St Leonard's Street"}  # bridges drawn although the ground there belongs to the first model of the marsh
 SPAN = 5.2  # half the length of a bridge beyond the tracks is at least this
 # The ground replaced: east and north of the marsh, and west of Bow above the Limehouse Cut.
 # Older lines the ground covers in places, and the stretch that may be lifted: clear of the pass under the main line.
@@ -183,6 +184,11 @@ def build():
     x0, z0, x1, z1 = region.bounds
     rim = np.unique(np.round(rim, 2), axis=0)
     seam = old(rim)
+    # A point exactly on the seam can miss both sides and read as the bare plain: the ground just beside it counts.
+    beside = np.max([old(rim + d) for d in 0.6 * np.array([[1, 0], [-1, 0], [0, 1], [0, -1]])], 0)
+    missed = beside - seam > 0.8
+    seam = np.where(missed, beside, seam)
+    print("seam missed at", missed.sum(), "of", len(rim))
     edge = cKDTree(rim)
     step = seam - from_marks(rim)
 
@@ -224,12 +230,16 @@ def build():
             reach = max(SPAN, depth * SLOPE * 0.62) + br["half"] * abs(br["lean"])
             br.update(line=line.id, centre=c, axis=axis, flat=(left * stretch, right * stretch), t0=left * stretch - reach, t1=right * stretch + reach, formation=float(line.formation(br["s"])), stretch=stretch,
                       run=8 if br["foot"] else 75, tracks=[float(f(br["s"])) * stretch for f, a, b in line.tracks() if a <= br["s"] <= b])
-            if inside(c[None])[0]:
+            if inside(c[None])[0] or br["name"] in BEYOND:
                 bridges.append(br)
 
     def frame(br, xz):
         d = np.asarray(xz) - br["centre"]
         return d @ br["axis"], d @ np.array([-br["axis"][1], br["axis"][0]])
+
+    # Streets pass under through the bank as well where it is part of this ground.
+    opened = shapely.union_all([LineString([points(a)[0], points(b)[0]]).buffer(float(width) / 2, cap_style="flat") for _, _, a, b, width in rows.get("under", [])]).intersection(envelope)
+    shapely.prepare(opened)
 
     def terrain(xz):
         xz = np.asarray(xz, float)
@@ -251,9 +261,10 @@ def build():
             out = np.where((s >= line.start - 1) & (s <= line.end + 1), out, out + np.maximum(line.start - s, s - line.end))
             f = line.formation(s) - 0.05
             cut = np.clip(y[near], f - out / SLOPE, f + out / SLOPE)
-            y[near] += (cut - y[near]) * tie[near]
-            level = near[out == 0]
-            bed[level] = np.minimum(bed[level], f[out == 0])
+            closed = ~shapely.contains_xy(opened, *xz[near].T)
+            y[near] += (cut - y[near]) * tie[near] * closed
+            level = (out == 0) & closed
+            bed[near[level]] = np.minimum(bed[near[level]], f[level])
         # The works and yards at Stratford lie on a surface of their own, just above this one, which falls or climbs to it.
         near = np.flatnonzero(shapely.dwithin(site, shapely.points(xz), 30))
         if len(near):
@@ -284,6 +295,9 @@ def build():
             nodes.append(line.at(s, o))
     for out, pace in ((-6, 9), (-1.2, 4), (-0.02, 3), (1.2, 4), (3, 6), (6, 8)):  # the edge of the works
         nodes.append(shapely.get_coordinates(shapely.segmentize(site.buffer(out).boundary, pace)))
+    for out in (-0.05, 0.05):  # the faces of the openings
+        if not opened.is_empty:
+            nodes.append(shapely.get_coordinates(shapely.segmentize(opened.buffer(out, join_style="mitre").boundary, 2.5)))
     near = borough.buffer(500)
     fine = shapely.union_all([l.path for l in lines]).buffer(26)
     shapely.prepare(fine), shapely.prepare(near)

@@ -30,6 +30,8 @@ def build_great_eastern(water,roads,buildings,sewer):
     def height(x,z):return height_at(line.project(Point(x,z)))
     crest=raw['crestHalfWidth'];base=raw['baseHalfWidth']
     openings=all_water.buffer(2.5).union(roads.buffer(2)).union(sewer_line.buffer(sewer['baseWidth']/2+2))
+    # Streets under the line that lie beyond the traced neighbourhood.
+    openings=unary_union([openings,*[Polygon(r['outline']) for r in raw.get('roadsUnder',[])]])
     footprint=line.buffer(base,cap_style=2,join_style=2).difference(openings).difference(buildings.buffer(.5))
     samples=[]
     for p in parts(segmentize(footprint,4)):
