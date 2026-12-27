@@ -699,3 +699,13 @@ body:not(.is-ready) #labels {
     transition: none !important;
   }
 }
+
+.other-time {
+  margin: 0;
+}
+
+.other-time a {
+  color: inherit;
+  display: inline-block;
+  padding: 6px 0;
+}

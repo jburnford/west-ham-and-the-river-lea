@@ -1,0 +1,504 @@
+{
+ "about": "Viewpoints of the 1810 world. shared = the identifier, position and target used in the 1900 world, unchanged, so that ?view=<id> opens the same place at both dates.",
+ "views": [
+  {
+   "id": "sewer-origin",
+   "name": "Abbey Mills, where the sewer path will run",
+   "shared": true,
+   "position": [
+    0,
+    9.5,
+    0
+   ],
+   "target": [
+    -22,
+    -4,
+    300
+   ],
+   "fov": 62,
+   "note": "The start of the 1900 world, on top of the sewer bank. In 1810 there is no bank: you hang in the air over the Channelsea, the Abbey mill and open marsh."
+  },
+  {
+   "id": "abbey",
+   "name": "Abbey Mill and the Channelsea",
+   "shared": true,
+   "position": [
+    70,
+    110,
+    130
+   ],
+   "target": [
+    -185,
+    0,
+    -13
+   ],
+   "fov": 62,
+   "note": "In 1900 the pumping station and the sewer bank fill this view."
+  },
+  {
+   "id": "three-mills",
+   "name": "Three Mills",
+   "shared": true,
+   "position": [
+    -666,
+    110,
+    555
+   ],
+   "target": [
+    -527,
+    0,
+    401
+   ],
+   "fov": 62,
+   "note": "The House Mill of 1776 still stands. The Clock Mill was rebuilt in 1815 to 1817; the mill before it is a guess."
+  },
+  {
+   "id": "high-street",
+   "name": "Stratford High Street",
+   "shared": true,
+   "position": [
+    -1020,
+    130,
+    190
+   ],
+   "target": [
+    -825,
+    0,
+    -50
+   ],
+   "fov": 62,
+   "note": "The turnpike is the only built line across the marsh."
+  },
+  {
+   "id": "channelsea-east",
+   "name": "Channelsea and Stratford from the south-east",
+   "shared": true,
+   "position": [
+    440,
+    360,
+    400
+   ],
+   "target": [
+    15,
+    0,
+    -210
+   ],
+   "fov": 65,
+   "note": ""
+  },
+  {
+   "id": "temple-mills-path-banks",
+   "name": "Temple Mills, looking north up the marsh",
+   "shared": true,
+   "position": [
+    -1250,
+    45,
+    -2380
+   ],
+   "target": [
+    -1340,
+    2.8,
+    -2440
+   ],
+   "fov": 62,
+   "note": "Open common marsh on the left, enclosed farmland on the right."
+  },
+  {
+   "id": "maryland-point",
+   "name": "Maryland Point",
+   "shared": true,
+   "position": [
+    124.9,
+    37.8,
+    -1580
+   ],
+   "target": [
+    367.7,
+    7.1,
+    -1741.2
+   ],
+   "fov": 60,
+   "note": "In 1900 the main line to Forest Gate passes here."
+  },
+  {
+   "id": "plaistow-plan",
+   "name": "Plaistow and the marsh",
+   "shared": true,
+   "position": [
+    1300,
+    650,
+    1200
+   ],
+   "target": [
+    1900,
+    0,
+    2000
+   ],
+   "fov": 65,
+   "note": "In 1900: Canning Town and Custom House. In 1810: marsh lanes that end in grass."
+  },
+  {
+   "id": "royal-victoria-dock",
+   "name": "Where the Royal Victoria Dock will be",
+   "shared": true,
+   "position": [
+    1180,
+    190,
+    3010
+   ],
+   "target": [
+    1900,
+    0,
+    2580
+   ],
+   "fov": 60,
+   "note": "The dock opened in 1855. In 1810 this is Plaistow Level."
+  },
+  {
+   "id": "thames-silvertown-rivers",
+   "name": "The Thames shore, later Silvertown",
+   "shared": true,
+   "position": [
+    2300,
+    380,
+    3970
+   ],
+   "target": [
+    1800,
+    0,
+    3370
+   ],
+   "fov": 60,
+   "note": "River wall, saltings and grazing: no works and no houses."
+  },
+  {
+   "id": "west-ham-region",
+   "name": "West Ham from high in the south",
+   "shared": true,
+   "position": [
+    800,
+    2200,
+    2800
+   ],
+   "target": [
+    1000,
+    0,
+    -700
+   ],
+   "fov": 70,
+   "note": ""
+  },
+  {
+   "id": "temple-mill",
+   "name": "Temple Mill",
+   "position": [
+    -1225,
+    13,
+    -2195
+   ],
+   "target": [
+    -1300,
+    3,
+    -2262
+   ],
+   "fov": 62,
+   "note": "The only mill the sheet names. Its form here is typical."
+  },
+  {
+   "id": "bow-bridge",
+   "name": "Bow Bridge, on foot",
+   "position": [
+    -1078,
+    8.2,
+    168
+   ],
+   "target": [
+    -1010,
+    2.5,
+    70
+   ],
+   "fov": 64,
+   "note": "The bridge is typical: the sheet shows only the road carried over the river."
+  },
+  {
+   "id": "stratford-broadway",
+   "name": "Stratford, on the turnpike",
+   "position": [
+    -140,
+    6.4,
+    -905
+   ],
+   "target": [
+    -50,
+    6,
+    -1070
+   ],
+   "fov": 66,
+   "note": "Houses are typical. The sheet gives the length and side of each row."
+  },
+  {
+   "id": "west-ham-church",
+   "name": "All Saints, West Ham",
+   "position": [
+    565,
+    13,
+    -598
+   ],
+   "target": [
+    508,
+    12,
+    -660
+   ],
+   "fov": 62,
+   "note": "A cross in a churchyard on the sheet; the church here is a general type, not a portrait."
+  },
+  {
+   "id": "marsh-lane",
+   "name": "A lane on the Abbey Marsh",
+   "position": [
+    228,
+    3.2,
+    740
+   ],
+   "target": [
+    190,
+    0.4,
+    1150
+   ],
+   "fov": 66,
+   "note": "Ditches here are those surveyed in 1893, carried back. The one-inch sheet leaves nearly all of them out."
+  },
+  {
+   "id": "river-wall",
+   "name": "The river wall by Bow Creek mouth",
+   "position": [
+    908,
+    5.6,
+    2792
+   ],
+   "target": [
+    1130,
+    0.2,
+    3100
+   ],
+   "fov": 66,
+   "note": "Move the tide to see why the wall is there."
+  },
+  {
+   "id": "bow-creek",
+   "name": "Bow Creek, the two loops",
+   "position": [
+    -250,
+    150,
+    2560
+   ],
+   "target": [
+    330,
+    0,
+    2020
+   ],
+   "fov": 62,
+   "note": ""
+  },
+  {
+   "id": "plaistow-street",
+   "name": "Plaistow village",
+   "position": [
+    1590,
+    20,
+    505
+   ],
+   "target": [
+    1690,
+    5,
+    220
+   ],
+   "fov": 64,
+   "note": "The largest village in the parish on the sheet."
+  },
+  {
+   "id": "back-rivers",
+   "name": "The back rivers from above Bow",
+   "position": [
+    -1500,
+    260,
+    250
+   ],
+   "target": [
+    -820,
+    0,
+    -560
+   ],
+   "fov": 62,
+   "note": "The sheet draws three back rivers north of the High Street. Chapman and André drew four in 1777."
+  },
+  {
+   "id": "forest-edge",
+   "name": "The edge of the forest",
+   "position": [
+    1500,
+    24,
+    -2160
+   ],
+   "target": [
+    1700,
+    8,
+    -2700
+   ],
+   "fov": 64,
+   "note": "\"Epping Lower Forest\": now Wanstead Flats."
+  },
+  {
+   "id": "blackwall",
+   "name": "Blackwall and the Export Dock",
+   "position": [
+    330,
+    120,
+    2800
+   ],
+   "target": [
+    -120,
+    0,
+    2430
+   ],
+   "fov": 60,
+   "note": "The Export Dock was Perry's Dock of 1790. The tall building is the mast house, where masts were lifted into ships."
+  },
+  {
+   "id": "painted-mill",
+   "name": "Abbey Mill, from the watercolour",
+   "shared": false,
+   "position": [
+    25,
+    4.5,
+    -2
+   ],
+   "target": [
+    -4,
+    7,
+    -46
+   ],
+   "fov": 62,
+   "note": "Built from a watercolour of about 1800: boarded mill on oak posts, brick mill house, and a smock windmill above."
+  },
+  {
+   "id": "calico-grounds",
+   "name": "Calico grounds by the Channelsea",
+   "shared": false,
+   "position": [
+    60,
+    38,
+    -190
+   ],
+   "target": [
+    -95,
+    0,
+    -480
+   ],
+   "fov": 60,
+   "note": "Printed cotton was washed and bleached here. In 1796 two printers employed about 260 people."
+  },
+  {
+   "id": "marsh-post-mill",
+   "name": "A post mill on the marsh",
+   "shared": false,
+   "position": [
+    -912,
+    3.4,
+    -296
+   ],
+   "target": [
+    -860,
+    6.2,
+    -331
+   ],
+   "fov": 55,
+   "note": "St Thomas’s windmill. The whole boarded body turned on its post to face the wind."
+  },
+  {
+   "id": "howard-allen",
+   "name": "City Mills, Howard and Allen",
+   "shared": false,
+   "position": [
+    -700,
+    26,
+    -120
+   ],
+   "target": [
+    -745,
+    2,
+    -240
+   ],
+   "fov": 60,
+   "note": "Luke Howard, who named the clouds, moved his chemical works here from Plaistow about 1805. The building is a guess."
+  },
+  {
+   "id": "east-india-docks",
+   "name": "East India Docks, after Daniell",
+   "shared": false,
+   "position": [
+    -160,
+    210,
+    1640
+   ],
+   "target": [
+    -160,
+    0,
+    2330
+   ],
+   "fov": 62,
+   "note": "Seen from the north, as William Daniell drew the docks in 1808. A wall nearly 20 feet high ran round the Import Dock."
+  },
+  {
+   "id": "dock-gate",
+   "name": "The East India Dock gate",
+   "shared": false,
+   "position": [
+    -572,
+    5.2,
+    2150
+   ],
+   "target": [
+    -516,
+    8,
+    2160
+   ],
+   "fov": 62,
+   "note": "Finished about 1807. It closed the end of the new East India Dock Road."
+  },
+  {
+   "id": "iron-bridge",
+   "name": "The Iron Bridge over Bow Creek",
+   "shared": false,
+   "position": [
+    190,
+    16,
+    1935
+   ],
+   "target": [
+    232,
+    2,
+    1855
+   ],
+   "fov": 62,
+   "note": "Built in 1810 with five iron arches. Beyond it the Barking Road was being laid out across the marsh."
+  },
+  {
+   "id": "house-mill",
+   "name": "The House Mill",
+   "shared": false,
+   "position": [
+    -588,
+    9,
+    424
+   ],
+   "target": [
+    -609,
+    6,
+    388
+   ],
+   "fov": 62,
+   "note": "Built in 1776 and mended after a fire in 1802. Four water wheels worked beneath it."
+  }
+ ]
+}
