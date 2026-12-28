@@ -1,5 +1,5 @@
 // A hazy, smoky working day: low sun through cloud, photographed surfaces, soot, and windows with frames.
-// On trial: used only when the address has ?look=smoky. The weather and the soot are interpretation, not measurement.
+// The world's usual look; ?look=plain turns it off. The weather and the soot are interpretation, not measurement.
 // Sky and textures are made by scripts/build_smoky_surfaces.py, which must use the same HAZE, GLOW and SUN.
 import * as THREE from '../vendor/three/three.module.js';
 import { byReach } from './track.js';
@@ -45,7 +45,7 @@ const picture = (name, colour) =>
     );
   });
 
-export async function smokyLook({ full, anisotropy }) {
+export async function smokyLook({ full }) {
   const tag = full ? '' : '-half',
     names = ['brick', 'slate', 'planks', 'grass', 'earth', 'ash'];
   const [chimneys, sky, light, ...maps] = await Promise.all([
@@ -56,7 +56,6 @@ export async function smokyLook({ full, anisotropy }) {
   ]);
   for (const t of maps) {
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = anisotropy;
   }
   for (const t of [sky, light]) t.mapping = THREE.EquirectangularReflectionMapping;
   const sets = Object.fromEntries(names.map((n, i) => [n, { map: maps[i * 2], normal: maps[i * 2 + 1] }]));
@@ -137,8 +136,9 @@ const SOOT = `
   float sootPatch=grainNoise(surfacePosition.xz*.31+surfacePosition.y*vec2(.23,.31));
   float sootRun=grainNoise(vec2((surfacePosition.x+surfacePosition.z)*1.9,surfacePosition.y*.16));`;
 
-export function dressMaterials({ materials, world, surfaces, look }) {
+export function dressMaterials({ materials, world, surfaces, look, anisotropy }) {
   const { sets } = look;
+  for (const { map, normal } of Object.values(sets)) map.anisotropy = normal.anisotropy = anisotropy;
   const use = (material, set, width, height, strength) => {
     const place = (t) => {
       const c = t.clone();
