@@ -77,7 +77,12 @@ BOOKS = {'Alfred_L_Dickens': SOURCE['dickens-1855'], 'WHBH_meeting': SOURCE['whl
          'Mansfield_House_Magazine_Vol_I_': 'Mansfield House Magazine, March 1894', 'Mansfield_House_Minute': SOURCE['mansfield-minutes-1890-1896'], 'Mansfield_House_Report_Sixth': 'Mansfield House settlement, sixth annual report', 'Minutebook_for_women': 'Canning Town Women’s Settlement, minute book',
          'Mansfield_House_Magazine_Vol_V': 'Mansfield House Magazine, March 1898', 'Mansfield_House_Magazine_Loose': 'Mansfield House Magazine', 'West_Ham_Council_Minutes_1898': 'West Ham Council minutes, 1898', 'Distreess': 'West Ham Distress Committee, papers, 1905 to 1906', 'A127': 'West Ham Public Health Committee, minutes, 1905 to 1906',
          'Lee_Conservancy_Board': 'Lee Conservancy Board, papers, 1908 to 1912', 'ELWC': 'East London Waterworks Company, engineering papers', 'West_Ham_sewage': 'Papers on West Ham sewage and flood relief, 1930s', 'W004': 'West Ham Health Week, official guide book, 1926'}
+NOTES = {'clifford-2017': 'Jim Clifford, West Ham and the River Lea, 2017', 'channelsea-overflow-1881': 'Plan for an overflow to the Channelsea, 1881', 'high-street-plan-1890s': 'Plan of the High Street and Mill Meads, about 1890 to 1909', 'council-minutes-1898': 'West Ham Council minutes, 1898',
+         'public-health-committee-1905-06': 'West Ham Public Health Committee, minutes, 1905 to 1906', 'elwc-bundle-2': 'East London Waterworks Company, papers, 1898', 'elwc-engineer-1896': 'East London Waterworks Company, engineer’s papers, 1896', 'lcb-engineer-1890-92': 'Lee Conservancy Board, engineer’s reports, 1890 to 1892',
+         'lcb-engineer-1908': 'Lee Conservancy Board, engineer’s reports, 1908', 'lcb-minutes-1907-12': 'Lee Conservancy Board, minutes, 1907 to 1912', 'lcb-minutes-1929-30': 'Lee Conservancy Board, minutes, 1929 to 1930', 'lcb-flood-relief-1930s': 'Lee Conservancy Catchment Board, papers on flood relief, 1930s', 'distress-report-1906': 'West Ham Distress Committee, report, 1906'}
 def find_source(f):
+    if f['source'].startswith('graph:moh-'): y = int(f['source'][-4:]); return f'Medical Officer of Health, report for {y}', REPORT.get(y) or LATER.get(y)
+    if f['source'].startswith('graph:'): return (SOURCE | NOTES)[f['source'][6:]], None
     if f['source'].startswith('vch6-'): return 'Victoria County History of Essex, vol. 6', 'https://www.british-history.ac.uk/vch/essex/vol6/' + f['source'][5:-4]
     m = re.search(r'Medical Officer of Health · (\d{4})|MOH_(\d{4})', f['source'])
     if m:

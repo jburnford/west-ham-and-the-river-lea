@@ -11,7 +11,7 @@ for s in S:
     for n in {tidy(s['name']).replace("'", '')} | {a.replace("'", '') for a in ALIAS.get(s['name'], [])}: by[n].append(s)
 OK = {'Canning Town': ('Canning Town', None), 'Tidal Basin': ('Canning Town', None), 'Hallsville': (None,), 'Stratford New Town': ('Stratford',), 'Custom House': ('Canning Town', 'Custom House', None), 'Victoria Docks': ('Canning Town', 'Custom House', None), 'West Ham': ('West Ham', 'Stratford', 'Upton', 'Plaistow')}
 EDITS = json.loads((ROOT / 'data/streets/find-edits.json').read_text()) if (ROOT / 'data/streets/find-edits.json').exists() else {}
-FINES_OK = {'health-early-1:42'}   # a crowd of tenants, and nobody who could be named
+FINES_OK = {'health-early-1:42', 'notes-1:42'}   # a crowd of tenants, and the council itself
 def load():
     out = []
     for f in sorted(READ.glob('*.json')) + sorted((READ.parent / 'vch').glob('vch-[0-9].json')):

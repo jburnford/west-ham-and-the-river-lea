@@ -193,7 +193,7 @@ KNOWN = {('constance street', 'p'), ('constance street', 'sil')}    # on their p
 # Streets with facts of their own that the rules below would pass over: too few years in the reports, or built later.
 WANTED = {n: a for a, L in {
     'ch': 'Rosetta Road, Maplin Road, Brindisi Terrace', 'ct': 'Radland Road, Gainsborough Road, Mona Street, Tant Avenue, Chandler Avenue, Eldon Road, Blake Road, Caxton Street North, Silvertown Way, Bowman Avenue, Wharf Place, Dartmouth Terrace',
-    'wh': "Memorial Avenue, Baker's Row, New Plaistow Road", 's': "Barber's Road, Crow's Road, Tramway Avenue, Pudding Mill Lane, Welfare Road, Wells Street, Wood's Yard, Rabbit Hutch Row", 'p': "Barclay Road, Savage Gardens, Pinnock's Place",
+    'wh': "Memorial Avenue, Baker's Row, New Plaistow Road", 's': "Barber's Road, Crow's Road, Tramway Avenue, Pudding Mill Lane, Welfare Road, Wells Street, Wood's Yard, Rabbit Hutch Row, Gilby's Alley", 'p': "Barclay Road, Savage Gardens, Pinnock's Place, Black Lion Row",
     'sil': 'Boxley Street, Holt Road', 'fg': 'Whitehall Place, Balmoral Road', 'u': 'Gipsy Lane'}.items() for n in L.split(', ')}
 # Other names of the same street, most of them from the Victoria County History: when, and the name.
 OTHER = {'High Street @ p': [('once', 'Cordwainer Street')], "Prince Regent's Lane @ ch": [('in 1667', 'Trinity Marsh Lane')], 'Tunmarsh Lane @ up': [('at its north end, in 1869', 'Hook End Lane')], 'Second Avenue @ p': [('at first', 'Avenel Road')], 'Third Avenue @ p': [('at first', 'Lennox Street')],
