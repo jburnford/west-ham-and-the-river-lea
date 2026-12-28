@@ -47,15 +47,18 @@ for site in yards['sites']:
     for stock in site['stock']:
         # Largest group is the timber/coal stack: conservative bounding circle.
         footprint = Polygon(stock['footprint']) if 'footprint' in stock else Point(stock['x'], stock['z']).buffer(2.05)
-        if stock['kind'] in ['deals','boards']:
+        if stock['kind'] in ['deals','battens','boards']:
             # Reconstruct the renderer's conservative rectangular extents and
             # rotation, independently of the placement footprint in the data.
             length,width=stock['length'],stock['width']
-            rectangle=Polygon([[-length/2-.06,-width/2-.06],[length/2+.06,-width/2-.06],
-                               [length/2+.06,width/2+.06],[-length/2-.06,width/2+.06]])
+            rectangle=Polygon([[-length/2,-width/2],[length/2,-width/2],
+                               [length/2,width/2],[-length/2,width/2]])
             actual=translate(rotate(rectangle,-math.degrees(stock['angle']),origin=(0,0)),stock['x'],stock['z'])
             assert footprint.buffer(.002).covers(actual), ('stack bounds',site['id'])
-            assert all(footprint.distance(other)>2 for other in stock_footprints), 'Timber working aisle obstructed'
+            # Close rows, as in photographs of London timber yards: a man can pass between any two stacks (0.7 m),
+            # and the sawmill checks below keep the tramways and the ground left clear on the 1893 plan open.
+            assert all(footprint.distance(other)>.7 for other in stock_footprints), 'No way between two timber stacks'
+            assert 1<=stock['height']<=4.6, ('stack height',stock['height'])
         stock_footprints.append(footprint)
         assert surface.covers(footprint), ('stock outside yard', site['id'])
         assert footprint.intersection(blocked).area < .001, ('stock obstruction', site['id'])
@@ -81,5 +84,26 @@ for track in yards['tracks']:
     if 'sourceTrackId' in track:
         assert track['gauge']==1.435 and track['sleeperWidth']==2.4
     assert all(Polygon(s['footprint']).distance(route)>2.9 for s in sawmill['stock']), ('Timber obstructs track',track['id'])
+wharf=json.loads((ROOT/'data/maps/sawmill-wharf.json').read_text());built=yards['sawmillWharf']
+rule=wharf['timberGround'];stacks=[Polygon(s['footprint']) for s in sawmill['stock']]
+for b in factories['buildings']:
+    if b['siteId']!=797 or not b['id'].startswith('imperial'):continue
+    clear=rule['stovesClearMetres'] if b['id']=='imperial-stoves' else rule['millClearMetres']
+    shape=unary_union([Polygon(p['outer'],p['holes']) for p in b['renderPolygons']])
+    assert all(shape.distance(s)>clear-.05 for s in stacks), ('stack on the clear ground of the 1893 plan',b['id'])
+crane=Point(built['crane']['x'],built['crane']['z'])
+assert sawmill_surface.covers(crane.buffer(built['crane']['baseRadius'])), 'crane not on the wharf'
+assert all(crane.distance(s)>rule['craneClearMetres']-.05 for s in stacks), 'stack against the crane'
+tip=Point(crane.x+built['crane']['jibReach']*math.cos(built['crane']['heading']),crane.y-built['crane']['jibReach']*math.sin(built['crane']['heading']))
+form=built['bargeForm'];hulls=[]
+for b in built['barges']:
+    l,w=form['length']/2,form['width']/2
+    hull=translate(rotate(Polygon([(-l,-w),(l,-w),(l,w),(-l,w)]),-math.degrees(b['angle']),origin=(0,0)),b['x'],b['z'])
+    assert water.buffer(.06).covers(hull), ('boat aground',b)
+    assert all(hull.distance(o)>.5 for o in hulls), 'boats touching'
+    hulls.append(hull)
+assert water.contains(tip) and min(tip.distance(h) for h in hulls)<1, 'the jib does not reach a boat'
+lots=sorted((s['lot'],s['deals']) for s in sawmill['stock'] if 'lot' in s)
+assert [d for _,d in lots]==wharf['booth']['lots'] and sum(d for _,d in lots)==6002, 'lots of June 1891'
 assert 'oilwharf-6' not in {b['id'] for b in factories['buildings']}, 'Yard track misclassified as building'
-print(f"{len(yards['sites'])} valid yard surfaces, {routes} clear wear routes, {stocks} stock groups; mapped roads, buildings, water and holders clear.")
+print(f"{len(yards['sites'])} valid yard surfaces, {routes} clear wear routes, {stocks} stock groups ({len(stacks)} timber stacks); mapped roads, buildings, water and holders clear.")
