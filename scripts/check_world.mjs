@@ -94,6 +94,19 @@ for (let trial = 0; trial < 300; trial++) {
   assert.ok(wanted.size);
 }
 assert.equal(distanceToBox([0, 0, 0, 1, 1, 1], [4, 0, 5]), 5);
+// Ground that has arrived near the reader is drawn at once, even before the coarse tile that stands behind it; and
+// everything a phone asks for lies inside its own haze.
+{
+  const phone = { near0: 0, near1: 350, horizon: 1600 },
+    eye = [70, 110, 130],
+    fresh = buildParents(world),
+    near = new Set(world.tiles.filter((t) => t.level === 1)),
+    { shown, wanted } = plan(fresh, eye, phone, (t) => near.has(t));
+  assert.ok([...shown].some((t) => t.level === 1));
+  for (const p of fresh)
+    if (p.far && wanted.has(p.far))
+      assert.ok(distanceToBox(p.box, eye) <= 1600 || distanceToBox(p.far.box, eye) <= 1600, 'loaded beyond the haze');
+}
 
 const all = [0, 1, 2].map((l) => world.tiles.filter((t) => t.level === l)),
   mb = (list, k) => (list.reduce((n, t) => n + t[k], 0) / 1e6).toFixed(1);

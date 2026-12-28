@@ -4,7 +4,7 @@ import * as THREE from '../vendor/three/three.module.js';
 
 const REACH = { 1: 1900, 2: 800, 3: 380 }; // metres at which each rank can be read
 
-export function createLabels({ host, list, avoid }) {
+export function createLabels({ host, list, avoid, horizon }) {
   const layer = document.createElement('div');
   layer.id = 'labels';
   layer.setAttribute('aria-hidden', 'true'); // the "Go to" list offers the same places to a screen reader
@@ -14,7 +14,18 @@ export function createLabels({ host, list, avoid }) {
     el.className = `label is-${kind}`;
     el.textContent = text;
     layer.append(el);
-    return { el, id, text, kind, rank, flat: kind === 'water' || kind === 'street', at: new THREE.Vector3(...at), shown: false, width: 0, height: 0 };
+    return {
+      el,
+      id,
+      text,
+      kind,
+      rank,
+      flat: kind === 'water' || kind === 'street',
+      at: new THREE.Vector3(...at),
+      shown: false,
+      width: 0,
+      height: 0,
+    };
   });
   const point = new THREE.Vector3();
   let on = true,
@@ -38,7 +49,8 @@ export function createLabels({ host, list, avoid }) {
       if (!measured) measure();
       const { clientWidth: w, clientHeight: h } = host,
         now = performance.now(),
-        small = w < 700;
+        small = w < 700,
+        clear = horizon() * 0.65; // beyond this the place itself is lost in the haze
       if (now - checked > 400) {
         checked = now;
         const origin = host.getBoundingClientRect();
@@ -51,7 +63,7 @@ export function createLabels({ host, list, avoid }) {
       for (const item of items) {
         const metres = item.at.distanceTo(camera.position),
           // A name already up stays a little longer, so names do not flicker at the edge of their range.
-          reach = REACH[item.rank] * (walking ? 0.4 : 1) * (item.shown ? 1.08 : 1);
+          reach = Math.min(REACH[item.rank], clear) * (walking ? 0.4 : 1) * (item.shown ? 1.08 : 1);
         item.want = false;
         if (metres > reach || metres < 6) continue;
         // From low down, a river or street further off is hidden by its own banks and by whatever stands on them.

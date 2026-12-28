@@ -2,11 +2,12 @@
 import { createRandom } from './lib/prng.js';
 import { vesselHolds } from './coal-vessels.js';
 export function realism(THREE, renderer, scene, data, options = {}) {
+  const anisotropy = options.anisotropy || Math.min(8, renderer.capabilities.getMaxAnisotropy());
   function texture(kind, relief = false) {
     const random = createRandom({ brick: 194, roof: 729, mud: 305, wood: 918, stone: 611, grass: 817 }[kind]);
     const c = document.createElement('canvas');
     c.width = c.height = 512;
-    const ctx = c.getContext('2d');
+    const ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.fillStyle = relief ? '#999999' : '#b4b1a8';
     ctx.fillRect(0, 0, 512, 512);
     if (kind === 'brick' || kind === 'roof') {
@@ -27,48 +28,61 @@ export function realism(THREE, renderer, scene, data, options = {}) {
           ctx.fillRect(x + 1, y + 1, w - 2, 1);
         }
     }
+    // Thousands of soft flecks. Worked out on the pixels themselves: as canvas rectangles they held a phone up for
+    // many seconds before anything else could start.
+    const pixels = ctx.getImageData(0, 0, 512, 512),
+      p = Float32Array.from(pixels.data); // fractions of a shade add up where flecks overlap
     for (let i = 0; i < 22000; i++) {
-      const v = 65 + random() * 150;
-      ctx.fillStyle = `rgba(${v},${v},${v},${0.04 + random() * 0.16})`;
-      ctx.fillRect(
-        random() * 512,
-        random() * 512,
-        kind === 'wood' || kind === 'grass' ? 1 : 1 + random() * 3,
-        kind === 'wood' ? 10 + random() * 40 : kind === 'grass' ? 2 + random() * 6 : 1 + random() * 3
-      );
+      const v = Math.round(65 + random() * 150),
+        alpha = 0.04 + random() * 0.16,
+        x0 = random() * 512,
+        y0 = random() * 512,
+        x1 = Math.min(512, x0 + (kind === 'wood' || kind === 'grass' ? 1 : 1 + random() * 3)),
+        y1 = Math.min(
+          512,
+          y0 + (kind === 'wood' ? 10 + random() * 40 : kind === 'grass' ? 2 + random() * 6 : 1 + random() * 3)
+        );
+      for (let y = Math.floor(y0); y < y1; y++) {
+        const down = alpha * (Math.min(y + 1, y1) - Math.max(y, y0));
+        for (let x = Math.floor(x0); x < x1; x++) {
+          const cover = down * (Math.min(x + 1, x1) - Math.max(x, x0)),
+            at = (y * 512 + x) * 4;
+          for (let k = at; k < at + 3; k++) p[k] += (v - p[k]) * cover;
+        }
+      }
     }
     if (kind === 'mud') {
       // Wrapped value noise: seamless, without a repeated wave/checker pattern.
-      const pixels = ctx.getImageData(0, 0, 512, 512);
       const octaves = [5, 13, 37, 91].map((size, i) => ({
         size,
         values: Array.from({ length: size * size }, random),
         weight: [38, 23, 12, 7][i],
       }));
-      const sample = (layer, x, y) => {
-        const px = (x / 512) * layer.size,
-          py = (y / 512) * layer.size;
-        const ix = Math.floor(px),
-          iy = Math.floor(py),
-          fx = px - ix,
-          fy = py - iy;
-        const sx = fx * fx * (3 - 2 * fx),
-          sy = fy * fy * (3 - 2 * fy);
-        const v = (dx, dy) => layer.values[((iy + dy) % layer.size) * layer.size + ((ix + dx) % layer.size)];
-        return (v(0, 0) * (1 - sx) + v(1, 0) * sx) * (1 - sy) + (v(0, 1) * (1 - sx) + v(1, 1) * sx) * sy;
-      };
-      for (let y = 0; y < 512; y++)
-        for (let x = 0; x < 512; x++) {
-          const n = octaves.reduce((sum, layer) => sum + (sample(layer, x, y) - 0.5) * layer.weight, 0);
-          const i = (y * 512 + x) * 4;
-          for (let k = 0; k < 3; k++) pixels.data[i + k] += n;
+      const noise = new Float32Array(512 * 512);
+      for (const { size, values, weight } of octaves) {
+        const along = Array.from({ length: 512 }, (_, x) => {
+          const i = Math.floor((x / 512) * size),
+            f = (x / 512) * size - i;
+          return [i, (i + 1) % size, f * f * (3 - 2 * f)];
+        });
+        for (let y = 0; y < 512; y++) {
+          const [top, below, sy] = along[y];
+          for (let x = 0; x < 512; x++) {
+            const [left, right, sx] = along[x],
+              a = values[top * size + left] * (1 - sx) + values[top * size + right] * sx,
+              b = values[below * size + left] * (1 - sx) + values[below * size + right] * sx;
+            noise[y * 512 + x] += (a * (1 - sy) + b * sy - 0.5) * weight;
+          }
         }
-      ctx.putImageData(pixels, 0, 0);
+      }
+      for (let i = 0; i < noise.length; i++) for (let k = 0; k < 3; k++) p[i * 4 + k] += noise[i];
     }
+    pixels.data.set(p);
+    ctx.putImageData(pixels, 0, 0);
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.colorSpace = relief ? THREE.NoColorSpace : THREE.SRGBColorSpace;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    t.anisotropy = anisotropy;
     const size = { brick: 1.84, roof: 3, mud: 4, wood: 2, stone: 3, grass: 3 }[kind];
     t.repeat.set(1 / size, 1 / size);
     return t;
@@ -117,7 +131,7 @@ export function realism(THREE, renderer, scene, data, options = {}) {
   sediment.wrapS = sediment.wrapT = THREE.RepeatWrapping;
   sediment.repeat.set(0.5, 0.5);
   sediment.colorSpace = THREE.SRGBColorSpace;
-  sediment.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  sediment.anisotropy = anisotropy;
   const sedimentRelief = sediment.clone();
   sedimentRelief.colorSpace = THREE.NoColorSpace;
   sedimentRelief.needsUpdate = true;

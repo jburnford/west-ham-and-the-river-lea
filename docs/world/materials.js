@@ -65,9 +65,10 @@ function hideUnderFlood(material, lift) {
   return material;
 }
 
-export function worldMaterials({ world, surfaces, images, yardAtlas, anisotropy }) {
+export function worldMaterials({ world, surfaces, loadPicture, yardAtlas, anisotropy }) {
   const colours = { value: world.palette.map((c) => new THREE.Vector3(...c)) };
-  const textures = new Map();
+  const textures = new Map(),
+    painted = new Map(); // texture -> name of the picture it is waiting for
   const texture = (spec, relief) => {
     if (!spec) return null;
     const key = JSON.stringify(spec);
@@ -77,13 +78,16 @@ export function worldMaterials({ world, surfaces, images, yardAtlas, anisotropy 
           ? [surfaces.materials.bed.map, surfaces.materials.bed.bumpMap]
           : spec.kind && surfaces.textures[spec.kind];
       // Clones share the uploaded image and differ only in how it repeats.
-      const t = pair ? pair[relief ? 1 : 0].clone() : new THREE.Texture(images[spec.file.replace('.png', '')]);
-      if (!pair) t.flipY = spec.flipY;
+      const t = pair ? pair[relief ? 1 : 0].clone() : new THREE.Texture();
+      if (!pair) {
+        t.flipY = spec.flipY;
+        painted.set(t, spec.file.replace('.png', ''));
+      }
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.repeat.setScalar(spec.repeat);
       t.colorSpace = spec.srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       t.anisotropy = anisotropy;
-      t.needsUpdate = true;
+      if (pair) t.needsUpdate = true;
       textures.set(key, t);
     }
     return textures.get(key);
@@ -113,7 +117,7 @@ export function worldMaterials({ world, surfaces, images, yardAtlas, anisotropy 
   land.userData.yardBounds = new THREE.Vector4(...world.yardBounds);
   surfaces.weather(land);
 
-  return world.groups.map((g) => {
+  const materials = world.groups.map((g) => {
     if (g.shared) return surfaces.materials[g.shared];
     const material = new THREE.MeshStandardMaterial({
       roughness: g.roughness,
@@ -137,4 +141,42 @@ export function worldMaterials({ world, surfaces, images, yardAtlas, anisotropy 
     }
     return g.lift ? hideUnderFlood(paint(material), g.lift) : paint(material);
   });
+
+  // Shop signs, windows and the like: hundreds of small pictures, each fetched when something that wears it comes near.
+  const arriving = new Map(),
+    plain = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
+  Object.assign(plain.getContext('2d'), { fillStyle: '#8a857c' }).fillRect(0, 0, 1, 1);
+  const put = (name, image) => {
+    for (const [t, wanted] of painted)
+      if (wanted === name) {
+        t.dispose();
+        Object.assign(t, { image, needsUpdate: true });
+      }
+  };
+  const picture = (name) => {
+    if (!arriving.has(name))
+      arriving.set(
+        name,
+        loadPicture(name).then(
+          (image) => put(name, image),
+          () => {
+            put(name, plain); // a flat surface; the next tile to need the picture asks again
+            arriving.delete(name);
+          }
+        )
+      );
+    return arriving.get(name);
+  };
+  return {
+    materials,
+    pictures: {
+      fetch: (groups) =>
+        Promise.all(
+          groups
+            .flatMap((i) => [materials[i]?.map, materials[i]?.bumpMap])
+            .filter((t) => painted.has(t))
+            .map((t) => picture(painted.get(t)))
+        ),
+    },
+  };
 }

@@ -14,20 +14,22 @@ export function distanceToBox([x0, y0, z0, x1, y1, z1], [x, y, z]) {
 
 // Pure choice of level for every tile, given what is already loaded. Kept apart from loading so it can be checked in Node.
 //   parents: [{ far: tile|null, cells: [{ 0: tile, 1: tile }] }], loaded(tile) -> boolean
-export function plan(parents, eye, { near0, near1 }, loaded) {
+export function plan(parents, eye, { near0, near1, horizon: clear = 2900 }, loaded) {
   const wanted = new Map(), // tile -> priority, lower first
     shown = new Set();
   // Follow the haze in world.js. Use actual geometry bounds as well as the
   // square: the background plane has triangles that span several kilometres.
-  const horizon = 2900 * (1 + Math.max(0, eye[1] - 400) / 260);
+  const horizon = clear * (1 + Math.max(0, eye[1] - 400) / 260);
   for (const p of parents) {
     const d = distanceToBox(p.box, eye);
     if (d > horizon && p.far && distanceToBox(p.far.box, eye) > horizon) {
       p.close = false;
       continue;
     }
-    if (p.far) wanted.set(p.far, 1e6 + d);
     p.close = d < near1 * (p.close ? RELEASE : 1);
+    // Bare gaps show more than coarse ground does. So the ground beyond comes soon after what stands around the reader,
+    // and before the finer tiles further off. Under the reader the coarse tile is only a reserve, and comes last.
+    if (p.far) wanted.set(p.far, p.close ? 5000 + d : 200 + 0.15 * d);
     let ready = p.close;
     const pick = [];
     if (p.close)
@@ -47,7 +49,7 @@ export function plan(parents, eye, { near0, near1 }, loaded) {
       for (const t of pick) shown.add(t);
       // Once the full version of a cell is up, the lighter one is dead weight.
       for (const cell of p.cells) if (cell[0] && shown.has(cell[0]) && cell.close && cell[1]) wanted.delete(cell[1]);
-    } else if (p.far) shown.add(p.far);
+    } else if (p.far && loaded(p.far)) shown.add(p.far);
     else for (const t of pick) shown.add(t);
   }
   return { wanted, shown };
@@ -92,7 +94,7 @@ export async function fetchRetry(url, { tries = 4, signal } = {}) {
   }
 }
 
-export function createStream({ scene, world, materials, settings, onChange, onMesh, base = './data/' }) {
+export function createStream({ scene, world, materials, pictures, settings, onChange, onMesh, base = './data/' }) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   const parents = buildParents(world),
@@ -105,6 +107,7 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
   let wanted = new Map(),
     shown = new Set(),
     eye = [0, 0, 0],
+    facing = null, // the way the reader looks over the ground, as a unit [x, z]
     disposed = false,
     lift = 0,
     floodMaterial = null,
@@ -154,6 +157,11 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
     root.updateMatrixWorld(true);
     return root;
   }
+  const uses = (root) => {
+    const list = new Set();
+    root.traverse((o) => o.isMesh && list.add(world.groups.indexOf(o.userData.group)));
+    return [...list];
+  };
   function drop(root) {
     scene.remove(root);
     root.traverse((o) => {
@@ -168,7 +176,9 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
     const response = await fetchRetry(base + tile.file, { signal }),
       buffer = await response.arrayBuffer();
     received += tile.bytes;
-    return prepare((await loader.parseAsync(buffer, base)).scene);
+    const root = prepare((await loader.parseAsync(buffer, base)).scene);
+    await pictures.fetch(uses(root));
+    return root;
   }
   async function start(tile) {
     const control = new AbortController();
@@ -189,6 +199,13 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
       pending.delete(tile);
       if (!disposed) refresh();
     }
+  }
+  // What lies well behind the reader can wait until what they are looking at is there.
+  function behind({ box }) {
+    if (!facing) return false;
+    const x = (box[0] + box[3]) / 2 - eye[0],
+      z = (box[2] + box[5]) / 2 - eye[2];
+    return distanceToBox(box, eye) > 150 && x * facing[0] + z * facing[1] < -0.1 * Math.hypot(x, z);
   }
   function refresh() {
     if (disposed) return;
@@ -211,6 +228,7 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
     const now = performance.now();
     const queue = [...wanted]
       .filter(([t]) => !loaded.has(t) && !pending.has(t) && !(failed.get(t) > now))
+      .map(([t, order]) => [t, order + (behind(t) ? 500 : 0)])
       .sort((a, b) => a[1] - b[1]);
     for (const [tile] of queue.slice(0, Math.max(0, settings.loads - pending.size))) start(tile);
     if (changed) onChange();
@@ -231,8 +249,9 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
       scene.add(root);
       return root;
     },
-    look(position) {
+    look(position, direction = null) {
       eye = position;
+      facing = direction;
       refresh();
     },
     // Both the common waterways and any tidal sheets streamed during a flood.
@@ -260,7 +279,8 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
       draw();
       for (const root of hidden) root.visible = true;
     },
-    // How much of the first view has arrived: the light tiles within `reach`, by download size.
+    // How much of the first view has arrived: the light tiles within `reach` and not behind
+    // the reader, by download size.
     progress(reach) {
       let total = 0,
         done = 0;
@@ -268,6 +288,7 @@ export function createStream({ scene, world, materials, settings, onChange, onMe
         for (const cell of p.cells) {
           if (distanceToBox(cell.box, eye) > reach) continue;
           const t = cell[1] ?? cell[0];
+          if (behind(t)) continue;
           total += t.bytes;
           if (loaded.has(t) || (cell[0] && loaded.has(cell[0])) || failed.has(t)) done += t.bytes;
         }

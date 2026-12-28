@@ -21,10 +21,14 @@ const host = $('#view'),
 
 /* ---------- What this device is asked to do ---------- */
 // near0 / near1: how far full-detail and light tiles reach (m). loads: downloads at once.
+// horizon: how far anything is loaded; the haze closes there. ceiling: how high the reader can fly. From higher up more
+// ground shows at once, so a phone stays low enough for the landscape to arrive ahead of it.
 const LEVELS = {
   full: {
     near0: 550,
     near1: 1500,
+    horizon: 2900,
+    ceiling: districtBounds.height[1],
     loads: 6,
     dpr: 1.75,
     antialias: true,
@@ -36,7 +40,9 @@ const LEVELS = {
   },
   phone: {
     near0: 0,
-    near1: 450,
+    near1: 350,
+    horizon: 1600,
+    ceiling: 200,
     loads: 4,
     dpr: 1.5,
     antialias: false,
@@ -49,6 +55,8 @@ const LEVELS = {
   light: {
     near0: 0,
     near1: 250,
+    horizon: 1100,
+    ceiling: 120,
     loads: 2,
     dpr: 1,
     antialias: false,
@@ -115,6 +123,7 @@ function createTraveller() {
       mode = 'fly';
       feet = null;
       eye = ['x', 'height', 'z'].map((k, i) => clamp(point[i], districtBounds[k]));
+      eye[1] = Math.min(eye[1], LEVELS[tier].ceiling);
     },
     // Comes down at the nearest open ground, or at `height` on a deck there. False if there is none.
     async land(x, z, height = null) {
@@ -177,18 +186,33 @@ async function loadImage(url) {
   }
 }
 
+function halved(image) {
+  const canvas = document.createElement('canvas');
+  canvas.width = image.naturalWidth / 2;
+  canvas.height = image.naturalHeight / 2;
+  const to = canvas.getContext('2d');
+  to.imageSmoothingQuality = 'high';
+  to.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 /* ---------- Engine ---------- */
 async function build() {
   const settings = { ...LEVELS[tier] };
+  const puffs = new Set(world.smoke.map((s) => s.map.file.replace('.png', '')));
+  // The other pictures come with the tiles that wear them (materials.js).
   const names = Object.entries(world.images).filter(
-    ([n]) => !n.startsWith('contact') || n === `contact-${settings.contact}`
+    ([n]) =>
+      (!n.startsWith('contact') || n === `contact-${settings.contact}`) && (!n.startsWith('picture-') || puffs.has(n))
   );
   const [yardAtlas, ...loadedImages] = await Promise.all([
-    loadImage(`../data/factory-yards-atlas-${settings.yards}.webp`),
+    loadImage(`../data/factory-yards-atlas-${settings.yards}.webp`).then((i) => (tier === 'light' ? halved(i) : i)),
     ...names.map(([, file]) => loadImage(`./data/${file}`)),
   ]);
   const images = Object.fromEntries(names.map(([n], i) => [n, loadedImages[i]]));
 
+  // A phone sees these smaller than they are drawn, and they are the largest pictures it holds.
+  if (tier !== 'full') images.mud = halved(images.mud);
   const renderer = new THREE.WebGLRenderer({
     antialias: settings.antialias,
     alpha: false,
@@ -204,7 +228,7 @@ async function build() {
   const look = smoky && (await smokyLook({ full: tier === 'full', anisotropy }));
   if (look) smokyLight(renderer, scene, look, shade);
   else lighting(THREE, renderer, scene, shade);
-  const haze = scene.fog.density;
+  const haze = (scene.fog.density * LEVELS.full.horizon) / settings.horizon;
   renderer.shadowMap.enabled = settings.shadow > 0;
   const key = scene.children.find((o) => o.isDirectionalLight),
     keyOffset = key.position.clone().sub(key.target.position);
@@ -224,6 +248,7 @@ async function build() {
       reflectionHeight: rh,
       contactImage: images[`contact-${settings.contact}`],
       bedImage: images.bed,
+      anisotropy, // the same as in materials.js, or each surface is held twice
     }
   );
   surfaces.excludeBargeHolds(world.barges);
@@ -232,10 +257,10 @@ async function build() {
     anisotropy: 4,
     needsUpdate: true,
   });
-  const materials = worldMaterials({
+  const { materials, pictures } = worldMaterials({
     world,
     surfaces,
-    images,
+    loadPicture: (name) => loadImage(`./data/${world.images[name]}`),
     yardAtlas: yards,
     anisotropy,
   });
@@ -249,6 +274,8 @@ async function build() {
     reflectAge = 99,
     settle = 0,
     streamedFrom = null,
+    streamedAt = 0,
+    streamedYaw = 0,
     shadowFrom = null,
     flooded = false;
   const invalidate = () => {
@@ -267,6 +294,7 @@ async function build() {
     scene,
     world,
     materials,
+    pictures,
     settings,
     onMesh: look ? paneSizes : undefined,
     onChange() {
@@ -307,6 +335,14 @@ async function build() {
     return points;
   });
 
+  // Plain ground beneath everything, so a tile still on its way leaves a misty field and not a hole.
+  const field = new THREE.Mesh(
+    new THREE.PlaneGeometry(9000, 9000).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: '#8d9775', roughness: 1 })
+  );
+  field.position.y = -14; // below the deepest dock
+  scene.add(field);
+
   const forward = new THREE.Vector3();
   function draw(now) {
     frame = 0;
@@ -324,11 +360,24 @@ async function build() {
     );
     camera.lookAt(forward.add(camera.position));
     camera.updateMatrixWorld();
+    field.position.x = eye[0];
+    field.position.z = eye[2];
     if (drift) drift(now);
     scene.fog.density = haze / (1 + Math.max(0, eye[1] - 400) / 260);
-    if (!streamedFrom || Math.hypot(...eye.map((v, i) => v - streamedFrom[i])) > 12) {
+    const turned = Math.abs(((state.yaw - streamedYaw + 540) % 360) - 180) > 25;
+    if (!streamedFrom || turned || Math.hypot(...eye.map((v, i) => v - streamedFrom[i])) > 12) {
+      // While the reader travels, load for where they will be in a moment, not for where they are.
+      const seconds = (now - streamedAt) / 1000,
+        lead = (v) => Math.max(-120, Math.min(120, v));
+      stream.look(
+        streamedFrom && seconds < 1
+          ? [0, 1, 2].map((i) => eye[i] + (i === 1 ? 0 : lead(((eye[i] - streamedFrom[i]) / seconds) * 1.5)))
+          : eye,
+        [Math.sin(state.yaw * rad), -Math.cos(state.yaw * rad)]
+      );
+      streamedYaw = state.yaw;
       streamedFrom = eye;
-      stream.look(eye);
+      streamedAt = now;
     }
     if (track) track.look(eye);
     // The shadowed square follows the reader in steps, so shadows do not swim.
@@ -467,7 +516,7 @@ let recovering = false,
   losses = 0;
 async function open() {
   engine = await build();
-  engine.stream.look(walker.world());
+  engine.stream.look(walker.world(), [Math.sin(state.yaw * rad), -Math.cos(state.yaw * rad)]);
   // Reveal once the light tiles around the reader are up; the rest arrives while they look.
   await new Promise((resolve) => {
     const started = performance.now(),
@@ -505,6 +554,7 @@ async function recover() {
   // The device took the graphics memory back: ask for less of it this time.
   if (tier === 'full') tier = 'phone';
   else tier = 'light';
+  if (walker.mode === 'fly') walker.flyTo(walker.world()); // its ceiling is lower
   try {
     if (losses > 3) throw Error('graphics context lost repeatedly');
     await new Promise((resolve) => setTimeout(resolve, 600));
@@ -596,13 +646,21 @@ function readouts() {
       .join('\n');
   }
 }
+// A view from above this device's ceiling is taken from nearer in, along the same line of sight.
+function underCeiling({ position, target }) {
+  const over = position[1] - LEVELS[tier].ceiling;
+  if (over <= 0 || !target) return position;
+  const part = over / (position[1] - target[1]);
+  if (part < 0 || part > 0.85) return position; // a nearly level view: come straight down instead
+  return position.map((v, i) => v + (target[i] - v) * part);
+}
 function travel(view) {
   stopTurning();
   if (view.portrait && host.clientWidth < host.clientHeight) {
     const { eyeFromTarget, fov } = view.portrait;
     view = { ...view, position: view.target.map((v, i) => v + eyeFromTarget[i]), fov };
   }
-  walker.flyTo(view.position);
+  walker.flyTo(underCeiling(view));
   Object.assign(state, view.target ? viewPose(walker.world(), view.target) : { pitch: -35, fov: 62 });
   if (view.fov) state.fov = view.fov;
   changed();
@@ -790,6 +848,7 @@ async function loadNames() {
     labels = createLabels({
       host,
       list,
+      horizon: () => LEVELS[tier].horizon,
       avoid: () => [
         ...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .flood-panel'),
       ],
@@ -967,6 +1026,7 @@ $('#zoom-out').addEventListener('click', () => zoom(8));
 
 const held = new Set();
 let hurrying = false;
+let toldCeiling = false;
 let walking = 0,
   lastStep = 0;
 function step(distance) {
@@ -980,6 +1040,11 @@ function step(distance) {
     ((-Math.cos(a) * f + Math.sin(a) * r) * distance) / n,
     v * distance
   );
+  const { ceiling } = LEVELS[tier];
+  if (v > 0 && !toldCeiling && ceiling < districtBounds.height[1] && walker.world()[1] >= ceiling) {
+    toldCeiling = true;
+    say(`${ceiling} metres is as high as you can fly on this device, so the landscape can keep up with you.`);
+  }
   changed();
 }
 function walk(time) {
@@ -1162,6 +1227,7 @@ try {
     new Option('Sewer bridge over the Channelsea (on foot)', 'sewer-bridge')
   );
   for (const view of world.views) {
+    if (view.position[1] > 1000 && LEVELS[tier].ceiling < 1000) continue; // the whole region at once: too much for a phone
     views.set(view.id, view);
     list.append(new Option(view.name, view.id));
   }
