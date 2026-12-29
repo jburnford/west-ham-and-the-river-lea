@@ -1,0 +1,320 @@
+// Where the stories start: round markers that stand over the landscape and can be seen from anywhere in it. One that
+// is out of view waits at the edge of the screen, on the side to turn to. Like the names (labels.js) they are ordinary
+// text laid over the picture. Add a story here and it appears in the landscape, under Explore and, once its words are
+// on the home page too, there (scripts/check_starts.mjs compares them).
+import * as THREE from '../vendor/three/three.module.js';
+
+const at = (position, target, fov = 60) => ({ position, target, fov });
+export const STARTS = [
+  {
+    id: 'tour',
+    kind: 'tour',
+    sort: 'Guided tour',
+    title: 'Twelve stops along the river',
+    short: 'The tour',
+    text: 'Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.',
+    stops: 12,
+    place: 'The sewer bridge',
+    at: [0, 24, 3],
+    near: at([70, 60, 90], [-40, 8, -20]),
+    picture: 'home/boulevard.webp',
+    href: 'world/?story=boulevard',
+  },
+  {
+    id: 'knight',
+    kind: 'goods',
+    sort: 'A factory and the world',
+    title: 'Where did the soap come from?',
+    short: 'Soap',
+    text: 'John Knight and Sons boiled soap beside the Thames at Silvertown. Follow the tallow, rosin and cotton seed in the yard back to the grasslands, pine woods and cotton fields they came from.',
+    stops: 34,
+    place: 'Silvertown',
+    at: [1345, 42, 3325],
+    near: at([1444, 160, 3386], [1379, 18, 3308], 55),
+    picture: 'goods/knight/arrival.webp',
+    href: 'world/?goods=knight',
+  },
+  {
+    id: '1810',
+    kind: 'time',
+    sort: 'Another time',
+    title: 'The same landscape in 1810',
+    short: '1810',
+    text: 'Go back ninety years, before the railways, the sewer and the gasworks. Tide mills, calico grounds and open marsh stand where the factories will be.',
+    place: 'Three Mills',
+    at: [-535, 40, 400],
+    near: at([-666, 110, 555], [-527, 0, 401]),
+    picture: 'home/1810.webp',
+    href: '1810/',
+  },
+];
+
+const ICONS = {
+  tour: '<path d="M6 21V4m0 1h11l-3 4 3 4H6"/>',
+  goods:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9"/>',
+  time: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l-4 2.5"/>',
+};
+const NEAR = 250; // metres
+const touch = matchMedia('(pointer: coarse)').matches;
+const far = (m) => (m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1)} km`);
+
+// How far a reader has got in each story, kept on their own device.
+const progress = {
+  get(id) {
+    try {
+      return JSON.parse(localStorage.getItem(`story-${id}`)) || {};
+    } catch {
+      return {};
+    }
+  },
+  set(id, value) {
+    try {
+      localStorage.setItem(`story-${id}`, JSON.stringify(value));
+    } catch {}
+  },
+};
+
+function make(tag, props = {}, ...children) {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...children.filter(Boolean));
+  return el;
+}
+const badge = (kind) => {
+  const el = make('span', { className: 'start-badge' });
+  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[kind]}</svg>`;
+  return el;
+};
+
+// `begin(id, stop)` opens a story in this page. `travel(view)` moves the reader. `list` is where Explore names them.
+export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, onClose }) {
+  const layer = make('div', { id: 'starts' });
+  layer.setAttribute('aria-hidden', 'true'); // Explore offers the same stories to a screen reader
+  host.append(layer);
+  const items = STARTS.map((start) => {
+    const note = make('small'),
+      el = make(
+        'div',
+        { className: `start is-${start.kind}` },
+        badge(start.kind),
+        make(
+          'span',
+          { className: 'start-words' },
+          make('b', { textContent: start.title }),
+          make('i', { textContent: start.short }),
+          note
+        )
+      ),
+      button = make(
+        'button',
+        { type: 'button', className: `is-${start.kind}` },
+        badge(start.kind),
+        make('span', { textContent: start.title })
+      );
+    button.addEventListener('click', () => open(item));
+    list?.append(button); // a page kept from before this list has nowhere to put it
+    layer.append(el);
+    const item = { start, el, note, button, at: new THREE.Vector3(...start.at), size: {}, box: null, words: '' };
+    return item;
+  });
+  const mark = () => {
+    for (const { start, el, button } of items) {
+      const { done } = progress.get(start.id);
+      el.classList.toggle('is-done', Boolean(done));
+      button.classList.toggle('is-done', Boolean(done));
+      button.setAttribute('aria-label', done ? `${start.title}, finished` : start.title);
+    }
+  };
+  mark();
+
+  /* ---------- The card: what the story is, and the way in ---------- */
+  const card = make('section', { id: 'start', hidden: true });
+  card.setAttribute('aria-labelledby', 'start-title');
+  stage.append(card);
+  let reading = null;
+  function open(item, focus = true) {
+    onOpen();
+    reading = item;
+    const { start } = item,
+      { stop = 0 } = progress.get(start.id),
+      going = stop > 0 && stop < start.stops - 1,
+      enter = (words, n, main) => {
+        const b = make('button', { type: 'button', className: main ? 'start-go' : '', textContent: words });
+        b.addEventListener('click', () => {
+          close();
+          begin(start.id, n);
+        });
+        return b;
+      },
+      there = make('button', { type: 'button', textContent: 'Go there and look around' }),
+      shut = make('button', { type: 'button', id: 'start-close', textContent: '×', ariaLabel: 'Close' }),
+      text = make(
+        'div',
+        { className: 'card-text', tabIndex: -1 },
+        make('img', { src: `../${start.picture}`, alt: '' }),
+        make('p', {
+          className: 'start-sort',
+          textContent: [start.sort, start.stops && `${start.stops} stops`, start.place].filter(Boolean).join(' · '),
+        }),
+        make('h1', { id: 'start-title', textContent: start.title }),
+        make('p', { textContent: start.text })
+      );
+    shut.addEventListener('click', () => close());
+    there.addEventListener('click', () => {
+      close();
+      travel(start.near);
+    });
+    card.className = `is-${start.kind}`;
+    card.replaceChildren(
+      shut,
+      text,
+      make(
+        'div',
+        { className: 'card-row' },
+        ...(start.stops
+          ? [
+              going && enter(`Continue from stop ${stop + 1}`, stop, true),
+              enter(going ? 'Start again' : 'Start the story', 0, !going),
+            ]
+          : [make('a', { className: 'start-go', href: `../${start.href}`, textContent: 'Go to 1810' })]),
+        there
+      )
+    );
+    card.hidden = false;
+    document.body.classList.add('is-reading');
+    for (const i of items) i.el.classList.toggle('is-chosen', i === item);
+    if (focus) text.focus({ preventScroll: true });
+  }
+  function close() {
+    if (!reading) return;
+    const inside = card.contains(document.activeElement);
+    reading = null;
+    card.hidden = true;
+    document.body.classList.remove('is-reading');
+    for (const i of items) i.el.classList.remove('is-chosen');
+    onClose(inside);
+  }
+
+  /* ---------- The markers ---------- */
+  let on = true,
+    measured = false,
+    hovered = null,
+    blocked = [],
+    checked = 0;
+  const eye = new THREE.Vector3();
+  document.fonts?.ready.then(() => (measured = false));
+  const hits = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const away = () => document.body.matches('.is-touring, .is-flood-view');
+  return {
+    open,
+    close,
+    get reading() {
+      return reading;
+    },
+    show(value) {
+      on = value;
+      layer.hidden = !on;
+    },
+    // Called with every picture drawn. Returns the ground the markers take, so that names keep off it.
+    place(camera) {
+      if (!on || away()) return [];
+      const { clientWidth: w, clientHeight: h } = host,
+        now = performance.now();
+      if (!measured) {
+        for (const i of items) i.size = { w: i.el.offsetWidth, h: i.el.offsetHeight };
+        measured = true;
+      }
+      if (now - checked > 400) {
+        checked = now;
+        const origin = host.getBoundingClientRect();
+        blocked = avoid()
+          .map((el) => el.getBoundingClientRect())
+          .filter((r) => r.width)
+          .map((r) => [r.left - origin.left, r.top - origin.top, r.right - origin.left, r.bottom - origin.top]);
+      }
+      const taken = [];
+      for (const item of items) item.metres = item.at.distanceTo(camera.position);
+      for (const item of [...items].sort((a, b) => a.metres - b.metres)) {
+        const { el, size } = item,
+          near = item.metres < NEAR,
+          aside = item.side && w < 700, // no room there for more than the distance
+          words = aside
+            ? far(item.metres)
+            : near && !item.side
+              ? `${touch ? 'Tap' : 'Press'} to start`
+              : `${item.start.place} · ${far(item.metres)}`;
+        if (words !== item.words) {
+          item.note.textContent = item.words = words;
+          measured = false; // the marker is a little wider or narrower from the next picture on
+        }
+        eye.copy(item.at).applyMatrix4(camera.matrixWorldInverse);
+        const ahead = eye.z < -1,
+          right = eye.x > 0;
+        eye.applyMatrix4(camera.projectionMatrix);
+        const px = ((eye.x + 1) / 2) * w,
+          py = ((1 - eye.y) / 2) * h;
+        let stem = w < 700 ? 40 : 58,
+          x = Math.max(6, Math.min(w - size.w - 6, px - size.w / 2)),
+          y = Math.max(8, Math.min(h * 0.62, py - stem - size.h)),
+          box = [x, y, x + size.w, y + size.h],
+          edge = !ahead || px < 0 || px > w || blocked.some((b) => hits(box, b));
+        if (!edge) {
+          for (let n = 0; n < 4 && taken.some((t) => hits(box, t)) && y > size.h + 14; n++) {
+            y -= size.h + 6;
+            box = [x, y, x + size.w, y + size.h];
+          }
+          stem = Math.max(0, py - y - size.h);
+          if (blocked.some((b) => hits(box, b))) edge = true;
+        }
+        if (edge) {
+          // Beside the panels rather than under them, one below another.
+          x = right ? w - size.w - 6 : 6;
+          y = h * (w < 700 ? 0.3 : 0.4);
+          for (let n = 0; n < 8; n++) {
+            box = [x, y, x + size.w, y + size.h];
+            const panel = blocked.find((b) => hits(box, b));
+            if (panel && panel[2] - panel[0] > w / 2) y = panel[3] + 8;
+            else if (panel) x = right ? panel[0] - size.w - 8 : panel[2] + 8;
+            else if (taken.some((t) => hits(box, t))) y += size.h + 8;
+            else break;
+          }
+          box = [x, y, x + size.w, y + size.h];
+        }
+        item.box = box;
+        taken.push([box[0] - 4, box[1] - 4, box[2] + 4, box[3] + 4]);
+        const side = edge ? (right ? 'right' : 'left') : '';
+        if (side !== item.side) {
+          item.side = side;
+          el.classList.toggle('is-right', side === 'right');
+          el.classList.toggle('is-left', side === 'left');
+          measured = false;
+        }
+        el.classList.toggle('is-near', near);
+        el.style.setProperty('--stem', `${stem.toFixed(1)}px`);
+        el.style.setProperty('--pin', `${Math.max(12, Math.min(size.w - 12, px - x)).toFixed(1)}px`);
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      }
+      return taken;
+    },
+    // The marker under a tap or the mouse.
+    at(x, y, room = 0) {
+      if (!on || away()) return null;
+      return (
+        items.find(({ box: b }) => b && x > b[0] - room && x < b[2] + room && y > b[1] - room && y < b[3] + room) ||
+        null
+      );
+    },
+    hover(item) {
+      if (item === hovered) return;
+      hovered?.el.classList.remove('is-hovered');
+      (hovered = item)?.el.classList.add('is-hovered');
+    },
+    // The story whose start is close by, for the Enter key.
+    nearest: () =>
+      (on && !away() && items.filter((i) => i.metres < NEAR).sort((a, b) => a.metres - b.metres)[0]) || null,
+    reached(id, stop, stops) {
+      progress.set(id, { stop, done: progress.get(id).done || stop === stops - 1 });
+      mark();
+    },
+  };
+}

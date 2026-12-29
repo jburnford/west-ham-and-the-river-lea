@@ -49,6 +49,13 @@ Open http://localhost:4173/.
 - Checks: `scripts/check_world.mjs` (in `npm test`), and `scripts/check_world_recovery.py`, which drops downloads, takes the graphics context away and imitates a crash.
 - `?stats` shows memory and drawing cost; `?quality=full|phone|light` forces a tier; `?view=three-mills` opens at a place.
 
+## Where the stories start (`world/starts.js`)
+
+Round markers stand over the 1900 landscape wherever a story begins, at any distance. One that is out of view waits at the edge of the screen on the side to turn to. Pressing one opens a card: start the story, carry on from the stop last reached, or go there. The same stories are listed under Explore, and at the top of the home page.
+
+- To add a story, add an entry to `STARTS` in `starts.js` and an `<article class="start" id="start-…">` with the same words to `index.html`; `scripts/check_starts.mjs` compares them. A `goods` story starts `goods/<id>.json` at its first stop.
+- How far a reader has got is kept in their own browser (`localStorage`, `story-<id>`). "Show names" turns the markers off as well.
+
 ## Following a factory's goods (`goods/`)
 
 A visitor can press "Where did the soap come from?" on a factory's card, or open `world/?goods=knight&stop=century`, and follow what is in its yard: stops in the 1900 world, a chart of where Britain's supply came from year by year, one place at the other end, and the way back.

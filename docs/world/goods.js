@@ -29,7 +29,7 @@ const styles = () =>
     document.head.append(link);
   });
 
-export async function createGoods({ stage, travel, labels, engine, onClose }) {
+export async function createGoods({ stage, travel, labels, engine, onVisit, onClose }) {
   await styles();
   let story = null,
     stop = -1,
@@ -161,6 +161,7 @@ export async function createGoods({ stage, travel, labels, engine, onClose }) {
     address.searchParams.set('goods', story.id);
     address.searchParams.set('stop', now.id);
     history.replaceState(history.state, '', address);
+    onVisit?.(story.id, stop, story.stops.length);
     if (focus) text.focus({ preventScroll: true });
   }
 
@@ -475,10 +476,12 @@ export async function createGoods({ stage, travel, labels, engine, onClose }) {
     panel.hidden = false;
     document.body.classList.add('is-touring', 'has-goods');
     visit(
-      Math.max(
-        0,
-        story.stops.findIndex((s) => s.id === at)
-      )
+      typeof at === 'number'
+        ? Math.min(at, story.stops.length - 1)
+        : Math.max(
+            0,
+            story.stops.findIndex((s) => s.id === at)
+          )
     );
   }
   function close() {

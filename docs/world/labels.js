@@ -47,7 +47,8 @@ export function createLabels({ host, list, avoid, horizon }) {
       on = value;
       layer.hidden = !on;
     },
-    place(camera, walking) {
+    // `kept` is ground already taken, by the markers where stories start.
+    place(camera, walking, kept = []) {
       if (!on) return;
       if (!measured) measure();
       const { clientWidth: w, clientHeight: h } = host,
@@ -83,7 +84,7 @@ export function createLabels({ host, list, avoid, horizon }) {
         ready.push(item);
       }
       ready.sort((a, b) => a.order - b.order);
-      const taken = [...blocked],
+      const taken = [...blocked, ...kept],
         names = new Set();
       let left = small ? 7 : 14;
       for (const item of ready) {
