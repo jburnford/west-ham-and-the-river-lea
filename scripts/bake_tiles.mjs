@@ -70,6 +70,7 @@ function groupOf(m, record) {
     soil: Boolean(f.gardenSoil),
     sediment: Boolean(record.attributes.sediment) && !m.shared,
     tidalFloat: Boolean(f.tidalFloat),
+    tidalRest: f.tidalRest, // a craft on the mud: lifts only once the water is this far above low water
     fixedLevel: record.fixedLevel,
     map: m.map,
     bump: m.bump,

@@ -150,13 +150,15 @@ export function createStream({ scene, world, materials, pictures, settings, onCh
       }
       if (group.tidalFloat || (group.shared === 'tidalWater' && !group.fixedLevel)) {
         mesh.userData.still = mesh.position.y;
-        mesh.position.y += lift;
+        mesh.position.y += afloat(mesh);
         floating.add(mesh);
       }
     });
     root.updateMatrixWorld(true);
     return root;
   }
+  // Most things on the tide rise all the way with it; a craft lying on the mud waits until the water can carry it.
+  const afloat = (mesh) => Math.max(0, lift - (mesh.userData.group.tidalRest ?? 0));
   const uses = (root) => {
     const list = new Set();
     root.traverse((o) => o.isMesh && list.add(world.groups.indexOf(o.userData.group)));
@@ -264,7 +266,7 @@ export function createStream({ scene, world, materials, pictures, settings, onCh
     setLift(value) {
       lift = value;
       for (const mesh of floating) {
-        mesh.position.y = mesh.userData.still + value;
+        mesh.position.y = mesh.userData.still + afloat(mesh);
         mesh.updateMatrixWorld(true);
       }
     },

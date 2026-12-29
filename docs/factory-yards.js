@@ -1,5 +1,6 @@
 // Mapped open spaces; surfacing, wear and stock placement are interpretations.
 import { createRandom } from './lib/prng.js';
+import { PIECES, sawmillYard } from './sawmill-yard.js';
 export const yardAtlasSize = (lite) => (lite ? 2048 : 4096);
 export const yardAtlasUrl = (size) => `./data/factory-yards-atlas-${size}.webp`;
 // The surface atlas is painted once by scripts/bake_yard_atlas.py: painting it here took most of the page's load time.
@@ -320,54 +321,26 @@ export function factoryYards({ THREE, scene, materials: m, data, level, box, cyl
   trackBallast.color.set('#69685e');
   trackBallast.side = THREE.DoubleSide;
   meshTriangles(ballastTriangles, trackBallast);
-  // Fresh sawn timber reads differently from dark wharf planking. Three shared
-  // materials keep the individual boards batchable with restrained variation.
-  const lumber = ['#b9a079', '#aa916d', '#c7b28b'].map((color) => {
-    const material = m.wood.clone();
-    material.color.set(color);
-    material.bumpScale = 0.006;
-    material.userData.surface = 'sawnTimber';
-    return material;
-  });
+  // Pale sawn wood for the jute wrappings below; the sawmill's stacks are drawn by sawmill-yard.js.
+  const lumber = m.wood.clone();
+  lumber.color.set('#aa916d');
+  lumber.bumpScale = 0.006;
+  lumber.userData.surface = 'sawnTimber';
   let stocks = 0,
     timberStacks = 0;
   for (const site of yards.sites)
     for (const item of site.stock) {
+      if (PIECES[item.kind]) {
+        stocks++;
+        timberStacks++;
+        continue;
+      }
       const group = new THREE.Group();
       group.position.set(item.x, stockLevel(item.x, item.z) + 0.015, item.z);
       group.rotation.y = item.angle;
       scene.add(group);
       stocks++;
-      if (item.kind === 'deals' || item.kind === 'boards') {
-        timberStacks++;
-        const thickness = item.kind === 'deals' ? 0.075 : 0.038,
-          boardWidth = item.kind === 'deals' ? 0.24 : 0.18;
-        const columns = Math.floor(item.width / (boardWidth + 0.022)),
-          span = columns * (boardWidth + 0.022) - 0.022;
-        const supports = [-item.length * 0.36, 0, item.length * 0.36];
-        for (const x of supports) box(group, x, 0, 0, 0.2, 0.22, span + 0.12, m.wood);
-        const material = lumber[item.shade];
-        for (let layer = 0; layer < item.layers; layer++) {
-          const base = 0.22 + layer * (thickness + 0.028);
-          for (let col = 0; col < columns; col++) {
-            const offset = 0.055 * Math.sin(layer * 2.3 + col * 4.7 + item.x);
-            const length = item.length - 0.07 * (1 + Math.sin(layer * 1.7 + col * 2.1));
-            box(
-              group,
-              offset,
-              base,
-              (col - (columns - 1) / 2) * (boardWidth + 0.022),
-              length,
-              thickness,
-              boardWidth,
-              material
-            );
-          }
-          if (layer < item.layers - 1)
-            for (const x of supports)
-              box(group, x, base + thickness, 0, 0.055, 0.028, span, lumber[(item.shade + 1) % 3]);
-        }
-      } else if (item.kind === 'timber') {
+      if (item.kind === 'timber') {
         for (let layer = 0; layer < 4; layer++)
           for (let row = 0; row < 4; row++)
             box(group, 0, 0.15 + layer * 0.18, (row - 1.5) * 0.32, 3.5 - layer * 0.1, 0.14, 0.27, m.wood);
@@ -382,7 +355,7 @@ export function factoryYards({ THREE, scene, materials: m, data, level, box, cyl
           [0.55, 0.4, 0],
           [0, 0, 0.7],
         ]) {
-          box(group, x, y, z, 0.95, 0.66, 0.72, lumber[1]);
+          box(group, x, y, z, 0.95, 0.66, 0.72, lumber);
           for (const dx of [-0.28, 0.28]) {
             box(group, x + dx, y + 0.66, z, 0.035, 0.018, 0.74, m.dark);
             for (const side of [-1, 1]) box(group, x + dx, y, z + side * 0.365, 0.035, 0.67, 0.018, m.dark);
@@ -424,8 +397,12 @@ export function factoryYards({ THREE, scene, materials: m, data, level, box, cyl
         }
       }
     }
+  const sawmill = yards.sawmillWharf
+    ? sawmillYard({ THREE, scene, yards, level: stockLevel, materials: m, box, lite })
+    : null;
   return {
     ...yards.counts,
+    sawmill,
     stockGroups: stocks,
     timberStacks,
     trackMetres: Math.round(trackMetres),

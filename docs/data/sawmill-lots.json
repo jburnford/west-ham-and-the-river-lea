@@ -1,0 +1,89 @@
+{
+ "origin": {
+  "easting": 538900,
+  "northing": 183209
+ },
+ "crs": "EPSG:27700 local metres, x east, z south, y up",
+ "source": "data/maps/sawmill-wharf.json",
+ "evidence": "Timber Trades Journal, 6 June 1891, p. 713: nine lots listed as “Booth” sold at the Imperial Saw Mills, 6,002 pine deals; almost certainly J. R. Booth of Ottawa. Which stacks they were is not known: the nine nearest the crane are used, and shown as Booth’s only while his story is open.",
+ "dealsWide": 14,
+ "deal": {
+  "length": 3.886,
+  "thick": 0.0762,
+  "wide": 0.2794
+ },
+ "lots": [
+  {
+   "lot": 1,
+   "deals": 600,
+   "x": -990.382,
+   "z": -22.519,
+   "angle": 0.9338,
+   "ground": 3.01
+  },
+  {
+   "lot": 2,
+   "deals": 619,
+   "x": -1013.292,
+   "z": -13.596,
+   "angle": 0.9338,
+   "ground": 3.225
+  },
+  {
+   "lot": 3,
+   "deals": 600,
+   "x": -994.408,
+   "z": -25.498,
+   "angle": 0.9338,
+   "ground": 3.073
+  },
+  {
+   "lot": 4,
+   "deals": 700,
+   "x": -998.447,
+   "z": -28.486,
+   "angle": 0.9338,
+   "ground": 3.121
+  },
+  {
+   "lot": 5,
+   "deals": 700,
+   "x": -983.576,
+   "z": -27.932,
+   "angle": 0.9338,
+   "ground": 3.003
+  },
+  {
+   "lot": 6,
+   "deals": 700,
+   "x": -987.884,
+   "z": -31.12,
+   "angle": 0.9338,
+   "ground": 3.02
+  },
+  {
+   "lot": 7,
+   "deals": 700,
+   "x": -995.849,
+   "z": -37.014,
+   "angle": 0.9338,
+   "ground": 3.087
+  },
+  {
+   "lot": 8,
+   "deals": 700,
+   "x": -1000.086,
+   "z": -40.149,
+   "angle": 0.9338,
+   "ground": 3.106
+  },
+  {
+   "lot": 9,
+   "deals": 683,
+   "x": -989.753,
+   "z": -40.216,
+   "angle": 0.9338,
+   "ground": 3.031
+  }
+ ]
+}

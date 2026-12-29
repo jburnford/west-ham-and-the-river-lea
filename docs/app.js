@@ -1442,13 +1442,14 @@ function buildScene() {
     for (const mesh of tidalMeshes) {
       mesh.position.y = state.level - state.low;
     }
-    for (const mesh of floatingMeshes) mesh.position.y = state.level - state.low;
+    for (const mesh of floatingMeshes)
+      mesh.position.y = Math.max(0, state.level - state.low - (mesh.material.userData.tidalRest ?? 0));
     if (!scene.userData.floodSimplifiedWater && scene.userData.tideObjects?.waterOffsets[0] !== state.level - state.low)
       renderer.shadowMap.needsUpdate = true;
     surfaces.setTideLevel(state.level);
     scene.userData.tideObjects = {
       waterOffsets: tidalMeshes.map((o) => o.position.y),
-      bargeOffsets: floatingMeshes.map((o) => o.position.y),
+      bargeOffsets: floatingMeshes.filter((o) => !o.material.userData.tidalRest).map((o) => o.position.y),
     };
   };
   tide = tideControls({ config: data.riverNetwork.tide, render: update, apply: applyTideState });

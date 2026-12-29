@@ -15,7 +15,7 @@ import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from '
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-const smoky = params.get('look') === 'smoky'; // on trial: see smoky.js
+const smoky = params.get('look') !== 'plain'; // the clear-day look this replaced: ?look=plain
 const host = $('#view'),
   rad = Math.PI / 180;
 
@@ -199,6 +199,8 @@ function halved(image) {
 /* ---------- Engine ---------- */
 async function build() {
   const settings = { ...LEVELS[tier] };
+  const surfacing = smoky && smokyLook({ full: tier === 'full' });
+  if (surfacing) surfacing.catch(() => {}); // reported where it is awaited, below
   const puffs = new Set(world.smoke.map((s) => s.map.file.replace('.png', '')));
   // The other pictures come with the tiles that wear them (materials.js).
   const names = Object.entries(world.images).filter(
@@ -225,7 +227,7 @@ async function build() {
     camera = new THREE.PerspectiveCamera(state.fov, 1, 0.15, 9000);
   const anisotropy = Math.min(tier === 'full' ? 8 : 4, renderer.capabilities.getMaxAnisotropy()),
     shade = { shadowMapSize: settings.shadow || 256, softShadows: tier === 'full' };
-  const look = smoky && (await smokyLook({ full: tier === 'full', anisotropy }));
+  const look = smoky && (await surfacing);
   if (look) smokyLight(renderer, scene, look, shade);
   else lighting(THREE, renderer, scene, shade);
   const haze = (scene.fog.density * LEVELS.full.horizon) / settings.horizon;
@@ -264,7 +266,7 @@ async function build() {
     yardAtlas: yards,
     anisotropy,
   });
-  if (look) dressMaterials({ materials, world, surfaces, look });
+  if (look) dressMaterials({ materials, world, surfaces, look, anisotropy });
 
   let dead = false,
     frame = 0,
@@ -287,6 +289,7 @@ async function build() {
     streamedAt = 0,
     streamedYaw = 0,
     shadowFrom = null,
+    tracking = false,
     flooded = false;
   const invalidate = () => {
     if (!dead && !frame) frame = requestAnimationFrame(draw);
@@ -323,7 +326,7 @@ async function build() {
       lift: settings.near0 ? 0 : 0.11, // the tiles underfoot are then the lighter ones
       onChange: () => invalidate(),
     });
-  const corners = look && tier === 'full' && cornerShade(renderer);
+  let corners = look && tier === 'full' && cornerShade(renderer);
   const drift = look && chimneySmoke(scene, look, tier === 'full' ? 26 : 15);
   const smoke = world.smoke.map((s) => {
     const map = new THREE.Texture(images[s.map.file.replace('.png', '')]);
@@ -410,7 +413,8 @@ async function build() {
       streamedFrom = eye;
       streamedAt = now;
     }
-    if (track) track.look(eye);
+    // Rails and sleepers wait for the ground they lie on, so they do not hold up the opening.
+    if (track && (tracking ||= stream.progress(260) >= 1)) track.look(eye);
     furnish(eye);
     // The shadowed square follows the reader in steps, so shadows do not swim.
     const spot = [Math.round(eye[0] / 60) * 60, Math.round(eye[2] / 60) * 60];
@@ -438,9 +442,13 @@ async function build() {
     if (corners) corners.render(scene, camera);
     else renderer.render(scene, camera);
     labels?.place(camera, walker.mode === 'walk');
-    // If the device cannot keep up, spend fewer pixels rather than drop frames.
+    // If the device cannot keep up, give up the corner shading, then spend fewer pixels, rather than drop frames.
     if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
-    if (slow > 24 && ratio > 0.8) {
+    if (slow > 24 && corners) {
+      corners.dispose();
+      corners = null;
+      slow = 0;
+    } else if (slow > 24 && ratio > 0.8) {
       ratio = Math.max(0.8, ratio * 0.8);
       slow = 0;
       renderer.setPixelRatio(ratio);
