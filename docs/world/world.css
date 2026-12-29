@@ -772,7 +772,11 @@ body:not(.is-ready) #starts,
     0 0 0 2px var(--tint),
     0 3px 12px #0008;
   white-space: nowrap;
+  visibility: hidden;
   will-change: transform;
+}
+body.is-ready:not(.is-touring, .is-flood-view) .start.is-shown {
+  visibility: visible;
 }
 .start::after {
   content: '';
@@ -824,12 +828,6 @@ body:not(.is-ready) #starts,
 .start-words b {
   font-size: 15px;
 }
-.start-words i {
-  display: none;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 700;
-}
 .start-words small {
   font-size: 13px;
   color: var(--tint);
@@ -843,21 +841,6 @@ body:not(.is-ready) #starts,
     0 0 0 3px var(--tint),
     0 0 0 7px color-mix(in srgb, var(--tint) 35%, transparent),
     0 3px 12px #0008;
-}
-/* Out of view: at the side to turn to, with an arrow. */
-.start:is(.is-left, .is-right)::after {
-  content: none;
-}
-.start:is(.is-left, .is-right)::before {
-  content: '‹';
-  font: 700 26px/1 system-ui;
-  color: var(--tint);
-  margin: -4px -2px 0 8px;
-}
-.start.is-right::before {
-  content: '›';
-  order: 3;
-  margin: -4px -4px 0 0;
 }
 #stories {
   display: grid;
@@ -925,17 +908,6 @@ body:not(.is-ready) #starts,
   }
   .start-words b {
     font-size: 14px;
-  }
-  /* There is no room for the title at the edge of a small screen, so a short name takes its place. */
-  .start:is(.is-left, .is-right) b {
-    display: none;
-  }
-  .start:is(.is-left, .is-right) i {
-    display: block;
-  }
-  .start:is(.is-left, .is-right) {
-    gap: 5px;
-    padding-right: 9px;
   }
   #start img {
     aspect-ratio: 5 / 2;

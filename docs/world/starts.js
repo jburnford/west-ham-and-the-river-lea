@@ -1,5 +1,5 @@
-// Where the stories start: round markers that stand over the landscape and can be seen from anywhere in it. One that
-// is out of view waits at the edge of the screen, on the side to turn to. Like the names (labels.js) they are ordinary
+// Where the stories start: round markers that stand over the landscape and can be seen from anywhere in it. Each
+// keeps to its place, so one that is out of view is found by turning. Like the names (labels.js) they are ordinary
 // text laid over the picture. Add a story here and it appears in the landscape, under Explore and, once its words are
 // on the home page too, there (scripts/check_starts.mjs compares them).
 import * as THREE from '../vendor/three/three.module.js';
@@ -11,11 +11,10 @@ export const STARTS = [
     kind: 'tour',
     sort: 'Guided tour',
     title: 'Twelve stops along the river',
-    short: 'The tour',
     text: 'Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.',
     stops: 12,
-    place: 'The sewer bridge',
-    at: [0, 24, 3],
+    place: 'Abbey Mills',
+    at: [-183, 52, -12],
     near: at([70, 60, 90], [-40, 8, -20]),
     picture: 'home/boulevard.webp',
     href: 'world/?story=boulevard',
@@ -25,7 +24,6 @@ export const STARTS = [
     kind: 'goods',
     sort: 'A factory and the world',
     title: 'Where did the soap come from?',
-    short: 'Soap',
     text: 'John Knight and Sons boiled soap beside the Thames at Silvertown. Follow the tallow, rosin and cotton seed in the yard back to the grasslands, pine woods and cotton fields they came from.',
     stops: 34,
     place: 'Silvertown',
@@ -39,11 +37,10 @@ export const STARTS = [
     kind: 'time',
     sort: 'Another time',
     title: 'The same landscape in 1810',
-    short: '1810',
     text: 'Go back ninety years, before the railways, the sewer and the gasworks. Tide mills, calico grounds and open marsh stand where the factories will be.',
-    place: 'Three Mills',
-    at: [-535, 40, 400],
-    near: at([-666, 110, 555], [-527, 0, 401]),
+    place: 'City Mills',
+    at: [-790, 34, -160],
+    near: at([-560, 90, -60], [-790, 5, -160]),
     picture: 'home/1810.webp',
     href: '1810/',
   },
@@ -55,7 +52,7 @@ const ICONS = {
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9"/>',
   time: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l-4 2.5"/>',
 };
-const NEAR = 250; // metres
+const NEAR = 320; // metres
 const touch = matchMedia('(pointer: coarse)').matches;
 const far = (m) => (m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1)} km`);
 
@@ -97,13 +94,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
         'div',
         { className: `start is-${start.kind}` },
         badge(start.kind),
-        make(
-          'span',
-          { className: 'start-words' },
-          make('b', { textContent: start.title }),
-          make('i', { textContent: start.short }),
-          note
-        )
+        make('span', { className: 'start-words' }, make('b', { textContent: start.title }), note)
       ),
       button = make(
         'button',
@@ -237,60 +228,35 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
       for (const item of [...items].sort((a, b) => a.metres - b.metres)) {
         const { el, size } = item,
           near = item.metres < NEAR,
-          aside = item.side && w < 700, // no room there for more than the distance
-          words = aside
-            ? far(item.metres)
-            : near && !item.side
-              ? `${touch ? 'Tap' : 'Press'} to start`
-              : `${item.start.place} · ${far(item.metres)}`;
+          words = near ? `${touch ? 'Tap' : 'Press'} to start` : `${item.start.place} · ${far(item.metres)}`;
         if (words !== item.words) {
           item.note.textContent = item.words = words;
           measured = false; // the marker is a little wider or narrower from the next picture on
         }
         eye.copy(item.at).applyMatrix4(camera.matrixWorldInverse);
-        const ahead = eye.z < -1,
-          right = eye.x > 0;
+        const ahead = eye.z < -1;
         eye.applyMatrix4(camera.projectionMatrix);
         const px = ((eye.x + 1) / 2) * w,
-          py = ((1 - eye.y) / 2) * h;
-        let stem = w < 700 ? 40 : 58,
-          x = Math.max(6, Math.min(w - size.w - 6, px - size.w / 2)),
-          y = Math.max(8, Math.min(h * 0.62, py - stem - size.h)),
-          box = [x, y, x + size.w, y + size.h],
-          edge = !ahead || px < 0 || px > w || blocked.some((b) => hits(box, b));
-        if (!edge) {
-          for (let n = 0; n < 4 && taken.some((t) => hits(box, t)) && y > size.h + 14; n++) {
-            y -= size.h + 6;
-            box = [x, y, x + size.w, y + size.h];
-          }
-          stem = Math.max(0, py - y - size.h);
-          if (blocked.some((b) => hits(box, b))) edge = true;
-        }
-        if (edge) {
-          // Beside the panels rather than under them, one below another.
-          x = right ? w - size.w - 6 : 6;
-          y = h * (w < 700 ? 0.3 : 0.4);
-          for (let n = 0; n < 8; n++) {
-            box = [x, y, x + size.w, y + size.h];
-            const panel = blocked.find((b) => hits(box, b));
-            if (panel && panel[2] - panel[0] > w / 2) y = panel[3] + 8;
-            else if (panel) x = right ? panel[0] - size.w - 8 : panel[2] + 8;
-            else if (taken.some((t) => hits(box, t))) y += size.h + 8;
-            else break;
-          }
-          box = [x, y, x + size.w, y + size.h];
-        }
-        item.box = box;
-        taken.push([box[0] - 4, box[1] - 4, box[2] + 4, box[3] + 4]);
-        const side = edge ? (right ? 'right' : 'left') : '';
-        if (side !== item.side) {
-          item.side = side;
-          el.classList.toggle('is-right', side === 'right');
-          el.classList.toggle('is-left', side === 'left');
-          measured = false;
-        }
+          py = ((1 - eye.y) / 2) * h,
+          stem = w < 700 ? 40 : 58,
+          spot = [px - 3, py - 3, px + 3, py + 3];
+        let x = Math.max(6, Math.min(w - size.w - 6, px - size.w / 2)),
+          y = Math.max(8, py - stem - size.h);
+        const box = () => [x, y, x + size.w, y + size.h],
+          shown = ahead && px > 0 && px < w && py > 0 && py < h && !blocked.some((b) => hits(spot, b));
+        el.classList.toggle('is-shown', shown);
+        item.box = null;
+        if (!shown) continue;
+        // The badge slides clear of a panel, and stands higher than a nearer one; its stem stays on the place.
+        const panel = blocked.find((b) => hits(box(), b));
+        if (panel && panel[2] - panel[0] < w / 2)
+          x = Math.max(6, Math.min(w - size.w - 6, px < panel[0] ? panel[0] - size.w - 8 : panel[2] + 8));
+        for (let n = 0; n < 4 && y > size.h + 14 && taken.some((t) => hits(box(), t)); n++) y -= size.h + 8;
+        item.box = box();
+        taken.push([x - 4, y - 4, x + size.w + 4, y + size.h + 4], [px - 6, y, px + 6, py]); // and its stem
+        el.style.zIndex = 9999 - Math.round(item.metres); // a nearer one stands in front
         el.classList.toggle('is-near', near);
-        el.style.setProperty('--stem', `${stem.toFixed(1)}px`);
+        el.style.setProperty('--stem', `${Math.max(0, py - y - size.h).toFixed(1)}px`);
         el.style.setProperty('--pin', `${Math.max(12, Math.min(size.w - 12, px - x)).toFixed(1)}px`);
         el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       }
