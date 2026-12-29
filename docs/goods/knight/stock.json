@@ -1,0 +1,424 @@
+{
+ "note": "Barrel stacks and heaps stand where the insurance plan of May 1900 names them. Their numbers are estimates. The tallow casks, lighters and railway trucks are illustrative.",
+ "sources": [
+  "goad-g36-1",
+  "manhattan-wharf-photo"
+ ],
+ "turn": [
+  0.797725,
+  -0.603022
+ ],
+ "kinds": {
+  "resin": {
+   "diameter": 0.62,
+   "length": 0.92
+  },
+  "empties": {
+   "diameter": 0.62,
+   "length": 0.92
+  },
+  "petroleum": {
+   "diameter": 0.62,
+   "length": 0.9
+  },
+  "oil": {
+   "diameter": 0.62,
+   "length": 0.9
+  },
+  "tallow": {
+   "diameter": 0.76,
+   "length": 1.27
+  }
+ },
+ "water": -2.0,
+ "stacks": [
+  {
+   "id": "resin-north-a",
+   "kind": "resin",
+   "plan": "Resin in barrels",
+   "at": [
+    1284.75,
+    3317.66
+   ],
+   "points": "y",
+   "across": 27,
+   "deep": 4,
+   "tiers": 5,
+   "ground": -0.09,
+   "barrels": 500
+  },
+  {
+   "id": "resin-north-b",
+   "kind": "resin",
+   "plan": "Resin in barrels",
+   "at": [
+    1291.38,
+    3327.78
+   ],
+   "points": "y",
+   "across": 30,
+   "deep": 4,
+   "tiers": 4,
+   "ground": -0.09,
+   "barrels": 456
+  },
+  {
+   "id": "resin-main-a",
+   "kind": "resin",
+   "plan": "Resin in barrel & empties",
+   "at": [
+    1297.46,
+    3335.59
+   ],
+   "points": "y",
+   "across": 30,
+   "deep": 5,
+   "tiers": 5,
+   "ground": -0.09,
+   "barrels": 700
+  },
+  {
+   "id": "resin-main-b",
+   "kind": "resin",
+   "plan": "Resin in barrel & empties",
+   "at": [
+    1304.69,
+    3341.02
+   ],
+   "points": "y",
+   "across": 30,
+   "deep": 5,
+   "tiers": 5,
+   "ground": -0.09,
+   "barrels": 700
+  },
+  {
+   "id": "empties-main",
+   "kind": "empties",
+   "plan": "Resin in barrel & empties",
+   "at": [
+    1311.43,
+    3347.63
+   ],
+   "points": "y",
+   "across": 26,
+   "deep": 5,
+   "tiers": 5,
+   "ground": -0.09,
+   "barrels": 600
+  },
+  {
+   "id": "oil",
+   "kind": "oil",
+   "plan": "Oil in barrel",
+   "at": [
+    1332.24,
+    3350.46
+   ],
+   "points": "x",
+   "across": 27,
+   "deep": 5,
+   "tiers": 1,
+   "ground": -0.09,
+   "barrels": 135
+  },
+  {
+   "id": "barrel-yard-a",
+   "kind": "empties",
+   "plan": "Barrel yard",
+   "at": [
+    1423.39,
+    3232.03
+   ],
+   "points": "x",
+   "across": 30,
+   "deep": 5,
+   "tiers": 4,
+   "ground": -0.1,
+   "barrels": 570
+  },
+  {
+   "id": "barrel-yard-b",
+   "kind": "empties",
+   "plan": "Barrel yard",
+   "at": [
+    1440.99,
+    3241.93
+   ],
+   "points": "y",
+   "across": 31,
+   "deep": 4,
+   "tiers": 3,
+   "ground": -0.1,
+   "barrels": 360
+  },
+  {
+   "id": "barrel-yard-c",
+   "kind": "empties",
+   "plan": "Barrel yard",
+   "at": [
+    1447.62,
+    3250.43
+   ],
+   "points": "y",
+   "across": 31,
+   "deep": 3,
+   "tiers": 3,
+   "ground": -0.1,
+   "barrels": 270
+  },
+  {
+   "id": "manhattan-a",
+   "kind": "petroleum",
+   "plan": "Empties piled (W. Simpson & Co, next door)",
+   "at": [
+    1370.85,
+    3388.75
+   ],
+   "points": "y",
+   "across": 40,
+   "deep": 8,
+   "tiers": 20,
+   "ground": -0.09,
+   "barrels": 4880
+  },
+  {
+   "id": "manhattan-b",
+   "kind": "petroleum",
+   "plan": "Empties piled (W. Simpson & Co, next door)",
+   "at": [
+    1381.93,
+    3393.99
+   ],
+   "points": "y",
+   "across": 43,
+   "deep": 7,
+   "tiers": 16,
+   "ground": -0.09,
+   "barrels": 3976
+  },
+  {
+   "id": "tallow-covered-yard",
+   "kind": "tallow",
+   "plan": null,
+   "at": [
+    1371.93,
+    3303.21
+   ],
+   "points": "x",
+   "across": 33,
+   "deep": 3,
+   "tiers": 2,
+   "ground": -0.09,
+   "barrels": 195
+  },
+  {
+   "id": "tallow-melting-house",
+   "kind": "tallow",
+   "plan": null,
+   "at": [
+    1385.98,
+    3256.28
+   ],
+   "points": "x",
+   "across": 16,
+   "deep": 4,
+   "tiers": 3,
+   "ground": -0.09,
+   "barrels": 180
+  },
+  {
+   "id": "tallow-wharf",
+   "kind": "tallow",
+   "plan": null,
+   "at": [
+    1318.39,
+    3334.09
+   ],
+   "points": "x",
+   "across": 21,
+   "deep": 5,
+   "tiers": 3,
+   "ground": -0.09,
+   "barrels": 300
+  }
+ ],
+ "heaps": [
+  {
+   "id": "coals",
+   "kind": "coal",
+   "plan": "Coals",
+   "at": [
+    1330.46,
+    3289.37
+   ],
+   "size": [
+    11,
+    1.6,
+    3
+   ],
+   "ground": -0.09
+  },
+  {
+   "id": "manure-a",
+   "kind": "manure",
+   "plan": "Manure heaps",
+   "at": [
+    1436.72,
+    3208.84
+   ],
+   "size": [
+    9,
+    2.4,
+    6
+   ],
+   "ground": -0.1
+  },
+  {
+   "id": "manure-b",
+   "kind": "manure",
+   "plan": "Manure heaps",
+   "at": [
+    1443.29,
+    3215.98
+   ],
+   "size": [
+    8,
+    2.0,
+    6
+   ],
+   "ground": -0.1
+  }
+ ],
+ "lighters": [
+  {
+   "load": "resin",
+   "at": [
+    1270.76,
+    3352.9
+   ],
+   "along": [
+    0.77484,
+    0.63216
+   ]
+  },
+  {
+   "load": "seed",
+   "at": [
+    1292.46,
+    3370.6
+   ],
+   "along": [
+    0.77484,
+    0.63216
+   ]
+  },
+  {
+   "load": "tallow",
+   "at": [
+    1314.15,
+    3388.3
+   ],
+   "along": [
+    0.77484,
+    0.63216
+   ]
+  },
+  {
+   "load": "seed",
+   "at": [
+    1292.93,
+    3379.5
+   ],
+   "along": [
+    0.77484,
+    0.63216
+   ]
+  },
+  {
+   "load": "empty",
+   "at": [
+    1271.24,
+    3361.8
+   ],
+   "along": [
+    0.77484,
+    0.63216
+   ]
+  }
+ ],
+ "wagons": [
+  {
+   "load": "tallow",
+   "at": [
+    1354.04,
+    3267.0
+   ],
+   "along": [
+    0.77531,
+    -0.63159
+   ],
+   "ground": -0.09
+  },
+  {
+   "load": "tallow",
+   "at": [
+    1358.77,
+    3263.15
+   ],
+   "along": [
+    0.77531,
+    -0.63159
+   ],
+   "ground": -0.09
+  },
+  {
+   "load": "empty",
+   "at": [
+    1363.5,
+    3259.29
+   ],
+   "along": [
+    0.77531,
+    -0.63159
+   ],
+   "ground": -0.09
+  },
+  {
+   "load": "oil",
+   "at": [
+    1368.23,
+    3255.44
+   ],
+   "along": [
+    0.77531,
+    -0.63159
+   ],
+   "ground": -0.09
+  },
+  {
+   "load": "tallow",
+   "at": [
+    1372.96,
+    3251.59
+   ],
+   "along": [
+    0.77531,
+    -0.63159
+   ],
+   "ground": -0.09
+  },
+  {
+   "load": "empty",
+   "at": [
+    1377.69,
+    3247.74
+   ],
+   "along": [
+    0.77531,
+    -0.63159
+   ],
+   "ground": -0.09
+  }
+ ]
+}

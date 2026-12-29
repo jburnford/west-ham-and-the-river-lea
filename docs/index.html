@@ -9,20 +9,20 @@
         location.replace('panorama.html' + location.search + location.hash);
     </script>
     <title>West Ham and the River Lea</title>
-    <meta name="description" content="Fly over, or walk through, industrial West Ham as it stood about 1900. A public history landscape by Jim Clifford." />
+    <meta name="description" content="Fly over, or walk through, industrial West Ham as it stood about 1900, and follow the stories that start there. A public history landscape by Jim Clifford." />
     <link rel="preload" as="image" href="home/opening.webp" media="(min-width: 901px)" />
     <link rel="preload" href="fonts/atkinson-next-bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="home/site.css" />
     <script src="home/mode.js"></script>
   </head>
   <body>
-    <a class="skip" href="#tour">Skip to the stories</a>
+    <a class="skip" href="#stories">Skip to the stories</a>
     <main>
       <div class="opening">
         <header class="top wrap">
         <a class="me" href="https://jimclifford.ca/">Jim Clifford</a>
         <nav aria-label="Site">
-          <a href="#tour">Twelve stops</a>
+          <a href="#stories">Stories</a>
           <a href="streets/">Find a street</a>
           <a href="#around">Getting around</a>
           <a href="maps/">Historic maps</a>
@@ -52,12 +52,56 @@
           <p class="sub">Explore the rivers, factories and streets that kept London working.</p>
           <div class="actions">
             <a class="go first" href="world/">Enter the landscape</a>
-            <a class="go" href="world/?story=boulevard">Take the guided tour</a>
-            <a class="go" href="1810/">Go back to 1810</a>
+            <a class="go" href="#stories">Choose a story</a>
           </div>
           <p class="fine">Opens in your browser, on a phone or a computer. New to this sort of thing? <a href="#around">Here is how to get around</a>.</p>
         </div>
       </div>
+
+      <section class="wrap" id="stories">
+        <h2>Stories start here</h2>
+        <p class="lead">Each of these begins at a place in the landscape. Start one from this page, or go exploring and look for the round markers.</p>
+        <article class="start feature is-goods" id="start-knight">
+          <a class="picture" href="world/?goods=knight" tabindex="-1" aria-hidden="true"><img src="goods/knight/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></a>
+          <div>
+            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9" /></svg></span>A factory and the world</p>
+            <h3>Where did the soap come from?</h3>
+            <p class="story">John Knight and Sons boiled soap beside the Thames at Silvertown. Follow the tallow, rosin and cotton seed in the yard back to the grasslands, pine woods and cotton fields they came from.</p>
+            <p class="facts-line">34 stops · Silvertown</p>
+            <a class="go first" href="world/?goods=knight">Start the story</a>
+          </div>
+          <ul class="ways">
+            <li><a href="world/?goods=knight&amp;stop=tallow"><img src="goods/knight/boiling-down.webp" width="1000" height="532" loading="lazy" alt="Men, boys and horses in a yard in front of a long rack of carcasses" /><b>Tallow</b> from Russia, the River Plate and Australia</a><small>The Queenslander, 1898, State Library of Queensland</small></li>
+            <li><a href="world/?goods=knight&amp;stop=resin"><img src="goods/knight/pine-box.webp" width="932" height="850" loading="lazy" alt="A man swings a long axe at the foot of a large pine" /><b>Rosin</b> from the pine woods of the American South</a><small>C. H. Herty, US Bureau of Forestry, 1903</small></li>
+            <li><a href="world/?goods=knight&amp;stop=seed"><img src="goods/knight/cotton-camels.webp" width="1000" height="608" loading="lazy" alt="Camels loaded with great round sacks of cotton outside a factory" /><b>Cotton seed</b> from Egypt</a><small>International Federation of Master Cotton Spinners, 1913</small></li>
+            <li><a href="world/?goods=knight&amp;stop=margarine"><img src="goods/knight/plan-glycerine.webp" width="800" height="310" loading="lazy" alt="Detail of an insurance plan showing two glycerine houses and an acid house" /><b>Margarine and dynamite</b> from the same fats</a><small>Insurance plan, 1900, British Library</small></li>
+          </ul>
+        </article>
+        <div class="pair">
+          <article class="start is-tour" id="start-tour">
+            <a class="picture" href="world/?story=boulevard" tabindex="-1" aria-hidden="true"><img src="home/boulevard.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m0 1h11l-3 4 3 4H6" /></svg></span>Guided tour</p>
+            <h3>Twelve stops along the river</h3>
+            <p class="story">Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.</p>
+            <p class="facts-line">12 stops · Abbey Mills</p>
+            <p class="actions"><a class="go first" href="world/?story=boulevard">Start the tour</a><a class="go" href="#tour">Read it here</a></p>
+          </article>
+          <article class="start is-time" id="start-1810">
+            <a class="picture" href="1810/" tabindex="-1" aria-hidden="true"><img src="home/1810.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 6.5V12l-4 2.5" /></svg></span>Another time</p>
+            <h3>The same landscape in 1810</h3>
+            <p class="story">Go back ninety years, before the railways, the sewer and the gasworks. Tide mills, calico grounds and open marsh stand where the factories will be.</p>
+            <p class="facts-line">City Mills</p>
+            <p class="actions"><a class="go first" href="1810/">Go to 1810</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="streets">
+        <h2>Did your family live in West Ham?</h2>
+        <p class="lead">Look up their street as it was about 1900: the shops and pubs, the houses, the cows and horses, the health of the street, and a view of it in the landscape. There are pages for more than 900 streets, from Stratford to Silvertown.</p>
+        <p class="actions"><a class="go first" href="streets/">Find a street</a></p>
+      </section>
 
       <section class="wrap" id="tour">
         <h2>Twelve stops along the river</h2>
@@ -206,12 +250,6 @@
         </ol>
       </section>
 
-      <section class="wrap" id="streets">
-        <h2>Did your family live in West Ham?</h2>
-        <p class="lead">Look up their street as it was about 1900: the shops and pubs, the houses, the cows and horses, the health of the street, and a view of it in the landscape. There are pages for more than 900 streets, from Stratford to Silvertown.</p>
-        <p class="actions"><a class="go first" href="streets/">Find a street</a></p>
-      </section>
-
       <section class="wrap" id="around">
         <h2>Getting around</h2>
         <p class="lead">You don’t need to have played a video game. The <a href="world/?story=boulevard">guided tour</a> takes you from place to place: just press “Next stop”. When you want to wander off by yourself, this is all there is to it.</p>
@@ -222,6 +260,7 @@
             <tr><th scope="row">Move</th><td data-on="Phone or tablet">Press and hold the arrow buttons at the bottom left.</td><td data-on="Computer">Press and hold the arrow buttons at the bottom left. The W, A, S and D keys do the same.</td></tr>
             <tr><th scope="row">Go up or down</th><td data-on="Phone or tablet">Press and hold the two buttons on either side of the forward arrow.</td><td data-on="Computer">The same two buttons, or the E and Q keys.</td></tr>
             <tr><th scope="row">See closer</th><td data-on="Phone or tablet">Spread two fingers apart, or press +.</td><td data-on="Computer">Roll the mouse wheel, or press +.</td></tr>
+            <tr><th scope="row">Start a story</th><td data-on="Phone or tablet">Tap a round marker.</td><td data-on="Computer">Click a round marker.</td></tr>
             <tr><th scope="row">Jump to a place</th><td data-on="Phone or tablet">Open <strong>Explore</strong> and pick from the “Go to” list.</td><td data-on="Computer">Pick from the “Go to” list under <strong>Explore</strong>.</td></tr>
             <tr><th scope="row">Come down and walk</th><td data-on="Phone or tablet">Open <strong>Explore</strong> and press <strong>Walk</strong>. Press <strong>Fly</strong> to lift off again.</td><td data-on="Computer">Press <strong>Walk</strong> under <strong>Explore</strong>. Press <strong>Fly</strong> to lift off again.</td></tr>
             <tr><th scope="row">Start again</th><td data-on="Phone or tablet">Press the round arrow, ⟲, at the bottom right.</td><td data-on="Computer">Press the round arrow, ⟲, at the bottom right.</td></tr>
@@ -234,8 +273,9 @@
         <h2>From the book</h2>
         <div class="two" style="margin-top: 24px">
           <div>
-            <p>The tour draws on <cite>West Ham and the River Lea: A Social and Environmental History of London’s Industrialized Marshland, 1839–1914</cite>. It asks how the industries serving a growing city shaped life beside the river.</p>
+            <p>These stories draw on <cite>West Ham and the River Lea: A Social and Environmental History of London’s Industrialized Marshland, 1839–1914</cite>. It asks how the industries serving a growing city shaped life beside the river.</p>
             <p><a href="https://www.ubcpress.ca/west-ham-and-the-river-lea">About the book, from UBC Press</a></p>
+            <p>The soap story also draws on Jim Clifford’s article “London’s Soap Industry and the Development of Global Ghost Acres in the Nineteenth Century”, which is <a href="https://doi.org/10.17613/7q2w-eb32">free to read</a>.</p>
           </div>
           <dl class="facts">
             <div>

@@ -1,0 +1,2301 @@
+{
+  "id": "knight",
+  "name": "John Knight and Sons",
+  "title": "What’s in the yard?",
+  "siteId": "john-knight",
+  "question": "Where did the soap come from?",
+  "years": [
+    1832,
+    1918
+  ],
+  "scopes": {
+    "at-works": [
+      "At Knight’s",
+      "a source names the firm"
+    ],
+    "the-trade": [
+      "The trade",
+      "true of soap makers and their suppliers in general; no source ties it to this firm"
+    ],
+    "into-britain": [
+      "Into Britain",
+      "national trade figures, not this firm’s"
+    ],
+    "place-like-this": [
+      "A place like this",
+      "one well-recorded place, standing for many"
+    ]
+  },
+  "yard": [
+    1345,
+    20,
+    3325
+  ],
+  "places": {
+    "silvertown": {
+      "name": "John Knight and Sons, Silvertown",
+      "lat": 51.5,
+      "lon": 0.03,
+      "precision": "site"
+    },
+    "london": {
+      "name": "London",
+      "lat": 51.5,
+      "lon": 0,
+      "precision": "town"
+    },
+    "north-carolina": {
+      "name": "North Carolina",
+      "lat": 34.2,
+      "lon": -77.9,
+      "precision": "region"
+    },
+    "egypt": {
+      "name": "Egypt",
+      "lat": 31.2,
+      "lon": 29.9,
+      "precision": "country"
+    },
+    "russia": {
+      "name": "Russia",
+      "lat": 59.9,
+      "lon": 30.3,
+      "precision": "country"
+    },
+    "prussia": {
+      "name": "Prussia",
+      "lat": 54.5,
+      "lon": 20,
+      "precision": "country"
+    },
+    "united-states": {
+      "name": "United States",
+      "lat": 40.5,
+      "lon": -74,
+      "precision": "country"
+    },
+    "river-plate": {
+      "name": "River Plate",
+      "lat": -35,
+      "lon": -57,
+      "precision": "region"
+    },
+    "australasia": {
+      "name": "Australasia",
+      "lat": -33.9,
+      "lon": 151,
+      "precision": "region"
+    },
+    "bourke": {
+      "name": "Bourke",
+      "lat": -30.1,
+      "lon": 145.9,
+      "precision": "town"
+    },
+    "west-africa": {
+      "name": "Niger Coast",
+      "lat": 4.8,
+      "lon": 7,
+      "precision": "region"
+    },
+    "transvaal": {
+      "name": "Transvaal",
+      "lat": -26.2,
+      "lon": 28,
+      "precision": "region"
+    },
+    "new-south-wales": {
+      "name": "New South Wales",
+      "lat": -33.9,
+      "lon": 151,
+      "precision": "region"
+    },
+    "holland": {
+      "name": "Holland",
+      "lat": 51.9,
+      "lon": 4.5,
+      "precision": "country"
+    }
+  },
+  "stops": [
+    {
+      "id": "river",
+      "chapter": "The works",
+      "title": "One factory, one city’s soap",
+      "scope": [
+        "at-works",
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1258,
+          20,
+          3404
+        ],
+        "target": [
+          1350,
+          20,
+          3322
+        ],
+        "fov": 62
+      },
+      "text": [
+        "This is John Knight and Sons’ soap works at Silvertown, about 1900. By 1888 it could make 200 to 300 tons of soap a week.",
+        "In 1832 all the hard soap made in London, by every maker in the city, came to 13,227 tons. At full stretch this one works could have made more than that in a year. By 1910 it was probably sending out nearly three times as much.",
+        "Soap is made mostly from fat, and London’s butchers could not supply that much. This story follows what came up the river to this yard, what it cost the places it came from, and where the works sent it next.",
+        "It begins in a much smaller workshop, a few miles upstream."
+      ],
+      "more": [
+        "The London figure comes from the soap tax, and leaves out soft soap and the makers at Brentford. The 1888 figure is what the works could make, not what it did make. The lower end, 200 tons a week, would fall short of London’s total.",
+        "The 1910 figure is our own sum. The firm told its shareholders that it had sent out 3,179 tons more than the year before, a rise of 9 per cent. That gives about 38,500 tons, and it includes candles, oils and other goods as well as soap."
+      ],
+      "sources": [
+        "clifford-2021",
+        "mcculloch-1835",
+        "economist-1911"
+      ],
+      "compare": {
+        "title": "Tons made in a year",
+        "unit": "tons",
+        "rows": [
+          {
+            "label": "All London’s hard soap, 1832",
+            "value": 13227
+          },
+          {
+            "label": "This works, 1888, if run all year",
+            "value": 10400,
+            "to": 15600
+          },
+          {
+            "label": "This works, 1910, all goods",
+            "value": 38500,
+            "about": true
+          }
+        ]
+      },
+      "next": "Go back to the beginning"
+    },
+    {
+      "id": "wapping",
+      "chapter": "From Wapping",
+      "title": "Candles and soap in Wapping",
+      "scope": [
+        "at-works"
+      ],
+      "view": {
+        "position": [
+          1258,
+          20,
+          3404
+        ],
+        "target": [
+          1350,
+          20,
+          3322
+        ],
+        "fov": 62
+      },
+      "text": [
+        "John Knight was a farmer’s son from Barkway, a village in Hertfordshire. His family’s story is that he came to London as a boy, with little money, and worked for a grocer on the Mile End Road. There he learned to make cheap tallow candles, and tried making soap in a shed behind the shop.",
+        "He set up for himself in Wapping, among the docks and warehouses of the East End. An account of 1888 says that he started there in 1834, making soap and candles and dealing in oil. His sons joined him.",
+        "This is their soap house in 1859. Men stir and test the soap in open pans, under heavy wooden lids hung on chains. The fat came from London’s butchers, and from Russia: ships had long brought Russian tallow up the Thames."
+      ],
+      "more": [
+        "The date is uncertain. The firm kept its centenary as if it had begun in 1817, and the family history mentions a customer’s ledger with candles bought from John Knight in 1810, when he was only sixteen. The 1888 account seems the best informed.",
+        "The family history was written in 1952 by a great-grandson. It is a proud one, and the stories in it had been handed down for more than a century."
+      ],
+      "sources": [
+        "clifford-2021",
+        "knight-1952",
+        "news-1859"
+      ],
+      "plate": {
+        "file": "wapping-1859.webp",
+        "caption": "Knight and Sons’ soap factory, Old Gravel Lane, St George’s-in-the-East, 1859.",
+        "credit": "Illustrated News of the World, 1859",
+        "alt": "Engraving of men working among steaming soap pans"
+      }
+    },
+    {
+      "id": "prize",
+      "chapter": "From Wapping",
+      "title": "The prize soap",
+      "scope": [
+        "at-works",
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1258,
+          20,
+          3404
+        ],
+        "target": [
+          1350,
+          20,
+          3322
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Most soap for washing clothes was dark. Knight’s was pale yellow, and he called it Primrose. In 1851 it won a prize medal at the Great Exhibition in Hyde Park.",
+        "It was the right moment. More people were buying soap every year, and in 1853 the government took off the tax on it. Soap was also becoming a mark of respectability. The judges at the Exhibition wrote that the amount a nation used was a measure of its “wealth and civilization”.",
+        "The catalogue says what was in the prize soap: “tallow, American rosin, and soda”. The tallow was mostly fat from London’s butchers and from the Russian steppe. The rosin came from the pine forests of the American South, where enslaved people did much of the work.",
+        "So even in Wapping, this East London soap already reached across the world."
+      ],
+      "more": [
+        "The 1888 account credits Knight with changing the whole trade by making a better, paler soap. That is praise from a friendly publisher, but Primrose did become one of Britain’s leading laundry soaps.",
+        "When the tax ended, the government stopped counting how much soap was made."
+      ],
+      "sources": [
+        "clifford-2021",
+        "outland-2001",
+        "news-1859"
+      ],
+      "plate": {
+        "file": "wapping-pans.webp",
+        "caption": "Stirring the soap at Knight’s in Wapping, 1859 (detail).",
+        "credit": "Illustrated News of the World, 1859",
+        "alt": "Two workers talk beside a wide round pan of soap, with great lids raised behind them"
+      },
+      "compare": {
+        "title": "Soap made in England",
+        "unit": "tons",
+        "rows": [
+          {
+            "label": "1810",
+            "value": 28536
+          },
+          {
+            "label": "1851",
+            "value": 77513
+          }
+        ]
+      }
+    },
+    {
+      "id": "move",
+      "chapter": "From Wapping",
+      "title": "Down the river, 1880",
+      "scope": [
+        "at-works",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1258,
+          20,
+          3404
+        ],
+        "target": [
+          1350,
+          20,
+          3322
+        ],
+        "fov": 62
+      },
+      "text": [
+        "The business outgrew Wapping. It had already moved once to a bigger building nearby. The family remembered the firm’s vans blocking Old Gravel Lane in the evenings, as they came back from the shops.",
+        "John Knight died in 1864. In 1880 his sons and grandsons moved the works down the Thames to Silvertown, a strip of old marsh between the Victoria Dock and the river. It was outside London’s boundary, in West Ham.",
+        "Here there was room to build, with a wharf for ships’ cargoes on one side and a railway on the other. There were fewer rules, too. London had banned new soap boilers and tallow melters in 1874. West Ham had no by-laws on such trades until 1885.",
+        "By 1888 the new works could make up to 300 tons of soap a week, as well as candles, and press 400 tons of cotton seed for oil. Growth like that depended on what the river brought in."
+      ],
+      "more": [
+        "The drawing is from an advertisement, and it flatters the building. It shows what the firm wanted customers to see: size, order, and goods on the quay.",
+        "A study published in 1907 thought it natural that such trades should look to West Ham before 1885. No source says that this was why Knight’s came. The family history says only that the firm needed more room."
+      ],
+      "sources": [
+        "clifford-2021",
+        "knight-1952",
+        "howarth-1907",
+        "vch"
+      ],
+      "plate": {
+        "file": "silvertown-1880.webp",
+        "caption": "The new works at Silvertown, from an advertisement of about 1880.",
+        "credit": "John Knight and Sons, Wikimedia Commons",
+        "alt": "Drawing of a long classical building beside the Thames, lettered John Knight and Sons Silvertown Soap Works, with smoking chimneys, cranes, carts and boats"
+      },
+      "next": "See what the soap was made of"
+    },
+    {
+      "id": "tallow",
+      "chapter": "Tallow",
+      "title": "Tallow",
+      "scope": [
+        "at-works"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Tallow is the fat of sheep and cattle, boiled out and cleaned. It was the main thing in the soap. The insurance plan shows a tallow refinery, a melting house and long grease pits beside the railway tracks.",
+        "At full stretch the works needed roughly 100 to 190 tons of fat every week.",
+        "Some of it came from London. In 1896 the firm had depots for butchers’ fat beside the Metropolitan Cattle Market in Islington and in Deptford. That could not be enough. The rest had to come from other people’s animals, on other people’s land."
+      ],
+      "more": [
+        "The weekly figure is our estimate, from the usual recipes of the time. It counts all the fats and oils together.",
+        "We do not know whose animals they were. No ledgers of the firm have been found to tell us. The casks in the yard are drawn by guesswork: the plan does not say where they stood."
+      ],
+      "sources": [
+        "goad-g36-1",
+        "kelly-1896",
+        "handbook-1908"
+      ],
+      "mark": {
+        "text": "Tallow",
+        "at": [
+          1374,
+          15,
+          3274
+        ]
+      },
+      "picture": {
+        "file": "plan-tallow.webp",
+        "caption": "Tallow refinery, melting house and grease pits, May 1900.",
+        "credit": "British Library",
+        "alt": "Detail of the insurance plan showing the melting house"
+      },
+      "next": "See where it came from"
+    },
+    {
+      "id": "century",
+      "chapter": "Tallow",
+      "title": "Where the fat came from",
+      "scope": [
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Each bar is a year of tallow coming into Britain. For more than sixty years Russia led. In 1834, when Knight was making soap at Wapping, it sent 66,826 tons out of 69,870.",
+        "Then Russia’s trade collapsed. In 1866 it still sent more than half of Britain’s tallow. Ten years later it sent one ton in sixteen, and by the 1890s almost nothing.",
+        "The fat came instead from the grasslands of the Americas, Australia and New Zealand. The grasslands were old, and Indigenous peoples had long lived from them. What was new was the scale of the trade with Britain.",
+        "The supply now swung up and down. Britain took 76,366 tons in 1873, 46,060 in 1878 and 108,791 in 1895. Behind each swing were animals, land and weather a long way from Silvertown.",
+        "Press a bar to see where that year’s tallow came from."
+      ],
+      "more": [
+        "These are imports for the whole country, not for Knight’s. British animals gave perhaps 100,000 tons a year more, which is not shown.",
+        "The figures come from printed returns to Parliament and from the customs clerks’ own handwritten ledgers. A gap means that we have no usable figure, not that there was no trade.",
+        "In eight years before 1823 the return names only Russia, so everything else is under “Elsewhere”. From 1871 the returns count “tallow and stearine” together.",
+        "The low years around 1808 fall in the wars with Napoleon, when Russia for a time joined his blockade of British trade. In 1809 the ledgers show more than 1,500 tons coming from the River Plate and nearly 4,000 from Brazil."
+      ],
+      "sources": [
+        "imports",
+        "commons-tallow",
+        "cust-4",
+        "clifford-2021"
+      ],
+      "chart": {
+        "from": 1800,
+        "to": 1909,
+        "year": 1834,
+        "title": "Tallow imported into Britain, 1800 to 1909"
+      }
+    },
+    {
+      "id": "steppe",
+      "chapter": "Tallow",
+      "title": "Tallow, tallow, and more tallow",
+      "scope": [
+        "the-trade",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "When John Knight was making soap in Wapping, nearly all of Britain’s imported tallow came from Russia. Most of that, a dictionary of commerce said in 1810, came from Orenburg, on the edge of the steppe. The herders there kept great flocks of sheep, “the flesh of which they set no value upon, regarding only the skins, tails, and tallow”.",
+        "Further west, cattle were driven by the thousand to yards called salgans. A book of 1855 describes the work. Butchers broke the animals’ backs with axes. The best meat was cut off and sold to the poor. Almost everything else went into boilers, each big enough for ten to fifteen oxen.",
+        "As the fat rose, workers skimmed it off with ladles and poured it into casks. When the casks ran out, they sewed up the hides and filled those instead, until they stood about the yard in “a form something like that of the living animal”.",
+        "Merchants waited beside the boilers, “crying out incessantly for tallow, tallow, and more tallow”. In 1834 Russia sent Britain 66,826 tons of it."
+      ],
+      "more": [
+        "The tallow had then to cross Russia to St Petersburg or Archangel. A railway did not come near Orenburg until much later in the century.",
+        "The salgans lived by the weather. After a long drought, the book says, the cattle had no fat to boil, and the owners usually shut their books and declared themselves bankrupt.",
+        "The book was put together in New York from other people’s accounts, and it does not say who saw all this. It calls the herders near Orenburg Kirghiz. Most were people we now call Kazakhs."
+      ],
+      "sources": [
+        "clifford-2021",
+        "mortimer-1810",
+        "sears-1855",
+        "imports"
+      ],
+      "plate": {
+        "file": "steppe-sheep.webp",
+        "caption": "Sheep from the steppes of the Caspian, bred to carry a great cushion of fat behind.",
+        "credit": "Robert Sears, An Illustrated Description of the Russian Empire, 1855",
+        "alt": "Engraving of two sheep with hanging ears. The one standing has a huge rounded rump of fat"
+      }
+    },
+    {
+      "id": "enemy",
+      "chapter": "Tallow",
+      "title": "The enemy’s tallow",
+      "scope": [
+        "the-trade",
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "In March 1854 Britain went to war with the country that sent most of its tallow. The price shot up. At the peak, Crosfield’s, a big soap maker at Warrington, paid 63 shillings a hundredweight.",
+        "The Economist had said that Britain could still get Russian tallow by land, through countries that were not at war. “Some gentlemen, indeed, who have an interest in tallow, did cry out treason against us,” it wrote that July.",
+        "It seems to have come all the same. By November the paper noted “considerable arrivals via Prussia”. In 1855 the customs counted 2,361 tons from Russia, and 32,235 tons from Prussia, which had sent almost none before the war.",
+        "War prices also taught another lesson. There was money to be made by boiling down animals for London in the Americas and Australia."
+      ],
+      "more": [
+        "The returns only say Prussia. That most of this tallow was Russian is our reading.",
+        "Russia came back after the war, but not for long. In the 1860s cattle plague killed many of its animals, its own candle makers wanted more of the fat, its tariffs made shipping dearer, and rivals overseas sold for less.",
+        "In 1887 only 123 casks of St Petersburg’s candle tallow came to Britain, out of about 60,000 casks from everywhere. The trade in it, The Economist said, had “become almost extinct”."
+      ],
+      "sources": [
+        "clifford-2021",
+        "economist-1854",
+        "economist-1888",
+        "imports"
+      ],
+      "chart": {
+        "from": 1851,
+        "to": 1866,
+        "year": 1855,
+        "title": "Tallow imported into Britain, 1851 to 1866"
+      }
+    },
+    {
+      "id": "pampas",
+      "chapter": "Tallow",
+      "title": "The river ran red",
+      "scope": [
+        "the-trade",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "The first great rival to Russia was the River Plate. Cattle brought by the Spanish had run wild on the Pampas since the 16th century. A British naval officer painted this public slaughter ground at Buenos Aires in the years before 1820. Much of what people did not want was left on the earth for birds and pigs.",
+        "Some of the fat was already going to Britain. In 1811, during the wars with Napoleon, less than half the usual amount of tallow came from Russia. The customs clerks’ ledger for that year lists 2,851 tons from Buenos Aires and Montevideo, a fifth of all that Britain imported. Peace brought the Russian tallow back, and in the 1820s hardly any came from the River Plate.",
+        "By the middle of the century the killing was an industry. The works at Barracas, on the edge of the city, slaughtered over a million cows and horses a year. Blood and offal went into the river Riachuelo, “giving the water a port-wine color, and millions of dead fish often lined the banks”.",
+        "The city shut these works in 1871. The trade did not stop. That year the River Plate sent Britain 24,465 tons of tallow, a third of all that it imported.",
+        "The Pampas were not empty land. Through the century, settlers and their herds pushed Indigenous peoples off more and more of it."
+      ],
+      "more": [
+        "The works at Barracas salted the beef for Brazil and Cuba, and killed the horses for their hides. Tallow was one product among several.",
+        "The words about the river come from a guidebook written in Buenos Aires twenty years later."
+      ],
+      "sources": [
+        "clifford-2021",
+        "vidal-1820",
+        "mulhall-1892",
+        "imports",
+        "cust-4"
+      ],
+      "plate": {
+        "file": "matadero-1820.webp",
+        "caption": "The South Matadero, Buenos Aires.",
+        "credit": "Emeric Essex Vidal, Picturesque Illustrations of Buenos Ayres and Monte Video, 1820",
+        "alt": "Coloured print of open ground outside a city. A rider swings a lasso as a bull falls. Behind, people cut up carcasses beside carts, and white birds feed"
+      }
+    },
+    {
+      "id": "plains",
+      "chapter": "Tallow",
+      "title": "After the bison",
+      "scope": [
+        "the-trade",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "These are the skulls of bison, piled up at a works near Detroit in about 1892. Even the bones had a buyer.",
+        "The herds of the Great Plains had been destroyed within a few decades. With them went the living of the Indigenous peoples who had depended on them. Cattle took over the grass. From 1867 they were driven north in huge herds to meet the railways.",
+        "By 1873 the United States was Britain’s biggest supplier of tallow. That autumn its banks failed, and ranchers in debt had to sell at a loss. “Cattle men, as well as cattle, are slaughtered every day,” a newspaper man wrote from Wichita.",
+        "In Chicago the trade changed. On the steppe, cattle had been killed for their fat and hides. The great packing houses killed for meat, all year round, and tallow was one of many things left over to sell. The cleanest of it could go into margarine as well as soap."
+      ],
+      "more": [
+        "The bones were burnt to make a black char, used in refining sugar, or ground up to feed the soil.",
+        "In 1876 the United States sent Britain 28,830 tons of tallow, more than two fifths of the total."
+      ],
+      "sources": [
+        "clifford-2021",
+        "bison-1892",
+        "imports"
+      ],
+      "plate": {
+        "file": "bison-skulls.webp",
+        "caption": "Bison skulls at the Michigan Carbon Works, about 1892.",
+        "credit": "Burton Historical Collection, Detroit Public Library, from Wikimedia Commons",
+        "alt": "A man stands at the foot of a hill of thousands of bison skulls, several times his height. Another man stands on top"
+      }
+    },
+    {
+      "id": "waste",
+      "chapter": "Tallow",
+      "title": "The meat was thrown away",
+      "scope": [
+        "place-like-this",
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Australia’s part in this began earlier. In January 1848 The Economist reported a cargo from New South Wales: about 350 tons of tallow. To make it, “no fewer than 40,000 sheep have been slaughtered, the flesh of which has absolutely to be thrown away, for want of people to eat it”.",
+        "The colony had nearly eight million sheep and few people. Meat would not keep on the long voyage to Britain, but tallow would, so the animals were boiled down for their fat. The tallow from those 40,000 sheep would have kept Knight’s Silvertown works in fat for two to four weeks.",
+        "Every one of those sheep grazed on land taken from Aboriginal peoples. Settlers then relied on their work as well. In 1853, when white workers had left for the gold fields, the official for the Clarence River district wrote that Aboriginal workers had done all of the last season’s sheep-washing."
+      ],
+      "more": [
+        "The two to four weeks is our sum. It takes 350 tons, and sets it against our estimate of 100 to 190 tons of fat a week at full stretch.",
+        "The report of 1853 is a settler government’s view. It does not name the people, or say what they were given for their work."
+      ],
+      "sources": [
+        "economist-1848",
+        "economist-1853",
+        "handbook-1908"
+      ],
+      "map": {
+        "place": "new-south-wales"
+      }
+    },
+    {
+      "id": "bourke",
+      "title": "Bourke, 1893",
+      "scope": [
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Nearly fifty years later it was happening again. In 1892 a Sydney newspaper asked, “What Shall We Do with Our Sheep?” It reckoned New South Wales had about eleven million more than the land could carry in a dry year.",
+        "Bourke stands on the land of the Ngemba people, whose name is also written Ngiyampaa. Settlers began taking the district for sheep and cattle in the 1840s. A study for the local council puts the Aboriginal population around Bourke at about 3,000 in 1845 and 1,000 in 1863. Disease and settlers’ violence killed many people, and the stock damaged the country they lived from. Their descendants still live in the district.",
+        "Near Bourke, about 800 kilometres by rail from Sydney, local sheep owners paid for a works to boil down the surplus. It opened in April 1893. By the following March it had boiled down 644,836 sheep. With some cattle, they made about 3,600 tons of tallow.",
+        "Many other works were doing the same. The Economist reported in 1894 that they had been “extremely active”, and that they “have saved Australian squatters more than once”. Squatters were the big sheep and cattle owners, who could at least sell the fat of animals they could not feed. The colonies’ exports of tallow rose from 20,210 tons in 1889 to 52,100 in 1893."
+      ],
+      "more": [
+        "We cannot say that any of Bourke’s tallow reached Silvertown. Tallow like it did reach London, more than the warehouses could sell.",
+        "Aboriginal people also worked on the sheep stations, as shearers, stockmen, timber cutters and domestic workers.",
+        "The population figures are estimates. The same study gives only 80 people for 1884, but does not say what area was counted."
+      ],
+      "sources": [
+        "clifford-2021",
+        "bourke-study-2019",
+        "visit-bourke",
+        "economist-1894",
+        "natural-earth"
+      ],
+      "map": {
+        "place": "bourke"
+      },
+      "chapter": "Tallow"
+    },
+    {
+      "id": "digesters",
+      "chapter": "Tallow",
+      "title": "Thirty thousand sheep a week",
+      "scope": [
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "In March 1894 a reporter from the Sydney Mail went to see the Bourke works. No picture of it has turned up. This is a smaller one, at Charleville in Queensland, with carcasses on the rack.",
+        "The sheep were driven up a ramp to the killing floor. Forty butchers were at work there, “with their boys”. They had killed 2,500 that morning before the reporter arrived. The works could deal with 30,000 a week.",
+        "They took off the skins and cut out the tongues. The rest of each animal went into one of five steam boilers, called digesters, with 300 or 400 others. In about two hours the fat was ready. Water pumped in from below floated it to the top, and it ran off through a pipe. What was left was dumped in pits.",
+        "It “seemed a pity”, the reporter thought, “to boil down for tallow such a lot of fine mutton”. Steam, pumps and a railway had made the work of the steppe much faster. The meat was still thrown away."
+      ],
+      "more": [
+        "The casks of tallow were stacked in a shed beside the railway line, ready for the coast.",
+        "The tongues were the only meat that the report says was kept: about 1,100 a day."
+      ],
+      "sources": [
+        "clifford-2021",
+        "sydney-mail-1894",
+        "queenslander-1898"
+      ],
+      "plate": {
+        "file": "boiling-down.webp",
+        "caption": "Armstrong’s boiling-down works, Charleville, Queensland, 1898.",
+        "credit": "The Queenslander, 22 October 1898, State Library of Queensland",
+        "alt": "Men, boys and saddled horses in a dusty yard. Behind them a long rack is hung with carcasses, beside wooden sheds and a raised water tank"
+      }
+    },
+    {
+      "id": "crash",
+      "chapter": "Tallow",
+      "title": "More than London could sell",
+      "scope": [
+        "into-britain",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "In the war year of 1855 a hundredweight of imported tallow cost over 55 shillings. In 1898 it cost less than 16.",
+        "London had more than it could use. In 1887 Britain imported 44,756 tons of tallow. In 1895 it imported 108,791, the most it had ever taken, and five sixths came from Australia and New Zealand. Casks that nobody would buy piled up in the warehouses, until in 1898 the price gave way.",
+        "Cheap fat was good news in Silvertown. On the land it was the sign of a disaster. In Queensland the rain came at the wrong time of year and the grass withered. “Hundreds of thousands of sheep,” a Melbourne paper wrote in 1894, “have simply lain down to die.” In the dry 1890s Australia’s flocks fell from 100 million sheep to 50 million."
+      ],
+      "more": [
+        "There were too many sheep on land that could not feed them, and rabbits and weeds had come with the settlers. When the rains failed and the banks failed too, boiling down was a way to get something back.",
+        "Growing all the tallow that Britain imported in 1901 would have needed something like 3.4 million acres of English pasture, a tenth of the country. It is a rough sum, but it shows why the fat had to come from somewhere else."
+      ],
+      "sources": [
+        "clifford-2021",
+        "argus-1894",
+        "imports"
+      ],
+      "compare": {
+        "title": "Average price of imported tallow",
+        "unit": "shillings a hundredweight",
+        "rows": [
+          {
+            "label": "1855",
+            "value": 55,
+            "about": true
+          },
+          {
+            "label": "1898",
+            "value": 16,
+            "about": true
+          }
+        ]
+      },
+      "chart": {
+        "from": 1865,
+        "to": 1909,
+        "year": 1895,
+        "title": "Tallow imported into Britain, 1865 to 1909"
+      }
+    },
+    {
+      "id": "glut",
+      "chapter": "Tallow",
+      "title": "A glut that travelled",
+      "scope": [
+        "the-trade",
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Australia’s boiled-down sheep helped to push prices down far away. In May 1896 London’s tallow prices were “probably the lowest on record”. At one auction 1,625 casks of Australian tallow were offered. Only 300 were sold.",
+        "Soap makers could use palm oil in place of tallow, so the two prices moved together. In February 1897 a British report from the Niger Coast said that palm oil prices were set by “the state of the tallow market”. They were the lowest for years, and there was “great difficulty” in “persuading the natives to accept the reduced rates”.",
+        "People who made palm oil in West Africa were being paid less, partly because of sheep boiled down in New South Wales. Soap joined the two.",
+        "The glut also turned an old trade around. For more than sixty years Russia had been Britain’s main supplier of tallow. In 1890 it sent 288 tons, and Britain shipped 2,252 tons the other way. In 1898 Britain sent Russia about 25,000 tons, equal to a quarter of all the tallow it imported that year, and bought almost none in return.",
+        "Russia still made tallow in nearly 400 works, the Board of Trade Journal reported in 1891, but its own candle and soap factories used most of it. One company, with factories in Moscow and St Petersburg, also bought more than 2,400 tons a year from abroad. Fat from sheep that had grazed in Australia was now being sold to the country of the steppe."
+      ],
+      "more": [
+        "The reports show the prices and who set them. That drought and falling wool prices in Australia lay behind them is our reading, with American tallow and other fats playing a part too.",
+        "“Natives” is the report’s word. It was written by officials of a protectorate that Britain had declared over the region.",
+        "No source says that Knight’s bought palm oil.",
+        "The figures for Russia count tallow that was brought into Britain and shipped out again, from all British ports and not only from London. The returns do not say where each cask began, but more than half of the tallow Britain imported in 1898 was from Australia and New Zealand, and more than a quarter was American.",
+        "Russia was the largest buyer in 1898, but not the only one. Germany and Holland took about 18,000 tons between them.",
+        "The Board of Trade Journal was quoting a report by the Belgian consul-general in Moscow. We have turned his figure of 150,000 pouds into tons."
+      ],
+      "sources": [
+        "economist-1896",
+        "botj-1897",
+        "botj-1891-tallow",
+        "returns-reexport",
+        "clifford-2021"
+      ],
+      "compare": {
+        "title": "Tallow between Russia and Britain",
+        "unit": "tons",
+        "rows": [
+          {
+            "label": "Russia to Britain, 1834",
+            "value": 66826
+          },
+          {
+            "label": "Britain to Russia, 1898",
+            "value": 25072
+          }
+        ]
+      },
+      "map": {
+        "place": "west-africa"
+      },
+      "next": "Back to the yard"
+    },
+    {
+      "id": "resin",
+      "chapter": "Rosin",
+      "title": "Resin in barrels",
+      "scope": [
+        "at-works"
+      ],
+      "view": {
+        "position": [
+          1277,
+          15,
+          3372
+        ],
+        "target": [
+          1322,
+          2,
+          3328
+        ],
+        "fov": 62
+      },
+      "text": [
+        "The barrels on the wharf hold pine resin, or rosin: the same “American rosin” that was in the prize soap. It made yellow soap lather, and it was cheaper than fat. A local history of 1900 says that thousands of barrels came to these works every year from North Carolina.",
+        "At 200 to 300 tons of soap a week, the works would have used something like 100 to 190 barrels every week. A full barrel weighed about 500 pounds.",
+        "Each of those barrels had a price that nobody on this wharf could see."
+      ],
+      "more": [
+        "The insurance plan of May 1900 shows where the barrels stood, but not how many there were. The stacks here are drawn from our estimate of what the works used, which rests on the usual recipe for yellow soap, not on Knight’s own books.",
+        "The great piles of barrels to the south belong to the neighbour, W. Simpson and Company, at Manhattan Wharf."
+      ],
+      "sources": [
+        "goad-g36-1",
+        "crouch-1900",
+        "handbook-1908",
+        "gamble-1921"
+      ],
+      "mark": {
+        "text": "Resin in barrels",
+        "at": [
+          1322,
+          5,
+          3333
+        ]
+      },
+      "picture": {
+        "file": "plan-resin.webp",
+        "caption": "The insurance plan of May 1900 marks “Resin in barrels” in two places on the wharf.",
+        "credit": "British Library",
+        "alt": "Detail of the insurance plan showing the wharf"
+      },
+      "next": "See what a barrel cost"
+    },
+    {
+      "id": "pines",
+      "chapter": "Rosin",
+      "title": "Bleeding the pines",
+      "scope": [
+        "the-trade",
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1277,
+          15,
+          3372
+        ],
+        "target": [
+          1322,
+          2,
+          3328
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Rosin is what is left when pine resin is heated to drive off the turpentine. To get the resin, workers cut a deep hollow, called a box, into the foot of a longleaf pine. Then they came back every week, from March to October or November, to cut a fresh strip from the trunk so that it kept running.",
+        "After about four years the trees gave too little to be worth the work. The camp moved on and boxed a new forest.",
+        "A single barrel like the ones at Silvertown took all the rosin that 8 to 12 trees gave in those four years, on nearly half an acre. A stack of a thousand barrels meant 400 to 500 acres."
+      ],
+      "more": [
+        "These are our sums, from the yields that United States government foresters recorded. Real yields varied. North Carolina’s smaller farms often worked their trees for ten years or more.",
+        "The same trees also gave turpentine, so rosin was not the only reason to cut them."
+      ],
+      "sources": [
+        "mohr-1897",
+        "gamble-1921"
+      ],
+      "plate": {
+        "file": "pine-chip.webp",
+        "caption": "Cutting a fresh strip, or “chipping”, in a Georgia pine wood, about 1902.",
+        "credit": "C. H. Herty, US Bureau of Forestry Bulletin 40, 1903",
+        "alt": "A man cuts into the trunk of a large pine with a hooked tool. The trunk is scarred with many slanting cuts"
+      }
+    },
+    {
+      "id": "ruin",
+      "chapter": "Rosin",
+      "title": "A forest used up",
+      "scope": [
+        "the-trade",
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1277,
+          15,
+          3372
+        ],
+        "target": [
+          1322,
+          2,
+          3328
+        ],
+        "fov": 62
+      },
+      "text": [
+        "People saw it coming. In 1843, eight years before Knight’s prize soap, the American poet William Cullen Bryant passed through North Carolina’s pines. “This is the work of destruction,” he wrote. “It strips acre after acre of the noble trees.”",
+        "The box was the tree’s weak point. After a storm in North Carolina in 1893, a surveyor counted a hundred fallen pines. Eighty-five had snapped at the cut. Fire took hold in the resin on the scarred trunks. Beetles bred in the weakened wood.",
+        "About 1843 North Carolina had between four and five million acres of longleaf pine that had never been cut for resin. At the end of 1893 it had 55,876.",
+        "The longleaf did not come back. Hogs, let loose in the woods, ate its seeds and dug up the young trees for their roots. The light ground fires that it needs had stopped, and faster-growing pines shaded it out."
+      ],
+      "more": [
+        "A government forester wrote in 1897 that five or six years after the turpentine makers left, these woods were “a picture of ruin and desolation painful to behold”.",
+        "In 1901 Britain imported 90,624 tons of rosin, nearly all of it American. By our estimate that used up 220,000 to 260,000 acres of fresh forest: about three times the area of the County of London, in one year, for one country.",
+        "Those acres were cut and abandoned, not all cleared. Loggers and farmers followed the turpentine makers and took much of what still stood. Rosin opened the way, but it did not destroy the forest alone.",
+        "It could be done differently. In south-west France, resin makers cut shallow and kept their trees alive for many years. American foresters urged their own industry to copy them."
+      ],
+      "sources": [
+        "outland-2001",
+        "ashe-1894",
+        "mohr-1897",
+        "imports"
+      ],
+      "plate": {
+        "file": "pine-storm.webp",
+        "caption": "A turpentine wood in Georgia after what the report calls a “slight storm”, about 1902.",
+        "credit": "C. H. Herty, US Bureau of Forestry Bulletin 40, 1903",
+        "alt": "Rows of long pine trunks lie flat across the ground. A man sits among them, and thin trees stand behind"
+      }
+    },
+    {
+      "id": "south",
+      "chapter": "Rosin",
+      "title": "The forest moves on",
+      "scope": [
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1277,
+          15,
+          3372
+        ],
+        "target": [
+          1322,
+          2,
+          3328
+        ],
+        "fov": 62
+      },
+      "text": [
+        "When one state’s pines gave out, the trade moved to the next: South Carolina, Georgia, Florida, Alabama, Mississippi. North Carolina had once made almost all the rosin in America. By 1900 it made less than a tenth.",
+        "Before the Civil War, owners took enslaved people with them. James Grist had worked out one tract after another in North Carolina. In 1858 his firm opened a new business near Mobile, in Alabama. About a hundred enslaved people did the work, many of them brought from North Carolina.",
+        "The local history of 1900 says that Knight’s rosin came from North Carolina. If so, it came from the worn-out end of the trade. If not, the name may have stuck after the rosin began to come from somewhere else. We cannot tell which.",
+        "Officials in London were told. In 1907 the British consul at Savannah reported the “gradual but steady exhaustion of the pine trees”. Every year, he wrote, the untouched forests were “being more and more encroached upon”."
+      ],
+      "more": [
+        "The first bar is a share of the value of all these pine products. The other two count barrels of rosin only.",
+        "When the Civil War closed the southern ports, American rosin coming to Britain fell from about 30,000 tons in 1860 to about 2,400 tons in 1862, and the price in London doubled in three months. Soap makers bought from France instead. After the war they went back to the American South."
+      ],
+      "sources": [
+        "outland-2001",
+        "outland-1996",
+        "sargent-1884",
+        "census-1900",
+        "botj-1907",
+        "cust-4",
+        "economist-1862"
+      ],
+      "compare": {
+        "title": "North Carolina’s share of American output",
+        "unit": "per cent",
+        "rows": [
+          {
+            "label": "1860",
+            "value": 97
+          },
+          {
+            "label": "1880",
+            "value": 43
+          },
+          {
+            "label": "1900",
+            "value": 9
+          }
+        ]
+      },
+      "plate": {
+        "file": "pine-broken.webp",
+        "caption": "A young pine broken at the box, Georgia, about 1902.",
+        "credit": "C. H. Herty, US Bureau of Forestry Bulletin 40, 1903",
+        "alt": "A pine trunk snapped off close to the ground, with splintered wood and tall thin trees behind"
+      }
+    },
+    {
+      "id": "hands",
+      "chapter": "Rosin",
+      "title": "Who did the work",
+      "scope": [
+        "the-trade",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1277,
+          15,
+          3372
+        ],
+        "target": [
+          1322,
+          2,
+          3328
+        ],
+        "fov": 62
+      },
+      "text": [
+        "The government report does not give this man’s name.",
+        "Before the Civil War, most of this work was done by enslaved people. A traveller in North Carolina in the 1850s watched them cut boxes in the pines all winter, from November to March. In 1853 two of them, John and Albert, ran away from the turpentine work because they were “over worked and not well fed”.",
+        "So the American rosin in the soap that won John Knight his medal in 1851 was very probably the product of slavery.",
+        "Slavery ended in 1865, but forced work did not. Florida hired out its prisoners to turpentine camps. One camp captain wrote that very few of them “were able to stand the exhausting labor”. Elsewhere, employers held Black workers by debts they could never work off."
+      ],
+      "more": [
+        "The catalogue of 1851 says “American rosin” and does not name a state. The link to slavery is our reading of where American rosin then came from: North Carolina made 96 per cent of it in 1840.",
+        "By the 1850s, big owners controlled more and more of the trade. Some held more than a hundred enslaved workers.",
+        "The camp captain, J. C. Powell, helped to run the system and is not a neutral witness. The admission about debt comes from a book written for the industry in 1921."
+      ],
+      "sources": [
+        "olmsted-1856",
+        "outland-1996",
+        "outland-2001",
+        "powell-1891",
+        "gamble-1921",
+        "clifford-2021"
+      ],
+      "plate": {
+        "file": "pine-box.webp",
+        "caption": "Cutting a box in the foot of a longleaf pine, Georgia, about 1902.",
+        "credit": "C. H. Herty, US Bureau of Forestry Bulletin 40, 1903",
+        "alt": "A Black man in overalls and a hat swings a long axe at the foot of a large pine, in front of a wooden house"
+      }
+    },
+    {
+      "id": "seed",
+      "chapter": "Cotton seed",
+      "title": "Cotton seed",
+      "scope": [
+        "at-works",
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1266,
+          14,
+          3346
+        ],
+        "target": [
+          1310,
+          9,
+          3312
+        ],
+        "fov": 62
+      },
+      "text": [
+        "The works did not only buy fat. It pressed its own. The building beside the wharf stored cotton seed, which the plan shows coming in from the river along a covered “seed band alley”, probably a moving belt.",
+        "Inside, the seed was crushed for its oil to make soft soap. What was left was squeezed into cakes to feed cattle.",
+        "The seed was Egyptian, “the best”, according to the local history of 1900. In 1888 the works could press 400 tons of seed a week."
+      ],
+      "more": [
+        "At that rate, all year, the works would have pressed about 20,000 tons. For comparison, 41,150 tons of cotton seed came into London, for all its mills, in the first eleven months of 1900. We do not know how much Knight’s really used.",
+        "Britain imported 20,034 tons of cotton seed in 1861 and 437,140 tons in 1901. In 1896 nine tenths of it came from Egypt.",
+        "In 1910 the managing director wrote that the firm crushed oil seeds “on a large scale”."
+      ],
+      "sources": [
+        "goad-g36-1",
+        "crouch-1900",
+        "clifford-2021",
+        "economist-1900",
+        "imports",
+        "economist-1910-hope"
+      ],
+      "mark": {
+        "text": "Cotton seed",
+        "at": [
+          1308,
+          15,
+          3314
+        ]
+      },
+      "picture": {
+        "file": "plan-seed.webp",
+        "caption": "The cotton seed and cake store, May 1900.",
+        "credit": "British Library",
+        "alt": "Detail of the insurance plan showing the cotton seed store"
+      },
+      "next": "See how the trade began"
+    },
+    {
+      "id": "fever",
+      "chapter": "Cotton seed",
+      "title": "“A real cotton fever”",
+      "scope": [
+        "the-trade",
+        "into-britain"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Before 1861 most of Lancashire’s cotton came from the American South, where enslaved people grew it. The Civil War cut off that cotton, just as it cut off American rosin. Mill owners looked for another supply, and prices soared.",
+        "Egypt answered. A later book on the trade called it “a real cotton fever”. For the sake of cotton, it said, “all other agricultural products were abandoned”.",
+        "With every pound of cotton came about two pounds of seed. Oil mills at Marseilles had learned in the 1850s how to press it and clean the oil. British mills took it up, and soon most of Egypt’s seed was coming here.",
+        "It came by the shipload. In 1899 a steamer called the Dunmore reached Hull from Alexandria with 4,311 tons of cargo. All but 73 tons was cotton seed. One such ship would have kept Knight’s presses busy for about ten weeks."
+      ],
+      "more": [
+        "The bars count cotton seed from every country. In 1896 nine tenths of it was Egyptian.",
+        "The ten weeks is our sum, at 400 tons a week. Hull was the centre of the trade. Knight’s seed came to its own wharf, and we have not found the names of the ships."
+      ],
+      "sources": [
+        "schanz-1913",
+        "cotton-1913",
+        "hull-1899",
+        "imports"
+      ],
+      "compare": {
+        "title": "Cotton seed imported by Britain",
+        "unit": "tons a year",
+        "rows": [
+          {
+            "label": "1861",
+            "value": 20034
+          },
+          {
+            "label": "1901",
+            "value": 437140
+          }
+        ]
+      },
+      "plate": {
+        "file": "cotton-camels.webp",
+        "caption": "Cotton arriving at a ginning factory in Egypt, about 1912.",
+        "credit": "Report of the International Federation of Master Cotton Spinners, 1913",
+        "alt": "Camels loaded with great round sacks of cotton stand outside a factory, with men in robes beside them"
+      }
+    },
+    {
+      "id": "pickers",
+      "chapter": "Cotton seed",
+      "title": "Who picked it",
+      "scope": [
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "About 1912, a man carries a sack of cotton up into a ginning factory, where machines will pull the fibre from the seed. The sacks weighed as much as 400 pounds. The fibre went to spinners. The seed went to mills like the one at Silvertown.",
+        "The photograph is from a report written for the owners of cotton mills. The picking, it says, was done by children, boys and girls, and by old people. Each group of ten or twelve children had an overseer. “I have seen some of them using their lashes amongst the children who had left cotton on the plants,” the writer noted. A child picked about 30 pounds a day.",
+        "The same report describes Egypt’s ginning factories in the busy season after the harvest. Children of 13 or 14 fed the machines, on a day of 16 hours, and some of the overseers used a lash there too. The law would not have allowed those hours in the Lancashire mills that spun Egypt’s cotton. Parliament had limited the working day of children in British textile mills since 1833.",
+        "The writer complained that all this carrying was old-fashioned and wasted money. About the lash he made no complaint."
+      ],
+      "more": [
+        "An Egyptian law of 1909 said that no child under 13 could work in a ginning factory. The report does not say whether it limited their hours.",
+        "The writer adds that the children in the ginning factories did not work without a break for all 16 hours.",
+        "This is Egypt twelve years after the yard you are standing in. We have not found an account as full as this from 1900."
+      ],
+      "sources": [
+        "cotton-1913",
+        "factory-act-1833"
+      ],
+      "plate": {
+        "file": "cotton-bale.webp",
+        "caption": "Carrying cotton into a ginning factory, Egypt, about 1912.",
+        "credit": "Report of the International Federation of Master Cotton Spinners, 1913",
+        "alt": "A barefoot man bends under a sack of cotton bigger than he is, walking up a plank beside a factory wall"
+      }
+    },
+    {
+      "id": "egypt",
+      "chapter": "Cotton seed",
+      "title": "“Deeply sunk in debt”",
+      "scope": [
+        "place-like-this",
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Cotton seed was what remained when the mills of Lancashire had taken the cotton. Most of the crop was grown by the fellahin, Egypt’s farming people.",
+        "British troops occupied Egypt in 1882. The next March, The Economist summed up what a British inquiry had found: “The Egyptian fellah is deeply sunk in debt.” Farmers’ land was mortgaged to European finance houses for five million pounds. They owed at least three or four million more to village moneylenders.",
+        "Thirty years on it had not ended. A book on Egyptian cotton in 1913 said that “a large number of fellahs are annually sold up”, because of taxes and what they paid on loans.",
+        "Oil that fried fish, and soft soap that scrubbed floors, began in fields like theirs."
+      ],
+      "more": [
+        "Even the seed they planted could be a debt. The government sold small farmers good seed on credit and collected the money with the taxes after the harvest.",
+        "These are the words of British and European observers. We have not yet found a farmer’s own account."
+      ],
+      "sources": [
+        "economist-1883",
+        "schanz-1913",
+        "crouch-1900"
+      ],
+      "map": {
+        "place": "egypt"
+      }
+    },
+    {
+      "id": "cake",
+      "chapter": "Cotton seed",
+      "title": "Oil, cake and cows",
+      "scope": [
+        "at-works",
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1266,
+          14,
+          3346
+        ],
+        "target": [
+          1310,
+          9,
+          3312
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Most of a cotton seed is not oil. When the presses at Silvertown had done their work, the greater part of every ton was still there, squeezed into hard flat cakes. The insurance plan marks a store for them beside the seed.",
+        "The cakes were cattle food. They went to farms and became milk, butter and beef. When war broke out in 1914, Denmark, which sent much of its butter to Britain, made sure of its supply. By the next February it had bought over 300,000 tons of cotton-seed cake.",
+        "So a field in Egypt could clothe someone in Lancashire, scrub a floor in London and feed a cow in Denmark. And when the cow was killed, there was tallow."
+      ],
+      "more": [
+        "The figures are for an American ton of 2,000 pounds. British mills pressed Egyptian seed with the husk still on, so their cakes held the husks as well. We have found no figures for Silvertown.",
+        "We know that Knight’s made cake, but not which farms bought it."
+      ],
+      "sources": [
+        "goad-g36-1",
+        "crouch-1900",
+        "lamborn-1906",
+        "economist-1915"
+      ],
+      "compare": {
+        "title": "What an American mill got from a ton of seed",
+        "unit": "pounds",
+        "rows": [
+          {
+            "label": "Husks",
+            "value": 800
+          },
+          {
+            "label": "Cake",
+            "value": 750
+          },
+          {
+            "label": "Oil",
+            "value": 300
+          }
+        ]
+      }
+    },
+    {
+      "id": "soap",
+      "chapter": "The soap house",
+      "title": "Sixteen great pans",
+      "scope": [
+        "at-works"
+      ],
+      "view": {
+        "position": [
+          1318,
+          42,
+          3408
+        ],
+        "target": [
+          1366,
+          6,
+          3340
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Here everything met. The plan shows sixteen round pans, each nearly four metres across, set in brick on iron columns and heated by steam. If each was boiled once a week, together they made 180 to 270 tons of soap.",
+        "Fat, rosin and caustic soda went in. After days of boiling, the soap was run into tall frames to set. Each held about half a ton, and by our estimate hundreds stood here at once. Then it was cut into bars, stamped and packed."
+      ],
+      "more": [
+        "The weekly figure is our estimate, from the size of the pans on the plan and a trade manual of 1894. It fits the 200 to 300 tons reported in 1888."
+      ],
+      "sources": [
+        "goad-g36-1",
+        "wright-1894",
+        "clifford-2021"
+      ],
+      "mark": {
+        "text": "Soap house",
+        "at": [
+          1350,
+          23,
+          3324
+        ]
+      },
+      "picture": {
+        "file": "plan-soap.webp",
+        "caption": "Two rows of round boiling pans in the soap house, with the glycerine houses below.",
+        "credit": "British Library",
+        "alt": "Detail of the insurance plan showing the soap house"
+      }
+    },
+    {
+      "id": "people",
+      "chapter": "The soap house",
+      "title": "Five hundred hands",
+      "scope": [
+        "at-works",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1482,
+          24,
+          3312
+        ],
+        "target": [
+          1428,
+          4,
+          3268
+        ],
+        "fov": 62
+      },
+      "text": [
+        "About 500 people worked for Knight’s in 1900, with 80 to 90 horses. The plan shows two mess rooms, stores of straw and fodder, a smithy, a cooperage for the barrels, and a fire brigade of sixteen men and a captain.",
+        "Many of the workers were very young. In the borough’s oil, grease and soap works, 428 of the 520 women and girls were under twenty.",
+        "The managers and shareholders did well. In 1911 the firm reported a profit of £46,189, and said it hoped to give its workers three weeks’ extra wages."
+      ],
+      "more": [
+        "The figures for women and girls are from a study published in 1907. They cover all such works in the borough, not this one alone."
+      ],
+      "sources": [
+        "crouch-1900",
+        "goad-g36-1",
+        "howarth-1907",
+        "economist-1911"
+      ],
+      "mark": {
+        "text": "Mess room",
+        "at": [
+          1427,
+          12,
+          3262
+        ]
+      },
+      "gaps": [
+        "A worker’s own words. A memoir names Knight’s; permission is needed to quote it."
+      ]
+    },
+    {
+      "id": "margarine",
+      "chapter": "What went out",
+      "title": "Margarine",
+      "scope": [
+        "at-works",
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1420,
+          48,
+          3232
+        ],
+        "target": [
+          1368,
+          4,
+          3288
+        ],
+        "fov": 62
+      },
+      "text": [
+        "The plan marks a room for “margarine drying” beside the fat house. A soap works was also a food works.",
+        "The best beef fat was pressed until the oil ran out. The hard part became candles. The oil, says the local history, was “sent abroad to be made into oleomargarine”. Cotton-seed oil was used for frying fish, and in France and Holland for butter substitute.",
+        "Holland churned such oils with milk, and shipped the result back. In 1893 Britain imported 65 million kilograms of margarine. Sixty million came from the Netherlands. An American consul in Rotterdam had noted who ate it. Britain’s cities, like Belgium’s and Germany’s, were full of “workpeople earning small wages, to whom cheap food is essential”.",
+        "Forty years later margarine was still what people ate when they could afford nothing better. In Down and Out in Paris and London, published in 1933, George Orwell described men who tramped from one workhouse to the next around London and lived on bread and margarine. He called it “this filthy imitation of food”. Of his own hungry weeks in Paris he wrote that “a man who has gone even a week on bread and margarine is not a man any longer, only a belly with a few accessory organs”.",
+        "So the same fat could wash a family’s shirts, light its room and be spread on its bread."
+      ],
+      "more": [
+        "No source follows a cask from Silvertown to Holland and back. In 1891 the English oil was a small part of the trade: four fifths of the beef oil sent to Holland was American.",
+        "Until 1887 margarine was often sold in British shops as butter, at the price of butter. A law that year made sellers use its real name.",
+        "Knight’s is not named in Orwell’s book, and by the 1930s much of Britain’s margarine was made from other fats, such as whale oil.",
+        "In 1910 the managing director told The Economist, “we melt and refine fats for edible purposes”. The firm’s good results that year, he said, had not come from its soap departments."
+      ],
+      "sources": [
+        "goad-g36-1",
+        "crouch-1900",
+        "botj-1894",
+        "botj-1891",
+        "economist-1887",
+        "economist-1910-hope",
+        "orwell-1933"
+      ],
+      "mark": {
+        "text": "Fat house: margarine",
+        "at": [
+          1391,
+          16,
+          3304
+        ]
+      },
+      "picture": {
+        "file": "plan-margarine.webp",
+        "caption": "The fat house, with “Margarine drying” on its left side, May 1900.",
+        "credit": "British Library",
+        "alt": "Detail of the insurance plan showing the fat house, with a row of small round pans"
+      }
+    },
+    {
+      "id": "glycerine",
+      "chapter": "What went out",
+      "title": "From soap to dynamite",
+      "scope": [
+        "at-works",
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1335,
+          30,
+          3420
+        ],
+        "target": [
+          1372,
+          6,
+          3352
+        ],
+        "fov": 62
+      },
+      "text": [
+        "When fat becomes soap, it gives up a clear, sweet syrup: glycerine. For years soap makers let it run down the drain.",
+        "Then chemists found that glycerine and acid make nitroglycerine, the explosive in dynamite. By 1900 Knight’s had two glycerine houses. The local history says that what “formerly was allowed to run to waste” was now “used in the production of nitro-glycerine and dynamite”.",
+        "Every ton of soap left about a hundredweight of glycerine. A works making 200 tons a week could have supplied enough for about 20 tons of dynamite a week.",
+        "By 1910 the glycerine from soap and candles could not keep up. The Nobel dynamite companies told their shareholders that its price had doubled."
+      ],
+      "more": [
+        "Twenty tons is our sum, from an official rule of thumb and a manual on explosives. It is what the works might have supplied, not what it did. We do not know who bought its glycerine.",
+        "Nothing we have found says that Knight’s made explosives itself."
+      ],
+      "sources": [
+        "crouch-1900",
+        "goad-g36-1",
+        "munitions-7",
+        "sanford-1906",
+        "economist-1910-nobel"
+      ],
+      "mark": {
+        "text": "Glycerine houses",
+        "at": [
+          1375,
+          14,
+          3356
+        ]
+      },
+      "picture": {
+        "file": "plan-glycerine.webp",
+        "caption": "The two glycerine houses, with the acid house between them, May 1900.",
+        "credit": "British Library",
+        "alt": "Detail of the insurance plan showing two buildings marked Glycerine house and one marked Acid house"
+      },
+      "next": "See what dynamite was for"
+    },
+    {
+      "id": "gold",
+      "chapter": "What went out",
+      "title": "Gold",
+      "scope": [
+        "the-trade",
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1335,
+          30,
+          3420
+        ],
+        "target": [
+          1372,
+          6,
+          3352
+        ],
+        "fov": 62
+      },
+      "text": [
+        "Dynamite opened mines, cut railways through hills and dug harbours. One of its greatest customers was the gold field of the Transvaal, in southern Africa.",
+        "In 1898 the mines there used more than 250,000 cases of dynamite and blasting gelatine. They paid £1,266,243 for it. After wages, nothing cost them more.",
+        "About 89,000 African miners and 11,000 white miners worked with it.",
+        "Much of the gold came to London. Some of the explosive that freed it from the rock had begun as fat, in a soap pan somewhere."
+      ],
+      "more": [
+        "We cannot say that any of Knight’s glycerine went to the Transvaal. Much of the dynamite was made there, near Johannesburg, by a company with a monopoly. The mine owners’ anger at its prices was one of their grievances in the years before the South African War of 1899."
+      ],
+      "sources": [
+        "botj-1899"
+      ],
+      "map": {
+        "place": "transvaal"
+      }
+    },
+    {
+      "id": "war",
+      "chapter": "War",
+      "title": "Bread or shells",
+      "scope": [
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1335,
+          30,
+          3420
+        ],
+        "target": [
+          1372,
+          6,
+          3352
+        ],
+        "fov": 62
+      },
+      "text": [
+        "In war, nitroglycerine is one of the main parts of cordite, which fires shells and bullets. On 5 August 1915 the government took “the whole production” of glycerine in the United Kingdom. What had once gone down soap makers’ drains was now a war supply.",
+        "It could only be made if there was fat to boil. German submarines were sinking the ships that carried it. By the end of 1917 there was not enough for both soap and margarine.",
+        "The Ministry of Food said that margarine makers must come first. That would have cut glycerine by nearly half. In January 1918 Winston Churchill, the Minister of Munitions, took the question to the Cabinet. In effect it was this: should the country’s fat feed its people or fire its guns?",
+        "More ships got through, and the Cabinet did not have to choose."
+      ],
+      "more": [
+        "The order covered every maker, but no source we have found names Knight’s."
+      ],
+      "sources": [
+        "munitions-7"
+      ]
+    },
+    {
+      "id": "explosion",
+      "chapter": "War",
+      "title": "19 January 1917",
+      "scope": [
+        "place-like-this"
+      ],
+      "view": {
+        "position": [
+          1500,
+          60,
+          3430
+        ],
+        "target": [
+          1985,
+          10,
+          3275
+        ],
+        "fov": 50
+      },
+      "text": [
+        "Look along the river. The works ahead is Brunner Mond’s. In 1900 it made caustic soda, the other thing that soap needs.",
+        "It had been closed since 1912. In 1915 the government pressed the company to purify TNT there, among crowded streets. The company was reluctant. A chemist who devised the process remembered warning that the plant would blow up sooner or later. He was told “it was worth the risk”.",
+        "On the evening of 19 January 1917 it caught fire and exploded. Sixty-nine people were killed at once and four more died in hospital. Streets of small houses were destroyed.",
+        "TNT is not made from glycerine, and this was not Knight’s doing. But the war had reached for both trades: soap for its glycerine, and an idle soda works for its buildings. The people who paid for it lived next door."
+      ],
+      "more": [
+        "TNT was made from toluene, which came from coal tar and petroleum.",
+        "We have found no record of what the explosion did to Knight’s, about 600 metres away, or of whether Brunner Mond’s soda was ever sold there.",
+        "The chemist, F. A. Freeth, was writing in 1964, long after the event. The official report was kept from the public in 1917, because it might help the enemy."
+      ],
+      "sources": [
+        "munitions-10",
+        "butler-2017",
+        "newcastle-1917",
+        "vch"
+      ],
+      "mark": {
+        "text": "Brunner Mond’s",
+        "at": [
+          1985,
+          26,
+          3275
+        ]
+      }
+    },
+    {
+      "id": "return",
+      "title": "Back to the river",
+      "scope": [
+        "at-works",
+        "the-trade"
+      ],
+      "view": {
+        "position": [
+          1150,
+          150,
+          3500
+        ],
+        "target": [
+          1400,
+          20,
+          3300
+        ],
+        "fov": 66
+      },
+      "text": [
+        "The judges who gave John Knight his medal thought that soap measured a nation’s “wealth and civilization”. By that measure, they argued, Britain came first.",
+        "They did not measure what it cost elsewhere. Animals were boiled down for their fat on the steppe, the Pampas, the Great Plains and the grasslands of Australia, and peoples were pushed off much of that land. The pine forests of the American South were used up, and many people were forced to work in them. In Egypt, farmers sank into debt and children picked the cotton. In Silvertown, many of the workers were girls and young women.",
+        "Nor did it end in the soap dish. It went on into candles and margarine, dynamite and cordite.",
+        "A buyer of Primrose soap had little chance of knowing any of this. It is still hard to see. Much of today’s soap begins as palm oil, some of it from land where forest stood not long ago."
+      ],
+      "more": [
+        "The lines point the way each cargo came or went. Solid lines are goods that a source places at this works. Broken lines are where Britain’s tallow came from: we cannot say whose reached this yard."
+      ],
+      "sources": [
+        "clifford-2021",
+        "crouch-1900"
+      ],
+      "lines": [
+        "resin",
+        "seed",
+        "tallow-russia",
+        "tallow-river-plate",
+        "tallow-australasia",
+        "oil-out"
+      ],
+      "chapter": "The way back"
+    },
+    {
+      "id": "reading",
+      "chapter": "The way back",
+      "title": "Further reading",
+      "scope": [],
+      "view": {
+        "position": [
+          1150,
+          150,
+          3500
+        ],
+        "target": [
+          1400,
+          20,
+          3300
+        ],
+        "fov": 66
+      },
+      "text": [
+        "This story grew out of an article and a book. The article and a number of the works below are free to read. The books are in libraries or for sale."
+      ],
+      "more": [],
+      "sources": [],
+      "reading": [
+        {
+          "title": "Where this story comes from",
+          "items": [
+            {
+              "citation": "Jim Clifford, “London’s Soap Industry and the Development of Global Ghost Acres in the Nineteenth Century”, Environment and History 27:3 (2021)",
+              "url": "https://doi.org/10.17613/7q2w-eb32",
+              "free": true
+            },
+            {
+              "citation": "Jim Clifford, West Ham and the River Lea: A Social and Environmental History of London’s Industrialized Marshland, 1839–1914 (UBC Press, 2017)",
+              "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea"
+            },
+            {
+              "citation": "Jim Clifford, British Tallow Imports Database, 1800–1901 (2019)",
+              "url": "https://doi.org/10.5281/zenodo.3581823",
+              "free": true
+            }
+          ]
+        },
+        {
+          "title": "Silvertown and its workers",
+          "items": [
+            {
+              "citation": "John Tully, Silvertown: The Lost Story of a Strike That Shook London and Helped Launch the Modern Labor Movement (Monthly Review Press, 2014)",
+              "url": "https://monthlyreview.org/9781583674345/"
+            },
+            {
+              "citation": "“West Ham: Industries”, in A History of the County of Essex, volume 6 (Victoria County History, 1973)",
+              "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89",
+              "free": true
+            },
+            {
+              "citation": "A. P. Crouch, Silvertown and Neighbourhood (1900)",
+              "url": "https://commons.wikimedia.org/wiki/File:Silvertown_and_neighbourhood_(including_East_and_West_Ham)_-_a_retrospect_(IA_silvertownneighb00crourich).pdf",
+              "free": true
+            }
+          ]
+        },
+        {
+          "title": "Soap",
+          "items": [
+            {
+              "citation": "Brian Lewis, So Clean: Lord Leverhulme, Soap and Civilization (Manchester University Press, 2008)"
+            },
+            {
+              "citation": "Anne McClintock, Imperial Leather: Race, Gender, and Sexuality in the Colonial Contest (Routledge, 1995)"
+            },
+            {
+              "citation": "A. E. Musson, Enterprise in Soap and Chemicals: Joseph Crosfield & Sons, Limited, 1815–1965 (Manchester University Press, 1965)"
+            }
+          ]
+        },
+        {
+          "title": "Tallow and the grasslands",
+          "items": [
+            {
+              "citation": "David Moon, The Plough that Broke the Steppes: Agriculture and Environment on Russia’s Grasslands, 1700–1914 (Oxford University Press, 2013)",
+              "url": "https://doi.org/10.1093/acprof:oso/9780199556434.001.0001"
+            },
+            {
+              "citation": "Andrew C. Isenberg, The Destruction of the Bison: An Environmental History, 1750–1920 (Cambridge University Press, 2000)",
+              "url": "https://doi.org/10.1017/cbo9780511549861"
+            },
+            {
+              "citation": "William Cronon, Nature’s Metropolis: Chicago and the Great West (W. W. Norton, 1991)"
+            },
+            {
+              "citation": "Rebecca Jones, Slow Catastrophes: Living with Drought in Australia (Monash University Publishing, 2017)"
+            }
+          ]
+        },
+        {
+          "title": "Rosin and the pine forests",
+          "items": [
+            {
+              "citation": "Robert B. Outland III, Tapping the Pines: The Naval Stores Industry in the American South (Louisiana State University Press, 2004)",
+              "url": "https://lsupress.org/9780807173886/tapping-the-pines/"
+            },
+            {
+              "citation": "Robert B. Outland, “Suicidal Harvest: The Self-Destruction of North Carolina’s Naval Stores Industry”, The North Carolina Historical Review 78:3 (2001)"
+            },
+            {
+              "citation": "Robert B. Outland III, Another New South: Patterns of Continuity in the Southern Naval Stores Industry (PhD thesis, Louisiana State University, 1999)",
+              "url": "https://doi.org/10.31390/gradschool_disstheses.7117",
+              "free": true
+            }
+          ]
+        },
+        {
+          "title": "Cotton and palm oil",
+          "items": [
+            {
+              "citation": "Sven Beckert, Empire of Cotton: A New History of Global Capitalism (Allen Lane, 2014)"
+            },
+            {
+              "citation": "E. R. J. Owen, Cotton and the Egyptian Economy, 1820–1914 (Oxford University Press, 1969)"
+            },
+            {
+              "citation": "Martin Lynn, Commerce and Economic Change in West Africa: The Palm Oil Trade in the Nineteenth Century (Cambridge University Press, 1997)",
+              "url": "https://doi.org/10.1017/cbo9780511582035"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "id": "resin",
+      "goods": "resin",
+      "label": "Resin from North Carolina",
+      "owner": null,
+      "links": [
+        {
+          "order": 1,
+          "from": "north-carolina",
+          "to": "silvertown",
+          "mode": "sea",
+          "standing": "printed",
+          "applies_to": "this-firm",
+          "sources": [
+            "crouch-1900"
+          ]
+        }
+      ],
+      "stop": "resin",
+      "name_at": 0.045
+    },
+    {
+      "id": "seed",
+      "goods": "cotton seed",
+      "label": "Cotton seed from Egypt",
+      "owner": null,
+      "links": [
+        {
+          "order": 1,
+          "from": "egypt",
+          "to": "silvertown",
+          "mode": "sea",
+          "standing": "printed",
+          "applies_to": "this-firm",
+          "sources": [
+            "crouch-1900"
+          ]
+        }
+      ],
+      "stop": "seed",
+      "name_at": 0.08
+    },
+    {
+      "id": "tallow-russia",
+      "goods": "tallow",
+      "label": "Tallow from Russia, until the 1860s",
+      "owner": null,
+      "links": [
+        {
+          "order": 1,
+          "from": "russia",
+          "to": "silvertown",
+          "mode": "sea",
+          "standing": "inferred",
+          "applies_to": "the-trade",
+          "sources": [
+            "imports"
+          ],
+          "note": "National figures. No source ties it to this firm."
+        }
+      ],
+      "stop": "steppe",
+      "name_at": 0.3
+    },
+    {
+      "id": "tallow-australasia",
+      "goods": "tallow",
+      "label": "Tallow from Australia and New Zealand",
+      "owner": null,
+      "links": [
+        {
+          "order": 1,
+          "from": "australasia",
+          "to": "silvertown",
+          "mode": "sea",
+          "standing": "inferred",
+          "applies_to": "the-trade",
+          "sources": [
+            "imports"
+          ],
+          "note": "National figures. No source ties it to this firm."
+        }
+      ],
+      "stop": "bourke",
+      "name_at": 0.13
+    },
+    {
+      "id": "oil-out",
+      "goods": "cotton-seed oil",
+      "label": "Oil out to Holland",
+      "owner": null,
+      "out": true,
+      "links": [
+        {
+          "order": 1,
+          "from": "silvertown",
+          "to": "holland",
+          "mode": "sea",
+          "standing": "printed",
+          "applies_to": "this-firm",
+          "sources": [
+            "crouch-1900"
+          ]
+        }
+      ],
+      "stop": "margarine",
+      "name_at": 0.33
+    },
+    {
+      "id": "tallow-river-plate",
+      "goods": "tallow",
+      "label": "Tallow from the River Plate",
+      "owner": null,
+      "links": [
+        {
+          "order": 1,
+          "from": "river-plate",
+          "to": "silvertown",
+          "mode": "sea",
+          "standing": "inferred",
+          "applies_to": "the-trade",
+          "sources": [
+            "imports"
+          ],
+          "note": "National figures. No source ties it to this firm."
+        }
+      ],
+      "stop": "pampas",
+      "name_at": 0.09
+    }
+  ],
+  "map": {
+    "to": "london"
+  },
+  "sources": {
+    "clifford-2021": {
+      "citation": "Jim Clifford, “London’s Soap Industry and the Development of Global Ghost Acres in the Nineteenth Century”, Environment and History 27:3 (2021)",
+      "url": "https://doi.org/10.3197/096734019X15463432086982",
+      "checked": "secondary"
+    },
+    "goad-g36-1": {
+      "citation": "Goad insurance plan, May 1900, sheet G36 (British Library)",
+      "checked": "scan"
+    },
+    "crouch-1900": {
+      "citation": "A. P. Crouch, Silvertown and Neighbourhood (1900), pp. 86 to 87",
+      "url": "https://commons.wikimedia.org/wiki/File:Silvertown_and_neighbourhood_(including_East_and_West_Ham)_-_a_retrospect_(IA_silvertownneighb00crourich).pdf",
+      "checked": "scan"
+    },
+    "imports": {
+      "citation": "British Imports Database: the customs ledgers and annual returns of trade",
+      "checked": "transcription"
+    },
+    "natural-earth": {
+      "citation": "Map outline: Natural Earth",
+      "url": "https://www.naturalearthdata.com/",
+      "checked": "scan"
+    },
+    "commons-tallow": {
+      "citation": "House of Commons papers on tallow imported, 1825 (009633), pp. 2 to 5, and 1828 (011166), p. 10, from the figures in Clifford (2021)",
+      "checked": "secondary"
+    },
+    "mortimer-1810": {
+      "citation": "Thomas Mortimer, A General Dictionary of Commerce, Trade, and Manufactures (1810), quoted in Clifford (2021)",
+      "checked": "secondary"
+    },
+    "sears-1855": {
+      "citation": "Robert Sears, An Illustrated Description of the Russian Empire (New York, 1855), pp. 241 to 244 and 251",
+      "url": "https://archive.org/details/illustrateddescr00searrich",
+      "checked": "transcription"
+    },
+    "economist-1854": {
+      "citation": "The Economist, 29 July 1854, p. 826, and 25 November 1854, p. 1301",
+      "checked": "transcription"
+    },
+    "economist-1888": {
+      "citation": "The Economist, 18 February 1888, review of trade in 1887",
+      "checked": "transcription"
+    },
+    "vidal-1820": {
+      "citation": "Emeric Essex Vidal, Picturesque Illustrations of Buenos Ayres and Monte Video (1820), pp. 35 to 40",
+      "url": "https://archive.org/details/picturesqueillus00vida",
+      "checked": "transcription"
+    },
+    "mulhall-1892": {
+      "citation": "M. G. and E. T. Mulhall, Handbook of the River Plate (1892), p. 93",
+      "url": "https://archive.org/details/handbookofriverp00mulhuoft",
+      "checked": "transcription"
+    },
+    "bison-1892": {
+      "citation": "Photograph of bison skulls, about 1892, Burton Historical Collection, Detroit Public Library",
+      "checked": "scan"
+    },
+    "sydney-mail-1894": {
+      "citation": "“The Bourke Meat-Preserving Company, Limited”, Sydney Mail, 24 March 1894, quoted in Clifford (2021)",
+      "checked": "secondary"
+    },
+    "bourke-study-2019": {
+      "citation": "OzArk Environmental & Heritage Management, Bourke Shire Aboriginal Heritage Study, final draft for Bourke Shire Council (January 2019), pp. 9 and 40 to 42",
+      "url": "https://bourke.nsw.gov.au/wp-content/uploads/2019/02/Bourke-Shire-Aboriginal-Heritage-Study-Draft-2019.pdf",
+      "checked": "secondary"
+    },
+    "visit-bourke": {
+      "citation": "Indigenous Culture, Visit Bourke, Bourke Shire",
+      "url": "https://visitbourke.com.au/history/indigenous-culture",
+      "checked": "secondary"
+    },
+    "queenslander-1898": {
+      "citation": "The Queenslander, 22 October 1898, p. 793, State Library of Queensland",
+      "checked": "scan"
+    },
+    "argus-1894": {
+      "citation": "“Queensland”, The Argus (Melbourne), 10 March 1894, quoted in Clifford (2021)",
+      "checked": "secondary"
+    },
+    "orwell-1933": {
+      "citation": "George Orwell, Down and Out in Paris and London (London: Victor Gollancz, 1933), chapters 3 and 28",
+      "checked": "transcription"
+    },
+    "factory-act-1833": {
+      "citation": "Factories Regulation Act 1833 (3 & 4 Will. IV c. 103)",
+      "checked": "transcription"
+    },
+    "cotton-1913": {
+      "citation": "Official Report of the Visit of the Delegation of the International Federation of Master Cotton Spinners’ and Manufacturers’ Associations to Egypt (1913), pp. 146 and 160 to 165",
+      "url": "https://archive.org/details/officialreport00inte",
+      "checked": "transcription"
+    },
+    "hull-1899": {
+      "citation": "Report on Hull in 1899, Commercial Relations of the United States (1900), p. 910",
+      "checked": "transcription"
+    },
+    "lamborn-1906": {
+      "citation": "L. L. Lamborn, Modern Soaps, Candles and Glycerin (1906), p. 61",
+      "url": "https://archive.org/details/modernsoapscandl00lambrich",
+      "checked": "transcription"
+    },
+    "economist-1915": {
+      "citation": "The Economist, 3 April 1915, p. 669",
+      "checked": "transcription"
+    },
+    "mcculloch-1835": {
+      "citation": "J. R. McCulloch, A Dictionary of Commerce (1835), p. 1071",
+      "checked": "transcription"
+    },
+    "economist-1848": {
+      "citation": "The Economist, 29 January 1848, p. 122",
+      "checked": "transcription"
+    },
+    "economist-1853": {
+      "citation": "The Economist, 26 March 1853, p. 335",
+      "checked": "transcription"
+    },
+    "economist-1862": {
+      "citation": "The Economist, 14 June and 13 September 1862, prices current",
+      "checked": "transcription"
+    },
+    "economist-1883": {
+      "citation": "The Economist, 31 March 1883, p. 367, on Lord Dufferin’s report",
+      "checked": "transcription"
+    },
+    "economist-1887": {
+      "citation": "The Economist, 27 August 1887, p. 1093",
+      "checked": "transcription"
+    },
+    "economist-1894": {
+      "citation": "The Economist, 5 May 1894, p. 545",
+      "checked": "transcription"
+    },
+    "economist-1896": {
+      "citation": "The Economist, 9 May 1896, produce markets",
+      "checked": "transcription"
+    },
+    "economist-1900": {
+      "citation": "The Economist, 1 December 1900, p. 1713",
+      "checked": "transcription"
+    },
+    "economist-1910-hope": {
+      "citation": "Letters from J. W. Hope of John Knight, Limited, The Economist, 12 February 1910, p. 332, and 19 February 1910, p. 394",
+      "checked": "transcription"
+    },
+    "economist-1910-nobel": {
+      "citation": "Nobel-Dynamite Trust Company, The Economist, 4 June 1910, p. 1260",
+      "checked": "transcription"
+    },
+    "economist-1911": {
+      "citation": "John Knight, Limited, annual meetings, The Economist, 12 February 1910, p. 339, and 11 February 1911, pp. 280 to 281",
+      "checked": "transcription"
+    },
+    "botj-1891": {
+      "citation": "Board of Trade Journal, August 1891, pp. 122 to 123",
+      "checked": "transcription"
+    },
+    "botj-1894": {
+      "citation": "Board of Trade Journal, December 1894, pp. 647 to 648",
+      "checked": "transcription"
+    },
+    "botj-1891-tallow": {
+      "citation": "Board of Trade Journal, April 1891, “Tallow Trade of Russia”",
+      "checked": "transcription"
+    },
+    "returns-reexport": {
+      "citation": "Annual Statement of the Trade of the United Kingdom, exports of foreign and colonial merchandise, tallow and stearine, 1890, 1898 and 1899",
+      "checked": "transcription"
+    },
+    "botj-1897": {
+      "citation": "Board of Trade Journal, February 1897, p. 86",
+      "checked": "transcription"
+    },
+    "botj-1899": {
+      "citation": "Board of Trade Journal, September 1899, p. 271",
+      "checked": "transcription"
+    },
+    "botj-1907": {
+      "citation": "Board of Trade Journal, 25 April 1907, p. 35",
+      "checked": "transcription"
+    },
+    "handbook-1908": {
+      "citation": "W. H. Simmons and H. A. Appleton, The Handbook of Soap Manufacture (1908), p. 54",
+      "checked": "transcription"
+    },
+    "wright-1894": {
+      "citation": "C. R. Alder Wright, Animal and Vegetable Fixed Oils, Fats, Butters and Waxes (1894), pp. 431 to 437",
+      "checked": "transcription"
+    },
+    "gamble-1921": {
+      "citation": "Thomas Gamble (ed.), Naval Stores (Savannah, 1921), pp. 57 to 64 and 104",
+      "checked": "transcription"
+    },
+    "mohr-1897": {
+      "citation": "Charles Mohr, The Timber Pines of the Southern United States (US Division of Forestry, 1897), pp. 69 to 72",
+      "url": "https://archive.org/details/timberpinesofsou00mohr",
+      "checked": "transcription"
+    },
+    "ashe-1894": {
+      "citation": "W. W. Ashe, The Forests, Forest Lands, and Forest Products of Eastern North Carolina (1894), pp. 89 to 96",
+      "url": "https://archive.org/details/forestsforestlan00ashe",
+      "checked": "transcription"
+    },
+    "sargent-1884": {
+      "citation": "C. S. Sargent, Report on the Forests of North America (Tenth Census, 1884), p. 517",
+      "url": "https://archive.org/details/reportonforestso00sarguoft",
+      "checked": "transcription"
+    },
+    "census-1900": {
+      "citation": "Twelfth Census of the United States, 1900, vol. IX, p. 1006",
+      "checked": "transcription"
+    },
+    "cust-4": {
+      "citation": "Customs ledgers of imports, CUST 4, The National Archives",
+      "checked": "transcription"
+    },
+    "outland-1996": {
+      "citation": "Robert B. Outland III, “Slavery, Work, and the Geography of the North Carolina Naval Stores Industry”, Journal of Southern History 62 (1996), pp. 31 to 54",
+      "checked": "secondary"
+    },
+    "outland-2001": {
+      "citation": "Robert B. Outland, “Suicidal Harvest: The Self-Destruction of North Carolina’s Naval Stores Industry”, The North Carolina Historical Review 78, no. 3 (2001), pp. 309 to 344",
+      "checked": "secondary"
+    },
+    "olmsted-1856": {
+      "citation": "Frederick Law Olmsted, A Journey in the Seaboard Slave States (1856), pp. 338 to 347",
+      "url": "https://archive.org/details/cu31924089405967",
+      "checked": "transcription"
+    },
+    "powell-1891": {
+      "citation": "J. C. Powell, The American Siberia (1891), p. 17",
+      "url": "https://archive.org/details/americansiberiao00powe",
+      "checked": "transcription"
+    },
+    "kelly-1896": {
+      "citation": "Kelly’s suburban directory, 1896",
+      "checked": "transcription"
+    },
+    "schanz-1913": {
+      "citation": "Moritz Schanz, Cotton in Egypt and the Anglo-Egyptian Sudan (1913), pp. 14, 40, 61 and 94 to 95",
+      "checked": "transcription"
+    },
+    "howarth-1907": {
+      "citation": "Edward G. Howarth and Mona Wilson, West Ham: A Study in Social and Industrial Problems (1907), pp. 142 to 149",
+      "checked": "transcription"
+    },
+    "knight-1952": {
+      "citation": "The Life of John Knight (1952), a family history",
+      "checked": "secondary"
+    },
+    "munitions-7": {
+      "citation": "History of the Ministry of Munitions (1922), vol. VII, part I, pp. 54 to 55, and part IV, pp. 78 to 103",
+      "url": "https://archive.org/details/historyofministr0708grea",
+      "checked": "transcription"
+    },
+    "munitions-10": {
+      "citation": "History of the Ministry of Munitions (1922), vol. X, part IV, pp. 39 and 122 to 123",
+      "checked": "transcription"
+    },
+    "sanford-1906": {
+      "citation": "P. G. Sanford, Nitro-Explosives (1906), pp. 18 and 44",
+      "checked": "transcription"
+    },
+    "butler-2017": {
+      "citation": "T. Butler on the Silvertown explosion, History Workshop (2017), quoting the company’s account of 1923",
+      "checked": "secondary"
+    },
+    "newcastle-1917": {
+      "citation": "Home Office summary in the Newcastle Daily Journal, 28 March 1917",
+      "url": "https://opusculum.wordpress.com/2017/01/19/explosion-at-silvertown/",
+      "checked": "transcription"
+    },
+    "news-1859": {
+      "citation": "The Illustrated News of the World, 1859",
+      "checked": "scan"
+    },
+    "vch": {
+      "citation": "Victoria County History of Essex, vol. 6 (1973), pp. 76 to 89",
+      "checked": "secondary"
+    }
+  },
+  "chart": {
+    "series": "tallow.json",
+    "origins": {
+      "Russia": "#d28e05",
+      "Prussia": "#e24d8b",
+      "Australasia": "#338ced",
+      "United States": "#e76624",
+      "River Plate": "#00a888"
+    },
+    "marked_years": [
+      {
+        "year": 1834,
+        "title": "Knight is making soap at Wapping",
+        "text": "Almost all of Britain’s imported tallow is Russian. Herders on the steppe brought sheep to melting works outside Orenburg, and the tallow crossed Russia to its northern ports decades before a railway came near."
+      },
+      {
+        "year": 1851,
+        "title": "The prize medal",
+        "text": "Knight’s pale yellow soap wins at the Great Exhibition. Russia still sends two thirds of the tallow. Australia and the River Plate are now real rivals."
+      },
+      {
+        "year": 1855,
+        "title": "War with Russia",
+        "text": "Tallow sent directly from Russia falls to one ton in twenty. Two thirds now arrives by way of Prussia, which sent hardly any before or after the war. Much of it was probably Russian tallow taking another road.",
+        "standing": "inferred",
+        "note": "The returns say Prussia. That the tallow was Russian is our reading."
+      },
+      {
+        "year": 1866,
+        "title": "The last of the Russian years",
+        "text": "Russia still leads. Within a few years cattle plague, tariffs, falling prices and Russia’s own candle makers would all cut what it sent."
+      },
+      {
+        "year": 1876,
+        "title": "American cattle",
+        "text": "Cattle were driven on to the Great Plains from 1867, after the bison had been destroyed and as Indigenous peoples were pushed aside. The United States is now the largest supplier."
+      },
+      {
+        "year": 1881,
+        "title": "The first full year at Silvertown",
+        "text": "The new works opened in 1880. Half the tallow now comes from Australia and New Zealand."
+      },
+      {
+        "year": 1895,
+        "title": "The glut",
+        "text": "More tallow arrives than ever before, and it is cheaper. Sheep farmers in New South Wales boil down flocks the dry land cannot feed. Russia sends almost nothing. Britain now ships about 9,000 tons to Russia."
+      }
+    ]
+  }
+}

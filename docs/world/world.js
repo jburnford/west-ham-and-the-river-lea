@@ -11,6 +11,7 @@ import { chimneySmoke, cornerShade, dressMaterials, paneSizes, smokyLight, smoky
 import { createTrack } from './track.js';
 import { STORIES } from './stories.js';
 import { createLabels } from './labels.js';
+import { createStarts } from './starts.js';
 import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
 
 const $ = (s) => document.querySelector(s);
@@ -96,7 +97,7 @@ const state = { yaw: 184, pitch: -8, fov: 62 };
 // The page opens in flight. world/poster.jpg is this view: render it again (scripts/review_world.py) if this moves.
 const OPENING = { position: [70, 110, 130], target: [-185, 0, -13], fov: 62 };
 const BRIDGE = { yaw: 184, pitch: -8, fov: 62 };
-let world, walker, engine, labels;
+let world, walker, engine, labels, starts;
 const views = new Map();
 
 /* ---------- The reader: flying freely, or walking on the ground ---------- */
@@ -274,6 +275,16 @@ async function build() {
     lastFrame = 0,
     slow = 0,
     reflectAge = 99,
+    // Lines drawn to explain something (goods.js) are not in the landscape, so the water does not show them.
+    unreflected = (draw) => {
+      const drawn = scene.getObjectByName('explanation');
+      if (drawn) drawn.visible = false;
+      try {
+        draw();
+      } finally {
+        if (drawn) drawn.visible = true;
+      }
+    },
     settle = 0,
     streamedFrom = null,
     streamedAt = 0,
@@ -346,6 +357,27 @@ async function build() {
   field.position.y = -14; // below the deepest dock
   scene.add(field);
 
+  // Barrels, heaps and laden lighters about a works (stock.js), fetched as the reader comes near and hidden beyond.
+  const lift = () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
+    furnished = [{ id: 'knight', at: [1345, 3325] }];
+  function furnish(eye) {
+    for (const y of furnished) {
+      const near = Math.hypot(eye[0] - y.at[0], eye[2] - y.at[1]) < { full: 900, phone: 550, light: 350 }[tier];
+      if (y.stock) y.stock.group.visible = near;
+      else if (near && !y.asked) {
+        y.asked = true;
+        import('./stock.js')
+          .then(({ layOutStock }) => layOutStock({ THREE, scene, invalidate, lift }, y.id, tier))
+          .then((stock) => {
+            if (dead) return stock.dispose();
+            y.stock = stock;
+            reshade();
+          })
+          .catch((error) => console.warn('Yard stock not loaded:', error)); // the works stands without it
+      }
+    }
+  }
+
   const forward = new THREE.Vector3();
   function draw(now) {
     frame = 0;
@@ -384,6 +416,7 @@ async function build() {
     }
     // Rails and sleepers wait for the ground they lie on, so they do not hold up the opening.
     if (track && (tracking ||= stream.progress(260) >= 1)) track.look(eye);
+    furnish(eye);
     // The shadowed square follows the reader in steps, so shadows do not swim.
     const spot = [Math.round(eye[0] / 60) * 60, Math.round(eye[2] / 60) * 60];
     if (settings.shadow && (!shadowFrom || Math.hypot(spot[0] - shadowFrom[0], spot[1] - shadowFrom[1]) > 110)) {
@@ -395,19 +428,21 @@ async function build() {
     const moving = now - lastFrame < 120;
     // Each reflection is another drawing of the scene: while moving, refresh it every third frame.
     if (!flooded && (!moving || ++reflectAge >= 3)) {
-      stream.whileReflecting(eye, settings.reach, () => surfaces.reflect(camera));
+      stream.whileReflecting(eye, settings.reach, () => unreflected(() => surfaces.reflect(camera)));
       reflectAge = 0;
     }
     if (flooded && floodLayer && (!moving || ++reflectAge >= 3)) {
       floodLayer.tick(now / 1000);
-      stream.whileReflecting(eye, settings.reach, () => floodLayer.reflect(camera, stream.waterMeshes()));
+      stream.whileReflecting(eye, settings.reach, () =>
+        unreflected(() => floodLayer.reflect(camera, stream.waterMeshes()))
+      );
       reflectAge = 0;
     }
     clearTimeout(settle);
     if (moving && reflectAge) settle = setTimeout(invalidate, 160);
     if (corners) corners.render(scene, camera);
     else renderer.render(scene, camera);
-    labels?.place(camera, walker.mode === 'walk');
+    labels?.place(camera, walker.mode === 'walk', starts?.place(camera));
     // If the device cannot keep up, give up the corner shading, then spend fewer pixels, rather than drop frames.
     if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
     if (slow > 24 && corners) {
@@ -439,6 +474,7 @@ async function build() {
   function applyLevel(level) {
     stream.setLift(level - world.tide.low);
     for (const p of smoke) if (p.userData.tidal) p.position.y = level - world.tide.low;
+    for (const y of furnished) y.stock?.ride();
     surfaces.setTideLevel(level);
     reflectAge = 99;
   }
@@ -475,7 +511,7 @@ async function build() {
     settings,
     renderer,
     invalidate,
-    lift: () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
+    lift,
     async openTideFlood(name) {
       if (floodLayer) return floodLayer;
       const { createFlood } = await import('./flood-water.js');
@@ -513,6 +549,7 @@ async function build() {
       stream.dispose();
       if (corners) corners.dispose();
       if (track) track.dispose();
+      for (const y of furnished) y.stock?.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },
@@ -539,11 +576,12 @@ async function open() {
   });
   document.body.classList.add('is-ready');
   enable(true);
+  goods?.restore();
   engine.invalidate();
 }
 const enable = (on) =>
   document
-    .querySelectorAll('#destination,#tour-start,#fly,#walk,#flood,[data-move]')
+    .querySelectorAll('#destination,#stories button,#fly,#walk,#flood,[data-move]')
     .forEach((b) => (b.disabled = !on));
 
 async function recover() {
@@ -749,6 +787,7 @@ named.addEventListener('change', () => {
     localStorage.setItem('world-names', named.checked ? 'yes' : 'no');
   } catch {}
   labels?.show(named.checked);
+  starts?.show(named.checked);
   if (!named.checked) closeCard();
   engine?.invalidate();
 });
@@ -765,7 +804,9 @@ function openCard(item, focus = true) {
     },
     make = (tag, props) => Object.assign(document.createElement(tag), props),
     n = STORIES.findIndex((s) => s.id === card.stop);
+  if (item.kind === 'goods') return goods?.press(item.id);
   if (!cards) return;
+  starts?.close();
   reading = item;
   labels.choose(item);
   if (document.body.clientWidth < 700) $('#explore').open = false;
@@ -802,7 +843,9 @@ function openCard(item, focus = true) {
   if (n >= 0) $('#card-stop').textContent = `Tour stop ${n + 1}: ${STORIES[n].name}`;
   $('#card-more').hidden = !card.more;
   if (card.more) $('#card-more').href = `../streets/${card.more}.html`;
-  $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden && !card.more;
+  $('#card-goods').hidden = !card.goods || Boolean(goods?.active);
+  if (card.goods) $('#card-goods').textContent = card.goods.question;
+  $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden && $('#card-goods').hidden && !card.more;
   $('#card').hidden = false;
   document.body.classList.add('is-reading');
   $('.card-text').scrollTop = 0;
@@ -831,6 +874,12 @@ $('#card-stop').addEventListener('click', () => {
   visitStop(n);
   $('.tour-text').focus();
 });
+$('#card-goods').addEventListener('click', () => openGoods(cards.cards[reading.id].goods.id));
+const controls = () => [
+  ...document.querySelectorAll(
+    'header, #explore, #tour, #goods, #card, #start, #notice, .move, .tools, .flood-panel, #loading'
+  ),
+];
 // The landscape works without its names, so a failed download is not worth stopping for.
 async function loadNames() {
   try {
@@ -853,22 +902,43 @@ async function loadNames() {
         list.push({ id, text, kind: 'street', at, rank: 3 });
       }
     }
-    labels = createLabels({
-      host,
-      list,
-      horizon: () => LEVELS[tier].horizon,
-      avoid: () => [
-        ...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .flood-panel'),
-      ],
-    });
+    labels = createLabels({ host, list, horizon: () => LEVELS[tier].horizon, avoid: controls });
     labels.show(named.checked);
+    goods?.restore();
     engine?.invalidate();
   } catch (error) {
     console.warn('Names not loaded:', error);
   }
 }
 
-/* ---------- The guided tour: one button ---------- */
+/* ---------- Where the stories start (starts.js) ---------- */
+function markStarts() {
+  starts = createStarts({
+    host,
+    stage: $('.stage'),
+    list: $('#stories'),
+    avoid: controls,
+    travel,
+    begin(id, n) {
+      foldExplore();
+      if (id !== 'tour') return openGoods(id, n);
+      visitStop(n);
+      $('.tour-text').focus();
+    },
+    onOpen() {
+      closeCard();
+      foldExplore();
+      engine?.invalidate();
+    },
+    onClose(inside) {
+      if (inside) host.focus({ preventScroll: true });
+      engine?.invalidate();
+    },
+  });
+  starts.show(named.checked);
+}
+
+/* ---------- The guided tour ---------- */
 let stop = -1;
 let turning = 0,
   listening = false; // carries on to the next stop's recording
@@ -972,6 +1042,9 @@ function visitStop(n) {
   ownTide = false;
   stop = n;
   const story = STORIES[n];
+  if (story) goods?.close();
+  if (story) starts?.close();
+  if (story) starts?.reached('tour', n, STORIES.length);
   document.body.classList.toggle('is-touring', Boolean(story));
   $('#tour').hidden = !story;
   if (!story) return;
@@ -1002,11 +1075,6 @@ const stopTour = () => {
   visitStop(-1);
   welcome();
 };
-$('#tour-start').addEventListener('click', () => {
-  foldExplore();
-  visitStop(0);
-  $('.tour-text').focus();
-});
 $('#tour-back').addEventListener('click', () => visitStop(Math.max(0, stop - 1)));
 $('#tour-next').addEventListener('click', () => {
   if (stop + 1 < STORIES.length) visitStop(stop + 1);
@@ -1018,11 +1086,52 @@ $('#tour-next').addEventListener('click', () => {
 $('#tour-close').addEventListener('click', stopTour);
 $('#help-open').addEventListener('click', () => $('#help').showModal());
 $('#help-close').addEventListener('click', () => $('#help').close());
+/* ---------- Following a factory's goods (goods.js, fetched when first asked for) ---------- */
+let goods = null;
+async function openGoods(id, at) {
+  try {
+    const { createGoods } = await import('./goods.js');
+    goods ||= await createGoods({
+      stage: $('.stage'),
+      labels: () => labels,
+      engine: () => engine,
+      travel(view) {
+        travel(view);
+        // The panel covers the lower half of an upright phone: open the view out and lift the place clear of it.
+        if (host.clientWidth < 700 && host.clientWidth < host.clientHeight) {
+          state.fov = Math.min(84, state.fov * 1.3);
+          state.pitch -= state.fov * 0.22;
+        } else {
+          // Elsewhere it stands on the left: turn a little, so the place is in the middle of what is left.
+          const { clientHeight: h } = host;
+          state.yaw -= (Math.atan((390 / h) * Math.tan((state.fov * Math.PI) / 360)) * 180) / Math.PI;
+        }
+        changed();
+      },
+      onVisit: (story, n, stops) => starts?.reached(story, n, stops),
+      onClose(inside) {
+        if (inside) host.focus({ preventScroll: true });
+        welcome();
+      },
+    });
+    visitStop(-1);
+    starts?.close();
+    closeFlood();
+    $('#explore').open = false;
+    $('#destination').value = '';
+    await goods.open(id, at);
+    return true;
+  } catch (error) {
+    console.warn('Goods not loaded:', error);
+    say('That story did not load. Try again in a moment.');
+    return false;
+  }
+}
 // One line of help, the first time a reader has the controls to themselves.
 function welcome() {
   if (memory.get('welcomed')) return;
   memory.set('welcomed', true);
-  say('Drag to look around. Press and hold the arrows to move. Press ? for more help.', 9000);
+  say('Drag to look around. Hold the arrows to move. The round markers show where stories start.', 9000);
 }
 
 const zoom = (by) => {
@@ -1102,7 +1211,7 @@ for (const b of document.querySelectorAll('[data-move]')) {
 const keys = { KeyW: 'forward', KeyA: 'left', KeyS: 'back', KeyD: 'right', KeyE: 'up', KeyQ: 'down' };
 addEventListener('keydown', (e) => {
   if ($('#help').open || e.target.closest?.('select, input') || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'Escape') return closeCard();
+  if (e.key === 'Escape') return starts?.reading ? starts.close() : closeCard();
   hurrying = e.shiftKey;
   if (keys[e.code]) {
     e.preventDefault();
@@ -1118,6 +1227,7 @@ addEventListener('keydown', (e) => {
     '=': () => (state.fov -= 5),
     '-': () => (state.fov += 5),
     Home: goHome,
+    Enter: () => starts?.nearest() && starts.open(starts.nearest()),
   }[e.key];
   if (!act) return;
   stopTurning();
@@ -1137,7 +1247,8 @@ document.addEventListener('visibilitychange', () => {
 
 function nameAt(e) {
   const r = host.getBoundingClientRect();
-  return labels?.at(e.clientX - r.left, e.clientY - r.top, e.pointerType === 'mouse' ? 0 : 12) || null;
+  const spot = [e.clientX - r.left, e.clientY - r.top, e.pointerType === 'mouse' ? 0 : 12];
+  return starts?.at(...spot) || labels?.at(...spot) || null;
 }
 // One finger or the mouse looks; two fingers zoom.
 const fingers = new Map();
@@ -1156,7 +1267,8 @@ host.addEventListener('pointermove', (e) => {
   if (!from) {
     if (e.pointerType !== 'mouse') return;
     const over = nameAt(e);
-    labels?.hover(over);
+    labels?.hover(over?.start ? null : over);
+    starts?.hover(over?.start ? over : null);
     host.classList.toggle('is-over-name', Boolean(over));
     return;
   }
@@ -1186,8 +1298,12 @@ for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
     tap = null;
     if (!tapped) return;
     const name = nameAt(e);
-    if (name && name !== reading) openCard(name);
-    else closeCard();
+    if (name?.start && name !== starts.reading) starts.open(name);
+    else if (name && !name.start && name !== reading) openCard(name);
+    else {
+      closeCard();
+      starts?.close();
+    }
     if (tapped.turning && !audio.paused) followAudio(); // a tap is not a turn of the head
   });
 host.addEventListener(
@@ -1217,6 +1333,9 @@ window.worldReview = {
   get labels() {
     return labels;
   },
+  get starts() {
+    return starts;
+  },
   get crashed() {
     return crashed;
   },
@@ -1225,11 +1344,14 @@ if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
 // Arriving at a story: hold its own picture until the place itself is ready.
 const arriving = STORIES.find((s) => s.id === params.get('story'));
 if (arriving) $('#poster').src = `../home/${arriving.arrival || arriving.id}.webp`;
+const following = params.get('goods')?.match(/^[a-z-]+$/)?.[0];
+if (following) $('#poster').src = `../goods/${following}/arrival.webp`;
 try {
   report('Opening the landscape', 0.03);
   world = await (await fetchRetry('./data/world.json')).json();
   walker = createTraveller();
   const list = $('#destination');
+  markStarts();
   list.append(
     new Option('Choose a place…', ''),
     new Option('Sewer bridge over the Channelsea (on foot)', 'sewer-bridge')
@@ -1246,7 +1368,8 @@ try {
   const asked = place || views.get(params.get('view')),
     story = STORIES.findIndex((s) => s.id === params.get('story')),
     pose = crashed && memory.get('pose');
-  if (asked) travel(asked);
+  if (following && (await openGoods(following, params.get('stop'))));
+  else if (asked) travel(asked);
   else if (story >= 0) visitStop(story);
   else if (pose) {
     if (pose.position) walker.flyTo(pose.position);
@@ -1254,9 +1377,9 @@ try {
   } else travel(OPENING);
   await open();
   loadNames();
-  if (story < 0 && !place) welcome();
+  if (story < 0 && !place && !goods?.active) welcome();
   if (place && params.get('name')) say(params.get('name').slice(0, 60));
-  if (pose?.feet && !asked && story < 0)
+  if (pose?.feet && !asked && story < 0 && !goods?.active)
     await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
 } catch (error) {
   fail(error);
