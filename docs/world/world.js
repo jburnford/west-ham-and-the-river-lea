@@ -272,6 +272,16 @@ async function build() {
     lastFrame = 0,
     slow = 0,
     reflectAge = 99,
+    // Lines drawn to explain something (goods.js) are not in the landscape, so the water does not show them.
+    unreflected = (draw) => {
+      const drawn = scene.getObjectByName('explanation');
+      if (drawn) drawn.visible = false;
+      try {
+        draw();
+      } finally {
+        if (drawn) drawn.visible = true;
+      }
+    },
     settle = 0,
     streamedFrom = null,
     streamedAt = 0,
@@ -343,6 +353,27 @@ async function build() {
   field.position.y = -14; // below the deepest dock
   scene.add(field);
 
+  // Barrels, heaps and laden lighters about a works (stock.js), fetched as the reader comes near and hidden beyond.
+  const lift = () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
+    furnished = [{ id: 'knight', at: [1345, 3325] }];
+  function furnish(eye) {
+    for (const y of furnished) {
+      const near = Math.hypot(eye[0] - y.at[0], eye[2] - y.at[1]) < { full: 900, phone: 550, light: 350 }[tier];
+      if (y.stock) y.stock.group.visible = near;
+      else if (near && !y.asked) {
+        y.asked = true;
+        import('./stock.js')
+          .then(({ layOutStock }) => layOutStock({ THREE, scene, invalidate, lift }, y.id, tier))
+          .then((stock) => {
+            if (dead) return stock.dispose();
+            y.stock = stock;
+            reshade();
+          })
+          .catch((error) => console.warn('Yard stock not loaded:', error)); // the works stands without it
+      }
+    }
+  }
+
   const forward = new THREE.Vector3();
   function draw(now) {
     frame = 0;
@@ -380,6 +411,7 @@ async function build() {
       streamedAt = now;
     }
     if (track) track.look(eye);
+    furnish(eye);
     // The shadowed square follows the reader in steps, so shadows do not swim.
     const spot = [Math.round(eye[0] / 60) * 60, Math.round(eye[2] / 60) * 60];
     if (settings.shadow && (!shadowFrom || Math.hypot(spot[0] - shadowFrom[0], spot[1] - shadowFrom[1]) > 110)) {
@@ -391,12 +423,14 @@ async function build() {
     const moving = now - lastFrame < 120;
     // Each reflection is another drawing of the scene: while moving, refresh it every third frame.
     if (!flooded && (!moving || ++reflectAge >= 3)) {
-      stream.whileReflecting(eye, settings.reach, () => surfaces.reflect(camera));
+      stream.whileReflecting(eye, settings.reach, () => unreflected(() => surfaces.reflect(camera)));
       reflectAge = 0;
     }
     if (flooded && floodLayer && (!moving || ++reflectAge >= 3)) {
       floodLayer.tick(now / 1000);
-      stream.whileReflecting(eye, settings.reach, () => floodLayer.reflect(camera, stream.waterMeshes()));
+      stream.whileReflecting(eye, settings.reach, () =>
+        unreflected(() => floodLayer.reflect(camera, stream.waterMeshes()))
+      );
       reflectAge = 0;
     }
     clearTimeout(settle);
@@ -431,6 +465,7 @@ async function build() {
   function applyLevel(level) {
     stream.setLift(level - world.tide.low);
     for (const p of smoke) if (p.userData.tidal) p.position.y = level - world.tide.low;
+    for (const y of furnished) y.stock?.ride();
     surfaces.setTideLevel(level);
     reflectAge = 99;
   }
@@ -467,7 +502,7 @@ async function build() {
     settings,
     renderer,
     invalidate,
-    lift: () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
+    lift,
     async openTideFlood(name) {
       if (floodLayer) return floodLayer;
       const { createFlood } = await import('./flood-water.js');
@@ -505,6 +540,7 @@ async function build() {
       stream.dispose();
       if (corners) corners.dispose();
       if (track) track.dispose();
+      for (const y of furnished) y.stock?.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },
@@ -531,6 +567,7 @@ async function open() {
   });
   document.body.classList.add('is-ready');
   enable(true);
+  goods?.restore();
   engine.invalidate();
 }
 const enable = (on) =>
@@ -757,6 +794,7 @@ function openCard(item, focus = true) {
     },
     make = (tag, props) => Object.assign(document.createElement(tag), props),
     n = STORIES.findIndex((s) => s.id === card.stop);
+  if (item.kind === 'goods') return goods?.press(item.id);
   if (!cards) return;
   reading = item;
   labels.choose(item);
@@ -794,7 +832,9 @@ function openCard(item, focus = true) {
   if (n >= 0) $('#card-stop').textContent = `Tour stop ${n + 1}: ${STORIES[n].name}`;
   $('#card-more').hidden = !card.more;
   if (card.more) $('#card-more').href = `../streets/${card.more}.html`;
-  $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden && !card.more;
+  $('#card-goods').hidden = !card.goods || Boolean(goods?.active);
+  if (card.goods) $('#card-goods').textContent = card.goods.question;
+  $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden && $('#card-goods').hidden && !card.more;
   $('#card').hidden = false;
   document.body.classList.add('is-reading');
   $('.card-text').scrollTop = 0;
@@ -823,6 +863,7 @@ $('#card-stop').addEventListener('click', () => {
   visitStop(n);
   $('.tour-text').focus();
 });
+$('#card-goods').addEventListener('click', () => openGoods(cards.cards[reading.id].goods.id));
 // The landscape works without its names, so a failed download is not worth stopping for.
 async function loadNames() {
   try {
@@ -850,10 +891,11 @@ async function loadNames() {
       list,
       horizon: () => LEVELS[tier].horizon,
       avoid: () => [
-        ...document.querySelectorAll('header, #explore, #tour, #card, #notice, .move, .tools, .flood-panel'),
+        ...document.querySelectorAll('header, #explore, #tour, #goods, #card, #notice, .move, .tools, .flood-panel'),
       ],
     });
     labels.show(named.checked);
+    goods?.restore();
     engine?.invalidate();
   } catch (error) {
     console.warn('Names not loaded:', error);
@@ -964,6 +1006,7 @@ function visitStop(n) {
   ownTide = false;
   stop = n;
   const story = STORIES[n];
+  if (story) goods?.close();
   document.body.classList.toggle('is-touring', Boolean(story));
   $('#tour').hidden = !story;
   if (!story) return;
@@ -1010,6 +1053,45 @@ $('#tour-next').addEventListener('click', () => {
 $('#tour-close').addEventListener('click', stopTour);
 $('#help-open').addEventListener('click', () => $('#help').showModal());
 $('#help-close').addEventListener('click', () => $('#help').close());
+/* ---------- Following a factory's goods (goods.js, fetched when first asked for) ---------- */
+let goods = null;
+async function openGoods(id, at) {
+  try {
+    const { createGoods } = await import('./goods.js');
+    goods ||= await createGoods({
+      stage: $('.stage'),
+      labels: () => labels,
+      engine: () => engine,
+      travel(view) {
+        travel(view);
+        // The panel covers the lower half of an upright phone: open the view out and lift the place clear of it.
+        if (host.clientWidth < 700 && host.clientWidth < host.clientHeight) {
+          state.fov = Math.min(84, state.fov * 1.3);
+          state.pitch -= state.fov * 0.22;
+        } else {
+          // Elsewhere it stands on the left: turn a little, so the place is in the middle of what is left.
+          const { clientHeight: h } = host;
+          state.yaw -= (Math.atan((390 / h) * Math.tan((state.fov * Math.PI) / 360)) * 180) / Math.PI;
+        }
+        changed();
+      },
+      onClose(inside) {
+        if (inside) host.focus({ preventScroll: true });
+        welcome();
+      },
+    });
+    visitStop(-1);
+    closeFlood();
+    $('#explore').open = false;
+    $('#destination').value = '';
+    await goods.open(id, at);
+    return true;
+  } catch (error) {
+    console.warn('Goods not loaded:', error);
+    say('That story did not load. Try again in a moment.');
+    return false;
+  }
+}
 // One line of help, the first time a reader has the controls to themselves.
 function welcome() {
   if (memory.get('welcomed')) return;
@@ -1217,6 +1299,8 @@ if (matchMedia('(max-width: 700px)').matches) $('#explore').open = false;
 // Arriving at a story: hold its own picture until the place itself is ready.
 const arriving = STORIES.find((s) => s.id === params.get('story'));
 if (arriving) $('#poster').src = `../home/${arriving.arrival || arriving.id}.webp`;
+const following = params.get('goods')?.match(/^[a-z-]+$/)?.[0];
+if (following) $('#poster').src = `../goods/${following}/arrival.webp`;
 try {
   report('Opening the landscape', 0.03);
   world = await (await fetchRetry('./data/world.json')).json();
@@ -1238,7 +1322,8 @@ try {
   const asked = place || views.get(params.get('view')),
     story = STORIES.findIndex((s) => s.id === params.get('story')),
     pose = crashed && memory.get('pose');
-  if (asked) travel(asked);
+  if (following && (await openGoods(following, params.get('stop'))));
+  else if (asked) travel(asked);
   else if (story >= 0) visitStop(story);
   else if (pose) {
     if (pose.position) walker.flyTo(pose.position);
@@ -1246,9 +1331,9 @@ try {
   } else travel(OPENING);
   await open();
   loadNames();
-  if (story < 0 && !place) welcome();
+  if (story < 0 && !place && !goods?.active) welcome();
   if (place && params.get('name')) say(params.get('name').slice(0, 60));
-  if (pose?.feet && !asked && story < 0)
+  if (pose?.feet && !asked && story < 0 && !goods?.active)
     await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
 } catch (error) {
   fail(error);

@@ -48,3 +48,15 @@ Open http://localhost:4173/.
 - Rebuild after any change to the scene, its data or its materials: `scripts/bake_world.sh` (about three minutes; run nothing heavy beside it).
 - Checks: `scripts/check_world.mjs` (in `npm test`), and `scripts/check_world_recovery.py`, which drops downloads, takes the graphics context away and imitates a crash.
 - `?stats` shows memory and drawing cost; `?quality=full|phone|light` forces a tier; `?view=three-mills` opens at a place.
+
+## Following a factory's goods (`goods/`)
+
+A visitor can press "Where did the soap come from?" on a factory's card, or open `world/?goods=knight&stop=century`, and follow what is in its yard: stops in the 1900 world, a chart of where Britain's supply came from year by year, one place at the other end, and the way back.
+
+- `world/goods.js` and `world/goods.css` are fetched only when asked for. They name no factory and no commodity: everything is in `goods/<factory>.json` (stops, places, trails, sources, marked years), with its pictures in `goods/<factory>/`. A new factory needs a data file, pictures and a `goods` entry on its card in `world/cards.json`.
+- A stop belongs to a `chapter` and may carry a `picture` (in the panel), a `plate` (one photograph in place of the view), a `map` (one `place`) or a `chart` (yearly figures), never more than one of those three, and `compare` (a few quantities as bars; `to` gives a range). `out: true` on a trail means that the goods left the works.
+- `goods/<factory>/stock.json` is what stood in the yard: stacks of barrels, heaps, lighters and railway trucks, drawn by `world/stock.js` when a visitor comes near. Edit `scripts/build_knight_stock.py`, not the file; `scripts/measure_stock_ground.mjs` finds the height of the ground under each stack. Positions follow the insurance plan; numbers are estimates.
+- Every stop says what its evidence covers: `at-works` (a source names the firm), `the-trade` (true of the trade in general), `into-britain` (national figures) or `place-like-this` (one well-recorded place standing for many). Trail links also record `standing` (printed, inferred, unknown) and `applies_to` (this-lot, this-firm, the-trade). A trail that applies to the lot or the firm is drawn as a solid line.
+- `gaps` in a stop lists what is still to be written. It is not shown to visitors.
+- `goods/tallow.json` and `goods/land.json` come from `scripts/build_goods_series.py`, which records the two corrections to the trade figures. A stop's `chart` draws the yearly figures from one to the other of two years; its `map` only shows where a place is.
+- Checks: `scripts/check_goods.mjs` (in `npm test`). To preview a small checkout over a full one: `python3 scripts/serve_overlay.py FULL_DOCS`.

@@ -541,6 +541,10 @@ body:not(.is-ready) #labels {
   gap: 8px;
   padding: 8px 18px 16px;
 }
+#card-goods {
+  background: var(--amber);
+  color: var(--ink);
+}
 .card-row :is(button, a) {
   flex: 1 0 auto;
 }

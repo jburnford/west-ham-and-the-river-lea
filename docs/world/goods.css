@@ -1,0 +1,406 @@
+/* Following a factory's goods: the panel sits where the guided tour does, and the map takes the rest of the view. */
+#goods {
+  position: absolute;
+  z-index: 4;
+  left: var(--edge);
+  top: 64px;
+  width: min(370px, calc(100vw - 28px));
+  max-height: calc(100dvh - 230px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 23, 22, 0.92);
+  border-radius: 8px;
+  border-left: 7px solid var(--amber);
+}
+.has-goods-map #goods {
+  max-height: calc(100dvh - 84px);
+}
+.goods-text {
+  overflow: auto;
+  padding: 14px 18px 4px;
+  font-size: 17px;
+  line-height: 1.45;
+  outline: 0;
+}
+.goods-text p {
+  margin: 0 0 10px;
+}
+.goods-text h1 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+.goods-text h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+#goods-stop {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber);
+}
+.goods-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.goods-scope li {
+  padding: 1px 9px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+}
+.goods-scope [data-scope='into-britain'] {
+  border-style: dashed;
+}
+.goods-scope [data-scope='place-like-this'] {
+  border-style: dotted;
+}
+#goods figure {
+  margin: 0 0 10px;
+}
+.goods-picture {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+}
+.goods-picture img {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+}
+#goods figcaption {
+  margin-top: 4px;
+  font-size: 14px;
+}
+#goods summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+#goods details {
+  font-size: 15px;
+}
+#goods details ul {
+  margin: 0;
+  padding: 0 0 6px 18px;
+}
+#goods details li {
+  margin-bottom: 6px;
+}
+#goods details a {
+  color: inherit;
+}
+#goods table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#goods :is(td, th) {
+  padding: 3px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+#goods :is(td, th):first-child {
+  text-align: left;
+}
+.goods-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 18px 14px;
+}
+#goods-next {
+  flex: 1 0 auto;
+  background: var(--amber);
+  color: var(--ink);
+  border-color: transparent;
+}
+#goods-jump {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.goods-compare > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.goods-size {
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--amber), var(--amber)) 0 0 / var(--sure) 100% no-repeat,
+    linear-gradient(rgb(233 193 118 / 45%), rgb(233 193 118 / 45%)) 0 0 / var(--upto) 100% no-repeat;
+}
+#goods .goods-compare figcaption {
+  font-size: 15px;
+  font-weight: 700;
+}
+.goods-compare small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+/* One photograph in place of the view */
+#goods-plate {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  margin: 0;
+  padding: 64px 24px 20px calc(var(--edge) + 394px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #16211f;
+  font-size: 15px;
+}
+#goods-plate[hidden] {
+  display: none;
+}
+#goods-plate img {
+  min-height: 0;
+  max-width: 100%;
+  object-fit: contain;
+}
+/* A map of one place, or a chart of the years */
+:is(#goods-map, #goods-chart) {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  padding: 64px 24px 20px calc(var(--edge) + 394px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  overflow: auto;
+  background: #16211f;
+}
+.has-goods-map :is(#loading, #explore, .move, .tools, #labels, #notice) {
+  display: none;
+}
+.has-goods-map #view {
+  visibility: hidden;
+}
+.goods-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#goods-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-size: 20px;
+}
+.goods-land {
+  fill: var(--parchment);
+  opacity: 0.2;
+}
+.goods-tie {
+  stroke: var(--amber);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 7;
+}
+#goods-map text {
+  fill: var(--parchment);
+  stroke: #16211f;
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.goods-place circle {
+  fill: none;
+  stroke: var(--parchment);
+  stroke-width: 2.5;
+}
+.goods-place text {
+  font-weight: 700;
+}
+#goods-chart[hidden],
+#goods-map[hidden] {
+  display: none;
+}
+#goods-chart h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.goods-readout {
+  margin: 0;
+  font-size: 17px;
+}
+.goods-readout b {
+  color: var(--amber);
+}
+.goods-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.goods-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.goods-key i {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+.goods-plot {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 90px;
+  max-height: 560px;
+  touch-action: pan-y;
+}
+.goods-plot svg {
+  position: absolute;
+  font-size: 13px;
+}
+.goods-plot text {
+  fill: var(--parchment);
+}
+.goods-grid {
+  stroke: var(--parchment);
+  opacity: 0.18;
+}
+.goods-band {
+  fill: var(--parchment);
+  opacity: 0.2;
+}
+#goods-chart input {
+  width: 100%;
+  margin: 0;
+  min-height: 32px;
+  accent-color: var(--amber);
+}
+#goods-table > div {
+  max-height: 260px;
+  overflow: auto;
+}
+#goods-table th {
+  white-space: nowrap;
+}
+#goods-enlarged {
+  max-width: min(960px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 12px;
+  color: var(--parchment);
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#goods-enlarged::backdrop {
+  background: rgba(15, 23, 22, 0.75);
+}
+#goods-enlarged img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+  margin: 0 auto;
+}
+#goods-enlarged p {
+  margin: 8px 0;
+}
+.label.is-goods {
+  color: var(--ink);
+  background: var(--amber);
+}
+.label.is-goods::after {
+  background: var(--amber);
+}
+.label.is-goods.is-hovered {
+  background: #f6d796;
+}
+@media (max-width: 700px) {
+  #goods,
+  .has-goods-map #goods {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-height: 50dvh;
+  }
+  .goods-text {
+    font-size: 16px;
+  }
+  .goods-row {
+    padding-bottom: 10px;
+  }
+  .is-reading #goods {
+    display: none;
+  }
+  :is(#goods-map, #goods-chart) {
+    inset: 0 0 calc(50dvh + 14px);
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 50px 14px 6px;
+  }
+  #goods-plate {
+    inset: 0 0 calc(50dvh + 14px);
+    padding: 50px 14px 6px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .goods-years {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: none;
+  }
+  #goods-map svg {
+    flex: none;
+    font-size: 32px;
+  }
+}
+@media (max-width: 700px) {
+  #goods-map {
+    justify-content: center;
+  }
+  #goods-chart {
+    padding-top: 14px;
+  }
+  #goods-chart h2 {
+    font-size: 15px;
+  }
+  .goods-key span {
+    white-space: nowrap;
+  }
+  .goods-readout {
+    font-size: 14px;
+  }
+  .goods-key {
+    gap: 1px 10px;
+    font-size: 12px;
+  }
+  .goods-key li {
+    gap: 4px;
+  }
+  .goods-plot svg {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  #goods-chart .goods-years {
+    display: none;
+  }
+}

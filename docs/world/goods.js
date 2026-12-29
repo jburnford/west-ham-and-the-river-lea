@@ -1,0 +1,507 @@
+// Following a factory's goods: stops in its yard, a chart of where they came from, and the way back. Fetched only
+// when a reader asks. Nothing here names a factory or a commodity: that is all in ../goods/<factory>.json.
+import { fetchRetry } from './stream.js';
+
+const $ = (s) => document.querySelector(s);
+const make = (tag, props = {}, ...children) => {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...children);
+  return el;
+};
+const svg = (tag, attributes, parent, text) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attributes)) el.setAttribute(k, v);
+  if (text) el.textContent = text;
+  parent?.append(el);
+  return el;
+};
+const json = async (file) => (await fetchRetry(new URL(`../goods/${file}`, import.meta.url).href)).json();
+const count = (n) => Math.round(n).toLocaleString('en-GB');
+
+const styles = () =>
+  new Promise((resolve, reject) => {
+    const link = make('link', { rel: 'stylesheet', href: new URL('./goods.css', import.meta.url).href });
+    link.onload = resolve;
+    link.onerror = () => {
+      link.remove();
+      reject(Error('goods.css did not load'));
+    };
+    document.head.append(link);
+  });
+
+export async function createGoods({ stage, travel, labels, engine, onClose }) {
+  await styles();
+  let story = null,
+    stop = -1,
+    lines = null;
+
+  /* ---------- The panel ---------- */
+  const panel = make('section', { id: 'goods', hidden: true });
+  panel.setAttribute('aria-labelledby', 'goods-title');
+  const text = make('div', { className: 'goods-text', tabIndex: -1 }),
+    back = make('button', { type: 'button', id: 'goods-back', textContent: 'Back' }),
+    next = make('button', { type: 'button', id: 'goods-next' }),
+    jump = make('select', { id: 'goods-jump', ariaLabel: 'Go to a stop' }),
+    leave = make('button', { type: 'button', id: 'goods-close', textContent: 'Explore by myself' });
+  panel.append(text, make('div', { className: 'goods-row' }, back, next, jump, leave));
+  const enlarged = make('dialog', { id: 'goods-enlarged', ariaLabel: 'Picture' });
+  stage.append(panel, enlarged);
+  enlarged.addEventListener('click', (e) => {
+    if (e.target === enlarged) enlarged.close();
+  });
+  back.addEventListener('click', () => visit(stop - 1));
+  next.addEventListener('click', () => (stop + 1 < story.stops.length ? visit(stop + 1) : close()));
+  jump.addEventListener('change', () => visit(jump.selectedIndex, false));
+  leave.addEventListener('click', close);
+
+  const paragraphs = (words) => words.map((textContent) => make('p', { textContent }));
+  function sourceList(ids) {
+    return make(
+      'ul',
+      {},
+      ...ids.map((id) => {
+        const { citation, url } = story.sources[id];
+        return make('li', {}, url ? make('a', { href: url, target: '_blank', rel: 'noopener' }, citation) : citation);
+      })
+    );
+  }
+  function picture({ file, caption, credit, alt }) {
+    const src = new URL(`../goods/${story.id}/${file}`, import.meta.url).href,
+      open = make('button', { type: 'button', className: 'goods-picture' }, make('img', { src, alt }));
+    open.setAttribute('aria-label', `Enlarge: ${caption}`);
+    open.addEventListener('click', () => {
+      const shut = make('button', { type: 'button', textContent: 'Close' });
+      shut.addEventListener('click', () => enlarged.close());
+      enlarged.replaceChildren(make('img', { src, alt }), make('p', { textContent: `${caption} ${credit}.` }), shut);
+      enlarged.showModal();
+    });
+    return make('figure', {}, open, make('figcaption', { textContent: caption }));
+  }
+  // A few quantities side by side. `to` makes a range: the bar is paler from `value` up to it.
+  function comparison({ title, unit, rows, note }) {
+    const most = Math.max(...rows.map((r) => r.to ?? r.value));
+    return make(
+      'figure',
+      { className: 'goods-compare' },
+      make('figcaption', { textContent: title }),
+      ...rows.map(({ label, value, to, about }) => {
+        const bar = make('span', { className: 'goods-size' });
+        bar.style.setProperty('--sure', `${(100 * value) / most}%`);
+        bar.style.setProperty('--upto', `${(100 * (to ?? value)) / most}%`);
+        const figure = `${about ? 'about ' : ''}${count(value)}${to ? ` to ${count(to)}` : ''} ${unit}`;
+        return make('div', {}, make('span', { textContent: label }), make('b', { textContent: figure }), bar);
+      }),
+      ...(note ? [make('small', { textContent: note })] : [])
+    );
+  }
+  // One photograph in place of the view.
+  const plate = make('figure', { id: 'goods-plate', hidden: true });
+  stage.append(plate);
+  function showPlate(wanted) {
+    plate.hidden = !wanted;
+    if (!wanted) return plate.replaceChildren();
+    const { file, caption, credit, alt } = wanted;
+    plate.replaceChildren(
+      make('img', { src: new URL(`../goods/${story.id}/${file}`, import.meta.url).href, alt }),
+      make('figcaption', { textContent: `${caption} ${credit}.` })
+    );
+    document.body.classList.add('has-goods-map');
+  }
+  function visit(n, focus = true) {
+    stop = Math.max(0, Math.min(story.stops.length - 1, n));
+    const now = story.stops[stop],
+      scopes = make('ul', { className: 'goods-scope' });
+    for (const id of now.scope) {
+      const chip = make('li', { textContent: story.scopes[id][0], title: story.scopes[id][1] });
+      chip.dataset.scope = id;
+      scopes.append(chip);
+    }
+    const known = make('details', {}, make('summary', { textContent: 'How do we know?' }));
+    known.append(
+      ...now.scope.map((id) =>
+        make('p', {}, make('b', { textContent: `${story.scopes[id][0]}: ` }), story.scopes[id][1])
+      ),
+      sourceList(now.sources)
+    );
+    text.replaceChildren(
+      make('p', { id: 'goods-stop', textContent: `${now.chapter} · ${stop + 1} of ${story.stops.length}` }),
+      make('h1', { id: 'goods-title', textContent: now.title }),
+      scopes,
+      ...(now.chart || now.map ? [make('div', { id: 'goods-note' })] : []),
+      ...paragraphs(now.text.slice(0, 1)),
+      ...(now.compare ? [comparison(now.compare)] : []),
+      ...paragraphs(now.text.slice(1)),
+      ...(now.picture ? [picture(now.picture)] : []),
+      ...(now.more.length
+        ? [make('details', {}, make('summary', { textContent: 'Read more' }), ...paragraphs(now.more))]
+        : []),
+      known
+    );
+    $('#goods-note')?.setAttribute('aria-live', 'polite');
+    text.scrollTop = 0;
+    back.disabled = stop === 0;
+    next.textContent = now.next || (stop + 1 < story.stops.length ? 'Next' : 'Finish');
+    jump.selectedIndex = stop;
+    travel(now.view);
+    showDrawing(now.chart ? 'chart' : 'map', now.chart || now.map);
+    showPlate(now.plate);
+    drawLines(now.lines);
+    names();
+    const address = new URL(location.href);
+    for (const old of ['view', 'story', 'at', 'name']) address.searchParams.delete(old);
+    address.searchParams.set('goods', story.id);
+    address.searchParams.set('stop', now.id);
+    history.replaceState(history.state, '', address);
+    if (focus) text.focus({ preventScroll: true });
+  }
+
+  /* ---------- Names in the yard: press one to go to its stop ---------- */
+  function names() {
+    const now = story?.stops[stop];
+    if (!now || !labels()) return;
+    const marks = story.stops
+      .filter((s) => s.mark)
+      .map((s) => ({ id: `goods-${s.id}`, kind: 'goods', rank: 1, ...s.mark }));
+    const ends = story.trails.map((t) => ({
+      id: `goods-line-${t.id}`,
+      kind: 'goods',
+      rank: 1,
+      text: t.label,
+      at: along(bearing(t), t.name_at ?? 0.08), // part of the way along
+    }));
+    labels().add([...marks, ...ends]);
+    labels().only(new Set(now.lines ? now.lines.map((id) => `goods-line-${id}`) : marks.map((m) => m.id)));
+  }
+  function press(id) {
+    const line = story.trails.find((t) => id === `goods-line-${t.id}`),
+      wanted = line ? line.stop : id.replace('goods-', '');
+    const n = story.stops.findIndex((s) => s.id === wanted);
+    if (n >= 0) visit(n);
+  }
+
+  /* ---------- The way each cargo came: lines from the yard to the horizon ---------- */
+  const certain = (trail) => trail.links.every((l) => l.applies_to !== 'the-trade');
+  function bearing(trail) {
+    const rad = Math.PI / 180,
+      ends = [trail.links[0].from, trail.links.at(-1).to],
+      // The works is at one end, whether the goods came in or went out.
+      [a, b] = (trail.out ? ends : ends.reverse()).map((id) => story.places[id]),
+      d = (b.lon - a.lon) * rad;
+    return Math.atan2(
+      Math.sin(d) * Math.cos(b.lat * rad),
+      Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos(d)
+    );
+  }
+  const REACH = 1300;
+  const along = (angle, t) => {
+    const [x, y, z] = story.yard;
+    return [x + Math.sin(angle) * REACH * t, y + 95 * t ** 0.7, z - Math.cos(angle) * REACH * t];
+  };
+  function drawLines(ids) {
+    lines?.remove();
+    lines = null;
+    const e = engine();
+    if (!ids || !e) return;
+    const { THREE, scene } = e,
+      group = Object.assign(new THREE.Group(), { name: 'explanation' }),
+      material = new THREE.MeshBasicMaterial({ color: '#e9c176', fog: false, toneMapped: false });
+    for (const trail of story.trails.filter((t) => ids.includes(t.id))) {
+      const angle = bearing(trail),
+        // What a source places at the works is a solid line; what only the national figures show is broken.
+        parts = certain(trail) ? [[0, 1]] : [];
+      if (!parts.length) for (let t = 0; t < 1; t += 0.05) parts.push([t, t + 0.028]);
+      for (const [from, to] of parts) {
+        const steps = to - from > 0.5 ? 39 : 3,
+          points = Array.from(
+            { length: steps + 1 },
+            (_, i) => new THREE.Vector3(...along(angle, from + (to - from) * (i / steps) ** 1.5))
+          );
+        group.add(
+          new THREE.Mesh(
+            new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), points.length * 2, 1.5, 6),
+            material
+          )
+        );
+      }
+    }
+    scene.add(group);
+    e.invalidate();
+    lines = {
+      remove() {
+        scene.remove(group);
+        for (const m of group.children) m.geometry.dispose();
+        material.dispose();
+        engine()?.invalidate();
+      },
+    };
+  }
+
+  /* ---------- Where a place is ---------- */
+  async function loadAtlas() {
+    const land = await json('land.json'),
+      { places } = story,
+      sheet = make('section', { id: 'goods-map', hidden: true }),
+      at = ({ lon, lat }) => [
+        ((lon - land.west) * land.width) / land.lon,
+        ((land.north - lat) * land.height) / land.lat,
+      ],
+      [lx, ly] = at(places[story.map.to]),
+      drawing = svg('svg', { viewBox: `0 0 ${land.width} ${land.height}`, 'aria-hidden': 'true' });
+    svg('path', { class: 'goods-land', d: land.path }, drawing);
+    const spot = svg('g', { class: 'goods-place' }, drawing);
+    svg('circle', { cx: lx, cy: ly, r: 5, fill: '#f2ede1' }, drawing);
+    sheet.append(drawing);
+    stage.append(sheet);
+    function show({ place }) {
+      const [x, y] = at(places[place]),
+        // The name goes to the left, unless London is there.
+        right = x > lx && x - lx < 120 && Math.abs(y - ly) < 60;
+      sheet.setAttribute('aria-label', `Map: ${places[place].name}`);
+      spot.replaceChildren();
+      svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}` }, spot);
+      svg('circle', { cx: x, cy: y, r: 9 }, spot);
+      svg(
+        'text',
+        { x: x + (right ? 20 : -16), y: y + 34, 'text-anchor': right ? 'start' : 'end' },
+        spot,
+        places[place].name
+      );
+    }
+    return { sheet, show, story: story.id };
+  }
+
+  /* ---------- What came in each year, and from where: one bar a year ---------- */
+  async function loadChart() {
+    const { origins, marked_years: marks, series } = story.chart,
+      { rows: all, measure: unit } = await json(series),
+      sheet = make('section', { id: 'goods-chart', hidden: true }),
+      title = make('h2'),
+      years = make('div', { className: 'goods-years' }),
+      readout = make('p', { className: 'goods-readout' }),
+      key = make('ul', { className: 'goods-key' }),
+      box = make('div', { className: 'goods-plot' }),
+      slider = make('input', { type: 'range', min: 0, step: 1, ariaLabel: 'Year' });
+    years.setAttribute('role', 'group');
+    years.setAttribute('aria-label', 'Marked years');
+    sheet.append(title, years, readout, key, box, slider);
+    stage.append(sheet);
+    // A place the return does not name may still be in its total: that part is drawn as "Elsewhere".
+    const parts = (row) => {
+      const named = names.map((n) => [n, row.by_origin[n]]);
+      return [...named, ['Elsewhere', Math.max(0, row.total - named.reduce((sum, [, n]) => sum + (n || 0), 0))]];
+    };
+    const colour = (name) => origins[name] || '#8d9893',
+      figure = (n) => (n === undefined ? '\u2013' : count(n));
+    let rows = all,
+      names = Object.keys(origins), // the places with any figures in the years shown
+      now = all[0],
+      place = null;
+
+    function draw() {
+      const { clientWidth: W, clientHeight: H } = box;
+      if (!W || !H) return;
+      const [left, top, bottom] = [54, 8, 24],
+        first = rows[0].year,
+        slot = (W - left) / (rows.at(-1).year - first + 1),
+        wide = Math.min(24, Math.max(2, slot - (slot > 6 ? 2 : 0.6))),
+        most = Math.ceil(Math.max(...rows.map((r) => r.total)) / 20000) * 20000,
+        px = (n) => (n / most) * (H - top - bottom),
+        x = (year) => left + (year - first) * slot,
+        base = H - bottom,
+        drawing = svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+      const band = svg('rect', { class: 'goods-band', y: top, height: base - top, width: Math.max(slot, 5) }, drawing);
+      for (let n = 0; n <= most; n += H < 200 ? 40000 : 20000) {
+        svg('line', { class: 'goods-grid', x1: left, x2: W, y1: base - px(n), y2: base - px(n) }, drawing);
+        svg('text', { x: left - 7, y: base - px(n) + 4, 'text-anchor': 'end' }, drawing, count(n));
+      }
+      for (const row of rows) {
+        let y = base;
+        for (const [name, n] of parts(row)) {
+          const h = px(n || 0);
+          if (h < 0.4) continue;
+          y -= h;
+          const gap = slot > 6 && h > 3 ? 1 : 0;
+          svg(
+            'rect',
+            { x: x(row.year) + (slot - wide) / 2, y: y + gap, width: wide, height: h - gap, fill: colour(name) },
+            drawing
+          );
+        }
+      }
+      const step = [1, 2, 5, 10, 20, 50].find((s) => s * slot > 44);
+      for (let year = Math.ceil(first / step) * step; year <= rows.at(-1).year; year += step) {
+        const middle = x(year) + slot / 2;
+        svg('text', { x: Math.min(middle, W - 17), y: H - 6, 'text-anchor': 'middle' }, drawing, year);
+      }
+      box.replaceChildren(drawing);
+      place = (year) => band.setAttribute('x', x(year) + slot / 2 - Math.max(slot, 5) / 2);
+      place(now.year);
+      box.yearAt = (px) => first + Math.floor((px - left) / slot);
+    }
+    new ResizeObserver(draw).observe(box);
+
+    function point(year) {
+      now = rows.reduce((a, b) => (Math.abs(b.year - year) < Math.abs(a.year - year) ? b : a));
+      place?.(now.year);
+      readout.replaceChildren(make('b', { textContent: now.year }), ` ${count(now.total)} ${unit}`);
+      key.replaceChildren(
+        ...parts(now).map(([name, n]) => {
+          const swatch = make('i');
+          swatch.style.background = colour(name);
+          return make('li', {}, swatch, make('span', { textContent: name }), make('b', { textContent: figure(n) }));
+        })
+      );
+      slider.value = rows.indexOf(now);
+      slider.setAttribute(
+        'aria-valuetext',
+        `${now.year}: ${count(now.total)} ${unit}. ${parts(now)
+          .filter(([, n]) => n)
+          .map(([name, n]) => `${name} ${count(n)}`)
+          .join(', ')}`
+      );
+      for (const b of years.children) b.setAttribute('aria-pressed', String(Number(b.dataset.year) === now.year));
+    }
+    const under = (e) => box.yearAt?.(e.clientX - box.getBoundingClientRect().left);
+    box.addEventListener('pointermove', (e) => box.yearAt && point(under(e)));
+    box.addEventListener('pointerdown', (e) => box.yearAt && point(under(e)));
+    slider.addEventListener('input', () => point(rows[slider.value].year));
+
+    function table() {
+      const cells = (tag, words) => words.map((textContent) => make(tag, { textContent }));
+      return make(
+        'details',
+        { id: 'goods-table' },
+        make('summary', { textContent: 'The figures' }),
+        make(
+          'div',
+          { tabIndex: 0, role: 'region', ariaLabel: `Table: ${title.textContent}` },
+          make(
+            'table',
+            {},
+            make('tr', {}, ...cells('th', ['Year', 'All', ...names, 'Elsewhere'])),
+            ...rows.map((r) =>
+              make(
+                'tr',
+                {},
+                ...cells('th', [r.year]),
+                ...cells('td', [count(r.total), ...parts(r).map(([, n]) => figure(n))])
+              )
+            )
+          )
+        )
+      );
+    }
+    function show({ from, to, year, title: words }) {
+      rows = all.filter((r) => r.year >= from && r.year <= to);
+      names = Object.keys(origins).filter((o) => rows.some((r) => r.by_origin[o] > 0));
+      title.textContent = words;
+      sheet.setAttribute('aria-label', `Chart: ${words}`);
+      slider.max = rows.length - 1;
+      years.replaceChildren(
+        ...marks
+          .filter((m) => m.year >= from && m.year <= to)
+          .map((m) => {
+            const b = make('button', { type: 'button', textContent: m.year, title: m.title });
+            b.dataset.year = m.year;
+            b.addEventListener('click', () => {
+              point(m.year);
+              $('#goods-note')?.replaceChildren(
+                make('h2', { textContent: `${m.year}: ${m.title}` }),
+                make('p', { textContent: m.text })
+              );
+              text.scrollTop = 0;
+            });
+            return b;
+          })
+      );
+      point(year);
+      draw();
+    }
+    return { sheet, show, table, story: story.id };
+  }
+
+  const drawn = { map: null, chart: null };
+  let asked = 0;
+  async function showDrawing(kind, wanted) {
+    const turn = ++asked;
+    hideDrawings();
+    if (!wanted) return;
+    // The view goes at once, so a slow line does not show the wrong picture.
+    document.body.classList.add('has-goods-map');
+    try {
+      if (drawn[kind]?.story !== story.id) {
+        const loaded = await (kind === 'map' ? loadAtlas() : loadChart());
+        if (drawn[kind]?.story === story.id) loaded.sheet.remove();
+        else {
+          drawn[kind]?.sheet.remove();
+          drawn[kind] = loaded;
+        }
+      }
+      if (turn !== asked) return;
+      drawn[kind].sheet.hidden = false;
+      drawn[kind].show(wanted);
+      if (kind === 'chart') known().before(drawn.chart.table());
+    } catch (error) {
+      console.warn('Drawing not loaded:', error);
+      if (turn !== asked) return;
+      hideDrawings();
+      $('#goods-note')?.replaceChildren(make('p', { textContent: `The ${kind} did not load. Go back and try again.` }));
+    }
+  }
+  const known = () => text.lastElementChild;
+  function hideDrawings() {
+    document.body.classList.remove('has-goods-map');
+    for (const d of Object.values(drawn)) if (d) d.sheet.hidden = true;
+    engine()?.invalidate();
+  }
+
+  /* ---------- Opening and leaving ---------- */
+  async function open(id, at) {
+    if (story?.id !== id) story = await json(`${id}.json`);
+    jump.replaceChildren();
+    story.stops.forEach((s, i) => {
+      if (jump.lastChild?.label !== s.chapter) jump.append(make('optgroup', { label: s.chapter }));
+      jump.lastChild.append(new Option(`${i + 1}. ${s.title}`));
+    });
+    panel.hidden = false;
+    document.body.classList.add('is-touring', 'has-goods');
+    visit(
+      Math.max(
+        0,
+        story.stops.findIndex((s) => s.id === at)
+      )
+    );
+  }
+  function close() {
+    if (panel.hidden) return;
+    asked++;
+    const inside = panel.contains(document.activeElement);
+    panel.hidden = true;
+    stop = -1;
+    hideDrawings();
+    showPlate(null);
+    drawLines(null);
+    labels()?.only(null);
+    document.body.classList.remove('is-touring', 'has-goods');
+    const address = new URL(location.href);
+    address.searchParams.delete('goods');
+    address.searchParams.delete('stop');
+    history.replaceState(history.state, '', address);
+    engine()?.invalidate();
+    onClose(inside);
+  }
+  return {
+    open,
+    close,
+    press,
+    get active() {
+      return !panel.hidden;
+    },
+    // The picture was torn down and built again, or the names have only now arrived.
+    restore() {
+      if (panel.hidden) return;
+      drawLines(story.stops[stop].lines);
+      names();
+    },
+  };
+}
