@@ -33,6 +33,19 @@ export const STARTS = [
     href: 'world/?goods=knight',
   },
   {
+    id: 'labour',
+    kind: 'people',
+    sort: 'Work and the vote',
+    title: 'How did working people win a council?',
+    text: 'In November 1898 West Ham elected what is often called the first Labour council in Britain. Follow the match women, gas workers, dockers and voters behind it, through strikes, elections and a summer when the taps ran dry.',
+    stops: 41,
+    place: 'Canning Town',
+    at: [740, 44, 1452],
+    near: at([985, 75, 1490], [830, 6, 1400]),
+    picture: 'goods/labour/arrival.webp',
+    href: 'world/?goods=labour',
+  },
+  {
     id: '1810',
     kind: 'time',
     sort: 'Another time',
@@ -50,6 +63,7 @@ const ICONS = {
   tour: '<path d="M6 21V4m0 1h11l-3 4 3 4H6"/>',
   goods:
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9"/>',
+  people: '<path d="M4 12h16v8H4zM8 12V4h8v8M10.5 7.5h3M9 16h6"/>', // a ballot box
   time: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l-4 2.5"/>',
 };
 const NEAR = 320; // metres

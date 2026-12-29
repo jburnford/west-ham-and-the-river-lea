@@ -33,7 +33,8 @@ export function createLabels({ host, list, avoid, horizon }) {
   let on = true,
     chosen = null, // the name whose card is open keeps its place
     hovered = null,
-    chosenFew = null, // while a factory's goods are followed, only its own names
+    chosenFew = null, // while a story is followed, its own names
+    others = false, // and whether the ordinary ones stay up beside them
     measured = false,
     blocked = [],
     checked = 0;
@@ -72,7 +73,7 @@ export function createLabels({ host, list, avoid, horizon }) {
             (walking ? 0.4 : 1) *
             (item.shown ? 1.08 : 1);
         item.want = false;
-        if (chosenFew ? !chosenFew.has(item.id) : item.kind === 'goods') continue;
+        if (item.kind === 'goods' ? !chosenFew?.has(item.id) : chosenFew && !others) continue;
         if (metres > reach || metres < 6) continue;
         // From low down, a river or street further off is hidden by its own banks and by whatever stands on them.
         if (item.flat && metres > 60 && camera.position.y - item.at.y < metres * (item.shown ? 0.05 : 0.06)) continue;
@@ -80,7 +81,8 @@ export function createLabels({ host, list, avoid, horizon }) {
         if (point.z > 1 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1) continue;
         item.x = ((point.x + 1) / 2) * w;
         item.y = ((1 - point.y) / 2) * h;
-        item.order = item === chosen ? 0 : metres * item.rank ** 1.6 * (item.shown ? 0.8 : 1);
+        item.order =
+          item === chosen || (others && item.kind === 'goods') ? 0 : metres * item.rank ** 1.6 * (item.shown ? 0.8 : 1);
         ready.push(item);
       }
       ready.sort((a, b) => a.order - b.order);
@@ -132,8 +134,9 @@ export function createLabels({ host, list, avoid, horizon }) {
       for (const item of more) if (!items.some((i) => i.id === item.id)) add(item);
       measured = false;
     },
-    only(ids) {
+    only(ids, withOthers = false) {
       chosenFew = ids;
+      others = withOthers;
     },
     find: (id) => items.find((i) => i.id === id),
     shown: () => items.filter((i) => i.shown).map((i) => i.text),

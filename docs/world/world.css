@@ -755,6 +755,9 @@ body:not(.is-ready) #starts,
 .is-goods {
   --tint: var(--amber);
 }
+.is-people {
+  --tint: #a6cf8d;
+}
 .is-time {
   --tint: #a9d8ea;
 }

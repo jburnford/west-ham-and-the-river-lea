@@ -46,13 +46,20 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       assert(p.alt && p.caption && p.credit);
       assert(existsSync(new URL(`${story.id}/${p.file}`, dir)), p.file);
     }
+    if (s.table) assert(s.table.title && s.table.rows.every((r) => r.length === s.table.head.length), `${s.id} table`);
+    if (s.mark) assert(s.mark.text && s.mark.at.length === 3, `${s.id} mark`);
     for (const r of s.compare?.rows || []) assert(r.label && r.value > 0 && (r.to ?? r.value) >= r.value);
     for (const l of s.lines || [])
       assert(
-        story.trails.some((t) => t.id === l),
+        story.trails?.some((t) => t.id === l),
         l
       );
     if (s.map) assert(story.places[s.map.place]);
+  }
+  // Only a factory's story follows goods: the routes, the map and the chart of yearly figures go together.
+  if (!story.trails) {
+    assert(!story.map && !story.chart && !story.stops.some((s) => s.map || s.chart || s.lines), `${story.id}`);
+    continue;
   }
   for (const t of story.trails) {
     assert(ids.includes(t.stop), `${t.id} leads to a stop`);
@@ -141,4 +148,16 @@ for (const y of [1840, 1843, 1845, 1846, 1848, 1850, 1852])
   assert(at(y, 'Russia') > 0.55 && at(y, 'Russia') < 0.95, `${y}`);
 assert(at(1808, 'Russia') < 0.7 && row(1808).total < row(1806).total / 3);
 assert(Math.abs(at(1895, 'Australasia') - 5 / 6) < 0.02);
-console.log(`Goods: ${stories} story, ${rows.length} years of figures`);
+// What the labour story adds up: the votes, and the count of people out of work.
+const labour = read('labour.json'),
+  values = (id) => labour.stops.find((s) => s.id === id).compare.rows.map((r) => r.value);
+assert.equal(
+  values('census').reduce((a, b) => a + b),
+  44690
+);
+assert.equal(Math.round((100 * values('member').reduce((a, b) => a + b)) / 15549), 60);
+assert(
+  labour.stops.some((s) => s.id === 'walkout' && s.text.at(-1).includes('about 1900')),
+  'says what year is shown'
+);
+console.log(`Goods: ${stories} stories, ${rows.length} years of figures`);

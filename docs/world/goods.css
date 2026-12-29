@@ -179,6 +179,18 @@
   margin-top: 6px;
   font-size: 13px;
 }
+#goods .goods-grid-table {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.goods-grid-table caption {
+  margin-bottom: 4px;
+  font-weight: 700;
+  text-align: left;
+}
+#goods .goods-grid-table :is(td, th) {
+  text-align: left;
+}
 /* One photograph in place of the view */
 #goods-plate {
   position: absolute;

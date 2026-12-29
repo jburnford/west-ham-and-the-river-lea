@@ -28,7 +28,7 @@ for (const start of STARTS) {
   assert.ok(part.includes(`href="${start.href}"`), `${start.id}: the home page leads elsewhere`);
   assert.ok(existsSync(new URL(start.picture, docs)), `${start.id} has no picture`);
   if (start.kind === 'tour') assert.equal(start.stops, STORIES.length);
-  if (start.kind === 'goods') {
+  if (start.href.includes('?goods=')) {
     const { stops } = JSON.parse(read(`goods/${start.id}.json`));
     assert.equal(start.stops, stops.length);
     for (const [, id] of part.matchAll(/stop=([a-z-]+)/g))

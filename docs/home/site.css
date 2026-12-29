@@ -69,6 +69,7 @@ section.wrap { padding-top: clamp(72px, 9vw, 112px); }
 .start { --tint: var(--london); }
 .start.is-goods { --tint: #e9c176; }
 .start.is-tour { --tint: #dc7559; }
+.start.is-people { --tint: #a6cf8d; }
 .start.is-time { --tint: #a9d8ea; }
 .start .label { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
 .badge { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--tint); color: #0f1716; }

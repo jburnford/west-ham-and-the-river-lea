@@ -1,5 +1,6 @@
-// Following a factory's goods: stops in its yard, a chart of where they came from, and the way back. Fetched only
-// when a reader asks. Nothing here names a factory or a commodity: that is all in ../goods/<factory>.json.
+// Reading a story in the landscape, one stop at a time: a factory's goods, with a chart of where they came from and
+// the way back, or a history told from place to place. Fetched only when a reader asks. Nothing here names a factory,
+// a commodity or a person: that is all in ../goods/<story>.json.
 import { fetchRetry } from './stream.js';
 
 const $ = (s) => document.querySelector(s);
@@ -102,6 +103,17 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       ...(note ? [make('small', { textContent: note })] : [])
     );
   }
+  // A few names or figures in columns.
+  function grid({ title, head, rows }) {
+    const cells = (tag, words) => words.map((textContent) => make(tag, { textContent }));
+    return make(
+      'table',
+      { className: 'goods-grid-table' },
+      make('caption', { textContent: title }),
+      make('tr', {}, ...cells('th', head)),
+      ...rows.map((r) => make('tr', {}, ...cells('td', r)))
+    );
+  }
   // One photograph in place of the view.
   const plate = make('figure', { id: 'goods-plate', hidden: true });
   stage.append(plate);
@@ -138,6 +150,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       ...(now.chart || now.map ? [make('div', { id: 'goods-note' })] : []),
       ...paragraphs(now.text.slice(0, 1)),
       ...(now.compare ? [comparison(now.compare)] : []),
+      ...(now.table ? [grid(now.table)] : []),
       ...paragraphs(now.text.slice(1)),
       ...(now.picture ? [picture(now.picture)] : []),
       ...(now.more.length
@@ -169,10 +182,11 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
   function names() {
     const now = story?.stops[stop];
     if (!now || !labels()) return;
-    const marks = story.stops
+    // A story told from place to place marks the one it has reached, among the ordinary names.
+    const marks = (story.places_named ? [now] : story.stops)
       .filter((s) => s.mark)
       .map((s) => ({ id: `goods-${s.id}`, kind: 'goods', rank: 1, ...s.mark }));
-    const ends = story.trails.map((t) => ({
+    const ends = trails().map((t) => ({
       id: `goods-line-${t.id}`,
       kind: 'goods',
       rank: 1,
@@ -180,16 +194,20 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       at: along(bearing(t), t.name_at ?? 0.08), // part of the way along
     }));
     labels().add([...marks, ...ends]);
-    labels().only(new Set(now.lines ? now.lines.map((id) => `goods-line-${id}`) : marks.map((m) => m.id)));
+    labels().only(
+      new Set(now.lines ? now.lines.map((id) => `goods-line-${id}`) : marks.map((m) => m.id)),
+      story.places_named
+    );
   }
   function press(id) {
-    const line = story.trails.find((t) => id === `goods-line-${t.id}`),
+    const line = trails().find((t) => id === `goods-line-${t.id}`),
       wanted = line ? line.stop : id.replace('goods-', '');
     const n = story.stops.findIndex((s) => s.id === wanted);
     if (n >= 0) visit(n);
   }
 
   /* ---------- The way each cargo came: lines from the yard to the horizon ---------- */
+  const trails = () => story.trails || [];
   const certain = (trail) => trail.links.every((l) => l.applies_to !== 'the-trade');
   function bearing(trail) {
     const rad = Math.PI / 180,
@@ -215,7 +233,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     const { THREE, scene } = e,
       group = Object.assign(new THREE.Group(), { name: 'explanation' }),
       material = new THREE.MeshBasicMaterial({ color: '#e9c176', fog: false, toneMapped: false });
-    for (const trail of story.trails.filter((t) => ids.includes(t.id))) {
+    for (const trail of trails().filter((t) => ids.includes(t.id))) {
       const angle = bearing(trail),
         // What a source places at the works is a solid line; what only the national figures show is broken.
         parts = certain(trail) ? [[0, 1]] : [];
