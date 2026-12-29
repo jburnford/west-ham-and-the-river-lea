@@ -87,6 +87,7 @@ def find_source(f):
     m = re.search(r'Medical Officer of Health · (\d{4})|MOH_(\d{4})', f['source'])
     if m:
         y = int(m[1] or m[2]); u = REPORT.get(y) or LATER.get(y); return f"Medical Officer of Health, report for {y if y != 1920 else '1920 and 1921'}", u
+    if f['source'] == 'Albion launch 1898': return 'Newspaper reports of June and July 1898, checked against the memorial in East London Cemetery (London Remembers)', 'https://londonremembers.com/memorials/hms-albion-disaster'
     if f['source'].startswith('Newspapers'): return {'1881': 'Stratford Express, January 1881', '1897': 'Newspaper report, December 1897'}.get(f['date'][:4], f"Newspaper report, {f['date'][:4]}"), None
     return next(v for k, v in BOOKS.items() if f['source'].startswith(k)), None
 db = sqlite3.connect('file:/home/jic823/west-ham-deep-dives/resources/corpus-search/WestHam.sqlite?mode=ro', uri=True); LATER = {}
