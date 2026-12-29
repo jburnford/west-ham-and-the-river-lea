@@ -29,10 +29,17 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   assert.equal(new Set(ids).size, ids.length);
   for (const s of story.stops) {
     assert(/^[a-z-]+$/.test(s.id));
-    assert(s.scope.length && s.scope.every((x) => story.scopes[x]), `${s.id} says what its evidence covers`);
+    // A reading list makes no claims of its own; every other stop says how it is known.
+    if (s.reading) {
+      assert.equal(s, story.stops.at(-1), 'the reading list comes last');
+      for (const { title, items } of s.reading)
+        for (const b of items) assert(title && b.citation && (!b.free || b.url) && (!b.url || /^https:/.test(b.url)));
+    } else {
+      assert(s.scope.length && s.scope.every((x) => story.scopes[x]), `${s.id} says what its evidence covers`);
+      known(s.sources, s.id);
+    }
     assert(s.text.length, `${s.id} has words`);
     assert(s.view.position.length === 3 && s.view.target.length === 3);
-    known(s.sources, s.id);
     assert(s.chapter, `${s.id} has a chapter`);
     assert([s.plate, s.map, s.chart].filter(Boolean).length < 2, `${s.id} shows one thing at a time`);
     for (const p of [s.picture, s.plate].filter(Boolean)) {
@@ -120,6 +127,7 @@ assert(Math.abs(at(1871, 'River Plate') - 1 / 3) < 0.02);
 says('plains', row(1876).by_origin['United States']);
 assert(at(1876, 'United States') > 0.4 && first(1873) === 'United States');
 says('crash', row(1887).total, row(1895).total);
+says('glut', row(1890).by_origin.Russia);
 says('century', row(1834).by_origin.Russia, row(1834).total, row(1873).total, row(1878).total, row(1895).total);
 assert(at(1866, 'Russia') > 0.5 && Math.abs(at(1876, 'Russia') - 1 / 16) < 0.005 && at(1890, 'Russia') < 0.01);
 // Russia leads in every year to 1867 but one, when its tallow seems to have come through Prussia.

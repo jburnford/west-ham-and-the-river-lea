@@ -55,16 +55,24 @@ export async function createGoods({ stage, travel, labels, engine, onClose }) {
   leave.addEventListener('click', close);
 
   const paragraphs = (words) => words.map((textContent) => make('p', { textContent }));
-  function sourceList(ids) {
-    return make(
-      'ul',
+  const cited = ({ citation, url, free }) =>
+    make(
+      'li',
       {},
-      ...ids.map((id) => {
-        const { citation, url } = story.sources[id];
-        return make('li', {}, url ? make('a', { href: url, target: '_blank', rel: 'noopener' }, citation) : citation);
-      })
+      url ? make('a', { href: url, target: '_blank', rel: 'noopener' }, citation) : citation,
+      ...(free ? [' ', make('b', { textContent: 'Free to read' })] : [])
     );
-  }
+  const sourceList = (ids) => make('ul', {}, ...ids.map((id) => cited(story.sources[id])));
+  // Books and articles to go on to, in groups, in plain view.
+  const readingList = (groups) =>
+    make(
+      'div',
+      { className: 'goods-reading' },
+      ...groups.flatMap(({ title, items }) => [
+        make('h2', { textContent: title }),
+        make('ul', {}, ...items.map((item) => cited(item))),
+      ])
+    );
   function picture({ file, caption, credit, alt }) {
     const src = new URL(`../goods/${story.id}/${file}`, import.meta.url).href,
       open = make('button', { type: 'button', className: 'goods-picture' }, make('img', { src, alt }));
@@ -135,7 +143,8 @@ export async function createGoods({ stage, travel, labels, engine, onClose }) {
       ...(now.more.length
         ? [make('details', {}, make('summary', { textContent: 'Read more' }), ...paragraphs(now.more))]
         : []),
-      known
+      ...(now.reading ? [readingList(now.reading)] : []),
+      ...(now.sources.length ? [known] : [])
     );
     $('#goods-note')?.setAttribute('aria-live', 'polite');
     text.scrollTop = 0;
