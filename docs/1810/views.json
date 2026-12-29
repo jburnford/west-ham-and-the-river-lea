@@ -1,5 +1,5 @@
 {
- "about": "Viewpoints of the 1810 world. shared = the identifier, position and target used in the 1900 world, unchanged, so that ?view=<id> opens the same place at both dates. later = the story in the 1900 world to link to instead. upright = another aim (and position) for a phone held upright, where the subject would be cut off. first = names placed before the others. tour = the five early stories the page opens with, in order: the view each one opens at, its short text, the longer text behind \"Read more\", sources, places to go and see, and a tide height if the story needs one.",
+ "about": "Viewpoints of the 1810 world. shared = the identifier, position and target used in the 1900 world, unchanged, so that ?view=<id> opens the same place at both dates. later = the story in the 1900 world to link to instead. upright = another aim (and position) for a phone held upright, where the subject would be cut off. first = names placed before the others. tour = the five early stories the page opens with, in order: the view each one opens at, its short text, the longer text behind \"Read more\", sources, places to go and see, and an hour of the tide if the story needs one. finds = the stories to find on the map: year and title for its tab, at = where the tab stands (x, z, metres up), its own viewpoint, and the same texts as a story. hour = hours after high water. show = railway or flood, brought in while the story is open. lift = the House Mill is taken off to show its wheels.",
  "views": [
   {
    "id": "sewer-origin",
@@ -309,7 +309,7 @@
     3276
    ],
    "fov": 66,
-   "note": "Move the tide to see why the wall is there: high water stands above the grazing land behind it. The slider is an illustration, not a measured tide of 1810.",
+   "note": "Watch the tide to see why the wall is there: high water stands above the grazing land behind it. The tide is an illustration, not a measured tide of 1810.",
    "upright": {
     "position": [
      1240,
@@ -597,7 +597,8 @@
      388
     ]
    },
-   "later": "three-mills"
+   "later": "three-mills",
+   "hour": 2.6
   }
  ],
  "tour": [
@@ -620,11 +621,10 @@
   },
   {
    "view": "river-wall",
-   "tide": 1.4,
    "title": "Marsh, cattle and ague",
    "text": "More than half the parish lay lower than an ordinary spring tide. Walls held the river out, and ditches drained the grass that fattened cattle for London. The marsh was known for sickness too. In 1857 Henry Morley wrote that it could “give ague to men, give grass to beasts”. Ague was an old word for malarial fevers.",
    "more": [
-    "The tide is shown high here, so that you can compare the river with the grazing land behind the wall. Move the slider to see it fall.",
+    "The tide starts high here, so that you can compare the river with the grazing land behind the wall. Then watch it fall.",
     "In 1563 about five and a half miles of river wall protected West Ham. Stratford Abbey had owned more than half of the land behind it, and had done most to keep out the water. After the abbey closed in the 1530s the work passed to a court of sewers, which looked after walls, ditches and sluices. In 1612 or 1613 floods broke into the West Marsh.",
     "Cattle had been fattened and slaughtered here for London since the Middle Ages. In 1734 it was said that the largest ox ever bred in England had been fattened on Old Tunmarsh, near Plaistow. On the drier fields the main crop was potatoes: 575 of the 1,026 acres sown in 1801. Irish migrants did much of that work.",
     "Morley wrote about fifty years after the date of this map, when houses were going up beside foul ditches. He reported that ague was one of the most common diseases of the district, and that the parish surgeon had caught it. Malaria remained a threat along the Thames Estuary until the middle of the century. We have not yet found an account of ague in West Ham from about 1810."
@@ -633,7 +633,8 @@
    "also": [
     "marsh-lane",
     "thames-silvertown-rivers"
-   ]
+   ],
+   "hour": 0
   },
   {
    "view": "howard-allen",
@@ -648,7 +649,8 @@
    ],
    "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Industries, pp. 76-89, Ancient mills, pp. 89-93, and Domestic buildings, pp. 50-57. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
    "also": [
-    "back-rivers",
+    "hail-1809",
+    "millers-quarrel",
     "plaistow-street"
    ]
   },
@@ -686,6 +688,635 @@
    "also": [
     "high-street",
     "iron-bridge"
+   ]
+  }
+ ],
+ "finds": [
+  {
+   "id": "millers-quarrel",
+   "year": "1711",
+   "title": "The millers’ quarrel",
+   "at": [
+    -772,
+    -196,
+    20
+   ],
+   "position": [
+    -789,
+    4.4,
+    -177
+   ],
+   "target": [
+    -781.5,
+    1.3,
+    -199
+   ],
+   "fov": 62,
+   "text": "Three Mills lay below the Stratford mills, and could shut its gates to hold the tide. The water then stayed high under the wheels here until Three Mills had let its pond go. In 1711 the millers of Saynes and Spilemans mills at Stratford were in great trouble because of it.",
+   "more": [
+    "Every mill needed a drop: water held high behind it, and low water below. At Stratford the water below the wheels was the pond of the mills downstream. So the lower mills went to work first, and the upper mills had to wait. Run the tide and you can see the order.",
+    "Saynes Mill became the Waterworks Mill. Spilemans was part of the City Mills. In 1711 their owners blamed the millers on the Bromley side of Three Mills, who had penned up the water.",
+    "The same argument came back a century later, after the flood of 1824, when people upstream said that the dams made floods worse.",
+    "What is a guess here: the dams, gates and wheels at the three Stratford mills, and the hours at which each mill starts and stops."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Ancient mills, pp. 89-93. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "also": [
+    "house-mill-wheels",
+    "flood-1824",
+    "back-rivers"
+   ],
+   "hour": 6.1
+  },
+  {
+   "id": "bow-china",
+   "year": "1749",
+   "title": "Bow china",
+   "at": [
+    -968,
+    38
+   ],
+   "position": [
+    -985,
+    16,
+    92
+   ],
+   "target": [
+    -975,
+    1,
+    20
+   ],
+   "fov": 62,
+   "text": "Bow china was made on this side of the road, just west of Marshgate Lane, from 1749 until about 1776. The works had more buildings across the road. By 1810 they had been shut for a generation.",
+   "more": [
+    "The Bow works was one of the first porcelain factories in England. It stood on the Essex side of the river, in West Ham, although it took its name from Bow.",
+    "What is a guess here: the buildings. The ones you see are typical houses. They are not a picture of the works."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Industries, pp. 76-89",
+   "also": [
+    "bow-bridge",
+    "high-street"
+   ]
+  },
+  {
+   "id": "house-mill-wheels",
+   "year": "1776",
+   "title": "Mills that wait for the tide",
+   "at": [
+    -609,
+    383,
+    24
+   ],
+   "position": [
+    -597,
+    8.2,
+    409
+   ],
+   "target": [
+    -608.5,
+    0.6,
+    384
+   ],
+   "fov": 62,
+   "text": "These mills run on the tide. At high water the gates shut and the river behind becomes a pond. When the tide outside has dropped far enough, the gates lift and the pond runs out under the wheels. The building has been lifted off here so that you can see them.",
+   "more": [
+    "The House Mill was built in 1776 and is still standing. It had four wheels. The mills belonged to distillers, and the grain they ground went to make spirits.",
+    "A tide mill could work only while the water outside was low. That gave the miller two shifts in every twenty-five hours, a little later each day. On this map one whole tide takes two and a half minutes. Use the slider to hold it at any hour.",
+    "There were mills on the Lea long before this. Domesday Book recorded five tidal mills on the lower river at the end of the eleventh century.",
+    "What is a guess here: the size of the wheels, the gates and the gears, which follow the common form of the time, and the hours at which the mill starts and stops."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Ancient mills, pp. 89-93. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "also": [
+    "house-mill",
+    "three-mills",
+    "millers-quarrel"
+   ],
+   "hour": 2.6,
+   "lift": true,
+   "upright": {
+    "position": [
+     -598,
+     13,
+     418
+    ],
+    "target": [
+     -608.5,
+     0,
+     384
+    ]
+   },
+   "later": "three-mills"
+  },
+  {
+   "id": "potatoes-1801",
+   "year": "1801",
+   "title": "Potatoes and the people who dug them",
+   "at": [
+    2012,
+    150,
+    14
+   ],
+   "position": [
+    1935,
+    24,
+    330
+   ],
+   "target": [
+    2015,
+    0,
+    170
+   ],
+   "fov": 62,
+   "text": "Potatoes were the main crop of the parish: 575 of the 1,026 acres sown in 1801. Irish workers did much of the digging. By 1818 a parish committee blamed the rising cost of the poor on those who had no work after the harvest.",
+   "more": [
+    "The cost of the poor in West Ham rose from £5,080 in 1811 to £12,110 in 1818. The committee said that the main reason was poor Irish people who stayed on once the potatoes were in. That was the view of those who paid the rate, not of the workers.",
+    "About fifty Irish people were living in West Ham by 1767. By 1818 the parish had more than 700 cottages of the poor.",
+    "What is a guess here: which fields grew potatoes. The accounts give the acres but not the places."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Agriculture, pp. 74-76, and Local government, pp. 96-112",
+   "also": [
+    "plaistow-street",
+    "chapel-1813"
+   ]
+  },
+  {
+   "id": "hail-1809",
+   "year": "1809",
+   "title": "The hailstorm",
+   "at": [
+    -700,
+    -300,
+    14
+   ],
+   "position": [
+    -690,
+    5,
+    -228
+   ],
+   "target": [
+    -722,
+    5,
+    -270
+   ],
+   "fov": 62,
+   "text": "On 19 May 1809 Luke Howard was in his laboratory here at about five in the afternoon when hail broke most of the skylights and south windows nearby in ten or fifteen minutes. The river, he wrote, “resembled a cauldron boiling violently”.",
+   "more": [
+    "Some of the hailstones were a full inch across. They came almost level, and so fast that they left clean round holes in the glass. A London newspaper put the damage at 200,000 squares of glass, in windows, skylights and hothouses.",
+    "The storm crossed Blackheath, Bromley, Plaistow and West Ham and went on towards Epping Forest. A West India ship passing Blackwall lost two sails, and one man was drowned.",
+    "Howard was by then keeping the daily weather record that became his book, The Climate of London. Some of it was measured beside this river. A mark kept at the laboratory showed how high the flood of January 1809 had come."
+   ],
+   "sources": "Luke Howard, The Climate of London, second edition (1833), volume 2, pp. 79-80 and 319-320.",
+   "also": [
+    "howard-allen",
+    "flood-1824"
+   ]
+  },
+  {
+   "id": "ferry-1811",
+   "year": "1811",
+   "title": "A ferry to Kent",
+   "at": [
+    2230,
+    3420,
+    16
+   ],
+   "position": [
+    2130,
+    26,
+    3300
+   ],
+   "target": [
+    2235,
+    0,
+    3440
+   ],
+   "fov": 62,
+   "text": "Next year, in 1811, a ferry will start from here to Charlton on the Kent shore. Prince Regent Lane will be made across the marsh to meet it, and an inn, the Prince Regent, will be built on the river bank.",
+   "more": [
+    "Until then this shore had a wall, a few cattle and the river. An older lane across the marsh was known in 1667.",
+    "Another road was on its way in the same years. The Barking Road, from the East India Docks across the new Iron Bridge, was finished about 1812. The first houses of Canning Town did not follow until the middle of the century.",
+    "The place of the landing is close, not surveyed."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Transport and postal services, pp. 61-63, and Domestic buildings, pp. 50-57",
+   "also": [
+    "iron-bridge",
+    "silvertown-1852"
+   ]
+  },
+  {
+   "id": "chapel-1813",
+   "year": "1813",
+   "title": "A church with no windows to the road",
+   "at": [
+    -190,
+    -770,
+    14
+   ],
+   "position": [
+    -268,
+    7,
+    -712
+   ],
+   "target": [
+    -185,
+    4,
+    -795
+   ],
+   "fov": 62,
+   "text": "In 1813 Catholics will build a church on this side of the High Street, just past Channelsea Bridge. It will have no windows facing the road, for fear of rioters.",
+   "more": [
+    "In 1810 they had only just registered a chapel at Stratford Green, perhaps in part of the old forest gaol. That building was no longer a gaol. In 1815 it held shops, houses and a chapel.",
+    "Many of the Catholics of West Ham were Irish. Some printed calico. Others came for the potato harvest, and stayed.",
+    "What is a guess here: the exact spot. The church stood between Channelsea Bridge and Harrow Bridge, on the south side."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Roman Catholicism, Nonconformity and Judaism, pp. 123-141, and Markets and fairs, marshes and forest, pp. 93-96",
+   "also": [
+    "potatoes-1801",
+    "stratford-broadway"
+   ]
+  },
+  {
+   "id": "rockets-1821",
+   "year": "1821",
+   "title": "Rockets on the marsh",
+   "at": [
+    60,
+    -180,
+    22
+   ],
+   "position": [
+    190,
+    22,
+    -60
+   ],
+   "target": [
+    60,
+    0,
+    -190
+   ],
+   "fov": 62,
+   "text": "The great abbey of Stratford stood here until the 1530s. By 1810 its brick gatehouse is almost all that is left. A brewer has dug up the foundations and sold the stone. From about 1821 war rockets of Congreve’s pattern will be made near here.",
+   "more": [
+    "The brewer was Thomas Holbrook, who bought the Adam and Eve inn, among the ruins, in 1784. The gatehouse stood until about 1825.",
+    "The rocket factory worked until about 1866. About 1870 maps still marked it on the Abbey Marsh, with little else but works beside the creek.",
+    "What is a guess here: the place, which is close. The gatehouse is not drawn on this map yet."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Stratford Abbey precincts, pp. 112-114, and Industries, pp. 76-89. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "also": [
+    "old-villages",
+    "pumping-station-1868"
+   ]
+  },
+  {
+   "id": "flood-1824",
+   "year": "1824",
+   "title": "The flood of 1824",
+   "at": [
+    -690,
+    10,
+    16
+   ],
+   "position": [
+    -560,
+    34,
+    250
+   ],
+   "target": [
+    -745,
+    2,
+    -40
+   ],
+   "fov": 62,
+   "text": "This marsh will be a sea on the night of 16 May 1824. The water will rise over all the banks. Houses south of the road will fill nearly to the bedroom floors. Two days later, Luke Howard’s weather diary says, the tops of the trees still showed only in places.",
+   "more": [
+    "Four days of rain came first, nearly three inches in all. The water stood still for almost twenty-four hours. The diary put it two and a half inches higher than the flood of 1809.",
+    "People here in 1810 will remember 1809. In January of that year melting snow and rain joined the branches of the Lea into one current more than a mile wide. The pastures filled to a depth of eight or nine feet. Boats took help to families at their upstairs windows. The cattle were saved, and no lives were lost nearby.",
+    "After 1824 the people upstream blamed the millers. Their committee put the loss at £10,000. It said that the water had not spread below the mill dams, and that a bank raised in the 1700s, to hold more of the tide for Three Mills and Four Mills, made floods worse. Its reports give only one side. The last of them suggests that the millers won.",
+    "What is a guess here: the level and the edge of the water. It is drawn from Howard’s figures, and stops at the mills because the committee said that the flood did."
+   ],
+   "sources": "Luke Howard, The Climate of London, second edition (1833), volume 2, p. 65, and volume 3, pp. 148-149. Jim Clifford, West Ham and the River Lea (2017), chapter 1, which uses the reports of the Committee of the Floods of the Lea, 1824 to 1830.",
+   "also": [
+    "millers-quarrel",
+    "house-mill-wheels",
+    "olympic-2012"
+   ],
+   "show": "flood",
+   "upright": {
+    "position": [
+     -600,
+     60,
+     300
+    ],
+    "target": [
+     -745,
+     2,
+     -40
+    ]
+   }
+  },
+  {
+   "id": "canal-1829",
+   "year": "1829",
+   "title": "Lightning at the new canal",
+   "at": [
+    -1545,
+    -1000,
+    16
+   ],
+   "position": [
+    -1420,
+    34,
+    -880
+   ],
+   "target": [
+    -1560,
+    0,
+    -1010
+   ],
+   "fov": 62,
+   "text": "In July 1829 three men digging a new canal here for Sir George Duckett will be struck by lightning at half past two in the morning. One of them, Sullivan, will die at once. The canal will open in 1830 and join the Lea to the Regent’s Canal.",
+   "more": [
+    "The other two were named Salter and Fitzpatrick. Fitzpatrick was carried to his lodgings in Bow. The newspaper that Luke Howard copied into his weather book does not say why they were at work at that hour.",
+    "The canal is the Hertford Union. It gave barges from the Lea a short way across to north London. It left from the straight cut you see here, the Hackney Cut of the 1770s.",
+    "What is a guess here: the exact spot. The report says only Old Ford."
+   ],
+   "sources": "Luke Howard, The Climate of London, second edition (1833), volume 3, p. 326, from a newspaper of July 1829. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "also": [
+    "first-railway",
+    "back-rivers"
+   ]
+  },
+  {
+   "id": "first-railway",
+   "year": "1839",
+   "title": "The first railway",
+   "at": [
+    -905,
+    -520,
+    18
+   ],
+   "position": [
+    -1000,
+    26,
+    -340
+   ],
+   "target": [
+    -893,
+    4,
+    -535
+   ],
+   "fov": 55,
+   "text": "This is the line that the first railway will take across the marsh in June 1839, from Mile End to Romford. It will run on a bank above the floods. A print of 1837 shows its arches beside a windmill, with two men fishing as if little would change.",
+   "more": [
+    "Parliament approved the Eastern Counties Railway in July 1836. Its engineer was John Braithwaite. The marsh was one of the hardest places to cross. The ground was soft, the Lea was often in flood, and the timber staging sank. About 150,000 cubic metres of earth went down into the marsh before the bank would hold.",
+    "The railway company paid for the print before the line was finished. Jim Clifford suggests that it may have hoped to calm fears about what the railway would do to the valley.",
+    "The change was slow at first. A second line turned north from Stratford in 1840, a branch reached the Thames at North Woolwich in 1847, and the company moved its engine works to Stratford in the same year. In 1801 the parish had 6,485 people. In 1851 it had 18,817.",
+    "What is a guess here: the height of the bank, the number of arches and the look of the train, which follow the print. The line itself is the one surveyed in the 1890s. The houses and trees in its way are taken out while it is shown."
+   ],
+   "sources": "George Harley, View of the River Lea Bridge and Stratford Viaduct (1837), London Metropolitan Archives. Jim Clifford, West Ham and the River Lea (2017), chapter 1. Victoria County History of Essex, volume 6 (1973), West Ham: Transport and postal services, pp. 61-63. Emma Dwyer, The Great Eastern Railway: Standing Structure Survey (Museum of London Archaeology Service, 2008).",
+   "also": [
+    "marsh-post-mill",
+    "railway-works-1847",
+    "maryland-point"
+   ],
+   "show": "railway",
+   "upright": {
+    "position": [
+     -975,
+     24,
+     -375
+    ],
+    "target": [
+     -893,
+     4,
+     -535
+    ]
+   }
+  },
+  {
+   "id": "railway-works-1847",
+   "year": "1847",
+   "title": "Hudson’s town",
+   "at": [
+    -330,
+    -1660,
+    18
+   ],
+   "position": [
+    -150,
+    75,
+    -1080
+   ],
+   "target": [
+    -400,
+    0,
+    -1480
+   ],
+   "fov": 62,
+   "text": "This is the site where the railway will build its engine works in 1847. A new town will go up beside it, first named after George Hudson, the chairman of the company. By 1848 a hundred houses will be finished. By 1906 the works will employ more than 6,000 people.",
+   "more": [
+    "The place became Stratford New Town. The works brought skilled jobs to the parish and drew people away from the old villages by the church and at Plaistow.",
+    "By 1906 the works covered 78 acres.",
+    "The line shown is the railway of 1839. The works and the houses are not drawn."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Introduction and the growth of West Ham, pp. 43-50, and Industries, pp. 76-89. Jim Clifford, West Ham and the River Lea (2017), chapter 3.",
+   "also": [
+    "first-railway",
+    "stratford-broadway"
+   ],
+   "show": "railway"
+  },
+  {
+   "id": "silvertown-1852",
+   "year": "1852",
+   "title": "How Silvertown got its name",
+   "at": [
+    2277,
+    3340,
+    20
+   ],
+   "position": [
+    2080,
+    60,
+    3560
+   ],
+   "target": [
+    2290,
+    0,
+    3300
+   ],
+   "fov": 62,
+   "text": "This is the site where Samuel Silver will bring his rubber works about 1852. Silvertown will be named after it. In the late 1860s there will still be only one cluster of houses, built for the firm’s workers, on this side of the marsh.",
+   "more": [
+    "From 1866 the works mainly made cables to lie under the sea.",
+    "The Thames brought coal straight from the ships to the factory wharves. Late in the century most of the largest and most valuable factories in West Ham stood along this shore, among them sugar, soap and chemical works.",
+    "On this map there is only the river wall, the saltings and the grass."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Industries, pp. 76-89. Jim Clifford, West Ham and the River Lea (2017), chapters 1 and 3.",
+   "also": [
+    "thames-silvertown-rivers",
+    "victoria-dock-1855"
+   ]
+  },
+  {
+   "id": "victoria-dock-1855",
+   "year": "1855",
+   "title": "The Victoria Dock",
+   "at": [
+    1700,
+    2700,
+    24
+   ],
+   "position": [
+    1180,
+    190,
+    3010
+   ],
+   "target": [
+    1900,
+    0,
+    2580
+   ],
+   "fov": 60,
+   "text": "This is the site where the Victoria Dock will open in 1855. The builders chose the marsh because it lay lower than high water in the Thames, so there was less to dig. It was also empty, and close to London.",
+   "more": [
+    "The dock joined the railway to the largest ships of the day. Coal merchants put cranes here that lifted coal from ships into barges, and the barges carried it up the Lea to the factories.",
+    "That made coal much cheaper. In the middle of the 1850s coal by sea sold at 7s. 6d. a ton, while coal by rail stayed at 12s. 6d.",
+    "The dock is not drawn. In 1810 this was Plaistow Level, where cattle grazed. See the same place about 1900 to find the water."
+   ],
+   "sources": "Jim Clifford, West Ham and the River Lea (2017), chapter 1. Victoria County History of Essex, volume 6 (1973), West Ham: Rivers, bridges, wharfs and docks, pp. 57-61",
+   "also": [
+    "royal-victoria-dock",
+    "over-the-border-1857"
+   ]
+  },
+  {
+   "id": "over-the-border-1857",
+   "year": "1857",
+   "title": "Londoners over the border",
+   "at": [
+    1055,
+    1920,
+    16
+   ],
+   "position": [
+    1092,
+    5.5,
+    1992
+   ],
+   "target": [
+    1070,
+    -1,
+    1890
+   ],
+   "fov": 62,
+   "text": "Hallsville and Canning Town will grow on this marsh in the 1850s, seven feet below high water. House drains will run into open ditches like this one. In 1857 Henry Morley wrote that in wet weather the district was “most safely to be explored on stilts”.",
+   "more": [
+    "In 1851 there were only some 140 houses here in two small groups. The Victoria Dock brought many more. No building rules applied, because West Ham had no local board of health yet.",
+    "More than 800 ratepayers asked the government for one in 1855. Alfred Dickens, an engineer and the brother of the novelist, came to inspect. He found Hallsville families who had nothing to drink but rain and water from a foul ditch, although they paid extra rent for a piped supply.",
+    "Morley’s article came out two years later in Charles Dickens’s weekly paper. He described three children lying over a ditch, breathing its bubbles. “The marshes that give ague to men, give grass to beasts,” he wrote."
+   ],
+   "sources": "Alfred Dickens, Report to the General Board of Health on West Ham (1855). Henry Morley, Londoners over the Border, Household Words (1857). Jim Clifford, West Ham and the River Lea (2017), chapter 3. Victoria County History of Essex, volume 6 (1973), West Ham: Introduction and the growth of West Ham, pp. 43-50",
+   "also": [
+    "marsh-lane",
+    "victoria-dock-1855"
+   ]
+  },
+  {
+   "id": "pumping-station-1868",
+   "year": "1868",
+   "title": "A palace for sewage",
+   "at": [
+    -120,
+    60,
+    24
+   ],
+   "position": [
+    60,
+    34,
+    190
+   ],
+   "target": [
+    -140,
+    2,
+    20
+   ],
+   "fov": 62,
+   "text": "This is the site where Abbey Mills Pumping Station will open in 1868, with a central tower 110 feet high. Joseph Bazalgette’s great sewer will cross the marsh on a bank. It will carry the waste of north London past West Ham to the Thames.",
+   "more": [
+    "The sewer went through West Ham but was not built for it. West Ham’s own sewage was not joined to it until 1901. Before that it ran into Bow Creek and the Thames.",
+    "The bank became a path above the marsh. In 1902 a local socialist politician, J. J. Terrett, called it, as a joke, West Ham’s “boulevard”.",
+    "In 1810 there is only the Channelsea, Abbey Mill and the grass."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Local government and public services, pp. 96-112. Jim Clifford, West Ham and the River Lea (2017), chapter 3.",
+   "also": [
+    "sewer-origin",
+    "abbey"
+   ],
+   "later": "boulevard"
+  },
+  {
+   "id": "ham-house-1874",
+   "year": "1874",
+   "title": "A park that stayed green",
+   "at": [
+    1372,
+    -850,
+    18
+   ],
+   "position": [
+    1310,
+    24,
+    -960
+   ],
+   "target": [
+    1375,
+    2,
+    -835
+   ],
+   "fov": 62,
+   "text": "Ham House stands here in its own grounds in 1810. James Sheppard owns it. His son-in-law, Samuel Gurney, will buy it after 1812. In 1874 the City of London will turn the grounds into West Ham Park, and the houses will be built all round it.",
+   "more": [
+    "The house was a large one of two storeys. It came down in 1872.",
+    "Upton was a place of big houses in wide grounds until after 1850. The park kept this part of it open.",
+    "The Ordnance Survey sheet of 1805 names Ham House and draws its grounds. What is a guess here: the look of the house, which is typical."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Manors and estates, pp. 68-74, and Domestic buildings, pp. 50-57. Jim Clifford, West Ham and the River Lea (2017), chapter 3.",
+   "also": [
+    "west-ham-church",
+    "old-villages"
+   ]
+  },
+  {
+   "id": "olympic-2012",
+   "year": "2012",
+   "title": "The Olympic stadium",
+   "at": [
+    -1180,
+    -800,
+    22
+   ],
+   "position": [
+    -1000,
+    60,
+    -600
+   ],
+   "target": [
+    -1240,
+    0,
+    -860
+   ],
+   "fov": 62,
+   "text": "This is the site where the Olympic Games will open in 2012. The marsh was built over with railways and factories, then left with ruined ground and foul rivers. The park made for the Games was sold to the public as a way to bring the valley back to life.",
+   "more": [
+    "The planners promised restored rivers, new wetland and native trees. Jim Clifford argues that they showed little interest in the industrial history of the place, and that the result fell short of the promises.",
+    "Long before, in 1890, William Morris imagined a future in which the factories had gone and the meadows by the Lea at Stratford and Old Ford had come back. He was born in the Lea Valley.",
+    "Pudding Mill Lane, beside the stadium, keeps the name of the mill at the south end of this marsh."
+   ],
+   "sources": "Jim Clifford, West Ham and the River Lea (2017), conclusion.",
+   "also": [
+    "back-rivers",
+    "first-railway",
+    "flood-1824"
    ]
   }
  ]
