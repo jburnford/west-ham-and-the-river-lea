@@ -59,7 +59,7 @@ export function buildings() {
   def('works', 24, 8, (m) => { m.box(-12, 12, F, 5.4, -4, 4, W, 1); m.gable(-12, 12, -4, 4, 5.4, 8.8, 0.3, TILE); for (const f of [1, -1]) for (let x = -10.5; x <= 10.6; x += 3) { m.window(x, 3.4, 1.7, 1.3, 4 * f, f); if (Math.abs(x) > 2) m.window(x, 0.9, 1.5, 1.4, 4 * f, f); } m.door(0, 2.4, 2.9, 4, '#3a3027'); m.chimney(8, -1.5, 7, 11.6, 1.2, 1.2); for (let x = -9; x < 6; x += 5) m.box(x - 1.2, x + 1.2, 8.1, 9.5, -0.9, 0.9, '#6b5a49'); });
   def('warehouse', 60, 18, (m) => { m.box(-30, 30, F, 15, -9, 9, W, 1); m.hip(-30, 30, -9, 9, 15, 19, 0.3, '#7b726a'); for (const f of [1, -1]) for (let x = -27; x <= 27.1; x += 4.5) for (let y = 1; y < 14; y += 3) (Math.round(x / 4.5) % 4 === 0) ? m.window(x, y, 1.7, 2.2, 9 * f, f, '#3b3026', '#6b5a49') : m.window(x, y + 0.3, 1.1, 1.4, 9 * f, f); });
   def('tidemill', 34, 14, (m) => { m.box(-17, 17, -3, 11.5, -7, 7, W, 1); m.gable(-17, 17, -7, 7, 11.5, 17.5, 0.4, TILE); for (const f of [1, -1]) for (let x = -14.5; x <= 14.6; x += 3.6) for (const y of [1.2, 4, 6.7, 9.2]) m.window(x, y, 1.05, 1.35, 7 * f, f); for (const x of [-9, 0, 9]) for (const f of [1, -1]) { m.box(x - 0.9, x + 0.9, 12.3, 14.3, f > 0 ? 3.4 : -5.7, f > 0 ? 5.7 : -3.4, '#c9c2b0'); m.window(x, 12.7, 0.9, 1.1, 5.7 * f, f); } m.box(-1.3, 1.3, 9.4, 14.6, 7, 9.1, '#c9bfa8', 2, true); for (const x of [-11, -5, 5, 11]) for (const f of [1, -1]) { const z = 7.06 * f, a = [x - 1.6, -2.6, z], b = [x + 1.6, -2.6, z], c = [x + 1.6, 0.35, z], d = [x - 1.6, 0.35, z]; f > 0 ? m.quad(a, b, c, d, '#1d1d1a') : m.quad(b, a, d, c, '#1d1d1a'); } });
-  def('watermill', 20, 10, (m) => { m.box(-10, 10, -4.6, 7.4, -5, 5, W, 1); m.gable(-10, 10, -5, 5, 7.4, 12.4, 0.35, TILE); for (const f of [1, -1]) for (let x = -8; x <= 8.1; x += 3.2) for (const y of [1, 3.6, 5.8]) m.window(x, y, 0.95, 1.15, 5 * f, f); m.box(-1.1, 1.1, 6.8, 10.6, 5, 6.7, '#cfc7b4', 2, true); m.chimney(8.6, 0, 11, 14); const R = 2.7; for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283, b = a + 0.12, z0 = 5.3, z1 = 6.8, y = 0.2; const P = (r, t, z) => [-5 + r * Math.cos(t), y + r * Math.sin(t), z]; m.quad(P(R, a, z1), P(1.2, a, z1), P(1.2, a, z0), P(R, a, z0), '#4a3f33'); m.quad(P(1.2, a, z1), P(R, a, z1), P(R, a, z0), P(1.2, a, z0), '#4a3f33'); m.quad(P(R, a, z1), P(R, a + 0.45, z1), P(R - 0.35, a + 0.45, z1), P(R - 0.35, a, z1), '#5a4c3c'); } });
+  def('watermill', 20, 10, (m) => { m.box(-10, 10, -4.6, 7.4, -5, 5, W, 1); m.gable(-10, 10, -5, 5, 7.4, 12.4, 0.35, TILE); for (const f of [1, -1]) for (let x = -8; x <= 8.1; x += 3.2) for (const y of [1, 3.6, 5.8]) m.window(x, y, 0.95, 1.15, 5 * f, f); m.box(-1.1, 1.1, 6.8, 10.6, 5, 6.7, '#cfc7b4', 2, true); m.chimney(8.6, 0, 11, 14); });
   def('church', 36, 17, (m) => {
     const S = '#bdb6a4', S2 = '#aaa392', LEAD = '#81827d';
     m.box(-18, -10.5, F, 21, -3.75, 3.75, S); for (const [x, z] of [[-18, -3.75], [-18, 3.75], [-10.5, -3.75], [-10.5, 3.75]]) m.box(x - 0.55, x + 0.55, F, 17, z - 0.55, z + 0.55, S2);
@@ -283,5 +283,50 @@ export function dockWall({ h, pts }) {
       const s0 = (n * j) / k, s1 = (n * (j + 1)) / k; bar(s0, s1, -0.8, h, low ? 0.06 : 0.3, B); if (low) { bar(s0, s0 + 0.18, -0.8, h + 0.1, 0.1, B); continue; } bar(s0, s1, h, h + 0.18, 0.4, C); bar((s0 + s1) / 2 - 0.4, (s0 + s1) / 2 + 0.4, -0.8, h * 0.8, 0.65, B);
     }
   }
+  return m.build();
+}
+// ---- tide mills: the parts that move with the water. Wheels, gates and gearing are a guess at the common form of the time
+// a wheel about local x, of radius r and width w, with boards that meet the water
+export function millWheel(r, w) {
+  const m = new Mesh(), n = 18, P = (q, a, x) => [x, q * Math.sin(a), q * Math.cos(a)], WOOD = '#6a5641', DARK = '#4a3b2d', two = (a, b, c, d, col) => { m.quad(a, b, c, d, col); m.quad(d, c, b, a, col); };
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 2 * Math.PI, b = ((i + 1) / n) * 2 * Math.PI;
+    for (const x of [-w / 2, w / 2]) { two(P(r - 0.62, a, x), P(r - 0.62, b, x), P(r - 0.2, b, x), P(r - 0.2, a, x), i % 2 ? WOOD : '#735e47'); const y = x * 0.88; m.quad(P(r - 0.2, a, x), P(r - 0.2, b, x), P(r - 0.2, b, y), P(r - 0.2, a, y), DARK); m.quad(P(r - 0.2, a, y), P(r - 0.2, b, y), P(r - 0.2, b, x), P(r - 0.2, a, x), DARK); }
+    two(P(r - 0.85, a, -w / 2), P(r - 0.85, a, w / 2), P(r, a, w / 2), P(r, a, -w / 2), i % 3 ? '#8a7356' : '#7c6549');
+    if (i % 3 === 0) for (const x of [-w / 2 + 0.08, w / 2 - 0.08]) strut(m, P(0, a, x), P(r - 0.3, a, x), 0.2, WOOD);
+  }
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * 2 * Math.PI, b = ((i + 1) / 8) * 2 * Math.PI; m.quad(P(0.3, a, -w / 2 - 1.3), P(0.3, b, -w / 2 - 1.3), P(0.3, b, w / 2 + 1.3), P(0.3, a, w / 2 + 1.3), '#54452f'); m.quad(P(0.3, a, w / 2 + 1.3), P(0.3, b, w / 2 + 1.3), P(0.3, b, -w / 2 - 1.3), P(0.3, a, -w / 2 - 1.3), '#54452f'); }
+  return m.build();
+}
+// a toothed gear about local x (turn it upright for a level one)
+export function gear(r, teeth, col = '#5d4b36') {
+  const m = new Mesh(), P = (q, a, x) => [x, q * Math.sin(a), q * Math.cos(a)], n = 24, t = 0.13; for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, b = ((i + 1) / n) * 2 * Math.PI; for (const x of [-t, t]) { m.quad(P(r - 0.3, a, x), P(r - 0.3, b, x), P(r, b, x), P(r, a, x), col); m.quad(P(r, a, x), P(r, b, x), P(r - 0.3, b, x), P(r - 0.3, a, x), col); } m.quad(P(r, a, -t), P(r, b, -t), P(r, b, t), P(r, a, t), col); m.quad(P(r, a, t), P(r, b, t), P(r, b, -t), P(r, a, -t), col); }
+  for (let i = 0; i < teeth; i++) { const a = (i / teeth) * 2 * Math.PI; strut(m, P(r - 0.02, a, 0), P(r + 0.14, a, 0), 0.1, '#b49a6c'); } for (let i = 0; i < 4; i++) strut(m, P(0, (i * Math.PI) / 4, 0), P(r - 0.2, (i * Math.PI) / 4, 0), 0.18, col), strut(m, P(0, (i * Math.PI) / 4 + Math.PI, 0), P(r - 0.2, (i * Math.PI) / 4 + Math.PI, 0), 0.18, col); return m.build();
+}
+export function shaft(h, d) { const m = new Mesh(); strut(m, [0, 0, 0], [0, h, 0], d, '#6b5842'); return m.build(); }
+export function gate(w, h) { const m = new Mesh(), n = Math.round(w / 0.4); for (let i = 0; i < n; i++) m.box(-w / 2 + (i * w) / n, -w / 2 + ((i + 0.94) * w) / n, 0, h, -0.07, 0.07, i % 2 ? '#7d6a50' : '#8a765a', 2, true); for (const y of [h * 0.25, h * 0.75]) m.box(-w / 2, w / 2, y, y + 0.16, 0.07, 0.16, '#5b4a37', 2, true); strut(m, [0, h, 0], [0, h + 1.6, 0], 0.14, '#5b4a37'); return m.build(); }
+// broken water below a wheel, from the wheel outwards
+export function foam(w, l) { const g = new THREE.PlaneGeometry(w, l, 1, 6); g.rotateX(-Math.PI / 2); g.translate(0, 0, l / 2); return g; }
+// the dam: boards on piles from bank to bank with a footway along the top, open where the race passes. In world metres; race(x, z) is true inside the race
+export function millDam(pts, race) {
+  const m = new Mesh(); for (let i = 1; i < pts.length; i++) {
+    const [a, b] = [pts[i - 1], pts[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 1.1)), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], v = [-u[1], u[0]];
+    for (let k = 0; k < n; k++) {
+      const p = [a[0] + (u[0] * L * k) / n, a[1] + (u[1] * L * k) / n], q = [a[0] + (u[0] * L * (k + 1)) / n, a[1] + (u[1] * L * (k + 1)) / n], c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], at = (o, s, y) => [o[0] + v[0] * s, y, o[1] + v[1] * s], col = k % 2 ? '#75634b' : '#6c5b45';
+      for (const y of [1.98]) { m.quad(at(p, -0.7, y), at(p, 0.7, y), at(q, 0.7, y), at(q, -0.7, y), '#8f7c60'); m.quad(at(q, -0.7, y), at(q, 0.7, y), at(p, 0.7, y), at(p, -0.7, y), '#8f7c60'); for (const s of [-0.7, 0.7]) { m.quad(at(p, s, y - 0.18), at(q, s, y - 0.18), at(q, s, y), at(p, s, y), '#5f4f3b'); m.quad(at(q, s, y - 0.18), at(p, s, y - 0.18), at(p, s, y), at(q, s, y), '#5f4f3b'); } }
+      if (k % 2 === 0) strut(m, at(p, 0.6, 1.9), at(p, 0.6, 3), 0.1, '#6b5a46'); m.quad(at(p, 0.6, 2.9), at(q, 0.6, 2.9), at(q, 0.6, 3), at(p, 0.6, 3), '#7f6d54'); m.quad(at(q, 0.6, 2.9), at(p, 0.6, 2.9), at(p, 0.6, 3), at(q, 0.6, 3), '#7f6d54');
+      if (race(...c)) continue; m.quad(at(p, 0.2, -4), at(q, 0.2, -4), at(q, 0.2, 1.8), at(p, 0.2, 1.8), col); m.quad(at(q, 0.2, -4), at(p, 0.2, -4), at(p, 0.2, 1.8), at(q, 0.2, 1.8), col); if (k % 2 === 0) for (const s of [0.42, -0.1]) strut(m, at(p, s, -4), at(p, s, 1.85), 0.28, '#57482f');
+    }
+  } return m.build();
+}
+// the stonework about an outside wheel: a wall on the river side of the race, and the frame of its gate
+export function raceWalls() { const m = new Mesh(), C = '#978a72'; m.box(-14, -13.2, -4, 1.75, -9, -2.6, C, 1); m.box(-14.1, -13.1, 1.75, 1.95, -9, -2.6, '#aca189', 2); m.box(-14, -13.2, -4, 0.1, -2.6, 7, C, 1); m.box(-14.1, -13.1, 0.1, 0.3, -2.6, 7, '#aca189', 2); m.box(-13.95, -13.25, 0.3, 1.1, -0.1, 0.9, C, 1); // low beside the wheel, with a pier for its axle
+  for (const x of [-13.1, -10.15]) m.box(x - 0.12, x + 0.12, -2.5, 4, -4.15, -3.85, '#5b4a37', 2); m.box(-13.3, -9.95, 3.9, 4.15, -4.2, -3.8, '#5b4a37', 2, true); return m.build(); }
+// The House Mill with the building lifted off: four races between stone piers, from the pond (-z) to the tail (+z). y is above the scene's zero, not the lane
+export const RACES = [[-9.2, 3.2], [-3, 2.5], [3, 2.5], [9, 2.5]];
+export function millPit() {
+  const m = new Mesh(), S = '#a2947a', T = '#b8ac92'; let x = -13.1; const pier = (a, b, y) => { m.box(a, b, -4, y - 0.18, -8.5, 16.3, S, 1); m.box(a - 0.05, b + 0.05, y - 0.18, y, -8.5, 16.3, T, 2); };
+  for (const [c, w] of RACES) { pier(x, c - w / 2, x < -13 ? 2.75 : 1.75); x = c + w / 2; m.box(c - w / 2, c + w / 2, -4, -2.35, -8.5, 16.3, '#6f6450', 2); for (const s of [-1, 1]) m.box(c + (s * w) / 2 - 0.14, c + (s * w) / 2 + 0.14, -2.4, 4.4, -3.2, -2.8, '#5b4a37', 2); m.box(c - w / 2 - 0.2, c + w / 2 + 0.2, 4.3, 4.6, -3.25, -2.75, '#5b4a37', 2, true); } pier(x, 13.1, 2.75);
+  m.box(13.1, 22.6, -4, 2.62, 15.7, 16.5, S, 1); m.box(13.05, 22.7, 2.62, 2.8, 15.6, 16.6, T, 2); m.box(-14, -13.1, -4, 2.62, 15.7, 16.5, S, 1); // the river wall, which comes off with the building
   return m.build();
 }

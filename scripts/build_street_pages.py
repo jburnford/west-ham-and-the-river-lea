@@ -69,6 +69,8 @@ PLAIN = {'health-moh1910-003': 'Eight people caught typhus in Poplar, Sabberton,
          'health-moh1895-003': 'Nelson Street was the centre of an outbreak of small-pox, which followed hop-pickers home from Kent.',
          'health-dickens-016': 'Alfred Dickens, a government inspector, was told that cholera had been very bad in Roscoe Street, where a foul ditch ran behind the houses.',
          'work-mansfield-019': 'The Mansfield House settlement opened a shared home for eight men at 314 Barking Road, above a shop.'}
+# A shorter form for the card in the landscape, where the page has too much for it.
+SHORT = {'Lansdowne Road': 'Five people from this street drowned when a crowded footbridge collapsed at the launch of the battleship Albion. Three were children.'}
 def says(k, c): return WORDS.get(k + ':' + str(c.get('id'))) or PLAIN.get(c.get('id')) or c['says']
 stories = json.loads((ROOT / 'data/streets/stories.json').read_text())
 for k in stories: assert any(s['key'] == k for s in streets), k
@@ -87,6 +89,7 @@ def find_source(f):
     m = re.search(r'Medical Officer of Health · (\d{4})|MOH_(\d{4})', f['source'])
     if m:
         y = int(m[1] or m[2]); u = REPORT.get(y) or LATER.get(y); return f"Medical Officer of Health, report for {y if y != 1920 else '1920 and 1921'}", u
+    if f['source'] == 'Albion launch 1898': return 'Newspaper reports of June and July 1898, checked against the memorial in East London Cemetery (London Remembers)', 'https://londonremembers.com/memorials/hms-albion-disaster'
     if f['source'].startswith('Newspapers'): return {'1881': 'Stratford Express, January 1881', '1897': 'Newspaper report, December 1897'}.get(f['date'][:4], f"Newspaper report, {f['date'][:4]}"), None
     return next(v for k, v in BOOKS.items() if f['source'].startswith(k)), None
 db = sqlite3.connect('file:/home/jic823/west-ham-deep-dives/resources/corpus-search/WestHam.sqlite?mode=ro', uri=True); LATER = {}
@@ -370,6 +373,7 @@ for s in streets:
         y = 1897 if P7 else 1900
         brief.append(f"In {y} a count from house to house found {first['people']:,} people here" + (f" in {plural(first['houses'], 'house')}, about {first['people'] / first['houses']:.0f} to a house." if first['houses'] else '.') + (' It seems to leave out some of the houses.' if part else '')); src.append([f'Annual Report of the Medical Officer of Health, West Ham, for {y} (Wellcome Collection)', REPORT[y]])
     elif not card and h1901: brief.append(f'A street of about {plural(h1901, "house")} in the early 1900s.' if k not in LONG else ''); src.append(['Annual reports of the Medical Officer of Health, West Ham (Wellcome Collection)', REPORT[1903]])
+    S = [{**c, 'words': SHORT[k]} if k in SHORT and c.get('from') == 'albion-1898' else c for c in S]
     fit = [c for c in S if len(c['words']) < 260 and c.get('id') != 'land-sewmap-006' and c['score'] >= 4 and 1850 < sort_date(c['date'])[0] < 1938]
     if fit and not (card and (k in SAID or len(card['text']) > 1)):
         c = max(fit, key=lambda c: (1885 <= sort_date(c['date'])[0] <= 1914, c['score'], sort_date(c['date']))); m = re.search(r'href="([^"]+)">(.+?)</a>', c['cited']); w = c['when']

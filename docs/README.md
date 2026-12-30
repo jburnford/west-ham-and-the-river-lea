@@ -48,3 +48,24 @@ Open http://localhost:4173/.
 - Rebuild after any change to the scene, its data or its materials: `scripts/bake_world.sh` (about three minutes; run nothing heavy beside it).
 - Checks: `scripts/check_world.mjs` (in `npm test`), and `scripts/check_world_recovery.py`, which drops downloads, takes the graphics context away and imitates a crash.
 - `?stats` shows memory and drawing cost; `?quality=full|phone|light` forces a tier; `?view=three-mills` opens at a place.
+
+## Where the stories start (`world/starts.js`)
+
+Round markers stand over the 1900 landscape wherever a story begins, at any distance. They keep to their places, so one that is out of view is found by turning. Pressing one opens a card: start the story, carry on from the stop last reached, or go there. The same stories are listed under Explore, and at the top of the home page.
+
+- To add a story, add an entry to `STARTS` in `starts.js` and an `<article class="start" id="start-…">` with the same words to `index.html`; `scripts/check_starts.mjs` compares them. A start whose link is `world/?goods=<id>` opens `goods/<id>.json` at its first stop, whatever its `kind` (`goods` for a factory, `people` for a history). A new `kind` needs an icon in `starts.js` and a tint in `world/world.css` and `home/site.css`.
+- How far a reader has got is kept in their own browser (`localStorage`, `story-<id>`). "Show names" turns the markers off as well.
+
+## Following a factory's goods (`goods/`)
+
+A visitor can press "Where did the soap come from?" on a factory's card, or open `world/?goods=knight&stop=century`, and follow what is in its yard: stops in the 1900 world, a chart of where Britain's supply came from year by year, one place at the other end, and the way back.
+
+- `world/goods.js` and `world/goods.css` are fetched only when asked for. They name no factory and no commodity: everything is in `goods/<factory>.json` (stops, places, trails, sources, marked years), with its pictures in `goods/<factory>/`. A new factory needs a data file, pictures and a `goods` entry on its card in `world/cards.json`.
+- A stop belongs to a `chapter` and may carry a `picture` (in the panel), a `plate` (one photograph in place of the view), a `map` (one `place`) or a `chart` (yearly figures), never more than one of those three, and `compare` (a few quantities as bars; `to` gives a range). `out: true` on a trail means that the goods left the works. A `plate` may carry a `video` (a YouTube `id`, a `title` and the words of the `button`); nothing is fetched from YouTube until the reader presses it. A story's `scenery` names a module beside `goods.js` whose default export takes the running world and returns something with `dispose()`: `timber-lots.js` stands the sawmill's numbered lots in its yard while that story is open.
+- `goods/<factory>/stock.json` is what stood in the yard: stacks of barrels, heaps, lighters and railway trucks, drawn by `world/stock.js` when a visitor comes near. Edit `scripts/build_knight_stock.py`, not the file; `scripts/measure_stock_ground.mjs` finds the height of the ground under each stack. Positions follow the insurance plan; numbers are estimates.
+- Every stop says what its evidence covers: `at-works` (a source names the firm), `the-trade` (true of the trade in general), `into-britain` (national figures) or `place-like-this` (one well-recorded place standing for many). Trail links also record `standing` (printed, inferred, unknown) and `applies_to` (this-lot, this-firm, the-trade). A trail that applies to the lot or the firm is drawn as a solid line.
+- A history can use the same reader without following any goods. `goods/labour.json` ("How did working people win a council?") has no `trails`, `map` or `chart`. `places_named: true` keeps the ordinary place names up and marks only the place the present stop is about. `table` puts a few names or figures in columns. Its `scopes` are its own: `in-west-ham`, `nearby` and `home`. It is written by `storyboard/site.py` in the author's `west-ham-deep-dives/labour-tour` folder: edit the words in `story.py` there, not in the JSON.
+- `reading` makes a stop a list of books and articles, in groups; it comes last and needs no sources. `free` marks what anyone can read online.
+- `gaps` in a stop lists what is still to be written. It is not shown to visitors.
+- `goods/tallow.json` and `goods/land.json` come from `scripts/build_goods_series.py`, which records the two corrections to the trade figures. A stop's `chart` draws the yearly figures from one to the other of two years; its `map` only shows where a place is.
+- Checks: `scripts/check_goods.mjs` (in `npm test`). To preview a small checkout over a full one: `python3 scripts/serve_overlay.py FULL_DOCS`.
