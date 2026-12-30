@@ -119,7 +119,7 @@ assert.deepEqual(bars('river'), [
   [38500, undefined],
 ]);
 assert(Math.abs(3179 / 0.09 + 3179 - 38500) < 100, 'the 1910 figure follows from the rise the firm reported');
-assert.equal(Math.round((100 * 218399) / 2563087), bars('south')[2][0]);
+assert.equal(Math.round((100 * 218399) / 2563087), bars('south')[1][0]);
 // The tallow stops: the tons their words give are the tons in the charts.
 const says = (id, ...figures) => {
   const words = knight.stops.find((s) => s.id === id);
@@ -134,6 +134,13 @@ assert(Math.abs(at(1871, 'River Plate') - 1 / 3) < 0.02);
 says('plains', row(1876).by_origin['United States']);
 assert(at(1876, 'United States') > 0.4 && first(1873) === 'United States');
 says('crash', row(1887).total, row(1895).total);
+// Pounds times 20 over hundredweight: the average price, and the entries of 1900 against the printed total.
+assert.deepEqual(
+  bars('crash').map((r) => r[0]),
+  [55, Math.round((1869929 * 20) / 1950925)]
+);
+for (const r of rows.filter((r) => r.year > 1866))
+  assert(Math.abs(Object.values(r.by_origin).reduce((a, b) => a + b) - r.total) < 6, `${r.year} adds up`);
 says('glut', row(1890).by_origin.Russia);
 says('century', row(1834).by_origin.Russia, row(1834).total, row(1873).total, row(1878).total, row(1895).total);
 assert(at(1866, 'Russia') > 0.5 && Math.abs(at(1876, 'Russia') - 1 / 16) < 0.005 && at(1890, 'Russia') < 0.01);

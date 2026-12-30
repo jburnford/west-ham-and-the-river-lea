@@ -2,8 +2,8 @@
 
     python3 scripts/build_goods_series.py [path to uk_trade_db]
 Reads Jim Clifford's British Imports Database extract (reference/gold_eandh.csv) and scripts/cust4_tallow.csv, and writes docs/goods/tallow.json and
-docs/goods/land.json. Two known faults are handled here and nowhere else: 1898, where a digit was dropped for Argentina
-(uk_trade_db/reports/soap_article_recheck.md), and 1854, which has no complete return and is left as a gap."""
+docs/goods/land.json. Three known faults are handled here and nowhere else: 1898, where a digit was dropped for Argentina
+(uk_trade_db/reports/soap_article_recheck.md), 1900, where two digits were misread, and 1854, which has no complete return and is left as a gap."""
 import csv
 import json
 import sys
@@ -52,6 +52,11 @@ def tallow():
             places[year][r['country_raw'].strip()] = tons
     places[1898]['Argentine Republic'] = 164037 / 20
     totals[1898] = [2021941 / 20]
+    # 1900: two misread digits. With these the foreign entries make the printed subtotal, 928,413 cwt, and all the entries
+    # the printed total (Trade and Navigation, House of Commons paper 1901 (000857), table 7, p. 244).
+    places[1900]['United States of America Atlantic Ports'] = 568923 / 20
+    places[1900]['France'] = 55063 / 20
+    assert round(sum(places[1900].values()) * 20) == 2177991
     rows, missing = [], []
     for year in sorted(places):
         listed = dict(places[year])
@@ -89,7 +94,7 @@ def tallow():
         'measure': 'tons',
         'reporting_place': 'United Kingdom',
         'source': 'British Imports Database (Jim Clifford), from the printed returns; and the customs ledgers, CUST 4',
-        'notes': ['1898 corrected', '1854 incomplete, left out', 'From 1871 the heading is Tallow and Stearine'],
+        'notes': ['1898 and 1900 corrected', '1858: the places add up to 530 tons more than the printed total', '1854 incomplete, left out', 'From 1871 the heading is Tallow and Stearine'],
         'rows': rows,
     }
 
