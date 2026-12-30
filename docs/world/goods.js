@@ -32,6 +32,7 @@ const styles = () =>
 
 export async function createGoods({ stage, travel, labels, engine, onVisit, onClose }) {
   await styles();
+  const pageTitle = document.title;
   let story = null,
     stop = -1,
     lines = null,
@@ -741,6 +742,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       jump.lastChild.append(new Option(`${i + 1}. ${s.title}`));
     });
     panel.hidden = false;
+    document.title = `${story.title} ${story.name} · West Ham and the River Lea`;
     document.body.classList.add('is-touring', 'has-goods');
     visit(
       typeof at === 'number'
@@ -757,6 +759,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     asked++;
     const inside = panel.contains(document.activeElement);
     panel.hidden = true;
+    document.title = pageTitle;
     came = null;
     home.hidden = true;
     stop = -1;
