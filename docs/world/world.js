@@ -787,8 +787,20 @@ named.addEventListener('change', () => {
     localStorage.setItem('world-names', named.checked ? 'yes' : 'no');
   } catch {}
   labels?.show(named.checked);
-  starts?.show(named.checked);
   if (!named.checked) closeCard();
+  engine?.invalidate();
+});
+// The story markers have their own switch. (A page kept from before it has none, and shows them.)
+const storied = $('#show-stories') || { checked: true, addEventListener() {} };
+try {
+  storied.checked = localStorage.getItem('world-stories') !== 'no';
+} catch {}
+if (params.has('stories')) storied.checked = params.get('stories') !== 'off';
+storied.addEventListener('change', () => {
+  try {
+    localStorage.setItem('world-stories', storied.checked ? 'yes' : 'no');
+  } catch {}
+  starts?.show(storied.checked);
   engine?.invalidate();
 });
 // Press a name to read about it.
@@ -877,7 +889,7 @@ $('#card-stop').addEventListener('click', () => {
 $('#card-goods').addEventListener('click', () => openGoods(cards.cards[reading.id].goods.id));
 const controls = () => [
   ...document.querySelectorAll(
-    'header, #explore, #tour, #goods, #card, #start, #notice, .move, .tools, .flood-panel, #loading'
+    'header, #explore, #tour, #goods, #goods-inset, #card, #start, #notice, .move, .tools, .flood-panel, #loading'
   ),
 ];
 // The landscape works without its names, so a failed download is not worth stopping for.
@@ -935,7 +947,7 @@ function markStarts() {
       engine?.invalidate();
     },
   });
-  starts.show(named.checked);
+  starts.show(storied.checked && params.get('names') !== 'off');
 }
 
 /* ---------- The guided tour ---------- */

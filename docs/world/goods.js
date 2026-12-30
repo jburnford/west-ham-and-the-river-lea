@@ -43,8 +43,10 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     back = make('button', { type: 'button', id: 'goods-back', textContent: 'Back' }),
     next = make('button', { type: 'button', id: 'goods-next' }),
     jump = make('select', { id: 'goods-jump', ariaLabel: 'Go to a stop' }),
-    leave = make('button', { type: 'button', id: 'goods-close', textContent: 'Explore by myself' });
-  panel.append(text, make('div', { className: 'goods-row' }, back, next, jump, leave));
+    leave = make('button', { type: 'button', id: 'goods-close', textContent: 'Explore by myself' }),
+    home = make('button', { type: 'button', id: 'goods-return', hidden: true });
+  let came = null; // the story and stop a reader left by one of its doors
+  panel.append(text, make('div', { className: 'goods-row' }, back, next, jump, home, leave));
   const enlarged = make('dialog', { id: 'goods-enlarged', ariaLabel: 'Picture' });
   stage.append(panel, enlarged);
   enlarged.addEventListener('click', (e) => {
@@ -54,6 +56,44 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
   next.addEventListener('click', () => (stop + 1 < story.stops.length ? visit(stop + 1) : close()));
   jump.addEventListener('change', () => visit(jump.selectedIndex, false));
   leave.addEventListener('click', close);
+  home.addEventListener('click', () => go(came.id, came.stop));
+  // To a stop in another story, keeping the way back; or back again.
+  async function go(id, at) {
+    const from = came ? null : { id: story.id, stop: story.stops[stop].id, title: story.title };
+    try {
+      await open(id, at);
+      came = from;
+    } catch (error) {
+      console.warn('Story not loaded:', error);
+      $('#goods-note')?.replaceChildren(make('p', { textContent: 'That story did not load. Try again in a moment.' }));
+    }
+    home.hidden = !came;
+    if (came) home.textContent = `Back to “${came.title}”`;
+  }
+  const doorway = ({ story: id, stop: at, label }) => {
+    const b = make('button', { type: 'button', className: 'goods-door', textContent: label });
+    b.addEventListener('click', () => go(id, at));
+    return b;
+  };
+
+  // To the same place in another of the site's pages. The browser's Back button returns to this stop.
+  const wayTo = ({ url, label }) =>
+    make('a', { className: 'goods-walk', href: new URL(url, new URL('./', import.meta.url)).href, textContent: label });
+  function recording({ file, label, transcript }) {
+    const player = make('audio', {
+      controls: true,
+      preload: 'none',
+      src: new URL(`../goods/${file}`, import.meta.url).href,
+    });
+    player.setAttribute('aria-label', label);
+    return make(
+      'div',
+      { className: 'goods-recording' },
+      make('p', { textContent: label }),
+      player,
+      make('details', {}, make('summary', { textContent: 'Read the recording' }), ...paragraphs(transcript))
+    );
+  }
 
   const paragraphs = (words) => words.map((textContent) => make('p', { textContent }));
   const cited = ({ citation, url, free }) =>
@@ -147,11 +187,15 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       make('p', { id: 'goods-stop', textContent: `${now.chapter} · ${stop + 1} of ${story.stops.length}` }),
       make('h1', { id: 'goods-title', textContent: now.title }),
       scopes,
-      ...(now.chart || now.map ? [make('div', { id: 'goods-note' })] : []),
+      ...((now.chart || now.map || now.doors) && !now.map?.all ? [make('div', { id: 'goods-note' })] : []),
       ...paragraphs(now.text.slice(0, 1)),
       ...(now.compare ? [comparison(now.compare)] : []),
       ...(now.table ? [grid(now.table)] : []),
       ...paragraphs(now.text.slice(1)),
+      ...(now.map?.all ? [make('div', { id: 'goods-note' })] : []), // the places to choose from follow the words
+      ...(now.audio ? [recording(now.audio)] : []),
+      ...(now.walk ? [wayTo(now.walk)] : []),
+      ...(now.doors ? now.doors.map(doorway) : []),
       ...(now.picture ? [picture(now.picture)] : []),
       ...(now.more.length
         ? [make('details', {}, make('summary', { textContent: 'Read more' }), ...paragraphs(now.more))]
@@ -166,6 +210,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     jump.selectedIndex = stop;
     travel(now.view);
     showDrawing(now.chart ? 'chart' : 'map', now.chart || now.map);
+    showInset(now.where);
     showPlate(now.plate);
     drawLines(now.lines);
     names();
@@ -274,14 +319,142 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
         ((land.north - lat) * land.height) / land.lat,
       ],
       [lx, ly] = at(places[story.map.to]),
-      drawing = svg('svg', { viewBox: `0 0 ${land.width} ${land.height}`, 'aria-hidden': 'true' });
-    svg('path', { class: 'goods-land', d: land.path }, drawing);
+      sheetOfLand = () => {
+        const s = svg('svg', { viewBox: `0 0 ${land.width} ${land.height}`, 'aria-hidden': 'true' });
+        svg('path', { class: 'goods-land', d: land.path }, s);
+        return s;
+      },
+      drawing = sheetOfLand();
     const spot = svg('g', { class: 'goods-place' }, drawing);
     svg('circle', { cx: lx, cy: ly, r: 5, fill: '#f2ede1' }, drawing);
     sheet.append(drawing);
     stage.append(sheet);
+    /* A story of many goods keeps its places as it goes. Each stop's `where` names a few; `kinds` gives the colours. */
+    const kinds = story.map.kinds || {},
+      gathered = (upto) => {
+        const all = new Map();
+        for (const s of story.stops.slice(0, upto))
+          for (const w of s.where?.places || [])
+            all.set(w.place, [...(all.get(w.place) || []), { ...w, title: s.title, stop: s.id }]);
+        return all;
+      },
+      // One dot for each kind of land at a place, side by side. `size` gives the radius.
+      dots = (into, place, goods, size) => {
+        const [x, y] = at(places[place]),
+          sum = {};
+        for (const g of goods) sum[g.kind] = (sum[g.kind] || 0) + (g.sent || 0);
+        const each = Object.entries(sum).map(([kind, sent]) => [kind, size(sent)]);
+        let left = x - each.reduce((w, [, n]) => w + n * 1.2, 0) + (each[0][1] + each.at(-1)[1]) * 0.1;
+        for (const [kind, n] of each) {
+          svg('circle', { cx: left + n, cy: y, r: n, style: `fill:${kinds[kind][1]}` }, into);
+          left += n * 2.4;
+        }
+        // Where it is, how tall the dots are, and how far they reach to each side.
+        return [x, y, Math.max(...each.map(([, n]) => n)), each.reduce((w, [, n]) => w + n * 1.2, 0)];
+      },
+      name = (into, place, [x, y, n, wide], side = places[place].side) => {
+        const flat = side === 'left' || side === 'right';
+        svg(
+          'text',
+          {
+            x: x + (side === 'right' ? wide + 8 : side === 'left' ? -wide - 8 : 0),
+            y: y + (flat ? 8 : side === 'below' ? n + 28 : -n - 10),
+            'text-anchor': side === 'right' ? 'start' : side === 'left' ? 'end' : 'middle',
+          },
+          into,
+          places[place].name
+        );
+      };
+    const small = make('figure', { id: 'goods-inset', hidden: true });
+    if (story.map.kinds) stage.append(small);
+    // The map in the corner: the places of this stop named, those of earlier stops as dots.
+    function inset(where) {
+      const map = sheetOfLand(),
+        now = new Map(where.places.map((w) => [w.place, w])),
+        used = [...new Set(where.places.map((w) => w.kind))];
+      for (const [place, goods] of gathered(stop)) {
+        const g = svg('g', { class: 'goods-before' }, map);
+        if (!now.has(place)) dots(g, place, goods, () => 5);
+      }
+      for (const [place, w] of now) {
+        const [x, y] = at(places[place]);
+        svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}`, style: `stroke:${kinds[w.kind][1]}` }, map);
+      }
+      svg('circle', { cx: lx, cy: ly, r: 7, fill: '#f2ede1' }, map);
+      for (const [place, w] of now) name(map, place, dots(map, place, [w], () => 11), w.side);
+      small.replaceChildren(
+        map,
+        make(
+          'figcaption',
+          {},
+          ...used.map((k) => Object.assign(make('i'), { style: `background:${kinds[k][1]}`, title: kinds[k][0] })),
+          where.caption
+        )
+      );
+      small.setAttribute('role', 'group');
+      small.setAttribute('aria-label', `Map: ${where.places.map((w) => places[w.place].name).join(', ')}`);
+    }
+    // The last map: every place so far, sized by what it sent. Choose one, on the map or from the list.
+    function showAll() {
+      sheet.setAttribute('aria-label', 'Map: every place in this story');
+      spot.replaceChildren();
+      const all = gathered(story.stops.length),
+        told = make('div', { className: 'goods-told' }),
+        list = make('div', { className: 'goods-choices' }),
+        size = (sent) => Math.max(5, 4.4 * Math.sqrt(sent)),
+        marks = {};
+      told.setAttribute('aria-live', 'polite');
+      list.setAttribute('role', 'group');
+      list.setAttribute('aria-label', 'Places');
+      const choose = (place, asked = true) => {
+        for (const [id, g] of Object.entries(marks)) g.classList.toggle('is-chosen', id === place);
+        for (const b of list.children) b.setAttribute('aria-pressed', String(b.dataset.place === place));
+        marks[place].parentNode.append(marks[place]); // in front of its neighbours
+        told.replaceChildren(
+          make('h2', { textContent: places[place].name }),
+          make(
+            'ul',
+            {},
+            ...all.get(place).map(({ goods, stop: id, title, kind }) => {
+              const b = make('button', { type: 'button', textContent: `${goods}: ${title}` });
+              b.prepend(Object.assign(make('i'), { style: `background:${kinds[kind][1]}` }));
+              b.addEventListener('click', () => visit(story.stops.findIndex((s) => s.id === id)));
+              return make('li', {}, b);
+            })
+          )
+        );
+        if (asked) told.scrollIntoView({ block: 'start' });
+      };
+      for (const [place, goods] of all) {
+        const g = svg('g', { class: 'goods-all' }, spot),
+          [x, y] = at(places[place]);
+        svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}` }, g);
+        const drawn = dots(g, place, goods, size);
+        svg('circle', { class: 'goods-touch', cx: x, cy: y, r: Math.max(24, drawn[2]) }, g);
+        name(g, place, drawn);
+        g.addEventListener('click', () => choose(place));
+        marks[place] = g;
+        const b = make('button', { type: 'button', textContent: places[place].name });
+        b.dataset.place = place;
+        b.addEventListener('click', () => choose(place));
+        list.append(b);
+      }
+      sheet.querySelector('.goods-key')?.remove();
+      sheet.append(
+        make(
+          'ul',
+          { className: 'goods-key' },
+          ...Object.values(kinds).map(([label, colour]) =>
+            make('li', {}, Object.assign(make('i'), { style: `background:${colour}` }), label)
+          )
+        )
+      );
+      $('#goods-note')?.replaceChildren(told, list);
+      choose([...all].sort((a, b) => b[1].length - a[1].length)[0][0], false);
+    }
     // One place, or several, each with the goods that came from it.
-    function show({ place, places: many = [{ place }] }) {
+    function show({ place, places: many = [{ place }], all }) {
+      if (all) return showAll();
       sheet.setAttribute(
         'aria-label',
         `Map: ${many.map((m) => [m.goods, places[m.place].name].filter(Boolean).join(', ')).join('; ')}`
@@ -302,7 +475,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
         }
       }
     }
-    return { sheet, show, story: story.id };
+    return { sheet, small, show, inset, story: story.id };
   }
 
   /* ---------- What came in each year, and from where: one bar a year ---------- */
@@ -457,6 +630,30 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
 
   const drawn = { map: null, chart: null };
   let asked = 0;
+  async function ready(kind) {
+    const wanted = story.id;
+    if (drawn[kind]?.story === wanted) return;
+    const loaded = await (kind === 'map' ? loadAtlas() : loadChart()),
+      drop = (d) => (d?.sheet.remove(), d?.small?.remove());
+    if (story.id !== wanted || drawn[kind]?.story === wanted) return drop(loaded);
+    drop(drawn[kind]);
+    drawn[kind] = loaded;
+  }
+  // The small map is an extra: if it does not load, the words still name the place.
+  async function showInset(where) {
+    if (drawn.map) drawn.map.small.hidden = true;
+    if (!where) return;
+    const turn = asked;
+    try {
+      await ready('map');
+      if (turn !== asked || !drawn.map) return;
+      drawn.map.inset(where);
+      drawn.map.small.hidden = false;
+      engine()?.invalidate();
+    } catch (error) {
+      console.warn('Map not loaded:', error);
+    }
+  }
   async function showDrawing(kind, wanted) {
     const turn = ++asked;
     hideDrawings();
@@ -464,14 +661,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     // The view goes at once, so a slow line does not show the wrong picture.
     document.body.classList.add('has-goods-map');
     try {
-      if (drawn[kind]?.story !== story.id) {
-        const loaded = await (kind === 'map' ? loadAtlas() : loadChart());
-        if (drawn[kind]?.story === story.id) loaded.sheet.remove();
-        else {
-          drawn[kind]?.sheet.remove();
-          drawn[kind] = loaded;
-        }
-      }
+      await ready(kind);
       if (turn !== asked) return;
       drawn[kind].sheet.hidden = false;
       drawn[kind].show(wanted);
@@ -487,6 +677,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
   function hideDrawings() {
     document.body.classList.remove('has-goods-map');
     for (const d of Object.values(drawn)) if (d) d.sheet.hidden = true;
+    if (drawn.map) drawn.map.small.hidden = true;
     engine()?.invalidate();
   }
 
@@ -514,6 +705,8 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     asked++;
     const inside = panel.contains(document.activeElement);
     panel.hidden = true;
+    came = null;
+    home.hidden = true;
     stop = -1;
     hideDrawings();
     showPlate(null);
@@ -528,7 +721,11 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     onClose(inside);
   }
   return {
-    open,
+    open(id, at) {
+      came = null; // from a marker or a card, not by a door
+      home.hidden = true;
+      return open(id, at);
+    },
     close,
     press,
     get active() {

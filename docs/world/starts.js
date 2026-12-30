@@ -1,5 +1,5 @@
-// Where the stories start: round markers that stand over the landscape and can be seen from anywhere in it. Each
-// keeps to its place, so one that is out of view is found by turning. Like the names (labels.js) they are ordinary
+// Where the stories start: small round markers over the landscape, seen from the district around them and not from the far side of the borough.
+// Closer still, a marker gives the story's name. Explore and the home page list every story, wherever the reader is. Like the names (labels.js) they are ordinary
 // text laid over the picture. Add a story here and it appears in the landscape, under Explore and, once its words are
 // on the home page too, there (scripts/check_starts.mjs compares them).
 import * as THREE from '../vendor/three/three.module.js';
@@ -79,9 +79,9 @@ const ICONS = {
   people: '<path d="M4 12h16v8H4zM8 12V4h8v8M10.5 7.5h3M9 16h6"/>', // a ballot box
   time: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l-4 2.5"/>',
 };
-const NEAR = 320; // metres
+const REACH = 1500, // metres at which a marker can be seen
+  NEAR = 450; // and at which it gives its name
 const touch = matchMedia('(pointer: coarse)').matches;
-const far = (m) => (m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1)} km`);
 
 // How far a reader has got in each story, kept on their own device.
 const progress = {
@@ -116,7 +116,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
   layer.setAttribute('aria-hidden', 'true'); // Explore offers the same stories to a screen reader
   host.append(layer);
   const items = STARTS.map((start) => {
-    const note = make('small'),
+    const note = make('small', { textContent: `${touch ? 'Tap' : 'Press'} to start` }),
       el = make(
         'div',
         { className: `start is-${start.kind}` },
@@ -132,7 +132,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
     button.addEventListener('click', () => open(item));
     list?.append(button); // a page kept from before this list has nowhere to put it
     layer.append(el);
-    const item = { start, el, note, button, at: new THREE.Vector3(...start.at), size: {}, box: null, words: '' };
+    const item = { start, el, note, button, at: new THREE.Vector3(...start.at), size: {}, box: null };
     return item;
   });
   const mark = () => {
@@ -180,7 +180,9 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
     shut.addEventListener('click', () => close());
     there.addEventListener('click', () => {
       close();
-      travel(start.near);
+      const [x, , z] = start.at,
+        { near } = start; // a narrow screen turns to face the marker, which would be out of the picture
+      travel(host.clientWidth < 700 ? { ...near, target: [x, near.target[1], z] } : near);
     });
     card.className = `is-${start.kind}`;
     card.replaceChildren(
@@ -253,24 +255,24 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
       const taken = [];
       for (const item of items) item.metres = item.at.distanceTo(camera.position);
       for (const item of [...items].sort((a, b) => a.metres - b.metres)) {
-        const { el, size } = item,
-          near = item.metres < NEAR,
-          words = near ? `${touch ? 'Tap' : 'Press'} to start` : `${item.start.place} · ${far(item.metres)}`;
-        if (words !== item.words) {
-          item.note.textContent = item.words = words;
-          measured = false; // the marker is a little wider or narrower from the next picture on
+        const { el } = item,
+          near = item.metres < NEAR;
+        if (near !== item.near) {
+          el.classList.toggle('is-near', (item.near = near));
+          item.size = { w: el.offsetWidth, h: el.offsetHeight }; // with its name, or without
         }
         eye.copy(item.at).applyMatrix4(camera.matrixWorldInverse);
         const ahead = eye.z < -1;
         eye.applyMatrix4(camera.projectionMatrix);
         const px = ((eye.x + 1) / 2) * w,
           py = ((1 - eye.y) / 2) * h,
-          stem = w < 700 ? 40 : 58,
+          stem = near ? 40 : 26,
+          size = item.size,
           spot = [px - 3, py - 3, px + 3, py + 3];
         let x = Math.max(6, Math.min(w - size.w - 6, px - size.w / 2)),
           y = Math.max(8, py - stem - size.h);
         const box = () => [x, y, x + size.w, y + size.h],
-          shown = ahead && px > 0 && px < w && py > 0 && py < h && !blocked.some((b) => hits(spot, b));
+          shown = item.metres < REACH && ahead && px > 0 && px < w && py > 0 && py < h && !blocked.some((b) => hits(spot, b));
         el.classList.toggle('is-shown', shown);
         item.box = null;
         if (!shown) continue;
@@ -282,7 +284,6 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
         item.box = box();
         taken.push([x - 4, y - 4, x + size.w + 4, y + size.h + 4], [px - 6, y, px + 6, py]); // and its stem
         el.style.zIndex = 9999 - Math.round(item.metres); // a nearer one stands in front
-        el.classList.toggle('is-near', near);
         el.style.setProperty('--stem', `${Math.max(0, py - y - size.h).toFixed(1)}px`);
         el.style.setProperty('--pin', `${Math.max(12, Math.min(size.w - 12, px - x)).toFixed(1)}px`);
         el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
@@ -304,7 +305,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
     },
     // The story whose start is close by, for the Enter key.
     nearest: () =>
-      (on && !away() && items.filter((i) => i.metres < NEAR).sort((a, b) => a.metres - b.metres)[0]) || null,
+      (on && !away() && items.filter((i) => i.box && i.near).sort((a, b) => a.metres - b.metres)[0]) || null,
     reached(id, stop, stops) {
       progress.set(id, { stop, done: progress.get(id).done || stop === stops - 1 });
       mark();

@@ -1,0 +1,1549 @@
+{
+ "id": "marsh",
+ "name": "How a marsh became a town",
+ "title": "How did a marsh industrialize?",
+ "overview": true,
+ "question": "How did a marsh industrialize?",
+ "years": [
+  1563,
+  1908
+ ],
+ "places_named": true,
+ "scopes": {
+  "here": [
+   "In West Ham",
+   "it happened in the parish, later the borough, of West Ham"
+  ],
+  "valley": [
+   "Along the Lea",
+   "true of the river and its valley, above or beside West Ham"
+  ],
+  "london": [
+   "Greater London",
+   "about London as a whole"
+  ],
+  "drawn": [
+   "A reconstruction",
+   "the picture is drawn from old maps and written records; the buildings, animals, cloth and trees are partly guesses"
+  ]
+ },
+ "stops": [
+  {
+   "id": "tide",
+   "chapter": "A remade marsh",
+   "title": "Below the tide",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     1130,
+     55,
+     3500
+    ],
+    "target": [
+     1400,
+     0,
+     3220
+    ],
+    "fov": 62
+   },
+   "text": [
+    "In 1777, when this map was made, West Ham was a country parish in Essex, a few miles east of London. The River Lea split into several streams as it passed Stratford. They joined again below Three Mills, and the river ran on to the Thames as Bow Creek, with a wide marsh beside it.",
+    "More than half of West Ham lay lower than an ordinary spring tide. The marsh, partly drained for agriculture, fed cattle on their way to market. It was associated with ague fever (malaria), so most people lived on the higher ground away from the rivers.",
+    "By 1900 it held the largest docks in Greater London, multiple gasworks, and hundreds of factories. More than one hundred thousand people lived on the former marsh. How and why did a marsh industrialize?"
+   ],
+   "more": [
+    "The low land was in the south and west of the parish, beside the Thames and the Lea. The old villages of Stratford, West Ham and Plaistow stood on higher ground at its edge.",
+    "The streams between Bow and Stratford were known as the back rivers. Some had been dug or straightened for mills. After so many centuries it is hard to say which of them were natural."
+   ],
+   "sources": [
+    "book-1",
+    "book-3",
+    "vch-growth",
+    "map-1777"
+   ],
+   "plate": {
+    "file": "map-1777.webp",
+    "caption": "West Ham and its marshes in 1777, from the map of Essex by Chapman and André.",
+    "credit": "Public domain",
+    "alt": "An engraved map. Several streams run past Stratford, join below Three Mills and reach the Thames as one winding creek. Abbey Marsh and Plaistow Level are drawn as open marsh with no houses."
+   },
+   "walk": {
+    "url": "../1810/?view=back-rivers",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "walls",
+   "chapter": "A remade marsh",
+   "title": "Walls and ditches",
+   "scope": [
+    "here",
+    "drawn"
+   ],
+   "view": {
+    "position": [
+     1130,
+     55,
+     3500
+    ],
+    "target": [
+     1400,
+     0,
+     3220
+    ],
+    "fov": 62
+   },
+   "text": [
+    "This marsh was remade by people. Earth walls held the Thames and the Lea back from their flood plains. Ditches drained the land behind them, and sluices let the water out when the tide fell.",
+    "Stratford Abbey did much of this work in the Middle Ages. After the abbey was closed in the 1530s, a court of sewers took over. In 1563 about five and a half miles of river wall protected West Ham.",
+    "The drained marsh kept growing. It covered about 7 square kilometres in 1563 and grew to more than 9 square kilometres in 1850. The walls, ditches and drained agricultural land came first, and the factories and houses were built on top of them."
+   ],
+   "more": [
+    "The word “sewers” meant drains for the land. Houses had nothing to do with it yet.",
+    "Owners of marsh land paid for its walls. The owner of a field called Chargeables, for example, had to help keep up the wall at the mouth of the Lea."
+   ],
+   "sources": [
+    "book-1",
+    "vch-marsh",
+    "vch-growth"
+   ],
+   "plate": {
+    "file": "river-wall.webp",
+    "caption": "The Thames wall at high water, 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Cattle graze on low grass. An earth bank on the right holds back the Thames, which stands higher than the field."
+   },
+   "walk": {
+    "url": "../1810/?view=river-wall",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "mills",
+   "chapter": "A remade marsh",
+   "title": "Mills that ran on the tide",
+   "scope": [
+    "here",
+    "valley",
+    "drawn"
+   ],
+   "view": {
+    "position": [
+     -666,
+     110,
+     555
+    ],
+    "target": [
+     -527,
+     0,
+     401
+    ],
+    "fov": 62
+   },
+   "text": [
+    "The tide was also a source of power. Gates let the rising tide run up into the streams, and then shut behind it. When the river outside had fallen, the water was let out under the wheels of a mill.",
+    "Domesday Book lists mills here in 1086. In the 1700s there were five groups of them in West Ham: Three Mills, the Abbey Mill, St Thomas’s Mill, the City Mills and Saynes Mill.",
+    "They ground corn, and at different times they also fulled cloth, pressed oil from seeds, made paper and made gunpowder. Three Mills developed into a major gin distillery in the early 18th century."
+   ],
+   "more": [
+    "The House Mill at Three Mills was built in 1776 and is still standing. The picture shows it with the building lifted off, so that you can see the wheels.",
+    "A tide mill could work only while the water outside was low. The miller had two shifts in every twenty-five hours, a little later each day."
+   ],
+   "sources": [
+    "book-1",
+    "vch-mills",
+    "vch-works"
+   ],
+   "plate": {
+    "file": "mill-wheels.webp",
+    "caption": "The wheels of the House Mill at Three Mills. The building has been left out.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Large wooden water wheels stand in a row in brick channels, with water running beneath them."
+   },
+   "walk": {
+    "url": "../1810/?view=house-mill-wheels",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "calico",
+   "chapter": "A remade marsh",
+   "title": "Clean water for cloth",
+   "scope": [
+    "here",
+    "drawn"
+   ],
+   "view": {
+    "position": [
+     60,
+     38,
+     -190
+    ],
+    "target": [
+     -95,
+     0,
+     -480
+    ],
+    "fov": 62
+   },
+   "text": [
+    "The Lea was clean, and that brought another trade. Printed cotton had to be washed and bleached, which took pure running water and open ground where the cloth could lie in the sun.",
+    "Calico printers followed the silk weavers who had come here before them. By 1747 their grounds covered 81 acres of marsh between Stratford and the Abbey Mill. In 1811 the trade employed 360 people."
+   ],
+   "more": [
+    "The printers changed the river to suit their work. In 1699 a printer and two bleachers were said to have put sluices and dams in the Channelsea, the stream beside these grounds.",
+    "Soon after 1811 the printers began to turn from calico to silk. The last calico firm, Burfords, worked at Stratford until about 1870."
+   ],
+   "sources": [
+    "book-0",
+    "book-1",
+    "vch-works"
+   ],
+   "plate": {
+    "file": "calico.webp",
+    "caption": "The calico grounds beside the Channelsea, 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Long pale strips of cloth lie in rows on the grass around two works buildings, beside a narrow river."
+   },
+   "walk": {
+    "url": "../1810/?view=calico-grounds",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "cattle",
+   "chapter": "A remade marsh",
+   "title": "Cattle, potatoes and ague",
+   "scope": [
+    "here",
+    "drawn"
+   ],
+   "view": {
+    "position": [
+     1300,
+     650,
+     1200
+    ],
+    "target": [
+     1900,
+     0,
+     2000
+    ],
+    "fov": 65
+   },
+   "text": [
+    "London was a large market, and the marsh helped to feed it. Cattle were walked there from distant farms, and they lost weight on the road. They spent time on the marsh to regain it on the rich grass before they were sold. On the drier land around Plaistow the main crop was potatoes. Irish workers did much of the digging.",
+    "In 1801 about 6,500 people lived in the parish. That made it one of the larger parishes in Essex, but there was still far more grass than street.",
+    "The marsh made people ill. They called the sickness ague. We know it as malaria, and mosquitoes bred in the ditches. People at the time blamed the bad air."
+   ],
+   "more": [
+    "The vicar’s return of 1801 counted 1,026 acres under crops. Potatoes took 575 of them.",
+    "When Arthur Young asked about ague around the Essex marshes for his report of 1807, he heard everywhere of “agues in plenty”.",
+    "Malaria faded from the Thames marshes later in the 1800s, as drainage improved."
+   ],
+   "sources": [
+    "book-1",
+    "book-3",
+    "vch-farm",
+    "young"
+   ],
+   "plate": {
+    "file": "cattle.webp",
+    "caption": "Cattle on the marsh behind the Thames wall, 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Red, black and white cattle graze on flat green marsh. Ships stand on the river beyond."
+   },
+   "walk": {
+    "url": "../1810/?view=river-wall",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "millers",
+   "chapter": "A remade marsh",
+   "title": "Who gains from the river?",
+   "scope": [
+    "valley",
+    "drawn"
+   ],
+   "view": {
+    "position": [
+     -560,
+     60,
+     250
+    ],
+    "target": [
+     -745,
+     2,
+     -40
+    ],
+    "fov": 62
+   },
+   "text": [
+    "On the night of 16 May 1824, after days of rain, the Lea rose over its banks. Water nearly reached the bedroom floors of the houses beside the main road. The losses were put at £10,000.",
+    "People upstream formed a committee, and it blamed the millers. A bank had been raised in the 1700s to hold more of the tide for Three Mills and Four Mills. The committee noticed that the flood had stopped at the mill dams. It said that the bank held back the flood water as well, and that an old law forbade it.",
+    "The quarrel went on until about 1830, and the millers seem to have won. They had the power of the river, and their neighbours had the floods. The same question returned all through the century. Who would gain from the river, and who would live with the results?"
+   ],
+   "more": [
+    "Only the committee’s side of the story survives in detail. The law it relied on was a statute of sewers from the reign of Elizabeth I.",
+    "The committee also said that the bank got in the way of boats and was a danger to health.",
+    "Three Mills went on working. Its owners kept their old right to hold the tide, and that right made it harder to improve the back rivers later in the century."
+   ],
+   "sources": [
+    "book-1",
+    "howard"
+   ],
+   "plate": {
+    "file": "flood-1824.webp",
+    "caption": "The flood of May 1824, looking towards Stratford High Street.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Grey water covers the whole marsh. Only roofs and the tops of trees stand out of it."
+   },
+   "walk": {
+    "url": "../1810/?view=flood-1824",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "limit",
+   "chapter": "Coal comes up the river",
+   "title": "What a tide could not do",
+   "scope": [
+    "here",
+    "valley",
+    "drawn"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In about 1805 the chemist Luke Howard moved his works into part of the City Mills. It was the first of many chemical works on the Lea.",
+    "Yet in 1810 this was still a farming parish with a few mills, some printing grounds, a drug works and some lime kilns. The tide came twice a day and gave only so much power. The wind was no more dependable.",
+    "A steam engine could work at any hour and in any place, as long as it had coal. The marsh had no coal, but the Thames and the Lea provided a cheap means to move the bulky fuel by barge, so the marshlands along the rivers developed into a centre of industry during the nineteenth century."
+   ],
+   "more": [
+    "Howard is now better known as the man who gave the clouds their names.",
+    "His firm, Howards and Sons, stayed at the City Mills until 1914. It became one of the leading makers of quinine, the drug for malaria."
+   ],
+   "sources": [
+    "book-1",
+    "vch-works",
+    "vch-mills"
+   ],
+   "plate": {
+    "file": "howards.webp",
+    "caption": "The City Mills at Stratford, 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "A white mill building stands beside the river, with brick houses on the near side and open marsh and windmills behind."
+   },
+   "walk": {
+    "url": "../1810/?view=howard-allen",
+    "label": "Walk here in 1810"
+   },
+   "doors": [
+    {
+     "story": "howards",
+     "stop": "works",
+     "label": "Deep dive: where did the quinine come from?"
+    }
+   ]
+  },
+  {
+   "id": "railway",
+   "chapter": "Coal comes up the river",
+   "title": "A railway across the marsh",
+   "scope": [
+    "here",
+    "valley",
+    "drawn"
+   ],
+   "view": {
+    "position": [
+     -690,
+     120,
+     -560
+    ],
+    "target": [
+     -560,
+     0,
+     -860
+    ],
+    "fov": 62
+   },
+   "text": [
+    "In 1839 the Eastern Counties Railway opened its line through Stratford. It crossed the marsh on a bank and a row of arches.",
+    "The company had paid for a print of the line before it was finished. The print shows two people fishing in the Lea beside a windmill, as if nothing much would change.",
+    "In 1847 the company moved its engine works to Stratford and began a new town beside them. New factories appeared where the rivers met the railway or the main road. By 1851 the parish had 18,817 people, three times as many as in 1801."
+   ],
+   "more": [
+    "The writer Charles Mackay walked down the Lea in about 1840. Below Bromley he found it “polluted by gasworks, and other useful but unfragrant factories”.",
+    "Another line went south to North Woolwich in 1847. It crossed miles of empty marsh to reach a ferry on the Thames.",
+    "By 1906 the engine works covered 78 acres and employed more than 6,000 people."
+   ],
+   "sources": [
+    "book-1",
+    "vch-rail",
+    "vch-growth",
+    "vch-works"
+   ],
+   "plate": {
+    "file": "railway.webp",
+    "caption": "The first railway on its bank across the marsh, drawn in the landscape of 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "A small steam train crosses a low viaduct over the marsh, with a windmill beside it."
+   },
+   "walk": {
+    "url": "../1810/?view=first-railway",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "dock",
+   "chapter": "Coal comes up the river",
+   "title": "A dock dug below high water",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     1180,
+     190,
+     3010
+    ],
+    "target": [
+     1900,
+     0,
+     2580
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The Victoria Dock opened in 1855 on what had been Plaistow Level. This engraving shows it being built the year before.",
+    "The builders chose the marsh because it was low. The ground lay beneath the high-water level of the Thames, so there was less to dig out. It was also open, close to London and joined to the railway.",
+    "For a farmer, low wet ground was a problem that had to be drained every day. For a dock company it was a saving."
+   ],
+   "more": [
+    "The dock was built between 1850 and 1855. It cut through the old marsh drains, and the company had to make a new one.",
+    "Work at the dock drew people to southern West Ham, where almost nobody had lived before."
+   ],
+   "sources": [
+    "book-0",
+    "book-1",
+    "dickens",
+    "iln-dock"
+   ],
+   "plate": {
+    "file": "dock-1854.webp",
+    "caption": "Building the Victoria Dock on Plaistow Marshes, from the Illustrated London News, 9 September 1854.",
+    "credit": "Public domain, scan by Thames Pilot, from Wikimedia Commons",
+    "alt": "An engraving of a crowded building site. Labourers carry timbers and work winches between tall wooden walls, with horses behind them. Three men in top hats look on."
+   },
+   "walk": {
+    "url": "../1810/?view=royal-victoria-dock",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "price",
+   "chapter": "Coal comes up the river",
+   "title": "Seven shillings and sixpence a ton",
+   "scope": [
+    "here",
+    "valley"
+   ],
+   "view": {
+    "position": [
+     1480,
+     55,
+     2830
+    ],
+    "target": [
+     1462,
+     0,
+     2690
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Coal came to London by sea from the north-east of England. At the Victoria Dock the firm of William Cory and Son put up hydraulic cranes, which lifted it out of the ships and into river barges.",
+    "In the middle of the 1850s coal by sea fell to 7s. 6d. a ton here. Coal by rail still cost 12s. 6d.",
+    "Moving coal by land was expensive, and most factories were small. On the marsh, a small factory could now have cheap steam power. That did more than anything else to turn West Ham into a factory district.",
+    "The landscape around you shows the dock in about 1900. From here on it stays at that date, even when the words speak of earlier years."
+   ],
+   "more": [
+    "A shilling was twelve old pence, so the two prices are 90 and 150 pence.",
+    "In 1859 Cory had a floating wharf built in the Thames. Ships could then unload without paying the dock’s charges, and coal became cheaper still.",
+    "Cheap coal let West Ham compete with the north of England better than the older factory districts of London could."
+   ],
+   "sources": [
+    "book-1"
+   ],
+   "compare": {
+    "title": "The price of coal in the mid-1850s",
+    "unit": "pence a ton",
+    "rows": [
+     {
+      "label": "By sea",
+      "value": 90
+     },
+     {
+      "label": "By rail",
+      "value": 150
+     }
+    ]
+   },
+   "doors": [
+    {
+     "story": "resources",
+     "stop": "coal",
+     "label": "The other introduction: coal from Newcastle"
+    }
+   ]
+  },
+  {
+   "id": "barges",
+   "chapter": "Coal comes up the river",
+   "title": "Barges on the back rivers",
+   "scope": [
+    "here",
+    "valley"
+   ],
+   "view": {
+    "position": [
+     4,
+     26,
+     -20
+    ],
+    "target": [
+     -20,
+     0,
+     160
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The barges went up Bow Creek on the tide and into the back rivers. Any works on the bank of a stream could have coal brought to its door.",
+    "Steam is sometimes said to have freed factories from rivers. Here it tied them to the river more closely. The Lea no longer turned the wheels, but it carried the fuel, and it filled the boilers.",
+    "The old marsh streams had become a ready-made transport network, and nobody had to build it."
+   ],
+   "more": [
+    "A soap maker at Bow Bridge, Edward Cook, pointed to the river and told a visitor, “That is our highway”. His firm also had its own railway siding, and kept fifty horses.",
+    "Of the many factories on the Lower Lea in the 1890s, very few stood far from water that a barge could reach. The great exception was the railway works."
+   ],
+   "sources": [
+    "book-1"
+   ]
+  },
+  {
+   "id": "thames",
+   "chapter": "Coal comes up the river",
+   "title": "Ships, rubber and cable",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     3055,
+     75,
+     3480
+    ],
+    "target": [
+     3125,
+     0,
+     3230
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Larger works went to the Thames, where ocean-going ships could unload beside them. At the mouth of the Lea, shipbuilders launched iron ships from the Thames Ironworks.",
+    "Farther east, S. W. Silver and Company moved its waterproofing works to the empty river bank in about 1852. People began to call the place Silvertown. The works later made telegraph cable to lie on the sea bed.",
+    "By the end of the century most of West Ham’s largest factories stood along this shore. They made sugar, soap, rubber, cable and chemicals. The Lea had come first, though. Its many smaller works had made this an industrial district decades earlier."
+   ],
+   "more": [
+    "A fertilizer works near the entrance to the Victoria Dock was another early arrival.",
+    "In the late 1860s Silvertown was still remote. It had a single cluster of houses, built for the workers at Silver’s."
+   ],
+   "sources": [
+    "book-1",
+    "book-3",
+    "vch-works"
+   ],
+   "doors": [
+    {
+     "story": "knight",
+     "stop": "river",
+     "label": "Deep dive: where did the soap come from?"
+    }
+   ]
+  },
+  {
+   "id": "border",
+   "chapter": "Coal comes up the river",
+   "title": "Outside the London line",
+   "scope": [
+    "here",
+    "london"
+   ],
+   "view": {
+    "position": [
+     -1085,
+     48,
+     -125
+    ],
+    "target": [
+     -1172,
+     2,
+     -222
+    ],
+    "fov": 62
+   },
+   "text": [
+    "The Lea was a boundary. London’s building rules stopped at the river, and West Ham lay on the far side.",
+    "Henry Morley wrote in 1857 that the place was “chosen as a place of refuge for offensive trade establishments turned out of the town”. He listed oil boilers, gut spinners, varnish makers and makers of printers’ ink.",
+    "Many writers since have thought that this explains the factories. It is part of the answer. But plenty of foul trades stayed inside London, so the looser rules cannot be the main reason. Cheap coal mattered more."
+   ],
+   "more": [
+    "The wind helped as well. It usually blows from the west, so it carried the smoke of West Ham away from the richer parts of London.",
+    "West Ham was never made part of the County of London. It became a borough of its own in 1886."
+   ],
+   "sources": [
+    "book-0",
+    "book-1",
+    "morley"
+   ]
+  },
+  {
+   "id": "storm",
+   "chapter": "Coal comes up the river",
+   "title": "The storm broke here",
+   "scope": [
+    "here",
+    "london"
+   ],
+   "view": {
+    "position": [
+     -800,
+     85,
+     -170
+    ],
+    "target": [
+     -738,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In 1925 the historian J. L. Hammond called the industrial revolution “a storm that passed over London and broke elsewhere”. These two maps show part of West Ham about 25 years apart. The storm broke here.",
+    "In the first, works cluster near Stratford High Street and the old abbey, with open meadow between them. In the second, factories line stream after stream. The gasworks has grown, and a sewage pumping station stands in the meadow.",
+    "By the 1890s the Lower Lea and the Thames shore of West Ham were the heart of industrial London. London’s historians looked mostly at the middle of the city, and missed it."
+   ],
+   "more": [
+    "The marsh was never completely filled. Large parts of Stratford Marsh and Mill Meads were still open in the 1890s.",
+    "You can compare many more maps of the same ground on the site’s maps page."
+   ],
+   "sources": [
+    "book-0",
+    "book-1",
+    "map-os"
+   ],
+   "plate": {
+    "file": "two-maps.webp",
+    "caption": "Mill Meads and Abbey Marsh on the six-inch Ordnance Survey. Left: first edition, 1860s to 1870s. Right: second edition, 1890s.",
+    "credit": "National Library of Scotland, CC BY",
+    "alt": "Two maps of the same streams side by side. On the later one there are more factory buildings, gasholders and streets, and a pumping station."
+   },
+   "walk": {
+    "url": "../maps/",
+    "label": "Compare the old maps"
+   }
+  },
+  {
+   "id": "ditches",
+   "chapter": "A town on the marsh",
+   "title": "Seven feet below high water",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     330,
+     130,
+     1900
+    ],
+    "target": [
+     520,
+     0,
+     1620
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The docks and factories needed workers, and the workers needed homes. In the 1850s Hallsville and Canning Town went up on the marsh beside the new dock. The ground lay seven feet below high water, behind old banks of earth.",
+    "The marsh had been drained for cattle and not for houses. There were no building rules, and many homes were built along the old ditches. The ditches now took their waste, and much of it stayed there.",
+    "In 1855 the government sent an engineer to look. He was Alfred Dickens, the brother of the novelist. On the North Woolwich Road he found cellars dug in the line of old ditches, and yards that stood under water all winter. Behind Shipwright Street the water rose to within a few inches of the floors. He saw the homes going up on the marsh as the main problem in the parish."
+   ],
+   "more": [
+    "In 1851 there were only about 140 houses here, in two small groups.",
+    "Henry Morley came in 1857 for Household Words, the weekly paper run by Charles Dickens. In wet weather, he wrote, the district was “most safely to be explored on stilts”. He noticed how well the grass grew. The marshes “that give ague to men, give grass to beasts”.",
+    "A survey of 1821 had put the ditches of the parish at more than 140 acres. Dickens said that he did not see one that was not filthy."
+   ],
+   "sources": [
+    "book-0",
+    "book-3",
+    "dickens",
+    "morley",
+    "vch-growth"
+   ],
+   "picture": {
+    "file": "ditch-1810.webp",
+    "caption": "A ditch on the same marsh in 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "A still ditch full of water runs through flat pasture."
+   },
+   "walk": {
+    "url": "../1810/?view=over-the-border-1857",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "tenants",
+   "chapter": "A town on the marsh",
+   "title": "What the tenants told the inspector",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     560,
+     2.6,
+     1862
+    ],
+    "target": [
+     600,
+     0.5,
+     1935
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Dickens came because more than 800 ratepayers had asked the government for a local board of health. The people who lived beside the ditches did not need a doctor to tell them that something was wrong, and he wrote down what they said.",
+    "Tenants in Hallsville told him that they paid extra rent for piped water. Nearly two years later it had not come. Mrs Perry took hers from a ditch, at the spot where the washhouse drain ran in. In Stratford, Mrs Applethwaite had a privy under her bedroom. She said that the smell was almost unbearable, and that her children had often been ill from it.",
+    "In Canning Town, a tenant who complained was given notice to quit. So many people wanted the houses that others soon took them."
+   ],
+   "more": [
+    "West Ham got its board of health in 1856. A year later Morley found that most of its members lived in Stratford, and that it had done very little for the southern marsh.",
+    "More than 24 houses at Wharf Place shared one pump. The tenants said that it had often brought up leeches.",
+    "The report about notices to quit came from a doctor who worked in the parish during the cholera of 1854."
+   ],
+   "sources": [
+    "book-3",
+    "dickens",
+    "morley",
+    "vch-town"
+   ]
+  },
+  {
+   "id": "houses",
+   "chapter": "A town on the marsh",
+   "title": "Thirty thousand houses",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     430,
+     190,
+     2080
+    ],
+    "target": [
+     760,
+     0,
+     1330
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In 1851 West Ham had 18,817 people. In 1901 it had 267,358. It was the largest suburb of London, and one of the largest towns in England.",
+    "More than 30,000 houses were built between 1871 and 1901. Streets filled the spaces between Stratford, Forest Gate and Plaistow, and then spread over the marsh.",
+    "Better drains and sewers came too, but they came late. For most of these years the building ran ahead of them."
+   ],
+   "more": [
+    "The 1880s brought more new people than any other ten years. The count reached 204,903 in 1891.",
+    "Houses stood very close to heavy industry. On Abbey Lane, four pairs of houses built in 1865 stand right beside the West Ham Gasworks."
+   ],
+   "sources": [
+    "book-0",
+    "book-3",
+    "vch-growth"
+   ],
+   "compare": {
+    "title": "People in West Ham",
+    "unit": "people",
+    "rows": [
+     {
+      "label": "1801",
+      "value": 6500,
+      "about": true
+     },
+     {
+      "label": "1851",
+      "value": 18817
+     },
+     {
+      "label": "1891",
+      "value": 204903
+     },
+     {
+      "label": "1901",
+      "value": 267358
+     }
+    ]
+   },
+   "walk": {
+    "url": "../streets/",
+    "label": "Find a street in West Ham"
+   }
+  },
+  {
+   "id": "ground",
+   "chapter": "A town on the marsh",
+   "title": "High ground and low ground",
+   "scope": [
+    "here",
+    "london"
+   ],
+   "view": {
+    "position": [
+     1774,
+     41.1,
+     -2136.5
+    ],
+    "target": [
+     1557.3,
+     10.9,
+     -2124.7
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The land still shaped the town. Here in Forest Gate, in the north-east, the ground rises away from the rivers. Office workers and railwaymen with regular jobs lived here in newer, wider streets, near Wanstead Flats and West Ham Park.",
+    "The poorest people lived on the old marsh in the south and west. They had the oldest houses, the most crowded rooms, the smoke and the smells. When the rivers came over their walls, the water came into their homes.",
+    "The same pattern ran across London. Those who could afford it moved uphill."
+   ],
+   "more": [
+    "The marsh was still there under the houses. In 1907 a study found old houses and shops in Hermit Road slowly sinking into the ground.",
+    "The line between rich and poor was never perfectly clean. There were poor streets in the better districts too.",
+    "The oldest streets of Canning Town ran in odd directions because they followed the marsh ditches."
+   ],
+   "sources": [
+    "book-0",
+    "book-3"
+   ]
+  },
+  {
+   "id": "fields",
+   "chapter": "A town on the marsh",
+   "title": "The fields between",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     1700,
+     60,
+     1750
+    ],
+    "target": [
+     1950,
+     0,
+     1500
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The marsh was never completely built over. In the 1890s there were still farms, market gardens, pigsties and wet meadows between the streets and the works.",
+    "People made good use of this land. Dockers and gasworkers grew vegetables on allotments and kept hens. One stevedore in Canning Town grew enough to sell some to the neighbours. Children played on the open ground, caught birds and fished in the back rivers.",
+    "The crowded East End on the other side of the Lea had almost nothing like this. The town also used the marsh as a tip. In the late 1890s it collected more than 30,000 tons of household rubbish a year, and much of that went into wet ground."
+   ],
+   "more": [
+    "The people who remembered these things were interviewed late in life, about childhoods before the First World War. Many of their happiest memories were of trips out of West Ham, to Epping Forest or Barking.",
+    "By 1905 the borough had only 127 acres of ploughed land and 51 of grass, most of it beside Prince Regent Lane."
+   ],
+   "sources": [
+    "book-3",
+    "vch-farm"
+   ]
+  },
+  {
+   "id": "pumping",
+   "chapter": "At the bottom of the river",
+   "title": "A palace for sewage",
+   "scope": [
+    "here",
+    "london"
+   ],
+   "view": {
+    "position": [
+     -262,
+     24,
+     52
+    ],
+    "target": [
+     -183,
+     14,
+     -14
+    ],
+    "fov": 62
+   },
+   "text": [
+    "In the hot summer of 1858 the smell of the Thames beside Parliament became unbearable. People called it the Great Stink. Within weeks Parliament let London borrow £3 million for new sewers. The engineer Joseph Bazalgette had already planned them.",
+    "His sewers ran east, to carry the waste away and empty it into the Thames below the city. The lowest ones, near the river, could not run all the way by themselves. Their sewage had to be lifted, and that was done here, at Abbey Mills on the West Ham marsh.",
+    "The pumping station was finished in 1868. Eight steam engines stood in a building shaped like a cross, with a dome above it 110 feet high and two tall chimneys. It was one of the grandest buildings in West Ham, and it had been put there for London."
+   ],
+   "more": [
+    "Charles Driver was the architect. Electric motors replaced steam in 1933. The chimneys were taken down in 1941, because people feared that a bomb would bring them down on the works."
+   ],
+   "sources": [
+    "book-1",
+    "vch-town",
+    "stink",
+    "abbey-mills"
+   ],
+   "picture": {
+    "file": "pumping-1810.webp",
+    "caption": "The same ground in 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Flat green meadow and narrow rivers, where the pumping station was later built."
+   },
+   "walk": {
+    "url": "../1810/?view=pumping-station-1868",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "boulevard",
+   "chapter": "At the bottom of the river",
+   "title": "West Ham’s “boulevard”",
+   "scope": [
+    "here",
+    "london"
+   ],
+   "view": {
+    "position": [
+     0,
+     15,
+     3
+    ],
+    "target": [
+     -12,
+     4,
+     160
+    ],
+    "fov": 62
+   },
+   "text": [
+    "You are standing on one of Bazalgette’s great sewers. The Northern Outfall Sewer, built in the early 1860s, crosses West Ham on a bank higher than the houses, and it cut the town in two.",
+    "It carried London’s waste through West Ham, but it was not built for West Ham. The town’s own sewage was not fully joined to it until 1901. Before that it went into Bow Creek and the Thames.",
+    "There was a path along the top. In 1902 J. J. Terrett, a local socialist politician, joked that this was West Ham’s “boulevard”, where a working man could stroll between a gasworks, a sewage pumping station, two chemical works and a soap factory. Listen here to the whole passage."
+   ],
+   "more": [
+    "West Ham built its own sewage works on Bow Creek. They were finished in 1861 for a town of about 30,000 people, and they polluted both the Lea and the Thames."
+   ],
+   "sources": [
+    "book-1",
+    "book-3",
+    "vch-town"
+   ],
+   "audio": {
+    "file": "../audio/boulevard.mp3",
+    "label": "Listen: Terrett’s boulevard (2 minutes)",
+    "transcript": [
+     "This reconstruction starts on top of the Northern Outfall Sewer, where it crosses the Channelsea River in West Ham around 1900. Built in the early 1860s as part of Joseph Bazalgette’s main drainage system for London, the sewer ran across these low marshes on a raised brick embankment higher than many of the neighbouring houses.",
+     "In 1902, J.J. Terrett, a local socialist politician, wrote a pamphlet responding to a series of articles in The Times that critiqued Britain’s first Labour municipal government in West Ham. To give readers geographical and social context for what the local council actually faced, Terrett explained that West Ham was “built in a vast marsh, a considerable portion of which is below high-water level, and is intersected by numerous tidal backwaters, on the banks of which factories of every description are erected.”",
+     "The Times had attacked the Labour council for extravagant spending, and Terrett turned that criticism right back on this embankment. He sarcastically characterized the walkway built on top of the Northern Outfall Sewer as “West Ham’s ‘boulevard’” and asked why The Times did not “severely censure the extravagance involved in this outlay.” He went on to say that the newspaper had missed an opportunity to draw a picture of a “working man, rolling in ill-gotten gains ... recreating himself by promenading along this embankment with a gasworks on his right, a sewage pumping station on his left, two chemical works behind him, and a soap factory in front.”",
+     "Looking around from this bridge, you can see the exact industrial landscape Terrett had in mind: the Abbey Mills Pumping Station, the West Ham and Bromley gasworks, chemical factories along the Channelsea, and soap works toward Bow Bridge. This was just one of the clusters of heavy industry that West Ham residents saw through their back windows or passed on their way to work. Smokestacks, gasometers, and polluted rivers were simply a fact of life."
+    ]
+   }
+  },
+  {
+   "id": "upstream",
+   "chapter": "At the bottom of the river",
+   "title": "Too little water, too much sewage",
+   "scope": [
+    "valley"
+   ],
+   "view": {
+    "position": [
+     -1250,
+     45,
+     -2380
+    ],
+    "target": [
+     -1340,
+     2.8,
+     -2440
+    ],
+    "fov": 62
+   },
+   "text": [
+    "London was not the only place that sent its waste here. West Ham lies at the bottom of the Lea valley, so it received whatever the valley sent down. By 1911 more than a million people lived beside the Lea and its streams.",
+    "The East London Waterworks Company took much of the river’s clean water and piped it to homes and factories. The towns upstream used the water and put it back as sewage.",
+    "Each town saw only its own part. An official at Bishop’s Stortford explained that a winter flood used to carry the filth away, “so that we have passed it on to our neighbours to some extent”."
+   ],
+   "more": [
+    "A royal commission looked into the river in the 1860s. It found that “whilst the pollutions tend to multiply, the water wherewith they might be diluted tends to fail”.",
+    "The river is spelled Lea or Lee. The board and the canal used Lee."
+   ],
+   "sources": [
+    "book-2"
+   ]
+  },
+  {
+   "id": "cholera",
+   "chapter": "At the bottom of the river",
+   "title": "Cholera, 1866",
+   "scope": [
+    "valley",
+    "london"
+   ],
+   "view": {
+    "position": [
+     -1420,
+     60,
+     -880
+    ],
+    "target": [
+     -1560,
+     0,
+     -1010
+    ],
+    "fov": 62
+   },
+   "text": [
+    "In 1866 cholera killed 5,548 people in London, most of them in the East End. The outbreak centred on the parts of the East End that drank the water of the East London company.",
+    "The company had reservoirs at Old Ford, near here, beside the dirty tidal river. An inspector, Captain Tyler, found that foul water had got into them, and that the company had broken the law by sending out water without filtering it.",
+    "He would not say outright that the water had caused the deaths. Doctors still disagreed about how cholera spread. The doubt was useful to anyone who did not want to pay for a cleaner river."
+   ],
+   "more": [
+    "This was the last cholera epidemic in London. The part of the East End where most people died had not yet been joined to Bazalgette’s sewers.",
+    "Many people believed that bad smells caused disease. The smell of the river did not carry cholera, but the sewage in it did."
+   ],
+   "sources": [
+    "book-2",
+    "blue-plague",
+    "stink"
+   ]
+  },
+  {
+   "id": "summer",
+   "chapter": "At the bottom of the river",
+   "title": "A summer river of sewage",
+   "scope": [
+    "valley",
+    "london"
+   ],
+   "view": {
+    "position": [
+     -930,
+     130,
+     -260
+    ],
+    "target": [
+     -1010,
+     0,
+     -600
+    ],
+    "fov": 62
+   },
+   "text": [
+    "In a dry summer the water companies took most of the Lea, and what came down to West Ham was little more than sewage. In the drought of 1884 Thomas Francis wrote to The Times that the river was “black as ink”. Another writer called it an open sewer from Tottenham to the Thames.",
+    "The law did not stop it. After the cholera Parliament had set up the Lee Conservancy Board, in 1868, to look after the river. But the same act let the old towns go on emptying their sewage into it, as long as they treated it by the “best means possible”. Nobody could agree on what that meant.",
+    "In 1875 the board asked the home secretary to act against Tottenham, and he took the side of the town. In 1884 the board went to court against Hertford and lost. The judge found that the town was using the best practical treatment, and the board had to pay the costs. The government and the courts had both sided with the towns that fouled the river."
+   ],
+   "more": [
+    "The summer of 1884 stopped the boating on the river, and Francis said that the boat builders were almost ruined.",
+    "Science was divided too. Edward Frankland warned that treated sewage was still dangerous. Charles Tidy, who worked closely with the water companies, told the court at the Hertford trial that a river soon cleaned itself.",
+    "In the end Tottenham agreed to send its sewage to London in the summer months. That eased the worst of the smell.",
+    "Bazalgette had suggested one great sewer for the whole valley in the 1860s, and he asked again in 1885. Without it, he said, the Lea would “continue to be a foul stream”. The towns would not share the cost. A valley sewer came almost a century after his first plan.",
+    "In 1898 a local member of Parliament said that at times the Channelsea in Stratford was “little better than an open sewer”. The minister answered that he had little power to act."
+   ],
+   "sources": [
+    "book-2"
+   ]
+  },
+  {
+   "id": "again",
+   "chapter": "At the bottom of the river",
+   "title": "The calico grounds again",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     60,
+     38,
+     -190
+    ],
+    "target": [
+     -95,
+     0,
+     -480
+    ],
+    "fov": 62
+   },
+   "text": [
+    "This is the place where calico printers once spread their cloth to bleach beside a clean river. The view is the same as before, about ninety years later.",
+    "The calico trade had left. The printers began to turn to silk soon after 1811, and in 1851 textiles still gave work to about 300 people in West Ham. By about 1870 the last calico firm had gone, and factories were spreading over the old grounds.",
+    "By the 1890s chemical works stood along this bank, and sewage came down the river from the towns above.",
+    "Water made the marsh industrial, and industry then used up the water. Nobody could have washed cloth in it now."
+   ],
+   "more": [
+    "Silk printing at the Abbey Works stopped in about 1862. A bleaching and chemical works is marked near the site on the next map.",
+    "It is hard to say which firm put what into the river. There were few laws, and those were weakly enforced. In 1899 the council took a large Silvertown firm to court for emptying waste into the town’s sewers. A local paper hinted that it had looked away in the past."
+   ],
+   "sources": [
+    "book-0",
+    "book-1",
+    "vch-works",
+    "map-os"
+   ],
+   "picture": {
+    "file": "calico.webp",
+    "caption": "The same view in 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Long pale strips of cloth lie in rows on the grass around two works buildings, beside a narrow river."
+   },
+   "walk": {
+    "url": "../1810/?view=calico-grounds",
+    "label": "Walk here in 1810"
+   }
+  },
+  {
+   "id": "outgrown",
+   "chapter": "At the bottom of the river",
+   "title": "Too big for the river",
+   "scope": [
+    "here",
+    "valley"
+   ],
+   "view": {
+    "position": [
+     -90,
+     78,
+     640
+    ],
+    "target": [
+     -335,
+     4,
+     770
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The Bromley Gasworks was the largest works added on the Lower Lea, and the last. It was in trouble almost from the start.",
+    "Its rival at Beckton stood on the Thames, where ships unloaded coal straight into the works. Coal for Bromley had to be moved into barges and brought up Bow Creek. In 1876 Beckton’s owners bought Bromley.",
+    "The river had suited small factories. By 1900 many works were too big for it, and electricity, better railways and roads would soon let factories leave the water altogether. Large fields beside the Bromley works stayed as gardens."
+   ],
+   "more": [
+    "The largest works in West Ham were now on the Thames, at Silvertown. Later the pattern went on downriver, to the Ford motor works at Dagenham.",
+    "The jute works at Stratford closed in 1904 and the Thames Ironworks in 1912. West Ham’s years of fast growth were over."
+   ],
+   "sources": [
+    "book-1"
+   ]
+  },
+  {
+   "id": "silt",
+   "chapter": "At the bottom of the river",
+   "title": "The river fills up",
+   "scope": [
+    "here",
+    "valley"
+   ],
+   "view": {
+    "position": [
+     -1120,
+     30,
+     -460
+    ],
+    "target": [
+     -1195,
+     0,
+     -620
+    ],
+    "fov": 62
+   },
+   "text": [
+    "The back rivers had brought the coal. Now they were filling with mud, sewage and rubbish. Silt washed down from the straightened river upstream, and heaps of refuse slid in from the banks.",
+    "Somebody had to clear them, and nobody would. Barges paid no tolls on these streams, so the river board earned nothing from them. The council said that they were not its job either. The millers still had the right to the tide that they had defended in the 1820s, and that made any change harder.",
+    "By 1908 barges could hardly use some of the streams, and the Pudding Mill River barely flowed even in a flood. A blocked river also flooded more often. The industry had damaged the river that it depended on."
+   ],
+   "more": [
+    "The board’s engineer had a plan to turn the back rivers into proper canals in 1892. The landowners could not agree, and it was dropped.",
+    "The rivers were finally rebuilt in the 1930s, after more floods. Some were filled in, and others were moved."
+   ],
+   "sources": [
+    "book-1"
+   ]
+  },
+  {
+   "id": "floods",
+   "chapter": "Keeping the water out",
+   "title": "The foul water comes in",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     420,
+     26,
+     1730
+    ],
+    "target": [
+     300,
+     1,
+     1560
+    ],
+    "fov": 60
+   },
+   "text": [
+    "A flood here brought the filth of the rivers into people’s homes. In 1855 Dickens saw cottages beside the Channelsea where the water sometimes rose nearly to the sitting-room windows. The privies of the same cottages emptied into the river.",
+    "On 15 November 1875 a gale and a high tide sent water over the river walls for about 45 minutes. It put out the boiler fires at the town’s pumping station in Canning Town, and the engines that emptied the sewers stood still for seven hours. In the thunderstorm of 31 July 1888 the pumps stopped again. Hundreds of homes and factories flooded, and sewage spread through some of the poorest streets.",
+    "On 29 November 1897 a storm pushed the tide up Bow Creek. In old Canning Town the water reached the window ledges. Some roads in Stratford were four feet deep, and factory girls were taken out in a van. The lowest streets were among the poorest, and they had the worst of every flood."
+   ],
+   "more": [
+    "Floods came in three ways. Heavy rain could fill the sewers. The Lea could rise and catch behind bridges, mills and rubbish. A storm at sea could drive the tide up the Thames.",
+    "Chemicals from the works were carried about as well. In heavy rain London’s own main drain spilled sewage into the Lea at Old Ford.",
+    "After the flood of 1875 the town’s engineer, Lewis Angell, reported that the walls had broken in three places. He warned that a worse break would cost many lives, because some people lived as much as 12 feet below the level of that tide. A stone near Three Mills marks the height of the floods of 1897, 1904 and 1928.",
+    "You can watch the tide of 1897 come in. Leave this story, open Explore and press Flood."
+   ],
+   "sources": [
+    "book-3",
+    "book-6",
+    "angell",
+    "dickens"
+   ],
+   "plate": {
+    "file": "flood-1897.webp",
+    "caption": "Old Canning Town in the tide of 29 November 1897.",
+    "credit": "A model from land heights and the recorded tide",
+    "alt": "Rows of small houses near Bow Creek stand in brown flood water."
+   }
+  },
+  {
+   "id": "cost",
+   "chapter": "Keeping the water out",
+   "title": "The price of dry land",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     110,
+     60,
+     1530
+    ],
+    "target": [
+     -40,
+     4,
+     1392
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Sewers are usually remembered as a matter of public health. In West Ham they also kept the town above water. The marsh was shaped like a bowl, and rain that fell on it had no easy way out. Without drains and pumps, the low ground would have gone back to marsh.",
+    "In 1855 Dickens advised steam pumps. By the 1870s the south of the town depended on them. They burned coal to lift out rainwater as well as sewage, and the work never ended. When a flood stopped the pumps, the water stayed in the streets.",
+    "In 1889, after the flood of the year before, the new borough took over the drainage. In 1898 its mayor said that this one flood had made West Ham spend £120,000 on sewers. The money came from the rates, a local tax on property, and the government gave little help beyond backing loans. A poor town had to pay, year after year, simply to stay dry."
+   ],
+   "more": [
+    "This is the town’s sewage works at Canning Town, beside Bow Creek.",
+    "The old commissioners who drained the fields had wanted £80,000 for new sewers in 1855. Dickens thought that their plan would fail, and that pumps would cost less than half as much. The plan was dropped the next year.",
+    "The river walls had to be kept up as well. About five and a half miles of them protected West Ham in 1563, and about twenty in 1928.",
+    "In 1888 the pump house itself was under water, and it took a fire engine to drain it.",
+    "Henry Morley had asked for pumps in 1857. If it was worth putting a pump over a coal mine, he wrote, it was worth putting one over a town’s sewage.",
+    "At a public meeting after the 1888 flood, one speaker said that a park, a library and a public hall would all be good things, but that drainage was “more necessary than either of these”.",
+    "Before the flood the town had kept its taxes down. The rate fell from 4s. 2d. in the pound in 1874 to 2s. in 1886."
+   ],
+   "sources": [
+    "book-5",
+    "book-6",
+    "dickens",
+    "morley",
+    "vch-marsh",
+    "vch-town"
+   ]
+  },
+  {
+   "id": "labour",
+   "chapter": "What came of it",
+   "title": "The centre of Labour politics",
+   "scope": [
+    "here"
+   ],
+   "view": {
+    "position": [
+     0,
+     30.1,
+     -1175
+    ],
+    "target": [
+     12,
+     14,
+     -1095
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Drains and river walls were only part of the bill. A town that grew this fast also needed schools, streets and hospitals, and it had to pay for them from the same rates.",
+    "Working people organized. In 1889 gasworkers and dockers from southern West Ham built new unions, and won better hours and pay. In 1892 West Ham South sent Keir Hardie to Parliament as the first independent Labour member.",
+    "In 1898 West Ham elected the first council in Britain with a Labour and socialist majority. It met here, in Stratford Town Hall. The wages, the houses and the state of the marsh were all part of why people voted for it."
+   ],
+   "more": [
+    "Labour had lost control of the council again by 1900. It came back in 1919 and then held West Ham until the borough was abolished in 1965."
+   ],
+   "sources": [
+    "book-0",
+    "book-3"
+   ],
+   "doors": [
+    {
+     "story": "labour",
+     "stop": "walkout",
+     "label": "Deep dive: the road to 1898"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "chapter": "What came of it",
+   "title": "How did a marsh industrialize?",
+   "scope": [
+    "here",
+    "valley"
+   ],
+   "view": {
+    "position": [
+     1130,
+     55,
+     3500
+    ],
+    "target": [
+     1400,
+     0,
+     3220
+    ],
+    "fov": 62
+   },
+   "text": [
+    "Here is the river wall again, in about 1900. In 1810 cattle grazed behind it.",
+    "The marsh became industrial because of its water. Water turned the mills, washed the cloth and then carried the coal. The low, open ground beside it, so close to London, took the docks, the factories and the homes of the people who worked in them.",
+    "The same water brought the waste of a whole valley here, and sometimes it brought it indoors. The land had been cheap because it was low and wet. The cost came later, in sickness, floods, pumps and taxes. The mills, the factories and the towns upstream had gained from the river. Much of the cost fell on people with little money who lived beside it.",
+    "The marsh had not gone. It lay under the streets, and the rain still had to be pumped out of it to keep the town standing."
+   ],
+   "more": [],
+   "sources": [
+    "book-0",
+    "book-1",
+    "book-2",
+    "book-3"
+   ],
+   "picture": {
+    "file": "river-wall.webp",
+    "caption": "The same place in 1810.",
+    "credit": "A reconstruction from old maps and records",
+    "alt": "Cattle graze on low grass behind an earth bank beside the Thames."
+   },
+   "doors": [
+    {
+     "story": "resources",
+     "stop": "marsh",
+     "label": "The other introduction: where did West Ham end?"
+    },
+    {
+     "story": "labour",
+     "stop": "walkout",
+     "label": "Deep dive: Labour and the vote"
+    },
+    {
+     "story": "knight",
+     "stop": "river",
+     "label": "Deep dive: soap"
+    },
+    {
+     "story": "howards",
+     "stop": "works",
+     "label": "Deep dive: quinine"
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "chapter": "What came of it",
+   "title": "Further reading",
+   "scope": [],
+   "view": {
+    "position": [
+     1180,
+     190,
+     3010
+    ],
+    "target": [
+     1900,
+     0,
+     2580
+    ],
+    "fov": 60
+   },
+   "text": [
+    "This story mostly follows the introduction and first three chapters of the book, with something from chapters 5 and 6. The later chapters, on water, health, floods and unemployment, will have stories of their own."
+   ],
+   "more": [],
+   "sources": [],
+   "reading": [
+    {
+     "title": "Where this story comes from",
+     "items": [
+      {
+       "citation": "Jim Clifford, West Ham and the River Lea: A Social and Environmental History of London’s Industrialized Marshland, 1839–1914 (UBC Press, 2017)",
+       "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea"
+      },
+      {
+       "citation": "“West Ham”, in A History of the County of Essex, volume 6 (Victoria County History, 1973)",
+       "url": "https://www.british-history.ac.uk/vch/essex/vol6",
+       "free": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "book-0": {
+   "citation": "Jim Clifford, West Ham and the River Lea (UBC Press, 2017), introduction",
+   "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea",
+   "checked": "secondary"
+  },
+  "book-1": {
+   "citation": "Jim Clifford, West Ham and the River Lea (UBC Press, 2017), chapter 1, “The River Lea and Industrialization in West Ham”",
+   "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea",
+   "checked": "secondary"
+  },
+  "book-2": {
+   "citation": "Jim Clifford, West Ham and the River Lea (UBC Press, 2017), chapter 2, “Population Growth”",
+   "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea",
+   "checked": "secondary"
+  },
+  "book-3": {
+   "citation": "Jim Clifford, West Ham and the River Lea (UBC Press, 2017), chapter 3, “Living in West Ham”",
+   "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea",
+   "checked": "secondary"
+  },
+  "book-5": {
+   "citation": "Jim Clifford, West Ham and the River Lea (UBC Press, 2017), chapter 5, “Environment and Health”",
+   "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea",
+   "checked": "secondary"
+  },
+  "book-6": {
+   "citation": "Jim Clifford, West Ham and the River Lea (UBC Press, 2017), chapter 6, “Fixing Rivers, Fixing Society”",
+   "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea",
+   "checked": "secondary"
+  },
+  "stink": {
+   "citation": "“Great Stink”, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great_Stink",
+   "checked": "secondary"
+  },
+  "abbey-mills": {
+   "citation": "“Abbey Mills Pumping Station”, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Abbey_Mills_Pumping_Station",
+   "checked": "secondary"
+  },
+  "vch-growth": {
+   "citation": "“West Ham: Introduction”, in A History of the County of Essex, volume 6 (Victoria County History, 1973), pp. 43 to 50",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp43-50",
+   "checked": "secondary"
+  },
+  "vch-farm": {
+   "citation": "“West Ham: Agriculture”, in A History of the County of Essex, volume 6 (Victoria County History, 1973), pp. 74 to 76",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp74-76",
+   "checked": "secondary"
+  },
+  "vch-works": {
+   "citation": "“West Ham: Industries”, in A History of the County of Essex, volume 6 (Victoria County History, 1973), pp. 76 to 89",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89",
+   "checked": "secondary"
+  },
+  "vch-mills": {
+   "citation": "“West Ham: Ancient mills”, in A History of the County of Essex, volume 6 (Victoria County History, 1973), pp. 89 to 93",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp89-93",
+   "checked": "secondary"
+  },
+  "vch-marsh": {
+   "citation": "“West Ham: Markets and fairs, marshes and forest”, in A History of the County of Essex, volume 6 (Victoria County History, 1973), pp. 93 to 96",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp93-96",
+   "checked": "secondary"
+  },
+  "vch-town": {
+   "citation": "“West Ham: Local government and public services”, in A History of the County of Essex, volume 6 (Victoria County History, 1973), pp. 96 to 112",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp96-112",
+   "checked": "secondary"
+  },
+  "vch-rail": {
+   "citation": "“West Ham: Transport and postal services”, in A History of the County of Essex, volume 6 (Victoria County History, 1973), pp. 61 to 63",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp61-63",
+   "checked": "secondary"
+  },
+  "young": {
+   "citation": "Arthur Young, General View of the Agriculture of the County of Essex (1807), volume 2, p. 339",
+   "checked": "transcription"
+  },
+  "howard": {
+   "citation": "Luke Howard, The Climate of London, second edition (1833), volume 3, pp. 148 to 149",
+   "checked": "transcription"
+  },
+  "morley": {
+   "citation": "Henry Morley, “Londoners over the Border”, Household Words (1857), quoted in Jim Clifford, West Ham and the River Lea",
+   "checked": "secondary"
+  },
+  "dickens": {
+   "citation": "Alfred Dickens, Report to the General Board of Health on West Ham (1855)",
+   "checked": "transcription"
+  },
+  "blue-plague": {
+   "citation": "“The Blue Plague”, in Monster Soup: Water Supply in the Metropolis, Geological Society of London",
+   "url": "https://www.geolsoc.org.uk/the-library/online-exhibitions/Monster-Soup-Water-Supply-in-the-Metropolis/The-Blue-Plague",
+   "checked": "secondary"
+  },
+  "angell": {
+   "citation": "Lewis Angell, “Report on Flooding in West Ham, Nov 15th 1875”, West Ham Local Board of Health minutes, 23 November 1875, pp. 280 to 283",
+   "checked": "transcription"
+  },
+  "map-1777": {
+   "citation": "John Chapman and Peter André, A Map of the County of Essex (1777)",
+   "checked": "scan"
+  },
+  "iln-dock": {
+   "citation": "“The New Victoria Dock Works, Plaistow Marshes”, Illustrated London News, 9 September 1854",
+   "url": "https://commons.wikimedia.org/wiki/File:The_building_of_Victoria_docks.jpg",
+   "checked": "scan"
+  },
+  "map-os": {
+   "citation": "Ordnance Survey six-inch maps, first and second editions, from the National Library of Scotland (CC BY)",
+   "url": "https://maps.nls.uk/",
+   "checked": "scan"
+  }
+ }
+}

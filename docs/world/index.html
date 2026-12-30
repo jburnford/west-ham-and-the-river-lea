@@ -33,7 +33,10 @@
       <details class="panel" id="explore" open>
         <summary>Explore</summary>
         <div class="panel-body">
-          <div id="stories" role="group" aria-label="Stories"></div>
+          <details id="story-list">
+            <summary>Stories</summary>
+            <div id="stories" role="group" aria-label="Stories"></div>
+          </details>
           <button type="button" id="tour-start" hidden></button><!-- a world.js kept from before the markers looks for this; remove after January 2027 -->
           <label for="destination">Go to</label>
           <select id="destination" disabled></select>
@@ -52,6 +55,7 @@
             </select>
           </div>
           <label class="check"><input type="checkbox" id="show-names" checked /> Show names</label>
+          <label class="check"><input type="checkbox" id="show-stories" checked /> Show story markers</label>
           <fieldset class="water">
             <legend>Water</legend>
             <label for="tide-level">Tide <output id="tide-state">Low water</output></label>

@@ -15,7 +15,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   if (!story.stops) continue;
   stories++;
   assert.equal(`${story.id}.json`, file);
-  assert.equal(cards[story.siteId]?.goods?.id, story.id, 'its works has a card that opens it');
+  // An overview belongs to no one works.
+  if (!story.overview) assert.equal(cards[story.siteId]?.goods?.id, story.id, 'its works has a card that opens it');
   assert(!/\u2014/.test(JSON.stringify(story)), 'no em dashes');
   assert(existsSync(new URL(`${story.id}/arrival.webp`, dir)));
   const known = (ids, where) => {
@@ -54,9 +55,25 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         story.trails?.some((t) => t.id === l),
         l
       );
-    if (s.map)
+    for (const d of s.doors || [])
+      assert(d.label && read(`${d.story}.json`).stops.some((x) => x.id === d.stop), `${s.id} leads to ${d.story}`);
+    if (s.walk) assert(s.walk.label && existsSync(new URL(s.walk.url.split('?')[0], dir)), `${s.id} leads on`);
+    if (s.audio) assert(s.audio.label && s.audio.transcript.length && existsSync(new URL(s.audio.file, dir)), s.id);
+    if (s.where) {
+      assert(s.where.caption && s.where.places.length, `${s.id} map`);
+      for (const w of s.where.places)
+        assert(story.places[w.place] && story.map.kinds[w.kind] && w.goods && w.sent >= 0, `${s.id}: ${w.place}`);
+    }
+    if (s.map && !s.map.all)
       for (const m of s.map.places || [s.map])
         assert(story.places[m.place] && (!s.map.places || (m.goods && ['left', 'right', 'below'].includes(m.side))), `${s.id} map`);
+  }
+  if (story.overview && story.map) {
+    assert(story.places[story.map.to]);
+    for (const p of Object.values(story.places)) assert(['left', 'right', 'below', 'above'].includes(p.side), p.name);
+    const shown = new Set(story.stops.flatMap((s) => s.where?.places.map((w) => w.place) || []));
+    for (const p of Object.keys(story.places)) assert(shown.has(p) || p === story.map.to, `${p} is used`);
+    continue;
   }
   // Only a factory's story follows goods: the routes, the map and the chart of yearly figures go together.
   if (!story.trails) {
