@@ -70,7 +70,7 @@ PLAIN = {'health-moh1910-003': 'Eight people caught typhus in Poplar, Sabberton,
          'health-dickens-016': 'Alfred Dickens, a government inspector, was told that cholera had been very bad in Roscoe Street, where a foul ditch ran behind the houses.',
          'work-mansfield-019': 'The Mansfield House settlement opened a shared home for eight men at 314 Barking Road, above a shop.'}
 # A shorter form for the card in the landscape, where the page has too much for it.
-SHORT = {'Lansdowne Road': 'Five people from this street drowned when a crowded footbridge collapsed at the launch of the battleship Albion. Three were children.'}
+SHORT = {'Lansdowne Road': 'Five people from this street drowned when a crowded footbridge collapsed in the wave from the launch of the battleship Albion. Three were children.'}
 def says(k, c): return WORDS.get(k + ':' + str(c.get('id'))) or PLAIN.get(c.get('id')) or c['says']
 stories = json.loads((ROOT / 'data/streets/stories.json').read_text())
 for k in stories: assert any(s['key'] == k for s in streets), k
@@ -148,6 +148,7 @@ def shops_line(shops):
     if 1 <= len(pubs) <= 3: out += (' The pub was the ' if len(pubs) == 1 else ' The pubs were the ') + listing([t['name'] for t in pubs]) + '.'
     return out
 
+PARTS = ['Canning Town', 'Custom House', 'Silvertown', 'Plaistow', 'West Ham', 'Stratford', 'Forest Gate', 'Upton', 'Upton Park', 'Not placed']
 NEW = {'West Street @ s', 'South Street @ s', 'Queen Street @ s', 'North Street @ s'}
 PILOT = street_trades.PILOT
 for s in streets:
@@ -158,7 +159,7 @@ for s in streets:
         slug = re.sub(r'[^a-z0-9]+', '-', re.sub(r"['’]", '', (s['name'] + ' ' + (s['where'] if s['key'] in street_register.TWINS else place)).lower())).strip('-')
         s['slug'] = slug if re.search('canning-town|tidal', slug) else slug + '-canning-town'; s['part'] = 'Canning Town'
     else:
-        s['place'] = s['part'] = s['area'] or 'West Ham'; s['part'] = s['area'] or 'Not placed'
+        s['place'] = s['part'] = s['area'] or 'West Ham'; s['part'] = s['area'] if s['area'] in PARTS else 'Not placed'
         s['where'] = 'in Stratford New Town' if s['key'] in NEW else 'off Stratford High Street' if re.search(r' s -?\d+$', s['key']) else 'in ' + s['place'] if s['area'] else ''
         s['slug'] = re.sub(r'[^a-z0-9]+', '-', re.sub(r"['’]", '', s['name'] + ' ' + (s['where'].replace('in ', '').replace('off ', 'by ') if s['key'] in NEW or 'High Street' in s['where'] else s['place'])).lower()).strip('-')
     s['title'] = f"{s['name']}, {s['place']}"
@@ -229,7 +230,13 @@ def numbers(t):
         if part in ('<b>', '</b>', '**'): bold = part == '<b>' or (part == '**' and not bold); continue
         out += [(n, bold) for n in re.findall(r'\b\d{1,4}[a-zA-Z]?\b', part)]
     return out
-twice = []
+twice = []; impossible = []
+# Two Edward Streets, with 10 and 86 houses. In 1899 and 1900 the report gives the short one 21 and 23 deaths and the long one 2 and 1;
+# from 1903 it is the other way about. Checked on the page images (b18223059 p. 145, b19971217 p. 135). 1901 (11 and 9) is uncertain too.
+SWAPPED = {'Edward Street': (1899, 1900, 1901), 'Edward Street, Canning Town': (1899, 1900, 1901)}
+_two = 'There were two Edward Streets in Canning Town, one with about 86 houses and one with about 10. The reports for 1899 and 1900 print 21 and 23 deaths against the short street, and only 2 and 1 against the long one. '
+SWAP_NOTE = dict.fromkeys(SWAPPED, _two + 'The two lines were probably exchanged by mistake, and the line for 1901 may be wrong as well. The figures are shown here as they were printed.')
+SEEN = {1909}  # years whose impossible lines were looked up on the page image
 by_length = sorted(streets, key=lambda q: -q['metres'])
 for s in streets:
     k, name, yrs = s['key'], s['name'], s['years']
@@ -237,7 +244,11 @@ for s in streets:
     houses = [row[y]['houses'] for y in row if row[y].get('houses')]
     h1901 = next((row[y]['houses'] for y in sorted(row, key=lambda y: abs(y - 1901)) if row[y].get('houses')), None)
     shops = trades.get(k, []); pubs = [t for t in shops if t.get('pub')]
-    deaths = sum((r['infectious'] or 0) + (r['other'] or 0) for r in row.values())
+    # Lines printed in the reports that cannot be right. They stay in the table, marked; doubtful totals are left out of the sums.
+    unsure = {y for y in row if y in SWAPPED.get(k, ())}
+    babies = sorted(y for y in row if y >= 1909 and (row[y].get('infants') or 0) > (row[y]['infectious'] or 0) + (row[y]['other'] or 0))
+    impossible.extend((name, y) for y in babies)
+    deaths = sum((r['infectious'] or 0) + (r['other'] or 0) for y, r in row.items() if y not in unsure)
     owners = homes.get(k, [])
     near = sorted((q for q in streets if q is not s and not far(s['lines'], q['lines'], 14) and gap(s['lines'], q['lines']) < 14), key=lambda q: q['name'])
     p = []
@@ -331,22 +342,26 @@ for s in streets:
         if P0: q.append(("In 1900 the count was made again, and found " if P7 else f"In 1900 the Medical Officer of Health and the health visitors went from door to door. In {e(name)} they counted ") + said(P0) + ' The report for 1900 warns that some families may have given too low a number.')
         if part: q.append(f'The count seems to leave out some of the houses. The street had about {h1901}.')
         p.append(f'''      <section id="people"><h2>How many people lived here</h2><p>{' '.join(q)}</p><p class="source">{' and '.join(f'<a href="{REPORT[y]}">Medical Officer of Health, report for {y}</a>' for y, P in ((1897, P7), (1900, P0)) if P)}.</p></section>''')
-    good = [y for y in row if row[y].get('houses') and y in borough]
+    good = [y for y in row if row[y].get('houses') and y in borough and y not in unsure]
     a = sum((row[y]['infectious'] or 0) + (row[y]['other'] or 0) for y in good); hs = sum(row[y]['houses'] for y in good)
     # Which columns this street's rows carry.
     kids = any(row[y].get('infants') is not None for y in row)
     if row:
-        worst = max(row, key=lambda y: (row[y]['infectious'] or 0) + (row[y]['other'] or 0))
+        sure = [y for y in row if y not in unsure]
+        worst = max(sure, key=lambda y: (row[y]['infectious'] or 0) + (row[y]['other'] or 0))
         tot = lambda y: (row[y]['infectious'] or 0) + (row[y]['other'] or 0)
         top = max(map(tot, row)) or 1
-        tr = ''.join(f'<tr><th scope="row">{f"""<a href="{REPORT[y]}">{y}</a>""" if REPORT[y] else y}</th><td>{row[y].get("houses") or ""}</td><td>{row[y]["infectious"] or 0}</td><td>{row[y]["other"] or 0}</td>' + (f'<td>{(row[y].get("infants") or 0) if y >= 1909 else ""}</td>' if kids else '') + f'<td class="bar" aria-hidden="true"><i style="width:{100 * tot(y) / top:.0f}%"></i></td></tr>' for y in sorted(row))
-        text = f"Each year the borough’s Medical Officer of Health counted the deaths in every street. The reports we hold count {plural(deaths, 'death')} in {name} over {plural(len(row), 'year')}" + (f", most of them in {worst}, with {tot(worst)}." if False else '.')
-        if len(row) >= 6 and tot(worst) > 1: text += f" The worst of those years was {worst}, with {tot(worst)}."
+        tr = ''.join(f'<tr><th scope="row">{f"""<a href="{REPORT[y]}">{y}</a>""" if REPORT[y] else y}{" *" if y in unsure or y in babies else ""}</th><td>{row[y].get("houses") or ""}</td><td>{row[y]["infectious"] or 0}</td><td>{row[y]["other"] or 0}</td>' + (f'<td>{(row[y].get("infants") or 0) if y >= 1909 else ""}</td>' if kids else '') + f'<td class="bar" aria-hidden="true"><i style="width:{100 * tot(y) / top:.0f}%"></i></td></tr>' for y in sorted(row))
+        text = f"Each year the borough’s Medical Officer of Health counted the deaths in every street. The reports we hold count {plural(deaths, 'death')} in {name} over {plural(len(sure), 'year')}" + (f", most of them in {worst}, with {tot(worst)}." if False else '.')
+        if len(sure) >= 6 and tot(worst) > 1: text += f" The worst of those years was {worst}, with {tot(worst)}."
         if len(good) >= 8 and hs > 200:
             r1, r2 = 100 * a / hs, 100 * sum(borough[y][0] for y in good) / sum(borough[y][1] for y in good)
             text += f" On average that is about {r1:.0f} deaths a year for every 100 houses, against about {r2:.0f} across the borough’s streets in the same years. Many houses held more than one family, so this is not a death rate."
+        star = ''.join(f'\n        <p class="source">* {x}</p>' for x in [
+            f'{SWAP_NOTE[k]} We have left {listing([str(y) for y in sorted(unsure)])} out of the totals above.' if unsure else '',
+            f"The line for {listing([str(y) for y in babies])} gives more deaths of babies than deaths in all, so one of its figures must be wrong. {'We checked it against the page of the report, and it is printed that way.' if set(babies) <= SEEN else 'We have only a transcription of that report, so the mistake may be in the copying.'}" if babies else ''] if x)
         p.append(f'''      <section id="health"><h2>Health, year by year</h2><p>{e(text)}</p>
-        <div class="scroll"><table class="years"><thead><tr><th>Year</th><th>Houses, about</th><th>Deaths from the main infectious diseases</th><th>Other deaths</th>{"<th>Of all these, babies under one</th>" if kids else ""}<th class="bar"><span class="skip">Total</span></th></tr></thead><tbody>{tr}</tbody></table></div>
+        <div class="scroll"><table class="years"><thead><tr><th>Year</th><th>Houses, about</th><th>Deaths from the main infectious diseases</th><th>Other deaths</th>{"<th>Of all these, babies under one</th>" if kids else ""}<th class="bar"><span class="skip">Total</span></th></tr></thead><tbody>{tr}</tbody></table></div>{star}
         <p class="source">The reports count seven main infectious diseases together. Years are left out where we have no report, or where the line for this street could not be read with confidence. The figures were read by machine from the scans, and most were checked against a second reading. Look at the report itself before relying on one.</p></section>''')
     ins = {y: numbers(row[y]['inspected']) for y in sorted(row) if row[y].get('inspected')}
     ins = {y: v for y, v in ins.items() if v and all(int(re.match(r'\d+', n)[0]) < 1000 for n, _ in v)}
@@ -393,7 +408,6 @@ for s in streets:
     (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']}: a street history", desc, '\n'.join(p), s['slug'] + '.html'))
 
 order = sorted(streets, key=lambda s: (s['name'], s['where']))
-PARTS = ['Canning Town', 'Custom House', 'Silvertown', 'Plaistow', 'West Ham', 'Stratford', 'Forest Gate', 'Upton', 'Upton Park', 'Not placed']
 def item(s):
     alt = ' '.join(street_register.ALIAS.get(s['name'], []) + [n for _, n in street_register.OTHER.get(s['key'], [])])
     extra = ' · '.join(x for x in ['also ' + s['was'] if s['was'] else '', s['where'] if s['key'] in street_register.TWINS or s['where'] not in ('Canning Town', '', 'in ' + s['place']) else '', f"{s['houses']} houses" if s['houses'] else '', plural(s['shops'], 'business', 'businesses') if s['shops'] else ''] if x)
@@ -437,5 +451,7 @@ script = '''
 (ROOT / 'docs/world/streets.json').write_text(json.dumps([{x: v for x, v in s['card'].items() if v is not None and x != 'metres'} for s in order if s['card']], ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"') + '\n')
 urls = ['', 'world/', '1810/', 'maps/', 'about.html', 'streets/'] + [f"streets/{s['slug']}.html" for s in order]
 (ROOT / 'docs/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+assert all(s['part'] in PARTS for s in streets), 'a street is missing from the list'
+assert sorted(impossible) == [('Boleyn Road', 1909), ('Dundee Road', 1909), ('Grant Street', 1912), ('Liverpool Terrace', 1911), ('Rochester Avenue', 1909)], f'more babies than deaths: look these up in the report: {impossible}'
 print(disputed, 'disputed years left out;', len(streets), 'pages;', sum(s['shops'] for s in streets), 'directory entries;', sum(len(s['years']) for s in streets), 'street-years;', sum(1 for s in streets if s['stories']), 'streets with stories; start with', [s['name'] for s in rich])
 print(len(twice), 'finds already told:', twice[:40]); print('missing report links', [y for y in YEARS if not REPORT[y]])

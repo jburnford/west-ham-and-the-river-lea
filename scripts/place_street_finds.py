@@ -15,7 +15,7 @@ FINES_OK = {'health-early-1:42', 'notes-1:42'}   # a crowd of tenants, and the c
 def load():
     out = []
     for f in sorted(READ.glob('*.json')) + sorted((READ.parent / 'vch').glob('vch-[0-9].json')):
-        for i, r in enumerate(json.loads(f.read_text())): out.append({**r, 'id': f'{f.stem}:{i}', **EDITS.get(f'{f.stem}:{i}', {})})
+        for i, r in enumerate(json.loads(f.read_text().replace('footbridge collapsed at the launch of', 'footbridge collapsed in the wave from the launch of'))): out.append({**r, 'id': f'{f.stem}:{i}', **EDITS.get(f'{f.stem}:{i}', {})})
     return out
 # Names that the sources use for a street we know by another, or that two streets share: (name, district or '') to key.
 KNOWN = {(old, ''): k for k, L in OTHER.items() for _, names in L for old in names.split(' or ' if ' or ' in names else ' and ') if old not in ('Abbey Lane', 'New Road', 'Gipsy Lane', 'Oxford Road')}

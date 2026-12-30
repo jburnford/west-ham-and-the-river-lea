@@ -85,7 +85,7 @@ section.wrap { padding-top: clamp(72px, 9vw, 112px); }
 .dive a:hover h3 { text-decoration: underline; }
 .dive .story { font-size: 16px; line-height: 1.4; }
 .dive .facts-line { font-size: 15px; margin-top: 8px; }
-.looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
 .look img { border-radius: 4px; margin-bottom: 14px; }
 .look h3 { margin-bottom: 8px; }
 .look p { font-size: 17px; }

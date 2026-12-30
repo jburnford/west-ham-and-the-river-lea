@@ -94,20 +94,6 @@ export const STARTS = [
     href: 'world/?goods=labour',
   },
   {
-    id: 'tour',
-    kind: 'tour',
-    group: 'Look around',
-    sort: 'Guided tour',
-    title: 'Twelve stops along the river',
-    text: 'Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.',
-    stops: 12,
-    place: 'Abbey Mills',
-    at: [-183, 52, -12],
-    near: at([70, 60, 90], [-40, 8, -20]),
-    picture: 'home/boulevard.webp',
-    href: 'world/?story=boulevard',
-  },
-  {
     id: '1810',
     kind: 'time',
     group: 'Look around',
@@ -184,7 +170,8 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
         make('span', { textContent: start.title })
       );
     button.addEventListener('click', () => open(item));
-    if (start.group !== group) list?.append(make('p', { className: 'stories-group', textContent: (group = start.group) }));
+    if (start.group !== group)
+      list?.append(make('p', { className: 'stories-group', textContent: (group = start.group) }));
     list?.append(button); // a page kept from before this list has nowhere to put it
     if (start.at) layer.append(el);
     const item = { start, el, note, button, at: start.at && new THREE.Vector3(...start.at), size: {}, box: null };
@@ -328,7 +315,8 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
         let x = Math.max(6, Math.min(w - size.w - 6, px - size.w / 2)),
           y = Math.max(8, py - stem - size.h);
         const box = () => [x, y, x + size.w, y + size.h],
-          shown = item.metres < REACH && ahead && px > 0 && px < w && py > 0 && py < h && !blocked.some((b) => hits(spot, b));
+          shown =
+            item.metres < REACH && ahead && px > 0 && px < w && py > 0 && py < h && !blocked.some((b) => hits(spot, b));
         el.classList.toggle('is-shown', shown);
         item.box = null;
         if (!shown) continue;
@@ -363,6 +351,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
     nearest: () =>
       (on && !away() && placed.filter((i) => i.box && i.near).sort((a, b) => a.metres - b.metres)[0]) || null,
     reached(id, stop, stops) {
+      if (!STARTS.some((s) => s.id === id)) return; // the old twelve stops still open from their own page but are not listed
       progress.set(id, { stop, done: progress.get(id).done || stop === stops - 1 });
       mark();
     },

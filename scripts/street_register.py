@@ -96,7 +96,7 @@ NAME = {'Earwick Road': 'Barwick Road', 'Rignold Road': 'Bignold Road', 'Dornham
         'Grendon Road': 'Credon Road', 'Grey Street': 'Gray Street', 'Beale Street North': 'Beale Street', 'Channel Sea Road': 'Channelsea Road', 'Channel Sea Street': 'Channelsea Street', 'Chandos Road East': 'Chandos Road', 'Chandos Road West': 'Chandos Road',
         'Castle Street East': 'Castle Street', 'Castle Street West': 'Castle Street', 'Fairland Road North': 'Fairland Road', 'Fairland Road South': 'Fairland Road', 'The Broadway': 'Broadway', "Auger's Lane": "Augur's Lane"}
 ALIAS.update({'Temple Mills Lane': ['temple mill lane'], 'Beechey Place': ['beechy place'], "Cook's Road": ['cooks road'], 'Hudson Road': ['hudsons road'], "St James's Road": ['st james road'], 'Redriffe Road': ['redriff road'], 'Clever Road': ['cleaver road'], 'Channelsea Road': ['channelsea road'], 'Camel Road': ['camel street'], "Augur's Lane": ['augurs lane']})
-NAME.update({'Redriffe Road': 'Redriff Road', 'Clever Road': 'Cleaver Road'}); ALIAS.update({'Redriff Road': ['redriffe road'], 'Cleaver Road': ['clever road']})
+NAME.update({'Dock road': 'Dock Road', 'Redriffe Road': 'Redriff Road', 'Clever Road': 'Cleaver Road'}); ALIAS.update({'Redriff Road': ['redriffe road'], 'Cleaver Road': ['clever road']})
 # One street traced in several pieces, or named again some way off.
 ONE = {'Upton Lane', 'Hollybush Street', "St Mary's Road", 'North Woolwich Road', 'Chandos Road'}
 COWS = {'Camel Road': 'sil', 'Clegg Street': 'p', 'Colne Street': 'p'}     # short runs in the reports, kept because cows were
