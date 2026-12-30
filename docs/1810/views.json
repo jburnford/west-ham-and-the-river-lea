@@ -910,28 +910,28 @@
    "year": "1813",
    "title": "A church with no windows to the road",
    "at": [
-    -190,
-    -770,
+    -392,
+    -561,
     14
    ],
    "position": [
-    -268,
-    7,
-    -712
+    -437,
+    5,
+    -502
    ],
    "target": [
-    -185,
-    4,
-    -795
+    -383,
+    3,
+    -574
    ],
    "fov": 62,
-   "text": "In 1813 Catholics will build a church on this side of the High Street, just past Channelsea Bridge. It will have no windows facing the road, for fear of rioters.",
+   "text": "In 1813 Catholics will build a church here, on the south side of the High Street. It will have no windows facing the road, for fear of rioters.",
    "more": [
     "In 1810 they had only just registered a chapel at Stratford Green, perhaps in part of the old forest gaol. That building was no longer a gaol. In 1815 it held shops, houses and a chapel.",
     "Many of the Catholics of West Ham were Irish. Some printed calico. Others came for the potato harvest, and stayed.",
-    "What is a guess here: the exact spot. The church stood between Channelsea Bridge and Harrow Bridge, on the south side."
+    "The county history puts the church between Channelsea Bridge and Harrow Bridge. The Ordnance Survey plan of the 1860s names one Roman Catholic chapel there, on this spot. We have taken it to be the church of 1813."
    ],
-   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Roman Catholicism, Nonconformity and Judaism, pp. 123-141, and Markets and fairs, marshes and forest, pp. 93-96",
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Roman Catholicism, Nonconformity and Judaism, pp. 123-141, and Markets and fairs, marshes and forest, pp. 93-96. Ordnance Survey, London, five feet to the mile, first edition (1860s), National Library of Scotland.",
    "also": [
     "potatoes-1801",
     "stratford-broadway"
@@ -942,28 +942,60 @@
    "year": "1821",
    "title": "Rockets on the marsh",
    "at": [
-    60,
-    -180,
-    22
+    -380,
+    823,
+    16
    ],
    "position": [
-    190,
-    22,
-    -60
+    -300,
+    24,
+    930
    ],
    "target": [
-    60,
+    -385,
     0,
-    -190
+    815
    ],
    "fov": 62,
-   "text": "The great abbey of Stratford stood here until the 1530s. By 1810 its brick gatehouse is almost all that is left. A brewer has dug up the foundations and sold the stone. From about 1821 war rockets of Congreve’s pattern will be made near here.",
+   "text": "War rockets of Congreve’s pattern will be made on this marsh. The factory will open about 1821 and work until about 1866. The Ordnance Survey plan of the 1860s will show it here, a few low buildings with wet ditches and open grass on every side.",
    "more": [
-    "The brewer was Thomas Holbrook, who bought the Adam and Eve inn, among the ruins, in 1784. The gatehouse stood until about 1825.",
-    "The rocket factory worked until about 1866. About 1870 maps still marked it on the Abbey Marsh, with little else but works beside the creek.",
-    "What is a guess here: the place, which is close. The gatehouse is not drawn on this map yet."
+    "The Victoria County History says only that the factory was at West Ham Abbey. The exact place comes from the Ordnance Survey plan, which names the “Abbey Marsh Congreve Rocket Works”.",
+    "The plan shows no other factory on this stretch of marsh.",
+    "What is a guess here: that the works stood on this same spot from the start."
    ],
-   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Stratford Abbey precincts, pp. 112-114, and Industries, pp. 76-89. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Industries, pp. 76-89. Ordnance Survey, London, five feet to the mile, first edition (1860s), National Library of Scotland. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "also": [
+    "abbey-gatehouse",
+    "three-mills"
+   ]
+  },
+  {
+   "id": "abbey-gatehouse",
+   "year": "1825",
+   "title": "The last of the abbey",
+   "at": [
+    205,
+    -251,
+    14
+   ],
+   "position": [
+    262,
+    34,
+    -96
+   ],
+   "target": [
+    175,
+    0,
+    -262
+   ],
+   "fov": 62,
+   "text": "Stratford Abbey stood here from 1135 until the 1530s. In 1810 its brick gatehouse is almost all that is left. Thomas Holbrook, a brewer, has dug up the foundations and sold the stone. The gatehouse itself will come down about 1825.",
+   "more": [
+    "Holbrook bought the Adam and Eve inn, among the ruins, in 1784.",
+    "The Ordnance Survey plan of the 1860s marks the place in Abbey Road as “Site of Gateway”, with the remains of the abbey’s moat to the south. This marker stands there.",
+    "The gatehouse is not drawn on this map yet."
+   ],
+   "sources": "Victoria County History of Essex, volume 6 (1973), West Ham: Stratford Abbey precincts, pp. 112-114. Ordnance Survey, London, five feet to the mile, first edition (1860s), National Library of Scotland.",
    "also": [
     "old-villages",
     "pumping-station-1868"
@@ -1039,10 +1071,10 @@
    "text": "In July 1829 three men digging a new canal here for Sir George Duckett will be struck by lightning at half past two in the morning. One of them, Sullivan, will die at once. The canal will open in 1830 and join the Lea to the Regent’s Canal.",
    "more": [
     "The other two were named Salter and Fitzpatrick. Fitzpatrick was carried to his lodgings in Bow. The newspaper that Luke Howard copied into his weather book does not say why they were at work at that hour.",
-    "The canal is the Hertford Union. It gave barges from the Lea a short way across to north London. It left from the straight cut you see here, the Hackney Cut of the 1770s.",
+    "The canal is the Hertford Union. It gave barges from the Lea a short way across to north London. It left from the straight cut you see here, the Hackney Cut of 1769.",
     "What is a guess here: the exact spot. The report says only Old Ford."
    ],
-   "sources": "Luke Howard, The Climate of London, second edition (1833), volume 3, p. 326, from a newspaper of July 1829. Jim Clifford, West Ham and the River Lea (2017), chapter 1.",
+   "sources": "Luke Howard, The Climate of London, second edition (1833), volume 3, p. 326, from a newspaper of July 1829. Jim Clifford, West Ham and the River Lea (2017), chapter 1. Victoria County History of Essex, volume 6 (1973), West Ham: Rivers, bridges, wharfs and docks, pp. 57-61, for the date of the Hackney Cut.",
    "also": [
     "first-railway",
     "back-rivers"
@@ -1075,7 +1107,7 @@
     "The change was slow at first. A second line turned north from Stratford in 1840, a branch reached the Thames at North Woolwich in 1847, and the company moved its engine works to Stratford in the same year. In 1801 the parish had 6,485 people. In 1851 it had 18,817.",
     "What is a guess here: the height of the bank, the number of arches and the look of the train, which follow the print. Across the marsh the line follows a survey of the 1890s. At either end it follows the railway of today. The houses and trees in its way are taken out while it is shown."
    ],
-   "sources": "George Harley, View of the River Lea Bridge and Stratford Viaduct (1837), London Metropolitan Archives. Jim Clifford, West Ham and the River Lea (2017), chapter 1. Victoria County History of Essex, volume 6 (1973), West Ham: Transport and postal services, pp. 61-63. Emma Dwyer, The Great Eastern Railway: Standing Structure Survey (Museum of London Archaeology Service, 2008).",
+   "sources": "View of the River Lea Bridge and Stratford Viaduct as now constructing for the Eastern Counties Railway Company, lithograph after a drawing by George Harley (1837), London Metropolitan Archives. Jim Clifford, West Ham and the River Lea (2017), chapter 1. Victoria County History of Essex, volume 6 (1973), West Ham: Transport and postal services, pp. 61-63. Emma Dwyer, The Great Eastern Railway: Standing Structure Survey (Museum of London Archaeology Service, 2008).",
    "also": [
     "marsh-post-mill",
     "railway-works-1847",
@@ -1133,19 +1165,19 @@
    "year": "1852",
    "title": "How Silvertown got its name",
    "at": [
-    2277,
-    3340,
+    3195,
+    3230,
     20
    ],
    "position": [
-    2080,
-    60,
-    3560
+    3330,
+    50,
+    3470
    ],
    "target": [
-    2290,
+    3130,
     0,
-    3300
+    3215
    ],
    "fov": 62,
    "text": "About 1852 the Silver family’s firm will move its waterproof clothing works here from Greenwich. By 1859 people will be calling the place Silvertown. In the late 1860s there will still be only one cluster of houses, built for the firm’s workers, on this side of the marsh.",
@@ -1277,7 +1309,7 @@
     -835
    ],
    "fov": 62,
-   "text": "Ham House stands here in its own grounds in 1810. James Sheppard owns it. His son-in-law, Samuel Gurney, will buy it after 1812. In 1874 the City of London will turn the grounds into West Ham Park, and the houses will be built all round it.",
+   "text": "Ham House stands here in its own grounds in 1810. James Sheppard owns it. His son-in-law, Samuel Gurney, will buy it after Sheppard dies in 1812. In 1874 the City of London will turn the grounds into West Ham Park, and the houses will be built all round it.",
    "more": [
     "The house was a large one of two storeys. It came down in 1872.",
     "Upton was a place of big houses in wide grounds until after 1850. The park kept this part of it open.",
