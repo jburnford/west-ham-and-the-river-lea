@@ -378,12 +378,58 @@ async function build() {
     }
   }
 
+  /* Trains and barges (traffic.js). The landscape is otherwise drawn only when something changes, so while they are in
+     sight they ask for drawings themselves, at a modest rate; out of sight they are only reckoned, twice a second. */
+  let traffic = null,
+    trafficTimer = 0,
+    trafficAt = 0,
+    trafficRate = { full: 30, phone: 20, light: 12 }[tier],
+    trafficSeen = false,
+    trafficAsked = false, // this drawing is for the traffic alone, not for the reader
+    trafficSlow = 0;
+  const lastView = [0, 0, 0, 0, 0, 0];
+  // Says whether anything has moved that the reader can see.
+  function moveTraffic(now, eye) {
+    const seconds = Math.max(0, now - trafficAt) / 1000;
+    trafficAt = now;
+    const water = !flooded && tideIsFree() && tideControl.drift(Math.min(seconds, 2) / TIDE_SECONDS);
+    trafficSeen = traffic.advance(flooded ? 0 : seconds, eye, camera) > 0;
+    return trafficSeen || water;
+  }
+  function awaitTraffic() {
+    clearTimeout(trafficTimer);
+    if (dead || !traffic || flooded || document.hidden) return;
+    trafficTimer = setTimeout(
+      () => {
+        // What is in sight is moved on as it is drawn.
+        if (!trafficSeen && !moveTraffic(performance.now())) return awaitTraffic();
+        trafficAsked = !frame;
+        invalidate();
+      },
+      trafficSeen ? 1000 / trafficRate - 8 : 500
+    );
+  }
+  const onVisible = () => {
+    trafficAt = performance.now();
+    awaitTraffic();
+  };
+  document.addEventListener('visibilitychange', onVisible);
+  // Drawing the traffic must never make a device struggle: draw it less often, and in the end not at all.
+  function spareDevice(gap) {
+    trafficSlow = gap > Math.max(90, 2200 / trafficRate) ? trafficSlow + 1 : Math.max(0, trafficSlow - 0.5);
+    if (trafficSlow < 20 || params.get('traffic') === 'on') return;
+    trafficSlow = 0;
+    if (trafficRate > 10) trafficRate *= 0.6;
+    else showTraffic(false, 'Moving traffic is switched off: it was too much for this device.');
+  }
+
   const forward = new THREE.Vector3();
   function draw(now) {
     frame = 0;
     if (dead) return;
     if (!held.size && walker.settle()) requestAnimationFrame(invalidate);
-    const eye = walker.world();
+    const eye = walker.world(),
+      followed = watching && followVehicle(eye);
     camera.position.fromArray(eye);
     camera.near = Math.max(0.15, eye[1] / 100);
     camera.fov = state.fov;
@@ -395,6 +441,12 @@ async function build() {
     );
     camera.lookAt(forward.add(camera.position));
     camera.updateMatrixWorld();
+    const pose = [...eye, state.yaw, state.pitch, state.fov],
+      still = followed || pose.every((v, i) => v === lastView[i]),
+      forTraffic = trafficAsked && still;
+    pose.forEach((v, i) => (lastView[i] = v));
+    trafficAsked = false;
+    if (traffic) moveTraffic(now, eye);
     field.position.x = eye[0];
     field.position.z = eye[2];
     if (drift) drift(now);
@@ -425,13 +477,14 @@ async function build() {
       key.position.copy(key.target.position).add(keyOffset);
       reshade();
     }
-    const moving = now - lastFrame < 120;
+    const moving = now - lastFrame < 120 || forTraffic,
+      reflectEvery = forTraffic ? (tier === 'full' ? 4 : 8) : 3;
     // Each reflection is another drawing of the scene: while moving, refresh it every third frame.
-    if (!flooded && (!moving || ++reflectAge >= 3)) {
+    if (!flooded && (!moving || ++reflectAge >= reflectEvery)) {
       stream.whileReflecting(eye, settings.reach, () => unreflected(() => surfaces.reflect(camera)));
       reflectAge = 0;
     }
-    if (flooded && floodLayer && (!moving || ++reflectAge >= 3)) {
+    if (flooded && floodLayer && (!moving || ++reflectAge >= reflectEvery)) {
       floodLayer.tick(now / 1000);
       stream.whileReflecting(eye, settings.reach, () =>
         unreflected(() => floodLayer.reflect(camera, stream.waterMeshes()))
@@ -444,7 +497,8 @@ async function build() {
     else renderer.render(scene, camera);
     labels?.place(camera, walker.mode === 'walk', starts?.place(camera));
     // If the device cannot keep up, give up the corner shading, then spend fewer pixels, rather than drop frames.
-    if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (forTraffic) spareDevice(now - lastFrame);
+    else if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
     if (slow > 24 && corners) {
       corners.dispose();
       corners = null;
@@ -457,6 +511,7 @@ async function build() {
     }
     lastFrame = now;
     readouts();
+    if (traffic) awaitTraffic();
   }
   function resize() {
     if (dead) return;
@@ -528,6 +583,29 @@ async function build() {
       }));
     },
     tide: tideControl,
+    async runTraffic(on) {
+      if (on && !traffic) {
+        const { createTraffic } = await import('./traffic.js');
+        const made = await createTraffic({
+          THREE,
+          scene,
+          tier,
+          raise: settings.near0 ? 0 : 0.11, // as for the track itself, above
+          water: () => floodLevel ?? tideControl.snapshot().level,
+        });
+        if (dead || traffic) return made.dispose();
+        traffic = made;
+      }
+      if (!traffic) return;
+      traffic.show(on);
+      trafficAt = performance.now();
+      trafficSeen = false;
+      if (!on) clearTimeout(trafficTimer);
+      invalidate();
+    },
+    get traffic() {
+      return traffic;
+    },
     stats: () => ({
       tier,
       pixelRatio: Math.round(ratio * 100) / 100,
@@ -544,6 +622,9 @@ async function build() {
       cancelAnimationFrame(frame);
       clearTimeout(settle);
       clearTimeout(shadowTimer);
+      clearTimeout(trafficTimer);
+      document.removeEventListener('visibilitychange', onVisible);
+      traffic?.dispose();
       observer.disconnect();
       tideControl.pause();
       stream.dispose();
@@ -578,6 +659,8 @@ async function open() {
   enable(true);
   goods?.restore();
   engine.invalidate();
+  // The traffic comes last, so that it holds up nothing the reader is waiting for.
+  if (trafficBox.checked) setTimeout(() => showTraffic(trafficBox.checked), 1500);
 }
 const enable = (on) =>
   document
@@ -659,6 +742,54 @@ function closeFlood() {
   $('#flood').focus({ preventScroll: true });
 }
 $('#flood').addEventListener('click', toggleFlood);
+
+/* ---------- Trains and barges, and the slow tide that carries the barges ---------- */
+const TIDE_SECONDS = 720, // one tide, low water to low water
+  trafficBox = $('#traffic');
+trafficBox.checked = params.has('traffic')
+  ? params.get('traffic') !== 'off'
+  : (memory.get('traffic') ?? (tier !== 'light' && !matchMedia('(prefers-reduced-motion: reduce)').matches));
+// The tide moves by itself only while nobody else has hold of it: the reader, a recording or the flood.
+const tideIsFree = () => trafficBox.checked && !ownTide && !STORIES[stop]?.tide && !engine?.tide.snapshot().playing;
+async function showTraffic(on, why) {
+  trafficBox.checked = on;
+  if (why) say(why, 9000);
+  const mine = engine;
+  try {
+    await mine?.runTraffic(on);
+  } catch (error) {
+    console.warn('Traffic not loaded:', error); // the landscape stands without it
+    if (mine === engine) trafficBox.checked = false;
+  }
+  for (const id of ['#see-train', '#see-barge']) $(id).disabled = !(on && engine?.traffic);
+}
+// The view follows a train or barge the reader has asked to see, until they look or move for themselves.
+let watching = null;
+function followVehicle(eye) {
+  const at = watching.at(),
+    own = state.yaw !== watching.yaw || state.pitch !== watching.pitch || eye.some((v, i) => v !== watching.eye[i]);
+  if (!at || own || !trafficBox.checked) {
+    watching = null;
+    return false;
+  }
+  Object.assign(state, viewPose(eye, at));
+  watching.yaw = state.yaw = ((state.yaw % 360) + 360) % 360;
+  watching.pitch = state.pitch;
+  return true;
+}
+trafficBox.addEventListener('change', () => {
+  memory.set('traffic', trafficBox.checked);
+  if (trafficBox.checked) ownTide = false;
+  showTraffic(trafficBox.checked);
+});
+for (const what of ['train', 'barge'])
+  $(`#see-${what}`).addEventListener('click', () => {
+    if (!engine?.traffic) return;
+    const { position, at, fov } = engine.traffic.vantage(what);
+    travel({ position, target: at(), fov });
+    watching = { at, yaw: state.yaw, pitch: state.pitch, eye: walker.world() };
+    foldExplore();
+  });
 
 /* ---------- Moving and looking ---------- */
 function changed() {

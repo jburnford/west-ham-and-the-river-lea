@@ -10,7 +10,9 @@ export function tideControls({ config, apply, render }) {
   let phase = 0,
     playing = false,
     frame = 0,
-    last = null;
+    last = null,
+    drifting = false,
+    painted = null;
   const snapshot = () => ({
     phase,
     playing,
@@ -30,11 +32,12 @@ export function tideControls({ config, apply, render }) {
         ? 'Low water'
         : fraction > 0.995
           ? 'High water'
-          : `${playing ? (phase < 0.5 ? 'Rising' : 'Falling') : 'Water level'} · ${Math.round(fraction * 100)}%`;
+          : `${playing || drifting ? (phase < 0.5 ? 'Rising' : 'Falling') : 'Water level'} · ${Math.round(fraction * 100)}%`;
     output.textContent = label;
     slider.setAttribute('aria-valuetext', label);
     button.textContent = playing ? 'Pause tide' : 'Play tide';
     button.setAttribute('aria-pressed', String(playing));
+    painted = state.level;
     apply(state);
   }
   function tick(now) {
@@ -62,6 +65,7 @@ export function tideControls({ config, apply, render }) {
   }
   slider.addEventListener('input', () => {
     const fraction = Number(slider.value) / 100;
+    drifting = false;
     pause();
     phase = Math.acos(1 - 2 * fraction) / (2 * Math.PI);
     paint();
@@ -84,10 +88,20 @@ export function tideControls({ config, apply, render }) {
   paint();
   // Follows something else, such as a recording: 0 is low water, 1 high.
   const set = (fraction) => {
+    drifting = false;
     if (playing) pause();
     phase = Math.acos(1 - 2 * Math.max(0, Math.min(1, fraction))) / (2 * Math.PI);
     paint();
     render();
   };
-  return { snapshot, pause, set };
+  // Carries the tide on by a part of its cycle. Says whether the water has moved enough to be worth drawing.
+  const drift = (part) => {
+    if (playing) return false;
+    drifting = true;
+    phase = (phase + part) % 1;
+    if (Math.abs(tideLevel(phase, config.low, config.high) - painted) < 0.012) return false;
+    paint();
+    return true;
+  };
+  return { snapshot, pause, set, drift };
 }

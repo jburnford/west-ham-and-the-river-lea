@@ -1,0 +1,26 @@
+# Routes for the moving trains and barges: places each passes, metres east of 538900 and south of 183209.
+# line | name | x,z x,z ...      scripts/build_traffic.py finds the way between them along the drawn track.
+#                                '>' before a place: the drawn track is broken there (at Stratford station).
+#                                Trains keep to the left.
+# stop | line | station | x,z | seconds
+# river | name | x,z x,z ...     down the middle of the water, from below to the wharf
+line | woolwich-down | -3852,-4728.7 -1267.1,-2859.4 -504.4,-1545.9 -512.5,-1480 -506.7,-1420.3 >-493.9,-1374.3 -342,-1181 >-328,-1162 -244.8,-975.3 75.5,-368.6 251.2,905.1 722.5,2199.1 1449.8,2306.3 2560.8,2339.5 4396,3379.6
+line | woolwich-up | 4394,3382.4 2559.1,2342.5 1450.2,2309.7 719.4,2200.6 247.8,904.9 72.5,-366.6 -248.1,-973.9 -316,-1134 >-364,-1198 -515.9,-1480 -506.8,-1566.7 -1268.8,-2856.2 -3854.4,-4726
+line | main-down | -4714.6,934.1 -1487.4,-29.9 -624.8,-874.1 -383.5,-1233.6 >-348.6,-1263.4 -108.1,-1493.5 5240.2,-3510.4
+line | main-up | 5244.2,-3499.5 -100.8,-1484.9 -615.5,-868.5 -1479.8,-22.1 -4712.9,944.8
+stop | woolwich-down | Stratford, Low Level | -338,-1172 | 25
+stop | woolwich-down | Stratford Market | -177,-850 | 15
+stop | woolwich-down | Canning Town | 430,1656 | 20
+stop | woolwich-down | Tidal Basin | 1058,2386 | 15
+stop | woolwich-down | Custom House | 1848,2276 | 20
+stop | woolwich-down | Silvertown | 3178,3098 | 15
+stop | woolwich-up | Silvertown | 3178,3098 | 15
+stop | woolwich-up | Custom House | 1848,2276 | 20
+stop | woolwich-up | Tidal Basin | 1058,2386 | 15
+stop | woolwich-up | Canning Town | 430,1656 | 20
+stop | woolwich-up | Stratford Market | -177,-850 | 15
+stop | woolwich-up | Stratford, Low Level | -338,-1172 | 25
+river | abbey-creek | -400,491 -380,488 -220,408 -120,320 -62,185 -52,122 | 18 | 4
+river | ironworks | 520,2333 385,2260 495,2010 420,1835 | 24 | 5.6
+river | canning-town | 215,2235 135,2140 150,1650 | 24 | 5.6
+river | gasworks | -60,1520 -200,1412 -400,1585 -440,1470 -500,1370 | 24 | 5.6
