@@ -1,0 +1,2087 @@
+{
+ "id": "howards",
+ "name": "Howards and Sons",
+ "title": "Where did the quinine come from?",
+ "siteId": "260",
+ "question": "Where did the quinine come from?",
+ "years": [
+  1797,
+  1935
+ ],
+ "scopes": {
+  "at-works": [
+   "At Howards’",
+   "a source names the firm"
+  ],
+  "the-trade": [
+   "The trade",
+   "true of quinine makers and their suppliers in general; no source ties it to this firm"
+  ],
+  "into-britain": [
+   "Into Britain",
+   "national trade figures, not this firm’s"
+  ],
+  "later": [
+   "Later, in Ceylon",
+   "what happened afterwards in a place that had supplied the trade; no source ties it to this firm"
+  ],
+  "place-like-this": [
+   "A place like this",
+   "one well-recorded place, standing for many"
+  ]
+ },
+ "yard": [
+  -735,
+  14,
+  -290
+ ],
+ "places": {
+  "stratford": {
+   "name": "Howards and Sons, Stratford",
+   "lat": 51.53,
+   "lon": 0,
+   "precision": "site"
+  },
+  "london": {
+   "name": "London",
+   "lat": 51.5,
+   "lon": 0,
+   "precision": "town"
+  },
+  "santander": {
+   "name": "Santander, Colombia",
+   "lat": 7.1,
+   "lon": -73.1,
+   "precision": "region"
+  },
+  "bolivia": {
+   "name": "Bolivia",
+   "lat": -16.5,
+   "lon": -68.1,
+   "precision": "country"
+  },
+  "ceylon": {
+   "name": "Ceylon",
+   "lat": 7,
+   "lon": 80.7,
+   "precision": "country"
+  },
+  "java": {
+   "name": "Java",
+   "lat": -6.9,
+   "lon": 107.6,
+   "precision": "region"
+  }
+ },
+ "stops": [
+  {
+   "id": "works",
+   "chapter": "The works",
+   "title": "A quinine works",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "This is Howards and Sons, at the old City Mills in Stratford, about 1900. The firm made medicines and chemicals here. It was best known for quinine, the drug that treats malaria.",
+    "Quinine comes from the bark of the cinchona tree. When Howards began making it, the only trees were wild ones in the Andes. Sixty years later nearly nine tenths of the firm’s bark came from Asia, where it was grown on plantations, and quinine cost a fraction of what it had.",
+    "Cheap quinine saved lives. This story follows the bark back to the people who cut it, planted it and went into debt for it, and asks who gained when the price fell."
+   ],
+   "more": [
+    "Most of the plantation bark that Britain imported in those years came from Ceylon, now Sri Lanka. We use the name the island had at the time.",
+    "The buildings are drawn from the insurance plan of 1893, the maps and a picture of about 1897."
+   ],
+   "sources": [
+    "history-1898",
+    "walker",
+    "goad-f3"
+   ],
+   "next": "Look in the stores"
+  },
+  {
+   "id": "stores",
+   "chapter": "The works",
+   "title": "What was in the stores",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -800,
+     85,
+     -170
+    ],
+    "target": [
+     -738,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "text": [
+    "On 1 January 1890 the firm counted everything it had. The clerk’s list fills page after page, and it reads like a map of the world.",
+    "There were about 126 tons of cinchona bark, and 853 tons of coal to boil it with. There was boracic acid from Tuscany, where it was collected from hot springs. There were camphor, lemon juice, gum benjamin and crude cocaine.",
+    "The bark took up the most room of all the drugs. It was not the most valuable thing in the store. Ten years earlier it had been worth more than four times as much, though there was less of it."
+   ],
+   "more": [
+    "Tartar comes from the crust left inside wine casks. Howards made it into tartaric acid and cream of tartar, for medicines and baking powder.",
+    "One digit in the weight of the bark is hard to read, so the figure is approximate. All the stock together came to £62,461."
+   ],
+   "sources": [
+    "stock-1890",
+    "stock-1880",
+    "goad-f3"
+   ],
+   "table": {
+    "title": "From the stock of 1 January 1890",
+    "head": [
+     "",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Tartar",
+      "£8,639"
+     ],
+     [
+      "Cinchona bark",
+      "£6,262"
+     ],
+     [
+      "Fusel oil",
+      "£4,275"
+     ],
+     [
+      "Tuscan boracic acid",
+      "£3,127"
+     ],
+     [
+      "Borate of lime",
+      "£2,765"
+     ],
+     [
+      "Lemon juice",
+      "£876"
+     ],
+     [
+      "Crude cocaine",
+      "£865"
+     ],
+     [
+      "Gum benjamin",
+      "£759"
+     ],
+     [
+      "Camphor",
+      "£256"
+     ]
+    ]
+   },
+   "picture": {
+    "file": "plan-works.webp",
+    "caption": "The works in July 1893, on an insurance plan. Brick buildings are pink and wooden ones are yellow.",
+    "credit": "British Library",
+    "alt": "Coloured insurance plan of the works between the rivers"
+   }
+  },
+  {
+   "id": "mill",
+   "chapter": "The works",
+   "title": "Two Quakers and a mill",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -815,
+     22,
+     -250
+    ],
+    "target": [
+     -725,
+     8,
+     -300
+    ],
+    "fov": 62
+   },
+   "text": [
+    "The business began in 1797. William Allen and Luke Howard, both Quakers, ran a chemist’s shop in London and made their chemicals at Plaistow. Luke Howard is better known today for something else: he gave the clouds the names we still use.",
+    "The partnership ended, and in about 1805 Howard moved to the City Mills on the River Lea. The mill had been a distillery. It had big rooms, a water wheel and clean water, and barges could reach it from the docks.",
+    "By 1876 about 250 people worked here. Three generations of the family ran the firm."
+   ],
+   "more": [
+    "The date of the move is given as 1805, 1806 or 1807 in different histories.",
+    "The picture comes from a history of the firm made for its centenary. It looks from the road across the water to the works, much as the model does here."
+   ],
+   "sources": [
+    "walker",
+    "vch",
+    "crory",
+    "history-1898"
+   ],
+   "picture": {
+    "file": "works-1897.webp",
+    "caption": "The works from the High Street, about 1897.",
+    "credit": "Howards and Sons’ centenary history, Wikimedia Commons",
+    "alt": "Photograph across a wide stretch of water to a white mill building, sheds and chimneys behind a wall, with a low arch at the water’s edge"
+   },
+   "next": "See what the bark was for"
+  },
+  {
+   "id": "fever",
+   "chapter": "Fever",
+   "title": "The bark that cured fevers",
+   "scope": [
+    "the-trade"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Malaria is an ancient disease. People in the Andes may already have used cinchona bark for some fevers when Spanish missionaries carried it to Europe in the 1600s.",
+    "Europe needed it. Malaria was common in the marshes of Kent and Essex, where it was called ague. It was known here too. In 1857 the writer Henry Morley said that ague was among the most common diseases of this district, and that the parish surgeon had caught it himself.",
+    "Doctors gave the bark ground up in wine. It was bitter, and patients had to swallow a great deal of it. Some bark was strong and some was almost useless, and nobody could tell how much medicine a dose held."
+   ],
+   "more": [
+    "Nobody yet knew that mosquitoes carried malaria. Ronald Ross showed in 1897 that the parasite lived in mosquitoes, when this works had been making quinine for about 70 years.",
+    "Historians still argue about who in the Andes first used the bark, and for which fevers."
+   ],
+   "sources": [
+    "walker",
+    "morley"
+   ],
+   "plate": {
+    "file": "red-bark.webp",
+    "caption": "Red bark, one of the cinchona trees that gave quinine. Howards and Sons lent the drawing for this picture.",
+    "credit": "John Ferguson, Ceylon in the “Jubilee Year”, 1887",
+    "alt": "Drawing of a branch with broad leaves, clusters of small flowers and a piece of bark"
+   }
+  },
+  {
+   "id": "making",
+   "chapter": "Fever",
+   "title": "Making quinine",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -640,
+     40,
+     -420
+    ],
+    "target": [
+     -735,
+     5,
+     -280
+    ],
+    "fov": 62
+   },
+   "text": [
+    "In 1820 two French chemists, Pierre-Joseph Pelletier and Joseph Caventou, separated quinine from the bark. A doctor could now give a small, measured dose. Howards were making it by about 1827.",
+    "A visitor described the work in 1867. The bark was crushed and boiled several times in water and acid. Lime was added, and the quinine settled out with the dregs. It was dried, dissolved in spirit and treated with charcoal until it was white, then left to form crystals. Those were dried at a very gentle heat.",
+    "The visitor was told that the works used about a ton of bark a day.",
+    "At first a thousand ounces of quinine had seemed a remarkable amount. By 1898 the firm counted it in hundreds of thousands."
+   ],
+   "more": [
+    "A ton a day for 300 days would have been about two thirds of all the bark that Britain imported in 1867. That is our own sum, and imports were low that year.",
+    "The works also needed a great deal of spirit. The firm complained that German makers could use alcohol free of the tax that British ones paid."
+   ],
+   "sources": [
+    "walker",
+    "history-1898",
+    "goad-f3",
+    "imports"
+   ],
+   "picture": {
+    "file": "plan-quinine.webp",
+    "caption": "The Quinine Department on the plan of 1893.",
+    "credit": "British Library",
+    "alt": "Detail of the insurance plan showing the quinine buildings"
+   }
+  },
+  {
+   "id": "bottle",
+   "chapter": "Fever",
+   "title": "Soldiers before villagers",
+   "scope": [
+    "at-works",
+    "the-trade"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Quinine could prevent malaria as well as treat it. In 1854 a British steamer went up the River Niger in West Africa with a daily dose for the crew, and everyone who took it lived.",
+    "Earlier in the century nearly half of the British soldiers in Sierra Leone had died each year. With quinine, European armies and officials could live in places where disease had kept most of them out. The historian Daniel Headrick called it a “tool of empire”.",
+    "Those were not the people who suffered most from malaria. In India it killed people in huge numbers, and most of them could not afford quinine at all."
+   ],
+   "more": [
+    "The figure for Sierra Leone is an average for 1817 to 1836. Not all of those deaths were from malaria.",
+    "This bottle carries Howards’ label for sulphate of quinine. It dates from between 1860 and 1910, and was used again later for a different drug."
+   ],
+   "sources": [
+    "walker"
+   ],
+   "plate": {
+    "file": "bottle.webp",
+    "caption": "A bottle for Howards’ sulphate of quinine.",
+    "credit": "Wellcome Collection, CC BY 4.0",
+    "alt": "A glass medicine bottle with a paper label reading Sulphate of Quinine, Howards and Sons, London"
+   },
+   "next": "Go to the Andes"
+  },
+  {
+   "id": "cutters",
+   "chapter": "Bark from the Andes",
+   "title": "The bark cutters",
+   "scope": [
+    "the-trade",
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Howards’ laboratory books begin in 1859. Until 1871 all the bark that they record for quinine came from South America. Cascarilleros, or bark cutters, went into the mountain forests to find it. Many were Indigenous people.",
+    "When they found a cinchona they cut away the climbing plants and beat off the dead outer bark. They stripped the trunk as high as they could reach, then felled the tree and peeled the rest. The bark was dried in the sun or over a fire.",
+    "Then it had to be carried out. A cutter took a load of 60 to 70 kilograms on his back, held by a band across his forehead, over hundreds of miles of mountain. A writer in 1895 said that bark cutters often lost their lives in the forest. Their pay was very small.",
+    "Each tree gave its bark once."
+   ],
+   "more": [
+    "Some of the cut trees grew again from the stump. Cutters who took the bark from the roots as well left nothing to grow.",
+    "The Howards bought at auction in the City of London, in Mincing Lane. Their history complains that the cutters mixed good bark with bad, “whether from carelessness or fraud”. That is the buyers’ side of it. We have not found what the cutters said."
+   ],
+   "sources": [
+    "walker",
+    "ta-barks",
+    "ta-gathering",
+    "history-1898"
+   ],
+   "plate": {
+    "file": "bark-forest-1849.webp",
+    "caption": "Bark cutters in the valley of San Juan del Oro, Peru, 1840s.",
+    "credit": "H. A. Weddell, Histoire naturelle des quinquinas, 1849",
+    "alt": "Engraving of people stripping and drying bark beside a great fallen tree in a mountain forest"
+   }
+  },
+  {
+   "id": "wild",
+   "chapter": "Bark from the Andes",
+   "title": "Where Britain’s bark came from",
+   "scope": [
+    "into-britain"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "This chart shows the cinchona bark that Britain imported each year. Until the middle of the 1870s nearly all of it came from South America, first mostly from Peru and Ecuador and then from Colombia.",
+    "As one forest was used up the trade moved to the next. British officials worried that the trees would run out, and that they would then have no quinine for India.",
+    "Look at the bars for Ceylon and India near the end. In 1872 each sent 15 hundredweight. That was less than one ton."
+   ],
+   "more": [
+    "A hundredweight, or cwt, is about 51 kilograms. Twenty make a ton.",
+    "The ledgers name the country that shipped the bark, which was not always where it grew. Bark from the West Indies, France or the United States is counted as “Elsewhere”. The year 1870 is missing, because the ledger gives only the value for each place."
+   ],
+   "sources": [
+    "imports",
+    "walker"
+   ],
+   "chart": {
+    "from": 1862,
+    "to": 1881,
+    "year": 1873,
+    "title": "Cinchona bark imported into Britain"
+   }
+  },
+  {
+   "id": "colombia",
+   "chapter": "Bark from the Andes",
+   "title": "Colombia’s last boom",
+   "scope": [
+    "the-trade",
+    "into-britain"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In about 1880 dealers found a new kind of bark in Santander, in the hills of Colombia. It was hard and the colour of copper, and they called it cuprea.",
+    "Two companies put 1,700 men to work there. The bark went out on men’s backs for two days, by mule for ten, by canoe for five, and then by river steamer and railway to the sea. In 1881 Colombia sent Britain 70,944 hundredweight, three times as much as the year before.",
+    "An American trade paper called the district “a pocket mine”. When the bark there was used up, the paper said, it would “be seen no more”.",
+    "By 1887 Colombia sent 686 hundredweight."
+   ],
+   "more": [
+    "It was not only that the trees were gone. The price had fallen so far that wild bark was no longer worth cutting. London brokers reckoned in 1888 that it cost 5d to 6½d a pound to land South American bark, and little more than 2d for Ceylon’s. Apart from one rich kind, they said, cutting in South America had “altogether ceased”."
+   ],
+   "sources": [
+    "ta-santander",
+    "ta-pocket",
+    "ta-cost",
+    "imports",
+    "history-1898"
+   ],
+   "map": {
+    "place": "santander"
+   },
+   "next": "Follow the seeds"
+  },
+  {
+   "id": "markham",
+   "chapter": "Seeds",
+   "title": "Taking the trees",
+   "scope": [
+    "at-works",
+    "the-trade"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In 1859 the British government sent Clements Markham to South America to bring cinchona plants to India. The governments there did not want to lose the trade, and local people tried to stop the collectors.",
+    "An earlier collector for the Dutch, Justus Hasskarl, had travelled under a false name. The guide who helped him was threatened with having his feet cut off.",
+    "Markham argued that South America had no right to refuse. It had been given wheat, cattle and horses from across the ocean, he wrote, so it should not “withhold from the people of India a product which is essential to their welfare”.",
+    "His team’s seeds and plants were soon growing in the Nilgiri Hills in the south of India, and then in Ceylon."
+   ],
+   "more": [
+    "The picture shows Sir William Denison, the governor of Madras, at a new plantation in the Nilgiris, which the British spelled “Neilgherry”. The caption says that he is planting the first tree. The hill behind him has already been planted in rows, and the picture does not show who did that work.",
+    "The botanist Richard Spruce and the gardener Robert Cross collected the red bark, which grew most easily in India and Ceylon."
+   ],
+   "sources": [
+    "walker",
+    "history-1898"
+   ],
+   "plate": {
+    "file": "nilgiri-planting.webp",
+    "caption": "The governor of Madras at a new cinchona plantation in the Nilgiri Hills, about 1862.",
+    "credit": "Wellcome Collection, CC BY 4.0",
+    "alt": "Engraving of a group of British men in dark suits, with a few Indian people beside them, in front of hills planted in long rows"
+   }
+  },
+  {
+   "id": "hothouse",
+   "chapter": "Seeds",
+   "title": "A hothouse in Essex",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -600,
+     45,
+     -230
+    ],
+    "target": [
+     -725,
+     5,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "John Eliot Howard, Luke’s son, worked in the business from the age of fifteen. He became one of the world’s experts on cinchona. He collected specimens of bark, tested them for quinine and wrote the standard book on the subject.",
+    "He advised Markham and the government in India, and was not paid for it. He grew cinchona trees in his own hothouse. Some of the best plants reached him sick, and he nursed them back to health.",
+    "In 1862 he sent one young tree to India. More than 60,000 were raised from it. The firm’s history says that the richest “Crown” bark in India and Ceylon all came from a plant he had saved.",
+    "His interest was scientific, and it was also useful to the business. The firm needed bark that it could rely on."
+   ],
+   "more": [
+    "The government bought large amounts of purified drugs from the firm for tests on thousands of patients in India in 1866.",
+    "His collection of bark is now at the Royal Botanic Gardens, Kew."
+   ],
+   "sources": [
+    "walker",
+    "history-1898"
+   ],
+   "picture": {
+    "file": "nursery-india.webp",
+    "caption": "Two workers with cinchona seedlings under a thatched shelter in India.",
+    "credit": "Wellcome Collection, CC BY 4.0",
+    "alt": "Photograph of two people in headscarves sitting behind a wide bed of tiny seedlings under a thatched roof"
+   }
+  },
+  {
+   "id": "manuel",
+   "chapter": "Seeds",
+   "title": "Manuel’s seeds",
+   "scope": [
+    "the-trade",
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The seeds that mattered most were found by Manuel Incra Mamani, a Bolivian bark cutter, probably Aymara. He could tell good trees from poor ones by eye. He had worked since 1843 for Charles Ledger, a British trader.",
+    "Ledger once asked him whether they would find the best bark nearby. “No, Señor,” Manuel said, “the trees here about do not see the snow-capped mountains.”",
+    "Taking the seed out of Bolivia was forbidden. Ledger asked him for it, and Manuel and his sons spent four or five years waiting for a season without frost. In 1865 they brought it. Kew turned most of it away. On John Eliot Howard’s advice, Ledger offered it to the Dutch, who bought it for their colony of Java.",
+    "The seeds cost Manuel his life, but accounts of how do not agree. Ledger wrote that he died trying to get more of them. Others say that he was put in jail for taking the seed, and beaten so badly that he died. The trees were named Cinchona ledgeriana, after Ledger."
+   ],
+   "more": [
+    "Ledger wrote in 1881 that Manuel had died in 1872 or 1873. Later writers give 1871. The firm’s history says that he was “murdered by the jealous Indians”. Most other accounts blame the Bolivian authorities.",
+    "His name is also written Mamani, Maemani and Icamanahí. The quotation is Ledger’s memory of what he said, written down years later in English.",
+    "Howards told Ledger in the 1890s that Java was “supplying the world with quinine” entirely because of this seed."
+   ],
+   "sources": [
+    "walker",
+    "ledger-1881",
+    "canales",
+    "ta-ledger",
+    "history-1898"
+   ],
+   "map": {
+    "place": "bolivia"
+   },
+   "next": "Go to Ceylon"
+  },
+  {
+   "id": "coffee",
+   "chapter": "The rush in Ceylon",
+   "title": "The coffee dies",
+   "scope": [
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Cinchona became a great crop in Ceylon because another crop failed.",
+    "British planters had cleared the island’s hill forests for coffee. By 1878 it covered 275,000 acres. In 1869 a fungus had appeared, as orange spots on the leaves. It spread from estate to estate, and the leaves fell.",
+    "In 1887 John Ferguson, a Colombo newspaper editor, expected the island to export no more than a fifth of the coffee it had sold in its best years. He thought the planters had brought it on themselves by growing one plant over hundreds of square miles. “Nature had revenged herself,” he wrote.",
+    "Many planters had borrowed to buy their land. They needed something else to grow, and quickly."
+   ],
+   "more": [
+    "In its best years, about 1870, the island’s coffee was worth £4 million a year."
+   ],
+   "sources": [
+    "ferguson"
+   ],
+   "plate": {
+    "file": "leaf-disease.webp",
+    "caption": "Coffee leaves attacked by the fungus.",
+    "credit": "Encyclopaedia Britannica, 1911",
+    "alt": "Drawing of a coffee leaf covered with pale spots, beside enlarged details of the fungus"
+   }
+  },
+  {
+   "id": "workers",
+   "chapter": "The rush in Ceylon",
+   "title": "The people who worked the estates",
+   "scope": [
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Most of the people who worked on the estates were Tamils from the south of India. About 206,000 people lived on the estates in the early 1880s, and four in ten were women and girls.",
+    "Many began in debt. A kangany, or foreman, gave them an advance for the journey and brought them to the estate. They walked much of the way, and some died on the road. Those who lived could be made to repay the advances of those who had died.",
+    "Famine in Madras in 1877 and 1878 drove nearly 200,000 more people to the island. Men earned about eightpence or ninepence a day, and women and children earned less.",
+    "They had cleared the forest for coffee. Now they planted cinchona."
+   ],
+   "more": [
+    "The British called these workers “coolies”, and the word appears in the quotations that follow. It was, and is, an insult.",
+    "The estate figures are from a table that John Ferguson printed in 1887.",
+    "One planter, writing about the 1890s, found that a worker’s debt was often older than the worker. It was “handed down from father to son”."
+   ],
+   "sources": [
+    "ferguson",
+    "kurian",
+    "ta-famine",
+    "ta-wages",
+    "ta-debt"
+   ],
+   "map": {
+    "place": "ceylon"
+   }
+  },
+  {
+   "id": "rush",
+   "chapter": "The rush in Ceylon",
+   "title": "“As drowning men clutch at straws”",
+   "scope": [
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -800,
+     85,
+     -170
+    ],
+    "target": [
+     -738,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "text": [
+    "A planter’s wife told the story of the rush in 1886. She did not give her name.",
+    "In 1873 her husband was left £2,000. They bought forest in the hills, cleared it for coffee, and borrowed £1,000 against the land at 8 per cent. Then leaf disease came. They borrowed £500 more to plant cinchona.",
+    "“They grasped at it as drowning men clutch at straws,” she wrote of the planters. Cinchona would save “planter, agent, money-lender and Chetty alike from ruin”.",
+    "Planters all over the hills did the same. Ceylon had 500 acres of cinchona in 1872. By 1883 it had at least 60,000."
+   ],
+   "more": [
+    "The Chettiars, or “Chetties”, were South Indian bankers and merchants who lent money on the island.",
+    "She had doubted the loans. It was a business matter, she wrote, “about which I, as a woman, was supposed to know nothing”.",
+    "Sixty thousand acres is about 240 square kilometres, more than twelve times the size of West Ham."
+   ],
+   "sources": [
+    "ta-wife",
+    "ferguson"
+   ],
+   "compare": {
+    "title": "Cinchona planted in Ceylon",
+    "unit": "acres",
+    "rows": [
+     {
+      "label": "1872",
+      "value": 500
+     },
+     {
+      "label": "1877",
+      "value": 6000
+     },
+     {
+      "label": "1883",
+      "value": 60000,
+      "about": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "soil",
+   "chapter": "The rush in Ceylon",
+   "title": "The trees that died",
+   "scope": [
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -600,
+     45,
+     -230
+    ],
+    "target": [
+     -725,
+     5,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Cinchona was hard to grow. It needed cool hills and rain, but the water had to drain away. Many estates in Ceylon had stiff clay under the surface. The water stayed, and the trees rotted from the roots and stem. Planters called it canker.",
+    "The planter’s wife watched it happen. For a year or two the hills wore “a mantle of bright green”. Then the plants “hung out their red flag, dropped their foliage, and died. We lost two-thirds of our cinchona trees.” Those that lived were on steep slopes or beside drains.",
+    "A chemist who toured the island in 1877 and 1878 had found the same thing: plantations failing over clay. David Howard, John Eliot’s nephew, wrote in 1886 that Ceylon’s soil was “by no means of the most favourable” for the tree.",
+    "By that year the planters’ own journal could write of “the loss of millions of trees by canker and wet”."
+   ],
+   "more": [
+    "Not everyone agreed about how bad it was. A planter in Dimbula said in 1890 that there was far less canker than there had been ten years before, and that cinchona now sprang up everywhere.",
+    "The Nilgiri Hills in India had deep, rich soil that drained better. The same kinds of tree did well there."
+   ],
+   "sources": [
+    "ta-wife",
+    "ta-hughes",
+    "ta-davidhoward",
+    "ta-canker",
+    "ta-nilgiri",
+    "ta-dimbula"
+   ]
+  },
+  {
+   "id": "shaving",
+   "chapter": "The rush in Ceylon",
+   "title": "Shaving the bark",
+   "scope": [
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In the Andes the tree was cut down. In Ceylon workers shaved thin strips from the living trunk, so that the bark would grow back and could be taken again.",
+    "On one estate in 1883 workers shaved 24,346 trees in under six weeks. The planter boasted that each brought in 120 pounds of bark a day. Others found it hard to believe.",
+    "The bare trunks were then wrapped in moss or grass to protect them. A woman’s task was to bring 40 pounds of moss a day from the forest. Women and children also stripped the twigs.",
+    "“On the slightest signs of bad or careless work the coolies were checked,” wrote one planter. We have not found an account by any of the workers."
+   ],
+   "more": [
+    "The trees in the 1883 account were less than three years old.",
+    "We do not know where or when the photograph was taken. The Wellcome Collection describes it as gathering cinchona bark."
+   ],
+   "sources": [
+    "ta-shaving",
+    "ta-moss",
+    "ta-twigs",
+    "ta-checked"
+   ],
+   "plate": {
+    "file": "gathering-bark.webp",
+    "caption": "Gathering cinchona bark. The place and date are not recorded.",
+    "credit": "Wellcome Collection, CC BY 4.0",
+    "alt": "Photograph of women sitting beside piles of cut branches and baskets, and boys and men standing among slender trees"
+   }
+  },
+  {
+   "id": "flood",
+   "chapter": "The flood",
+   "title": "The flood of bark",
+   "scope": [
+    "into-britain"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Now look at Ceylon in the chart. In 1877 it sent Britain 625 hundredweight of bark. In 1886 it sent 114,932. That was nearly four fifths of all the bark that Britain imported.",
+    "No forest in the Andes had ever sent so much. And it kept coming, because dying trees had to be stripped before they were worthless, and planters in debt could not wait for a better price.",
+    "By 1893 India had passed Ceylon. By 1895 the flood was over."
+   ],
+   "more": [
+    "Press the marked years to see what was happening in each.",
+    "“India” here includes British Burma. Some of the bark listed under France, Germany and the United States had been grown or cut somewhere else. It is counted as “Elsewhere”."
+   ],
+   "sources": [
+    "imports",
+    "ta-hamlin"
+   ],
+   "chart": {
+    "from": 1862,
+    "to": 1899,
+    "year": 1886,
+    "title": "Cinchona bark imported into Britain"
+   }
+  },
+  {
+   "id": "switch",
+   "chapter": "The flood",
+   "title": "Stratford changes its bark",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -800,
+     85,
+     -170
+    ],
+    "target": [
+     -738,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The change reached Stratford very quickly. The firm’s own laboratory books show where its bark for quinine came from.",
+    "In 1882 less than a third came from Asia. A year later it was three quarters. By 1885 it was almost nine tenths.",
+    "The books do not say which part of Asia. Ceylon by then sent Britain far more bark than India and Java together, so much of it was probably from there. In three years, the firm had all but given up the forests of the Andes for the plantations of Asia."
+   ],
+   "more": [
+    "The figures were worked out by the historian Kim Walker from the firm’s laboratory calculations in Redbridge Archives. They give only two kinds, South American and East Indian. We take the second to mean all the bark from Asia.",
+    "Until 1871 the books record only South American bark."
+   ],
+   "sources": [
+    "walker",
+    "imports"
+   ],
+   "compare": {
+    "title": "Howards’ bark from Asia",
+    "unit": "per cent",
+    "rows": [
+     {
+      "label": "1875",
+      "value": 6
+     },
+     {
+      "label": "1879",
+      "value": 9
+     },
+     {
+      "label": "1882",
+      "value": 31
+     },
+     {
+      "label": "1883",
+      "value": 76
+     },
+     {
+      "label": "1885",
+      "value": 88
+     }
+    ]
+   }
+  },
+  {
+   "id": "new-year",
+   "chapter": "The flood",
+   "title": "Two New Year’s Days",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -640,
+     40,
+     -420
+    ],
+    "target": [
+     -735,
+     5,
+     -280
+    ],
+    "fov": 62
+   },
+   "text": [
+    "Howards counted its stock on New Year’s Day in 1880 and again in 1890. Between the two, the bark changed from a treasure to a cheap material.",
+    "In 1890 there was much more bark in the store, and it was worth less than a quarter as much. The firm valued a pound of bark 85 per cent lower than it had ten years before. It valued an ounce of quinine lower by the same amount.",
+    "The bark cost the firm much less, but the quinine that it made was worth much less too. Bark already in the store lost value every month that the price fell. By 1890 the firm’s tartar was worth more than its cinchona."
+   ],
+   "more": [
+    "The bark figures are averages for the whole store, which held rich bark and poor. The prices of quinine are the ones the firm used to value its own finished stock.",
+    "In May 1877 English quinine had sold for as much as 16s 6d an ounce.",
+    "There were twelve pence (d) in a shilling (s) and twenty shillings in a pound."
+   ],
+   "sources": [
+    "stock-1880",
+    "stock-1890",
+    "ta-delmege"
+   ],
+   "table": {
+    "title": "Howards’ stock on 1 January",
+    "head": [
+     "",
+     "1880",
+     "1890"
+    ],
+    "rows": [
+     [
+      "Bark in store",
+      "80 tons",
+      "126 tons"
+     ],
+     [
+      "Value of the bark",
+      "£26,993",
+      "£6,262"
+     ],
+     [
+      "A pound of bark",
+      "3s",
+      "5¼d"
+     ],
+     [
+      "An ounce of quinine",
+      "8s",
+      "1s 2½d"
+     ]
+    ]
+   },
+   "next": "See what it did to the planters"
+  },
+  {
+   "id": "trap",
+   "chapter": "The crash",
+   "title": "The planters’ trap",
+   "scope": [
+    "at-works",
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -560,
+     150,
+     -60
+    ],
+    "target": [
+     -740,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Planters could see that there was too much bark. If they all held it back the price would rise. No one could afford to be the first.",
+    "In December 1889 David Howard wrote to a planter from Stratford. “The key to the situation is the temper of the Ceylon planters,” he said. They “have still bark enough to ruin any market if they force it on us”, whether they were tempted by a small rise or “in despair at the low prices”.",
+    "Edward Hamlin, a planter, answered in the newspaper. Temper had nothing to do with it. Bark was “sent forward from necessities over which we have no control”. It came from trees dying of canker and from people who owed money.",
+    "In 1886 there had been a plan for the planters to store their bark in Colombo and sell it slowly together. The price went on falling."
+   ],
+   "more": [
+    "Both letters were printed in The Tropical Agriculturist in Colombo in February 1890.",
+    "The makers had tried the same thing. A “ring” of quinine makers agreed in the early 1880s not to sell below a fixed price. It broke up by 1884. We do not know whether Howards belonged to it."
+   ],
+   "sources": [
+    "ta-hamlin",
+    "ta-ring",
+    "ta-price",
+    "imports"
+   ],
+   "compare": {
+    "title": "What Ceylon’s bark was worth in Britain",
+    "unit": "shillings a hundredweight",
+    "rows": [
+     {
+      "label": "1880",
+      "value": 250
+     },
+     {
+      "label": "1883",
+      "value": 198
+     },
+     {
+      "label": "1886",
+      "value": 98
+     },
+     {
+      "label": "1890",
+      "value": 51
+     },
+     {
+      "label": "1895",
+      "value": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "wages",
+   "chapter": "The crash",
+   "title": "Who was not paid",
+   "scope": [
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "When the estates failed, the planter’s wife and her husband lost part of their salary. What was left came late. “We suffered with other creditors,” she wrote, “the chetties, and the coolies.” They still had to pay the interest on their loans to the day.",
+    "The workers had less to fall back on. On some estates they were given rice every week and no wages.",
+    "Another planter looked back in 1895. Many workers’ debts, he wrote, had begun “at the time of the collapse of coffee, when wages were hopelessly in arrears, and frequently not paid at all”. Europeans and traders had cleared their debts in the bankruptcy courts. The foremen and workers “were practically left outside in the compound”.",
+    "Children were born, he said, “with a halo of debt around them”."
+   ],
+   "more": [
+    "The coffee crash and the cinchona years overlapped. A planter in Dimbula said that cinchona had “kept body and soul together when the parent (coffee) was dying and before the child (tea) had grown up”. He was speaking for the planters.",
+    "The writer of 1895 wanted planters to pay wages every month. The newspaper that printed him thought that he made too much of inherited debt."
+   ],
+   "sources": [
+    "ta-wife",
+    "ta-debt",
+    "ta-wages",
+    "ta-dimbula"
+   ],
+   "map": {
+    "place": "ceylon"
+   },
+   "next": "Follow the bark to market"
+  },
+  {
+   "id": "buyers",
+   "chapter": "The market",
+   "title": "Buyers in Mincing Lane",
+   "scope": [
+    "at-works",
+    "the-trade"
+   ],
+   "view": {
+    "position": [
+     -560,
+     150,
+     -60
+    ],
+    "target": [
+     -740,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Bark was sold by auction in the City of London, about three miles from this works. Howards were bidding against buyers from Germany, France, Holland and the United States.",
+    "At one sale in February 1891 the agents for the Brunswick factory in Germany bought 157,493 pounds of bark. Howards bought 43,015, less than a tenth of what was sold.",
+    "Howards was the largest quinine maker in Britain. It was not the largest in the world. The German makers were bigger, and by the 1890s they set the pace."
+   ],
+   "more": [
+    "It varied from sale to sale. At two other London sales that we have checked, in 1888 and 1891, Howards also bought a little less than a tenth of the bark.",
+    "The firm often bought richer bark than its rivals, so weight does not tell the whole story.",
+    "It blamed British law for some of its trouble: the tax on spirit, and the limits on experiments on animals, which it said had let German firms get ahead with new drugs."
+   ],
+   "sources": [
+    "ta-sale",
+    "ta-sale-a",
+    "ta-sale-b",
+    "walker",
+    "history-1898",
+    "ta-richer"
+   ],
+   "compare": {
+    "title": "Four groups of buyers at one London sale, 1891",
+    "unit": "pounds",
+    "rows": [
+     {
+      "label": "Brunswick",
+      "value": 157493
+     },
+     {
+      "label": "Mannheim and Amsterdam",
+      "value": 142294
+     },
+     {
+      "label": "Howards and Sons",
+      "value": 43015
+     },
+     {
+      "label": "French, American and other works",
+      "value": 30682
+     }
+    ]
+   }
+  },
+  {
+   "id": "through",
+   "chapter": "The market",
+   "title": "In and out of London",
+   "scope": [
+    "into-britain"
+   ],
+   "view": {
+    "position": [
+     -815,
+     22,
+     -250
+    ],
+    "target": [
+     -725,
+     8,
+     -300
+    ],
+    "fov": 62
+   },
+   "text": [
+    "Most of the bark that reached Britain did not stay. In 1886, the year of the greatest flood, 7,268 tons came in and about 5,900 went out again. Four fifths of it was sold on, mostly to factories in other countries.",
+    "So the crop from Ceylon crossed the world to London, was sold in a room in Mincing Lane, and was shipped out again. The port, the brokers and the warehouses earned money from bark that no British works ever touched.",
+    "Howards’ yard was one end of a much larger trade."
+   ],
+   "more": [
+    "The tons sent out are from the national returns of goods re-exported, which count bark and not quinine. We have not traced where each cargo went."
+   ],
+   "sources": [
+    "imports",
+    "exports"
+   ],
+   "compare": {
+    "title": "Cinchona bark in Britain, 1886",
+    "unit": "tons",
+    "rows": [
+     {
+      "label": "Came in",
+      "value": 7268
+     },
+     {
+      "label": "Went out again",
+      "value": 5900,
+      "about": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cheap",
+   "chapter": "The market",
+   "title": "Who got the cheap quinine?",
+   "scope": [
+    "the-trade",
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -815,
+     22,
+     -250
+    ],
+    "target": [
+     -725,
+     8,
+     -300
+    ],
+    "fov": 62
+   },
+   "text": [
+    "In 1859 Markham had promised quinine for the people of India. By the late 1880s it was cheaper than anyone had thought possible. Did it reach them?",
+    "In 1885 fever was given as the cause of 3½ million deaths in India. That year a merchant offered to put an ounce of quinine in every village in Madras, to be sold at one anna a dose. He thought that was less than half a day’s wage. The government of Madras refused. It said that it would make a cheaper medicine from its own trees. Almost three years later, he wrote, the villages still had nothing.",
+    "In the 1890s post offices in India did begin to sell small packets. A trade paper reported in 1894 that they had got rid of nearly a million and a half doses in the past year. The population was close to 290 million."
+   ],
+   "more": [
+    "“Fever” covered many illnesses, so the figure is not a count of deaths from malaria.",
+    "The merchant had quinine to sell, and wrote to a newspaper to make his case.",
+    "Howards sold quinine to India as well. The firm was asked to tint it, so that buyers would know that it was genuine.",
+    "Planters and factories were hurt by the fall in price, but buyers gained. The United States used about half of the world’s quinine."
+   ],
+   "sources": [
+    "ta-madras",
+    "ta-post",
+    "ta-post-office",
+    "walker",
+    "ta-delmege"
+   ],
+   "next": "Go to Java"
+  },
+  {
+   "id": "java",
+   "chapter": "Java",
+   "title": "Manuel’s trees in Java",
+   "scope": [
+    "the-trade",
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The Dutch planted the seeds that Manuel Incra Mamani had gathered, in the hills of Java. Their bark held far more quinine than any other. The Dutch cut down their poorer trees and grew these.",
+    "In the picture, workers on a plantation near Lembang beat bark from the cut branches in 1911.",
+    "In the 1890s Howards wrote to Charles Ledger. “It is not too much to say that it is entirely owing to the seed received from you that Java is now supplying the world with quinine,” they told him.",
+    "The parts of the letters that we have do not mention Manuel."
+   ],
+   "more": [
+    "The best of these trees held up to 13 per cent of quinine. Colombia’s cuprea bark held about 2.",
+    "The firm’s own history, printed about two years later, does name Manuel. It says that the seed “cost poor Manuel his life”.",
+    "A newspaper in Colombo printed parts of the letters in 1896. We have not seen the whole of them."
+   ],
+   "sources": [
+    "walker",
+    "ta-ledger",
+    "history-1898"
+   ],
+   "plate": {
+    "file": "java-bark-1911.webp",
+    "caption": "Beating the bark from cinchona branches, Java, 1911.",
+    "credit": "J. Demmeni, KITLV 37361",
+    "alt": "Photograph of workers sitting and standing among cut trunks and baskets in a clearing"
+   }
+  },
+  {
+   "id": "syndicate",
+   "chapter": "Java",
+   "title": "An offer to the planters",
+   "scope": [
+    "at-works",
+    "the-trade"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "The quinine makers now faced planters who had better bark and could choose their buyers. In 1895 the German makers and Howards joined together. They sent a chemist to Java to offer the planters a fixed price for five years, if they would agree to supply no more than half of what the world used. We have not found that the planters accepted.",
+    "That same year a quinine factory opened near Bandung, in Java itself, to work up the planters’ bark. In 1892, when a pamphlet in Java had called for one, David Howard said that its writer had “no idea” of the real difficulties of making quinine at a profit.",
+    "Bark sales had moved too. More and more of the bark was sold in Amsterdam, where another quinine factory stood. Howards bought a little there, but London was no longer the centre of the trade."
+   ],
+   "more": [
+    "The limit was half of 235,000 kilograms of quinine, which was thought to be what the world used in a year.",
+    "By 1914 Howards was the only firm still making quinine in Britain. The Dutch largely controlled the market."
+   ],
+   "sources": [
+    "ta-contract",
+    "ta-factory",
+    "ta-pamphlet",
+    "walker",
+    "ta-amsterdam"
+   ],
+   "plate": {
+    "file": "amsterdam-factory.webp",
+    "caption": "Chests of bark at the quinine factory in Amsterdam, 1912.",
+    "credit": "KITLV 18615, CC BY 4.0",
+    "alt": "Photograph of a long timber-roofed store with rows of open wooden chests"
+   }
+  },
+  {
+   "id": "tea",
+   "chapter": "Java",
+   "title": "Tea takes the hills",
+   "scope": [
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In Ceylon the planters pulled out their cinchona and planted tea. The heavy soil that had rotted the cinchona suited tea well.",
+    "In about eight years the land under cinchona fell from 40,000 acres to 5,000. The island’s bark, which had filled London’s warehouses, almost vanished from the market.",
+    "The debts did not vanish. Tea needed more workers than coffee or cinchona, all through the year, and more families crossed from India. In 1895 planters were still arguing about what to do with debts that had begun in the coffee crash.",
+    "In Britain, people drank the tea. Few of them would have known that it grew where two other crops had failed."
+   ],
+   "more": [
+    "India went on longer. It sent Britain more bark than Ceylon did in most years after 1893."
+   ],
+   "sources": [
+    "ferguson",
+    "ta-acres",
+    "ta-twigs",
+    "ta-debt",
+    "imports"
+   ],
+   "plate": {
+    "file": "tea-picker.webp",
+    "caption": "Picking tea in Ceylon, 1887.",
+    "credit": "John Ferguson, Ceylon in the “Jubilee Year”, 1887",
+    "alt": "Drawing of a young woman picking tea leaves beside two tall baskets"
+   },
+   "next": "Come back to Stratford"
+  },
+  {
+   "id": "cocaine",
+   "chapter": "After the bark",
+   "title": "Coca leaves, 7 shillings a pound",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -640,
+     40,
+     -420
+    ],
+    "target": [
+     -735,
+     5,
+     -280
+    ],
+    "fov": 62
+   },
+   "text": [
+    "Howards made more than quinine. In 1885 the firm bought a parcel of coca leaves from Bolivia for 7 shillings a pound. It had “gone in for the manufacture” of cocaine, a London correspondent wrote, which had been almost entirely in American and German hands.",
+    "It was a new medicine then, and legal. Doctors had found the year before that it numbed the eye for operations. The insurance plan of 1893 marks a Cocaine Department beside the river.",
+    "The stock list of 1890 includes 88 pounds of crude cocaine, worth £864 16s. By weight it was worth more than 400 times as much as the bark.",
+    "People in the Andes had chewed coca leaves for thousands of years. The bark cutters chewed them on the long walk out of the forest."
+   ],
+   "more": [
+    "The firm said about 1898 that its poisonous substances were made in separate buildings."
+   ],
+   "sources": [
+    "ta-coca",
+    "goad-f3",
+    "stock-1890",
+    "ta-gathering",
+    "history-1898"
+   ],
+   "picture": {
+    "file": "plan-cocaine.webp",
+    "caption": "The Cocaine Department on the plan of 1893.",
+    "credit": "British Library",
+    "alt": "Detail of the insurance plan showing the cocaine building"
+   }
+  },
+  {
+   "id": "neighbours",
+   "chapter": "After the bark",
+   "title": "Living beside it",
+   "scope": [
+    "at-works",
+    "place-like-this"
+   ],
+   "view": {
+    "position": [
+     -560,
+     150,
+     -60
+    ],
+    "target": [
+     -740,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "text": [
+    "Some of the workers lived in houses beside the works. The firm’s history says that many of its men stayed for life and lived past seventy. We have not found what the workers themselves said.",
+    "The same history describes what happened to the waste. Next to the works was a piece of marsh, “gradually being filled up with the waste from the various processes”. The writer thought this a good thing, because one day it could be built on. He did not say what was in it.",
+    "The streets on Stratford Marsh were crowded. In 1897 the borough’s health officer counted 793 people in the 90 houses of Stanley Road."
+   ],
+   "more": [
+    "In the marsh streets as a whole, about 24 people in every thousand died that year. In the borough it was about 18. The health officer did not blame any one works, and we cannot either.",
+    "Much of this land is now part of the Olympic Park and the streets around it."
+   ],
+   "sources": [
+    "history-1898",
+    "moh-1897",
+    "clifford-2017"
+   ]
+  },
+  {
+   "id": "river-lost",
+   "chapter": "After the bark",
+   "title": "The works that lost its river",
+   "scope": [
+    "at-works"
+   ],
+   "view": {
+    "position": [
+     -815,
+     22,
+     -250
+    ],
+    "target": [
+     -725,
+     8,
+     -300
+    ],
+    "fov": 62
+   },
+   "text": [
+    "The Lea had brought Howards here. It had turned the mill, supplied clean water and carried the barges. By about 1898 the firm’s history called these things “ancient history”.",
+    "The East London Water Company had taken the water of the Lea valley, it said, “except in times of floods, when Stratford has a great deal too much”. The works drew its water from wells 250 feet deep in the chalk. Its goods came by railway, because barges had become too dear.",
+    "In 1898 the firm began to move to Ilford, a few miles to the east. The move was complete by 1914. It went on making quinine at Ilford, and as sales of quinine fell it turned to other products, such as aspirin."
+   ],
+   "more": [
+    "The old mill buildings were pulled down in the 1930s, when the High Street was widened and the rivers were rebuilt.",
+    "In 1942 Japan captured Java, and most of the world’s quinine was cut off from Britain and the United States. Chemists had by then begun to make new drugs for malaria without bark."
+   ],
+   "sources": [
+    "history-1898",
+    "walker",
+    "vch",
+    "clifford-2017"
+   ],
+   "next": "Go back to Ceylon, 1934"
+  },
+  {
+   "id": "epidemic",
+   "chapter": "After the bark",
+   "title": "Ceylon runs short of quinine",
+   "scope": [
+    "later"
+   ],
+   "view": {
+    "position": [
+     -775,
+     14,
+     -130
+    ],
+    "target": [
+     -735,
+     8,
+     -290
+    ],
+    "fov": 60
+   },
+   "text": [
+    "In 1886 Ceylon had sent Britain about 5,700 tons of bark. In 1934 it had to buy its quinine from abroad. The rains failed that summer. The rivers that run down from the hill country shrank to pools where mosquitoes bred, and malaria spread through the villages along them.",
+    "By the end of April 1935 there had been nearly one and a half million cases, by the government’s own estimate. The government gave out quinine free. By 19 December its store in Colombo held 804 pounds, and it was using about 320 pounds a day. More was on its way by sea from England and from Java. India sold Ceylon some of its own reserve, and the first of it arrived the next day.",
+    "From January there was plenty of quinine, and it brought down fevers quickly. Even so, in six months nearly 70,000 more people died in Ceylon than in a usual year. In the worst months more than half of the dead in the epidemic districts were children under five.",
+    "Quinine could not make up for hunger. Poor families had “lived for years on diets sufficient to support a mean existence”, the government’s own report said. Then came the slump and the drought. The report said that fewer would have died if they had been well fed. Many also stopped taking the bitter medicine as soon as the fever left them, and fell ill again."
+   ],
+   "more": [
+    "The report could not say how many different people had been ill, because many fell ill more than once. The figure of nearly 70,000 compares all deaths from November 1934 to April 1935 with the average for four earlier years. Village headmen recorded most deaths, and the causes they gave are not reliable. Some of these people died of other illnesses, or of hunger.",
+    "The report does not say who made the quinine that came from England. Howards was still making it, at Ilford.",
+    "The epidemic was worst in Kurunegala and Kegalla, in lower country than the hills where cinchona had grown. Tea and rubber estates treated villagers too, and 136 of them were sent free quinine to do it. Left-wing campaigners organised medicine and other help around Kegalla, and people there remembered it.",
+    "In 1951 a study blamed the clearing of forests above two of the rivers. We know of it from the historian Éric Meyer and have not read it ourselves."
+   ],
+   "sources": [
+    "epidemic",
+    "desilva",
+    "meyer",
+    "imports"
+   ],
+   "compare": {
+    "title": "Deaths in the epidemic districts in January",
+    "unit": "deaths",
+    "rows": [
+     {
+      "label": "Usual year",
+      "value": 6924
+     },
+     {
+      "label": "1935",
+      "value": 27518
+     }
+    ]
+   },
+   "plate": {
+    "file": "treatment-centre-1934.webp",
+    "caption": "Patients at a temporary treatment centre in Ceylon, December 1934.",
+    "credit": "Wellcome Collection, CC BY 4.0",
+    "alt": "Photograph of a line of men and women standing beside a thatched building and a covered bullock cart"
+   },
+   "next": "Look back at the whole journey"
+  },
+  {
+   "id": "return",
+   "chapter": "The way back",
+   "title": "Where the quinine came from",
+   "scope": [
+    "at-works",
+    "the-trade"
+   ],
+   "view": {
+    "position": [
+     -755,
+     198,
+     20
+    ],
+    "target": [
+     -755,
+     0,
+     -150
+    ],
+    "fov": 62
+   },
+   "text": [
+    "For about fifty years Howards’ quinine came from forest trees that were cut down for it. By 1885 most of it came from plantations in Asia. Britain’s bark then came mainly from Ceylon, from hills that had been cleared for coffee and were soon cleared again for tea. In the end the best of it came from seeds that cost Manuel Incra Mamani his life.",
+    "In ten years the value of quinine in Howards’ own stock lists fell by 85 per cent. Cheap quinine saved many lives, but not all. In 1888 a merchant wrote that the villages of Madras still had none within reach. In 1934 it reached the villages of Ceylon, the island where British planters had once grown the bark, and tens of thousands of people still died.",
+    "The planters lost money, and some lost their land. On some estates the workers went unpaid, and one planter wrote that debts passed from parents to children.",
+    "None of this could be seen in a small bottle of white crystals from Stratford."
+   ],
+   "more": [
+    "The lines point the way that the bark came. A source places bark from Colombia at this works. The laboratory books put Ceylon, India and Java together as “East Indian”, so those two lines rest on where Howards bought at auction and on what the whole trade shows.",
+    "Quinine is still used. The most important malaria drug today, artemisinin, also comes from a plant."
+   ],
+   "sources": [
+    "walker",
+    "stock-1880",
+    "stock-1890",
+    "history-1898",
+    "imports",
+    "ta-madras",
+    "ta-debt",
+    "epidemic"
+   ],
+   "lines": [
+    "bark-colombia",
+    "bark-ceylon",
+    "bark-java"
+   ]
+  },
+  {
+   "id": "reading",
+   "chapter": "The way back",
+   "title": "Further reading",
+   "scope": [],
+   "view": {
+    "position": [
+     -560,
+     150,
+     -60
+    ],
+    "target": [
+     -740,
+     0,
+     -320
+    ],
+    "fov": 60
+   },
+   "sources": [],
+   "more": [],
+   "text": [
+    "Some of the works below are free to read. The books are in libraries or for sale."
+   ],
+   "reading": [
+    {
+     "title": "Howards and West Ham",
+     "items": [
+      {
+       "citation": "Kim Walker, “The Making of a Quinologist” (PhD thesis, Royal Holloway and Royal Botanic Gardens, Kew, 2023)",
+       "url": "https://pure.royalholloway.ac.uk/en/publications/the-making-of-a-quinologist-cinchona-collections-and-science-in-t/",
+       "free": true
+      },
+      {
+       "citation": "Jim Clifford, West Ham and the River Lea: A Social and Environmental History of London’s Industrialized Marshland, 1839–1914 (UBC Press, 2017)",
+       "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea"
+      },
+      {
+       "citation": "“West Ham: Industries”, in A History of the County of Essex, volume 6 (Victoria County History, 1973)",
+       "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89",
+       "free": true
+      }
+     ]
+    },
+    {
+     "title": "Cinchona and quinine",
+     "items": [
+      {
+       "citation": "Nataly Allasi Canales, “Hunting Lost Plants in Botanical Collections”, on Manuel Incra Mamani, Wellcome Collection (2022)",
+       "url": "https://wellcomecollection.org/articles/YjyPpREAAB8AhS-R",
+       "free": true
+      },
+      {
+       "citation": "Rohan Deb Roy, Malarial Subjects: Empire, Medicine and Nonhumans in British India, 1820–1909 (Cambridge University Press, 2017)",
+       "url": "https://doi.org/10.1017/9781316771617",
+       "free": true
+      },
+      {
+       "citation": "Arjo Roersch van der Hoogte and Toine Pieters, “Science in the Service of Colonial Agro-Industrialism: The Case of Cinchona Cultivation in the Dutch and British East Indies, 1852–1900”, Studies in History and Philosophy of Biological and Biomedical Sciences 47 (2014)",
+       "url": "https://doi.org/10.1016/j.shpsc.2014.05.019"
+      },
+      {
+       "citation": "Andrew Goss, “Building the World’s Supply of Quinine: Dutch Colonialism and the Origins of a Global Pharmaceutical Industry”, Endeavour 38:1 (2014)"
+      },
+      {
+       "citation": "Mark Honigsbaum, The Fever Trail: In Search of the Cure for Malaria (Macmillan, 2001)"
+      }
+     ]
+    },
+    {
+     "title": "Ceylon and its workers",
+     "items": [
+      {
+       "citation": "The Tropical Agriculturist, Colombo, from 1881, with a search of every article",
+       "url": "https://jimclifford.ca/the_tropical_agriculturist/",
+       "free": true
+      },
+      {
+       "citation": "Rachel Kurian and Kumari Jayawardena, “Unfree Labour on Ceylon Plantations” (conference paper, 2018)",
+       "url": "https://repub.eur.nl/pub/114950/Kurian-Jayawardena-Unfree-labour-on-Ceylon-Plantations-RK-23-April-2018.pdf",
+       "free": true
+      },
+      {
+       "citation": "James L. A. Webb Jr., Tropical Pioneers: Human Agency and Ecological Change in the Highlands of Sri Lanka, 1800–1900 (Ohio University Press, 2002)"
+      },
+      {
+       "citation": "R. Briercliffe, The Ceylon Malaria Epidemic, 1934–35 (Colombo, 1935)",
+       "url": "https://archive.org/details/b32176910_0001",
+       "free": true
+      },
+      {
+       "citation": "Patrick Peebles, The Plantation Tamils of Ceylon (Leicester University Press, 2001)"
+      },
+      {
+       "citation": "Roland Wenzlhuemer, From Coffee to Tea Cultivation in Ceylon, 1880–1900 (Brill, 2008)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "trails": [
+  {
+   "id": "bark-colombia",
+   "label": "Bark from Colombia",
+   "stop": "colombia",
+   "name_at": 0.03,
+   "links": [
+    {
+     "order": 1,
+     "from": "santander",
+     "to": "stratford",
+     "mode": "sea",
+     "standing": "printed",
+     "applies_to": "this-firm",
+     "sources": [
+      "history-1898",
+      "walker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bark-ceylon",
+   "label": "Bark from Ceylon",
+   "stop": "flood",
+   "name_at": 0.045,
+   "links": [
+    {
+     "order": 1,
+     "from": "ceylon",
+     "to": "stratford",
+     "mode": "sea",
+     "standing": "inferred",
+     "applies_to": "this-firm",
+     "sources": [
+      "walker",
+      "ta-sale"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bark-java",
+   "label": "Bark from Java",
+   "stop": "java",
+   "name_at": 0.12,
+   "links": [
+    {
+     "order": 1,
+     "from": "java",
+     "to": "stratford",
+     "mode": "sea",
+     "standing": "inferred",
+     "applies_to": "this-firm",
+     "sources": [
+      "ta-amsterdam",
+      "ta-contract"
+     ]
+    }
+   ]
+  }
+ ],
+ "map": {
+  "to": "london"
+ },
+ "sources": {
+  "stock-1880": {
+   "citation": "Howards and Sons, stock taken 1 January 1880 (Redbridge Archives)",
+   "checked": "transcription"
+  },
+  "stock-1890": {
+   "citation": "Howards and Sons, stock taken 1 January 1890 (Redbridge Archives)",
+   "checked": "transcription"
+  },
+  "history-1898": {
+   "citation": "Illustrated history of Howards and Sons, printed by Spottiswoode, about 1898, pp. 9 to 12",
+   "checked": "scan"
+  },
+  "walker": {
+   "citation": "Kim Walker, “The Making of a Quinologist” (PhD thesis, Royal Holloway and Royal Botanic Gardens, Kew, 2023)",
+   "url": "https://pure.royalholloway.ac.uk/en/publications/the-making-of-a-quinologist-cinchona-collections-and-science-in-t/",
+   "checked": "secondary"
+  },
+  "goad-f3": {
+   "citation": "Goad insurance plan, July 1893, sheet F3 (British Library)",
+   "checked": "scan"
+  },
+  "crory": {
+   "citation": "W. Glenny Crory, East London Industries (1876)",
+   "checked": "secondary"
+  },
+  "vch": {
+   "citation": "“West Ham: Industries”, in A History of the County of Essex, volume 6 (Victoria County History, 1973)",
+   "url": "https://www.british-history.ac.uk/vch/essex/vol6/pp76-89",
+   "checked": "secondary"
+  },
+  "imports": {
+   "citation": "British Imports Database: the customs ledgers of imports, CUST 4 (The National Archives)",
+   "checked": "transcription"
+  },
+  "exports": {
+   "citation": "Bark sent out again from Britain, 1881 to 1890, from the national trade returns, collected by Jim Clifford",
+   "checked": "transcription"
+  },
+  "clifford-2017": {
+   "citation": "Jim Clifford, West Ham and the River Lea (UBC Press, 2017)",
+   "url": "https://www.ubcpress.ca/west-ham-and-the-river-lea",
+   "checked": "secondary"
+  },
+  "ferguson": {
+   "citation": "John Ferguson, Ceylon in the “Jubilee Year” (1887), pp. 61 to 72, 265 and 345",
+   "checked": "scan"
+  },
+  "ledger-1881": {
+   "citation": "Charles Ledger’s letter on his cinchona seed, American Journal of Pharmacy, March 1881",
+   "url": "https://www.henriettes-herb.com/eclectic/journals/ajp/ajp1881/03-cinchona-ledg.html",
+   "checked": "transcription"
+  },
+  "canales": {
+   "citation": "Nataly Allasi Canales, “Hunting Lost Plants in Botanical Collections”, Wellcome Collection (2022)",
+   "url": "https://wellcomecollection.org/articles/YjyPpREAAB8AhS-R",
+   "checked": "secondary"
+  },
+  "kurian": {
+   "citation": "Rachel Kurian and Kumari Jayawardena, “Unfree Labour on Ceylon Plantations” (conference paper, 2018)",
+   "url": "https://repub.eur.nl/pub/114950/Kurian-Jayawardena-Unfree-labour-on-Ceylon-Plantations-RK-23-April-2018.pdf",
+   "checked": "secondary"
+  },
+  "epidemic": {
+   "citation": "R. Briercliffe, The Ceylon Malaria Epidemic, 1934–35, Sessional Paper XXII of 1935 (Colombo, 1935), pp. 27, 39 to 44, 53 and 68 to 70",
+   "url": "https://archive.org/details/b32176910_0001",
+   "checked": "scan"
+  },
+  "desilva": {
+   "citation": "K. M. de Silva, A History of Sri Lanka (Hurst, 1981), pp. 434, 465 and 466",
+   "checked": "secondary"
+  },
+  "meyer": {
+   "citation": "Éric Meyer, “Forests, Chena Cultivation, Plantations and the Colonial State in Ceylon 1840–1940”, in Nature and the Orient (Oxford University Press, Delhi, 1998), p. 805",
+   "checked": "secondary"
+  },
+  "morley": {
+   "citation": "[Henry Morley], “Londoners over the Border”, Household Words, 12 September 1857",
+   "checked": "transcription"
+  },
+  "moh-1897": {
+   "citation": "West Ham Medical Officer of Health, Report for 1897, pp. 8 and 11",
+   "checked": "transcription"
+  },
+  "ta-barks": {
+   "citation": "“A Summary of the Cinchona Barks of Commerce”, The Tropical Agriculturist, March 1883, pp. 704 to 707",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1883-03/p704-summary-of-cinchona-barks-of-commerce.html",
+   "checked": "transcription"
+  },
+  "ta-gathering": {
+   "citation": "“Cinchona Gathering in Peru”, The Tropical Agriculturist, March 1895, p. 582",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-03/p582-cinchona-gathering-in-peru.html",
+   "checked": "transcription"
+  },
+  "ta-pocket": {
+   "citation": "“Cinchona Bark”, The Tropical Agriculturist, October 1881, p. 386",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1881-10/p386-cinchona-bark.html",
+   "checked": "transcription"
+  },
+  "ta-santander": {
+   "citation": "“A New Cinchona Bark from Colombia”, The Tropical Agriculturist, April 1882, p. 876",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1882-04/p876-new-cinchona-bark-from-colombia.html",
+   "checked": "transcription"
+  },
+  "ta-ledger": {
+   "citation": "“Mr. Charles Ledger”, The Tropical Agriculturist, May 1896, p. 787",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1896-05/p787-mr-charles-ledger.html",
+   "checked": "transcription"
+  },
+  "ta-hughes": {
+   "citation": "“Indian Cinchona Soils”, The Tropical Agriculturist, March 1883, pp. 739 to 740",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1883-03/p739-indian-cinchona-soils.html",
+   "checked": "transcription"
+  },
+  "ta-nilgiri": {
+   "citation": "“The Statistics of British India”, The Tropical Agriculturist, October 1884, pp. 259 to 261",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1884-10/p259-statistics-of-british-india.html",
+   "checked": "transcription"
+  },
+  "ta-davidhoward": {
+   "citation": "David Howard, “Cinchona Cultivation in South America”, The Tropical Agriculturist, December 1886, pp. 390 to 391",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1886-12/p390-cinchona-cultivation-in-south-america.html",
+   "checked": "transcription"
+  },
+  "ta-dimbula": {
+   "citation": "“Coffee and Cinchona in Dimbula”, The Tropical Agriculturist, February 1890, p. 543",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1890-02/p543-coffee-and-cinchona-in-dimbula.html",
+   "checked": "transcription"
+  },
+  "ta-wife": {
+   "citation": "“Ceylon as a Field for Colonists, by a Planter’s Wife”, The Tropical Agriculturist, January 1886, pp. 450 to 453",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1886-01/p450-ceylon-as-field-for-colonists.html",
+   "checked": "transcription"
+  },
+  "ta-shaving": {
+   "citation": "“Harvesting Cinchona”, The Tropical Agriculturist, April 1883, p. 807",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1883-04/p807-harvesting-cinchona.html",
+   "checked": "transcription"
+  },
+  "ta-moss": {
+   "citation": "“Harvesting Cinchona Bark”, The Tropical Agriculturist, June 1885, p. 937",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-06/p937-harvesting-cinchona-bark.html",
+   "checked": "transcription"
+  },
+  "ta-twigs": {
+   "citation": "“Cinchona Bark Harvesting in Ceylon”, The Tropical Agriculturist, February 1888, p. 506",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1888-02/p506-cinchona-bark-harvesting-in-ceylon.html",
+   "checked": "transcription"
+  },
+  "ta-famine": {
+   "citation": "“Ceylon as an Incubator for Absentee Capitalists”, The Tropical Agriculturist, June 1883, pp. 937 to 938",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1883-06/p937-ceylon-as-incubator-for-absentee-capitalists.html",
+   "checked": "transcription"
+  },
+  "ta-debt": {
+   "citation": "“The Labour Question in Ceylon”, The Tropical Agriculturist, November 1895, pp. 346 to 348",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-11/p346-labour-question-in-ceylon.html",
+   "checked": "transcription"
+  },
+  "ta-wages": {
+   "citation": "“British Rule Centenary in Ceylon”, The Tropical Agriculturist, June 1896, pp. 834 to 836",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1896-06/p834-british-rule-centenary-in-ceylon.html",
+   "checked": "transcription"
+  },
+  "ta-hamlin": {
+   "citation": "“Cinchona Bark Exports from Ceylon and the Market Prospects”, The Tropical Agriculturist, February 1890, p. 545",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1890-02/p545-cinchona-bark-exports-from-ceylon-and-market-prospects.html",
+   "checked": "transcription"
+  },
+  "ta-ring": {
+   "citation": "“The Ceylon Cinchona Bark Ring Scheme”, The Tropical Agriculturist, December 1886, p. 396",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1886-12/p396-ceylon-cinchona-bark-ring-scheme.html",
+   "checked": "transcription"
+  },
+  "ta-price": {
+   "citation": "“The Market for Cinchona Bark and Quinine”, The Tropical Agriculturist, August 1886, p. 81",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1886-08/p81-market-for-cinchona-bark-and-quinine.html",
+   "checked": "transcription"
+  },
+  "ta-cost": {
+   "citation": "“Ceylon Exports”, The Tropical Agriculturist, April 1888, pp. 669 to 670",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1888-04/p669-ceylon-exports-tea-cinchona-coconut-produce-c.html",
+   "checked": "transcription"
+  },
+  "ta-sale": {
+   "citation": "“Bark and Drug Report”, The Tropical Agriculturist, April 1891, pp. 702 to 703",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1891-04/p702-bark-and-drug-report.html",
+   "checked": "transcription"
+  },
+  "ta-madras": {
+   "citation": "“Fever and Its Cure: Quinine for the Millions”, The Tropical Agriculturist, January 1888, pp. 487 to 488",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1888-01/p487-fever-and-its-cure-quinine-for-millions.html",
+   "checked": "transcription"
+  },
+  "ta-post": {
+   "citation": "“Cinchona Bark Prospects”, The Tropical Agriculturist, April 1894, p. 654",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1894-04/p654-cinchona-bark-prospects.html",
+   "checked": "transcription"
+  },
+  "ta-post-office": {
+   "citation": "“The Indian Government Quinine-Sales”, The Tropical Agriculturist, April 1894, p. 709",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1894-04/p709-indian-government-quinine-sales.html",
+   "checked": "transcription"
+  },
+  "ta-contract": {
+   "citation": "“Quinine-Makers and the Cinchona Supply”, The Tropical Agriculturist, September 1895, p. 175",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-09/p175-quinine-makers-and-cinchona-supply.html",
+   "checked": "transcription"
+  },
+  "ta-factory": {
+   "citation": "“Various Planting Notes”, The Tropical Agriculturist, November 1895, pp. 351 to 352",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-11/p351-various-planting-notes.html",
+   "checked": "transcription"
+  },
+  "ta-pamphlet": {
+   "citation": "“Quinine Manufacture in Java”, The Tropical Agriculturist, January 1893, p. 480",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1893-01/p480-quinine-manufacture-in-java.html",
+   "checked": "transcription"
+  },
+  "ta-coca": {
+   "citation": "“Tea Leaf Withering”, The Tropical Agriculturist, July 1885, pp. 44 to 45",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-07/p44-tea-leaf-withering.html",
+   "checked": "transcription"
+  },
+  "ta-acres": {
+   "citation": "“Cinchona”, The Tropical Agriculturist, December 1895, p. 401",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-12/p401-cinchona.html",
+   "checked": "transcription"
+  },
+  "ta-canker": {
+   "citation": "“The Cinchona Market and Production in Ceylon”, The Tropical Agriculturist, August 1886, pp. 105 to 106",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1886-08/p105-cinchona-market-and-production-in-ceylon.html",
+   "checked": "transcription"
+  },
+  "ta-delmege": {
+   "citation": "“Cinchona”, The Tropical Agriculturist, December 1887, p. 409",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1887-12/p409-cinchona.html",
+   "checked": "transcription"
+  },
+  "ta-checked": {
+   "citation": "“Harvesting Cinchona”, The Tropical Agriculturist, August 1885, pp. 92 to 93",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-08/p92-harvesting-cinchona.html",
+   "checked": "transcription"
+  },
+  "ta-sale-a": {
+   "citation": "“Drug Trade Report”, The Tropical Agriculturist, January 1889, p. 434",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1889-01/p434-drug-trade-report.html",
+   "checked": "transcription"
+  },
+  "ta-sale-b": {
+   "citation": "“Bark and Drug Report”, The Tropical Agriculturist, July 1891, p. 10",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1891-07/p10-bark-and-drug-report.html",
+   "checked": "transcription"
+  },
+  "ta-richer": {
+   "citation": "“Buyers of High and Low-Class Cinchona”, The Tropical Agriculturist, January 1889, p. 438",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1889-01/p438-buyers-of-high-and-low-class-cinchona.html",
+   "checked": "transcription"
+  },
+  "ta-amsterdam": {
+   "citation": "“Bark and Drug Report”, The Tropical Agriculturist, December 1891, p. 405",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1891-12/p405-bark-and-drug-report.html",
+   "checked": "transcription"
+  }
+ },
+ "chart": {
+  "series": "bark.json",
+  "origins": {
+   "Colombia": "#d28e05",
+   "Peru, Ecuador and Chile": "#e24d8b",
+   "Ceylon": "#338ced",
+   "India": "#e76624",
+   "Java and Holland": "#00a888"
+  },
+  "marked_years": [
+   {
+    "year": 1862,
+    "title": "Forest bark",
+    "text": "Almost all of the bark comes from the forests of South America. In India, the first young cinchona trees are being planted in the Nilgiri Hills."
+   },
+   {
+    "year": 1873,
+    "title": "Colombia leads",
+    "text": "Colombia sends more than half of Britain’s bark. In Ceylon, a planter who has just been left £2,000 is buying forest to clear for coffee."
+   },
+   {
+    "year": 1881,
+    "title": "The copper-coloured bark",
+    "text": "Men in Santander cut the cuprea bark as fast as they can carry it out. Colombia sends 70,944 hundredweight. It will never send so much again."
+   },
+   {
+    "year": 1886,
+    "title": "The flood",
+    "text": "More bark arrives than in any other year, and nearly four fifths of it is from Ceylon. Millions of trees there have died of canker, and the price is still falling."
+   },
+   {
+    "year": 1893,
+    "title": "India passes Ceylon",
+    "text": "Ceylon’s planters are turning to tea. India now sends more bark than Ceylon does, and Java’s richer bark is going mostly to Amsterdam."
+   },
+   {
+    "year": 1895,
+    "title": "After the flood",
+    "text": "Britain imports less than a quarter of what it did in 1886. The German makers and Howards ask Java’s planters to limit the bark that they sell."
+   }
+  ]
+ }
+}

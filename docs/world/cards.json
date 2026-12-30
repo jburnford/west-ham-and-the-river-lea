@@ -1106,7 +1106,8 @@
         "The insurance plan of 1893 marks a Quinine Department and a cocaine department, with buildings for ether, Epsom salts, boracic acid and mercury compounds. In 1876 about 250 people worked here."
       ],
       "sources": ["vch", "crory-howards", "goad-f3"],
-      "stop": "city-mills"
+      "stop": "city-mills",
+      "goods": { "id": "howards", "question": "Where did the quinine come from?" }
     },
     "940": {
       "text": [

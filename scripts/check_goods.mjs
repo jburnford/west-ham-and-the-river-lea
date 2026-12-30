@@ -167,4 +167,48 @@ assert(
   labour.stops.some((s) => s.id === 'walkout' && s.text.at(-1).includes('about 1900')),
   'says what year is shown'
 );
+// What the quinine story says beside its chart, from the import figures and the firm's two stock lists.
+const howards = read('howards.json'),
+  bark = read('bark.json').rows,
+  cwt = (year) => bark.find((r) => r.year === year),
+  part = (year, origin) => (cwt(year).by_origin[origin] || 0) / cwt(year).total,
+  tells = (id, ...figures) => {
+    const words = howards.stops.find((s) => s.id === id);
+    for (const n of figures)
+      assert([...words.text, ...words.more].join(' ').includes(n.toLocaleString('en-GB')), `${id} gives ${n}`);
+  };
+assert(!bark.some((r) => r.year === 1870), '1870 is a gap');
+assert.deepEqual([cwt(1876).by_origin['Peru, Ecuador and Chile'], cwt(1883).by_origin.India], [6869, 6431]);
+const sale = howards.stops.find((s) => s.id === 'buyers').compare.rows.map((r) => r.value);
+// The sale list's other four lines bring these four to its printed total.
+assert.equal(
+  sale.reduce((a, b) => a + b, 27484 + 22905 + 2440 + 39780),
+  466093
+);
+tells('colombia', cwt(1881).by_origin.Colombia, cwt(1887).by_origin.Colombia);
+assert(Math.abs(cwt(1881).by_origin.Colombia / cwt(1880).by_origin.Colombia - 3) < 0.1);
+tells('flood', cwt(1877).by_origin.Ceylon, cwt(1886).by_origin.Ceylon);
+assert(Math.abs(part(1886, 'Ceylon') - 0.8) < 0.02);
+assert.deepEqual([cwt(1872).by_origin.Ceylon, cwt(1872).by_origin.India], [15, 15]);
+assert.equal(Math.max(...bark.map((r) => r.total)), cwt(1886).total);
+assert(
+  part(1873, 'Colombia') > 0.5 &&
+    part(1893, 'India') > part(1893, 'Ceylon') &&
+    part(1892, 'India') < part(1892, 'Ceylon')
+);
+assert(cwt(1895).total < cwt(1886).total / 4);
+tells('through', Math.round(cwt(1886).total / 20));
+const [weight, worth, bark1880] = howards.stops.find((s) => s.id === 'new-year').table.rows;
+assert.deepEqual(
+  weight.slice(1),
+  [179549, 282620].map((lb) => `${Math.round(lb / 2240)} tons`)
+);
+assert.deepEqual(worth.slice(1), ['£26,993', '£6,262']);
+assert.equal(Math.round((26993 * 240) / 179549), 36, bark1880[1]);
+assert.equal(Math.round(100 * (1 - (6262 * 240) / 282620 / 36)), 85);
+assert.equal(Math.round(100 * (1 - 14.5 / 96)), 85);
+// The epidemic of 1934-35: deaths above the usual number, inside and outside the epidemic districts.
+const more = 92556 - 33412 + (37175 - 26724);
+assert(more > 69000 && more < 70000, 'nearly 70,000 more deaths');
+assert.equal(Math.round(cwt(1886).by_origin.Ceylon / 2000), 57, 'about 5,700 tons');
 console.log(`Goods: ${stories} stories, ${rows.length} years of figures`);
