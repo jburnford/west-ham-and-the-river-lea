@@ -15,12 +15,15 @@ const words = (html) =>
     .replace(/\s+/g, ' ')
     .trim();
 assert.equal(new Set(STARTS.map((s) => s.id)).size, STARTS.length);
-assert.equal(home.split('<article class="start').length - 1, STARTS.length, 'a story is missing from a page');
+assert.equal(home.split('<article class="start ').length - 1, STARTS.length, 'a story is missing from a page');
 for (const start of STARTS) {
   const part = home.split(`id="start-${start.id}"`)[1]?.split('</article>')[0];
   assert.ok(part, `${start.id} is not on the home page`);
   assert.equal(words(part.match(/<h3>(.*?)<\/h3>/s)[1]), start.title);
-  assert.equal(words(part.match(/<p class="story">(.*?)<\/p>/s)[1]), start.text);
+  assert.equal(words(part.match(/<p class="story">(.*?)<\/p>/s)[1]), start.brief || start.text);
+  assert.equal(Boolean(start.at), Boolean(start.near), 'a marker needs both its place and a view of it');
+  if (start.group === 'Introductions') assert(JSON.parse(read(`goods/${start.id}.json`)).overview);
+  if (start.from) assert.equal(words(part.match(/<span class="from">(.*?)<\/span>/s)[1]), `Goes deeper from ${start.from}`);
   assert.equal(
     words(part.match(/<p class="facts-line">(.*?)<\/p>/s)[1]),
     [start.stops && `${start.stops} stops`, start.place].filter(Boolean).join(' · ')

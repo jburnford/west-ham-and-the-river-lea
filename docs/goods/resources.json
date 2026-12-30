@@ -971,7 +971,14 @@
      }
     ],
     "caption": "Sawn pine and fir from Sweden, Russia and Canada: £12.5 million in 1899"
-   }
+   },
+   "doors": [
+    {
+     "story": "imperial-sawmills",
+     "stop": "yard",
+     "label": "Deep dive: whose wood is this?"
+    }
+   ]
   },
   {
    "id": "quinine",
@@ -1913,14 +1920,24 @@
    ],
    "doors": [
     {
+     "story": "marsh",
+     "stop": "tide",
+     "label": "The other introduction: how did a marsh industrialize?"
+    },
+    {
      "story": "knight",
      "stop": "river",
-     "label": "The soap story"
+     "label": "Deep dive: soap"
     },
     {
      "story": "howards",
      "stop": "works",
-     "label": "The quinine story"
+     "label": "Deep dive: quinine"
+    },
+    {
+     "story": "imperial-sawmills",
+     "stop": "yard",
+     "label": "Deep dive: timber"
     }
    ]
   }

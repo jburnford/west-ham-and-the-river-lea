@@ -749,6 +749,12 @@ body:not(.is-ready) #starts,
 :is(.is-touring, .is-flood-view) #starts {
   visibility: hidden;
 }
+.is-town {
+  --tint: #a6cf8d;
+}
+.is-world {
+  --tint: #e9c176;
+}
 .is-tour {
   --tint: #dc7559;
 }
@@ -860,6 +866,11 @@ body.is-ready:not(.is-touring, .is-flood-view) .start.is-shown {
 #stories {
   display: grid;
   gap: 6px;
+}
+.stories-group {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
 }
 #stories button {
   display: flex;

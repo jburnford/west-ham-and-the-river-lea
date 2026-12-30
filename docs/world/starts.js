@@ -5,24 +5,37 @@
 import * as THREE from '../vendor/three/three.module.js';
 
 const at = (position, target, fov = 60) => ({ position, target, fov });
+// An introduction is about the whole place, so it has no marker (`at`) of its own. `brief` is for the small cards on the home page.
 export const STARTS = [
   {
-    id: 'tour',
-    kind: 'tour',
-    sort: 'Guided tour',
-    title: 'Twelve stops along the river',
-    text: 'Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.',
-    stops: 12,
-    place: 'Abbey Mills',
-    at: [-183, 52, -12],
-    near: at([70, 60, 90], [-40, 8, -20]),
-    picture: 'home/boulevard.webp',
-    href: 'world/?story=boulevard',
+    id: 'marsh',
+    kind: 'town',
+    group: 'Introductions',
+    sort: 'Introduction: the town',
+    title: 'How did a marsh industrialize?',
+    text: 'How mills, coal and cheap wet ground turned an Essex marsh into the factory district of London, and what it cost to live there.',
+    stops: 32,
+    picture: 'goods/marsh/arrival.webp',
+    href: 'world/?goods=marsh',
+  },
+  {
+    id: 'resources',
+    kind: 'world',
+    group: 'Introductions',
+    sort: 'Introduction: the world',
+    title: 'Where did West Ham end?',
+    text: 'The fields, grasslands, forests and mines that fed the town and its factories, and the people who lived there.',
+    stops: 29,
+    picture: 'goods/resources/arrival.webp',
+    href: 'world/?goods=resources',
   },
   {
     id: 'knight',
     kind: 'goods',
-    sort: 'A factory and the world',
+    group: 'Deep dives',
+    sort: 'Deep dive',
+    from: 'The world',
+    brief: 'Knight’s of Silvertown, and the grasslands and pine woods behind a bar of soap.',
     title: 'Where did the soap come from?',
     text: 'John Knight and Sons boiled soap beside the Thames at Silvertown. Follow the tallow, rosin and cotton seed in the yard back to the grasslands, pine woods and cotton fields they came from.',
     stops: 34,
@@ -35,7 +48,10 @@ export const STARTS = [
   {
     id: 'howards',
     kind: 'goods',
-    sort: 'A factory and the world',
+    group: 'Deep dives',
+    sort: 'Deep dive',
+    from: 'The world',
+    brief: 'Howards of Stratford, the forests of the Andes and the hills of Ceylon.',
     title: 'Where did the quinine come from?',
     text: 'Howards and Sons made quinine beside the Lea at Stratford. Follow the bark back to the forests of the Andes, the hills of Ceylon and the seeds that changed the trade, and see who paid when the price fell.',
     stops: 35,
@@ -46,9 +62,28 @@ export const STARTS = [
     href: 'world/?goods=howards',
   },
   {
+    id: 'imperial-sawmills',
+    kind: 'goods',
+    group: 'Deep dives',
+    sort: 'Deep dive',
+    from: 'The world',
+    brief: 'A stack of pine on Cook’s Road, and the Algonquin territory where it grew.',
+    title: 'Whose wood is this?',
+    text: 'In June 1891 a stack of pine from J. R. Booth’s mill at Ottawa was sold at Cook’s Road. Follow it back to the falls that cut it, the camps and rivers it came down, and the Algonquin territory where it grew.',
+    stops: 30,
+    place: 'Stratford Marsh',
+    at: [-1040, 42, -60],
+    near: at([-960, 60, 40], [-1080, 4, -90], 62),
+    picture: 'goods/imperial-sawmills/arrival.webp',
+    href: 'world/?goods=imperial-sawmills',
+  },
+  {
     id: 'labour',
     kind: 'people',
-    sort: 'Work and the vote',
+    group: 'Deep dives',
+    sort: 'Deep dive',
+    from: 'The town',
+    brief: 'Strikes, votes and a water famine, on the road to 1898.',
     title: 'How did working people win a council?',
     text: 'In November 1898 West Ham elected what is often called the first Labour council in Britain. Follow the match women, gas workers, dockers and voters behind it, through strikes, elections and a summer when the taps ran dry.',
     stops: 41,
@@ -59,8 +94,23 @@ export const STARTS = [
     href: 'world/?goods=labour',
   },
   {
+    id: 'tour',
+    kind: 'tour',
+    group: 'Look around',
+    sort: 'Guided tour',
+    title: 'Twelve stops along the river',
+    text: 'Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.',
+    stops: 12,
+    place: 'Abbey Mills',
+    at: [-183, 52, -12],
+    near: at([70, 60, 90], [-40, 8, -20]),
+    picture: 'home/boulevard.webp',
+    href: 'world/?story=boulevard',
+  },
+  {
     id: '1810',
     kind: 'time',
+    group: 'Look around',
     sort: 'Another time',
     title: 'The same landscape in 1810',
     text: 'Go back ninety years, before the railways, the sewer and the gasworks. Tide mills, calico grounds and open marsh stand where the factories will be.',
@@ -73,6 +123,9 @@ export const STARTS = [
 ];
 
 const ICONS = {
+  town: '<path d="M3 20h18M5 20V9l5 3V9l5 3V4h4v16"/>', // a works
+  world:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9"/>',
   tour: '<path d="M6 21V4m0 1h11l-3 4 3 4H6"/>',
   goods:
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9"/>',
@@ -115,6 +168,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
   const layer = make('div', { id: 'starts' });
   layer.setAttribute('aria-hidden', 'true'); // Explore offers the same stories to a screen reader
   host.append(layer);
+  let group = null; // Explore lists the introductions first, then the deep dives
   const items = STARTS.map((start) => {
     const note = make('small', { textContent: `${touch ? 'Tap' : 'Press'} to start` }),
       el = make(
@@ -130,9 +184,10 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
         make('span', { textContent: start.title })
       );
     button.addEventListener('click', () => open(item));
+    if (start.group !== group) list?.append(make('p', { className: 'stories-group', textContent: (group = start.group) }));
     list?.append(button); // a page kept from before this list has nowhere to put it
-    layer.append(el);
-    const item = { start, el, note, button, at: new THREE.Vector3(...start.at), size: {}, box: null };
+    if (start.at) layer.append(el);
+    const item = { start, el, note, button, at: start.at && new THREE.Vector3(...start.at), size: {}, box: null };
     return item;
   });
   const mark = () => {
@@ -144,6 +199,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
     }
   };
   mark();
+  const placed = items.filter((i) => i.at);
 
   /* ---------- The card: what the story is, and the way in ---------- */
   const card = make('section', { id: 'start', hidden: true });
@@ -197,7 +253,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
               enter(going ? 'Start again' : 'Start the story', 0, !going),
             ]
           : [make('a', { className: 'start-go', href: `../${start.href}`, textContent: 'Go to 1810' })]),
-        there
+        ...(start.near ? [there] : [])
       )
     );
     card.hidden = false;
@@ -253,8 +309,8 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
           .map((r) => [r.left - origin.left, r.top - origin.top, r.right - origin.left, r.bottom - origin.top]);
       }
       const taken = [];
-      for (const item of items) item.metres = item.at.distanceTo(camera.position);
-      for (const item of [...items].sort((a, b) => a.metres - b.metres)) {
+      for (const item of placed) item.metres = item.at.distanceTo(camera.position);
+      for (const item of [...placed].sort((a, b) => a.metres - b.metres)) {
         const { el } = item,
           near = item.metres < NEAR;
         if (near !== item.near) {
@@ -305,7 +361,7 @@ export function createStarts({ host, stage, list, avoid, begin, travel, onOpen, 
     },
     // The story whose start is close by, for the Enter key.
     nearest: () =>
-      (on && !away() && items.filter((i) => i.box && i.near).sort((a, b) => a.metres - b.metres)[0]) || null,
+      (on && !away() && placed.filter((i) => i.box && i.near).sort((a, b) => a.metres - b.metres)[0]) || null,
     reached(id, stop, stops) {
       progress.set(id, { stop, done: progress.get(id).done || stop === stops - 1 });
       mark();

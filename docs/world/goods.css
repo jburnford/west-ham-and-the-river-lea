@@ -214,6 +214,18 @@
   max-width: 100%;
   object-fit: contain;
 }
+#goods-plate iframe {
+  width: 100%;
+  max-width: 1280px;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  border: 0;
+}
+.goods-play {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: transparent;
+}
 /* A map of one place, or a chart of the years */
 :is(#goods-map, #goods-chart) {
   position: absolute;

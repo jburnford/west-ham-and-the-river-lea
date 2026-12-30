@@ -97,8 +97,12 @@ wear. They are not traced historical stockpiles, surveyed gateways or evidence
 that every mapped industrial parcel was entirely hard-surfaced. Precise gates,
 boundary walls, loading arrangements and paving need site-specific evidence.
 
-New Imperial Saw Mills (site 797) now has 72 larger timber stacks across its
-restored full yard. Deals and thinner boards have varied
+New Imperial Saw Mills (site 797) now has 256 timber stacks across its
+restored full yard. The waterside follows the engraving in the Timber Trades
+Journal of 23 February 1895, p. 300: logs piled along the water, two travelling
+steam cranes on rails, open barges, chained rafts, the name board and the arched
+roof of the iron mill. Evidence and estimates are in
+`data/maps/sawmill-wharf.json`; `docs/sawmill-yard.js` draws it. Deals and thinner boards have varied
 lengths, heights and widths, bearers beneath them, and crosswise spacers between
 layers. Rows align with the mapped mill ranges and leave working aisles and
 vacant positions. Their exact dimensions, contents and arrangement are modelling

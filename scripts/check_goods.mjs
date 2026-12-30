@@ -66,7 +66,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     }
     if (s.map && !s.map.all)
       for (const m of s.map.places || [s.map])
-        assert(story.places[m.place] && (!s.map.places || (m.goods && ['left', 'right', 'below'].includes(m.side))), `${s.id} map`);
+        assert(
+          story.places[m.place] && (!s.map.places || (m.goods && ['left', 'right', 'below'].includes(m.side))),
+          `${s.id} map`
+        );
   }
   if (story.overview && story.map) {
     assert(story.places[story.map.to]);
@@ -230,4 +233,58 @@ assert.equal(Math.round(100 * (1 - 14.5 / 96)), 85);
 const more = 92556 - 33412 + (37175 - 26724);
 assert(more > 69000 && more < 70000, 'nearly 70,000 more deaths');
 assert.equal(Math.round(cwt(1886).by_origin.Ceylon / 2000), 57, 'about 5,700 tons');
+{
+  // The timber story: what it says about shares and years, and its own sums about the stack in the yard.
+  const mill = read('imperial-sawmills.json'),
+    wood = read('sawn-softwood.json').rows,
+    loads = (year) => wood.find((r) => r.year === year),
+    share = (year, origin) => (loads(year).by_origin[origin] || 0) / loads(year).total,
+    canada = (year) => loads(year).by_origin.Canada,
+    most = (year) => Object.entries(loads(year).by_origin).sort((a, b) => b[1] - a[1])[0][0];
+  assert(share(1843, 'Canada') > 0.5 && share(1851, 'Canada') > 0.5);
+  assert(share(1860, 'Canada') > 0.45 && share(1860, 'Canada') < 0.5);
+  assert(canada(1866) > canada(1860) && canada(1860) > canada(1843));
+  assert(most(1871) === 'Sweden' && Math.abs(share(1871, 'Canada') - 0.25) < 0.02);
+  assert(Math.abs(canada(1871) / canada(1860) - 1) < 0.02);
+  assert(Math.abs(canada(1883) / canada(1860) - 1.7) < 0.02);
+  assert(Math.abs(canada(1891) / canada(1890) - 0.75) < 0.01);
+  assert(
+    wood.every((r) => r.year === 1891 || share(r.year, 'Canada') > share(1891, 'Canada')),
+    'lowest in 1891'
+  );
+  assert(
+    wood.every((r) => canada(r.year) <= canada(1897)),
+    'highest in 1897'
+  );
+  assert(most(1906) === 'Russia' && share(1906, 'Russia') > 1 / 3 && Math.abs(share(1906, 'Canada') - 0.2) < 0.02);
+  for (let y = 1873; y <= 1883; y++) if (loads(y)) assert(Math.abs(share(y, 'Canada') - 0.3) < 0.04, `${y}`);
+  assert.equal(1899 - 1843 + 1 - wood.filter((r) => r.year <= 1899).length, 8, 'eight years are missing');
+  // Nine lots: pieces, length in feet, and price a standard in pounds, as printed on 6 June 1891 (p. 713).
+  const lots = [
+      [600, 12, 7.25],
+      [619, 12, 7.25],
+      [600, 13, 7.25],
+      [700, 13, 7.5],
+      [700, 13, 7.25],
+      [700, 13, 7.25],
+      [700, 13, 7.25],
+      [700, 13, 7.25],
+      [683, 13, 7.25],
+    ],
+    feet = ([n, length]) => (n * length * 3 * 11) / 144;
+  const sum = (f) => lots.reduce((a, l) => a + f(l), 0);
+  assert.equal(
+    sum(([n]) => n),
+    6002
+  );
+  assert(Math.abs(sum(feet) - 17000) < 700 && Math.abs(sum(feet) * 12 - 206000) < 8000, 'cubic and board feet');
+  assert(Math.abs(sum((l) => (feet(l) / 165) * l[2]) - 750) < 40, 'about £750');
+  assert(Math.abs((sum(feet) * 12) / 14187 - 15) < 1, 'the champion load is a fifteenth of the stack');
+  assert(
+    mill.stops
+      .find((s) => s.id === 'stack')
+      .text.join(' ')
+      .includes('6,002')
+  );
+}
 console.log(`Goods: ${stories} stories, ${rows.length} years of figures`);

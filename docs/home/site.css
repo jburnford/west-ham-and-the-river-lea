@@ -39,22 +39,12 @@ section.wrap { padding-top: clamp(72px, 9vw, 112px); }
 .mode:hover { color: var(--title); border-color: var(--title); }
 
 /* ---------- opening: the haze of the picture is the page itself ---------- */
-.opening { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 0; }
+.opening { position: relative; min-height: min(68svh, 640px); display: flex; flex-direction: column; padding: 0; }
 .scene { position: absolute; inset: 0; overflow: hidden; }
 .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; opacity: var(--dim);
   -webkit-mask-image: linear-gradient(to bottom, transparent 2%, #000 34%), linear-gradient(to right, transparent 0, #0003 26%, #000 58%);
   mask-image: linear-gradient(to bottom, transparent 2%, #000 34%), linear-gradient(to right, transparent 0, #0003 26%, #000 58%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.route { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.route.case { stroke: var(--ground); stroke-width: 19; }
-.route.line { stroke: var(--london); stroke-width: 9; }
-.station circle { fill: var(--ground); stroke: var(--ring); stroke-width: 5; }
-.station rect { fill: var(--ground); }
-.station text { fill: var(--title); font: 700 25px 'Atkinson Next', Arial, sans-serif; }
-.station:hover circle, .station:focus-visible circle { fill: var(--ring); }
-.station:hover text { fill: var(--london); }
-.station:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .say { position: relative; z-index: 1; width: 100%; margin-top: clamp(20px, 7vh, 84px); padding-bottom: 48px; pointer-events: none; }
 .say > * { max-width: 560px; pointer-events: auto; }
 .say h1 { font-size: clamp(46px, 6vw, 84px); line-height: 1; letter-spacing: -0.02em; margin: 10px 0 20px; }
@@ -71,25 +61,37 @@ section.wrap { padding-top: clamp(72px, 9vw, 112px); }
 .start.is-tour { --tint: #dc7559; }
 .start.is-people { --tint: #a6cf8d; }
 .start.is-time { --tint: #a9d8ea; }
-.start .label { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
-.badge { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--tint); color: #0f1716; }
-.badge svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.start .picture { display: block; border-bottom: 7px solid var(--tint); }
-.start img { display: block; width: 100%; height: auto; object-fit: cover; opacity: var(--dim); background: var(--raised); }
-.start .picture img { aspect-ratio: 16 / 10; border-radius: 4px 4px 0 0; }
-.start a:hover img { opacity: 1; }
-.start h3 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.12; margin: 14px 0 12px; }
-.facts-line { margin: 14px 0 18px; font-size: 16px; font-weight: 700; color: var(--second); }
-.start .actions { margin: 0; }
-.feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 44px; align-items: center; margin-top: 44px; }
-.feature .label { margin-top: 0; }
-.ways { grid-column: 1 / -1; list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.ways a { display: block; text-decoration: none; font-size: 17px; line-height: 1.35; color: var(--body); }
-.ways a:hover b { text-decoration: underline; }
-.ways b { color: var(--title); }
-.ways img { aspect-ratio: 3 / 2; border-radius: 4px; margin-bottom: 10px; }
-.ways small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.3; color: var(--second); }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; margin-top: 72px; }
+.start.is-town { --tint: #a6cf8d; }
+.start.is-world { --tint: #e9c176; }
+:is(.start, .look) img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; opacity: var(--dim); background: var(--raised); }
+:is(.start, .look) a:hover img { opacity: 1; }
+.facts-line { font-weight: 700; color: var(--second); }
+/* The two introductions are the largest things on the page. */
+.intros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 36px; }
+.intro { display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; background: #0f1716; color: #e4e0d6; }
+.intro > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 24px 28px 30px; border-top: 7px solid var(--tint); }
+.intro .label { color: var(--tint); }
+.intro h3 { color: #fff; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 8px 0 12px; }
+.intro .facts-line { color: #c9c4b8; font-size: 16px; margin: 14px 0 18px; }
+.intro .go { margin-top: auto; }
+.intro .go:hover { border-color: #fff; }
+/* Deep dives are small and all alike, so that there is room for more. */
+.dives { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 32px; }
+.dive a { display: block; height: 100%; color: inherit; text-decoration: none; }
+.dive img { border-radius: 4px 4px 0 0; }
+.dive .picture { display: block; border-bottom: 5px solid var(--tint); margin-bottom: 12px; }
+.dive .from { font-size: 15px; color: var(--second); }
+.dive h3 { margin: 4px 0 8px; }
+.dive a:hover h3 { text-decoration: underline; }
+.dive .story { font-size: 16px; line-height: 1.4; }
+.dive .facts-line { font-size: 15px; margin-top: 8px; }
+.looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.look img { border-radius: 4px; margin-bottom: 14px; }
+.look h3 { margin-bottom: 8px; }
+.look p { font-size: 17px; }
+.look .facts-line { font-size: 15px; margin-top: 8px; }
+.look p:last-child { margin-top: 10px; }
+.visit { font-weight: 700; }
 
 /* ---------- the tour, as numbered cards ---------- */
 .stops { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
@@ -126,20 +128,23 @@ details p { padding: 4px 0 6px; }
 .foot > div { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
 
 @media (max-width: 900px) {
-  .scene svg { display: none; }
-  .scene { position: relative; inset: auto; flex: 1 0 auto; height: 62svh; margin-top: -30px; }
+  .scene { position: relative; inset: auto; flex: 1 0 auto; height: 30svh; margin-top: -30px; }
   .scene img { object-position: 60% 100%; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%); }
   .say { order: -1; margin-top: 14px; padding-bottom: 0; }
   .top { order: -2; }
   .top nav { order: 3; width: 100%; gap: 0 20px; }
-  .feature, .pair { grid-template-columns: minmax(0, 1fr); }
-  .feature .label { margin-top: 22px; }
-  .ways, .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intros { gap: 24px; }
+  .intro > div { padding: 18px 20px 24px; }
+  .dives, .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two, .notes { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .top nav a[href*='#']:not([href='#stories']) { display: none; }
-  .stops { grid-template-columns: minmax(0, 1fr); }
+  .top nav a[href$='#dives'] { display: none; }
+  .stops, .intros, .looks { grid-template-columns: minmax(0, 1fr); }
+  .dives { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dive a { display: grid; grid-template-columns: 118px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 16px; }
+  .dive .picture { grid-row: 1 / 5; border-bottom: 0; border-left: 5px solid var(--tint); margin: 0; }
+  .dive img { height: 100%; min-height: 110px; aspect-ratio: auto; border-radius: 0; }
   .howto, .howto tbody, .howto tr, .howto th, .howto td { display: block; width: auto; }
   .howto thead { position: absolute; left: -9999px; }
   .howto tr { border-top: 1px solid var(--rule); padding: 14px 0; }

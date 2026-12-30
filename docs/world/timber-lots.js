@@ -60,7 +60,7 @@ const drawSide = (g) => {
   rim(g, 512);
 };
 
-export async function layOutLots({ THREE, scene, invalidate }) {
+export default async function layOutLots({ THREE, scene, invalidate }) {
   const data = await (await fetchRetry(new URL('../data/sawmill-lots.json', import.meta.url).href)).json(),
     { length, thick, wide } = data.deal,
     shape = new THREE.BoxGeometry(length, thick, wide), // faces in order: two ends, top and bottom, two sides
@@ -79,9 +79,9 @@ export async function layOutLots({ THREE, scene, invalidate }) {
   for (const lot of data.lots) {
     const mesh = new THREE.InstancedMesh(shape, looks, lot.deals),
       pitch = wide + 0.022,
-      high = Math.ceil(lot.deals / data.dealsWide) * (thick + 0.004) - 0.03,
+      high = Math.floor(lot.deals / data.dealsWide) * (thick + 0.004) - 0.03,
       core = new THREE.Mesh(new THREE.BoxGeometry(length - 0.066, high, pitch * data.dealsWide - 0.036), shade);
-    // The dark between the deals, which also hides the ordinary stack that stands here.
+    // The dark between the deals, which also hides the ordinary stack that stands here. It stops at the last full course.
     core.position.set(lot.x, lot.ground + 0.23 + high / 2 - 0.02, lot.z);
     core.rotation.y = lot.angle;
     group.add(core);

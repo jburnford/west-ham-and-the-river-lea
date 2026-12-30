@@ -144,9 +144,13 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
     const lo = b.localBounds[0][axis],
       hi = b.localBounds[1][axis],
       bay = (hi - lo) / b.roofBays;
+    // Flat bands to a bay: two slopes, or enough of them to round an arched iron roof.
+    const bands = b.roof === 'arch' ? 12 : 2;
     const roofHeight = (p) => {
       const fraction = Math.min(0.999999, Math.max(0, (p[axis] - lo) / (hi - lo))) * b.roofBays;
-      return base + h + b.roofRise * (b.roof === 'lean' ? fraction % 1 : 1 - Math.abs(2 * (fraction % 1) - 1));
+      const across = 2 * (fraction % 1) - 1;
+      if (b.roof === 'arch') return base + h + b.roofRise * Math.sqrt(Math.max(0, 1 - across * across));
+      return base + h + b.roofRise * (b.roof === 'lean' ? fraction % 1 : 1 - Math.abs(across));
     };
     const components = b.renderPolygons || [{ outer: b.footprint, holes: [] }];
     for (const component of components) {
@@ -168,8 +172,8 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
             z = ring[(i + 1) % ring.length],
             length = Math.hypot(z[0] - a[0], z[1] - a[1]);
           const divisions = [0, 1];
-          for (let k = 0; k <= b.roofBays * 2; k++) {
-            const t = (lo + (k * bay) / 2 - a[axis]) / (z[axis] - a[axis]);
+          for (let k = 0; k <= b.roofBays * bands; k++) {
+            const t = (lo + (k * bay) / bands - a[axis]) / (z[axis] - a[axis]);
             // A works can ask for slivers of wall (metres) to be left out: they have no normal and shade black.
             const least = Math.max(1e-6, (data.leastWall ?? 0) / length);
             if (t > least && t < 1 - least) divisions.push(t);
@@ -357,11 +361,11 @@ export function factoryBuildings({ THREE, scene, materials: m, data, box, cylind
           );
         }
       }
-      for (let k = 0; k < b.roofBays * 2; k++)
+      for (let k = 0; k < b.roofBays * bands; k++)
         for (const indices of triangles) {
           let p = indices.map((i) => all[i]);
-          p = clip(p, axis, lo + (k * bay) / 2, true);
-          p = clip(p, axis, lo + ((k + 1) * bay) / 2, false);
+          p = clip(p, axis, lo + (k * bay) / bands, true);
+          p = clip(p, axis, lo + ((k + 1) * bay) / bands, false);
           const planeMaterial = b.roofGlazing && k % 2 === 1 ? m.window : roofMaterial;
           for (let j = 2; j < p.length; j++)
             tri(

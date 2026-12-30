@@ -7,6 +7,8 @@
       // Links made when the panorama was the front page still open the panorama.
       if (/[?&](flood|rivers|river-review|view|film|export|quality|terrainEpoch|mainLandscape)(=|&|$)/.test(location.search) || location.hash.startsWith('#chapter-'))
         location.replace('panorama.html' + location.search + location.hash);
+      // The twelve stops have a page of their own.
+      else if (/^#(tour$|stop-)/.test(location.hash)) location.replace('tour.html' + location.hash);
     </script>
     <title>West Ham and the River Lea</title>
     <meta name="description" content="Fly over, or walk through, industrial West Ham as it stood about 1900, and follow the stories that start there. A public history landscape by Jim Clifford." />
@@ -16,15 +18,15 @@
     <script src="home/mode.js"></script>
   </head>
   <body>
-    <a class="skip" href="#stories">Skip to the stories</a>
+    <a class="skip" href="#stories">Skip to the introductions</a>
     <main>
       <div class="opening">
         <header class="top wrap">
         <a class="me" href="https://jimclifford.ca/">Jim Clifford</a>
         <nav aria-label="Site">
-          <a href="#stories">Stories</a>
+          <a href="#stories">Introductions</a>
+          <a href="#dives">Deep dives</a>
           <a href="streets/">Find a street</a>
-          <a href="#around">Getting around</a>
           <a href="maps/">Historic maps</a>
           <a href="about.html">How do we know?</a>
         </nav>
@@ -35,96 +37,109 @@
             <source media="(max-width: 900px)" srcset="home/opening-tall.webp" />
             <img src="home/opening.webp" width="1920" height="1200" fetchpriority="high" alt="A reconstructed view over the Channelsea about 1900: barges on a muddy river, the sewer bridge, Abbey Mills Pumping Station, a row of houses and the West Ham gas holders." />
           </picture>
-          <svg viewBox="0 0 1920 1200" preserveAspectRatio="xMaxYMax slice" role="group" aria-label="Stops on the tour, marked on the view">
-            <path class="route case" d="M-20 1090H1040L1170 960H1476L1614 822V790L1720 684V400L1790 330H1950M1170 960V810L960 600H1380" /><path class="route line" d="M-20 1090H1040L1170 960H1476L1614 822V790L1720 684V400L1790 330H1950M1170 960V810L960 600H1380" />
-            <a class="station" href="#stop-three-mills"><rect x="680" y="1122" width="360" height="44" rx="4" /><circle cx="760" cy="1090" r="17" /><text x="694" y="1153">To Three Mills and Bromley</text></a>
-            <a class="station" href="#stop-coal"><rect x="1120" y="992" width="311" height="44" rx="4" /><circle cx="1170" cy="960" r="17" /><text x="1134" y="1023">Coal on the Channelsea</text></a>
-            <a class="station" href="#stop-boulevard"><rect x="1510" y="963" width="236" height="44" rx="4" /><circle cx="1476" cy="960" r="17" /><text x="1524" y="994">The sewer bridge</text></a>
-            <a class="station" href="#stop-pumping"><rect x="1040" y="626" width="174" height="44" rx="4" /><circle cx="960" cy="600" r="17" /><text x="1054" y="657">Abbey Mills</text></a>
-            <a class="station" href="#stop-abbey-lane"><rect x="1412" y="578" width="162" height="44" rx="4" /><circle cx="1380" cy="600" r="17" /><text x="1426" y="609">Abbey Lane</text></a>
-            <a class="station" href="#stop-mill"><rect x="1420" y="768" width="162" height="44" rx="4" /><circle cx="1614" cy="790" r="17" /><text x="1434" y="799">Abbey Mill</text></a>
-            <a class="station" href="#stop-soap"><rect x="1560" y="298" width="187" height="44" rx="4" /><circle cx="1790" cy="330" r="17" /><text x="1574" y="329">To Stratford</text></a>
-          </svg>
         </div>
         <div class="say wrap">
-          <p class="label">A landscape about 1900</p>
           <h1>West Ham and the River&nbsp;Lea</h1>
-          <p class="sub">Explore the rivers, factories and streets that kept London working.</p>
+          <p class="sub">A suburb the size of a city, about 1900: how people lived in it, and what the world sent to it.</p>
           <div class="actions">
-            <a class="go first" href="world/">Enter the landscape</a>
-            <a class="go" href="#stories">Choose a story</a>
+            <a class="go first" href="#stories">Start with an introduction</a>
+            <a class="go" href="world/">Enter the landscape</a>
           </div>
-          <p class="fine">Opens in your browser, on a phone or a computer. New to this sort of thing? <a href="#around">Here is how to get around</a>.</p>
         </div>
       </div>
 
       <section class="wrap" id="stories">
-        <h2>Stories start here</h2>
-        <p class="lead">Each of these begins at a place in the landscape. Start one from this page, or go exploring and look for the round markers as you come near.</p>
-        <article class="start feature is-goods" id="start-knight">
-          <a class="picture" href="world/?goods=knight" tabindex="-1" aria-hidden="true"><img src="goods/knight/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></a>
-          <div>
-            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9" /></svg></span>A factory and the world</p>
-            <h3>Where did the soap come from?</h3>
-            <p class="story">John Knight and Sons boiled soap beside the Thames at Silvertown. Follow the tallow, rosin and cotton seed in the yard back to the grasslands, pine woods and cotton fields they came from.</p>
-            <p class="facts-line">34 stops · Silvertown</p>
-            <a class="go first" href="world/?goods=knight">Start the story</a>
-          </div>
-          <ul class="ways">
-            <li><a href="world/?goods=knight&amp;stop=tallow"><img src="goods/knight/boiling-down.webp" width="1000" height="532" loading="lazy" alt="Men, boys and horses in a yard in front of a long rack of carcasses" /><b>Tallow</b> from Russia, the River Plate and Australia</a><small>The Queenslander, 1898, State Library of Queensland</small></li>
-            <li><a href="world/?goods=knight&amp;stop=resin"><img src="goods/knight/pine-box.webp" width="932" height="850" loading="lazy" alt="A man swings a long axe at the foot of a large pine" /><b>Rosin</b> from the pine woods of the American South</a><small>C. H. Herty, US Bureau of Forestry, 1903</small></li>
-            <li><a href="world/?goods=knight&amp;stop=seed"><img src="goods/knight/cotton-camels.webp" width="1000" height="608" loading="lazy" alt="Camels loaded with great round sacks of cotton outside a factory" /><b>Cotton seed</b> from Egypt</a><small>International Federation of Master Cotton Spinners, 1913</small></li>
-            <li><a href="world/?goods=knight&amp;stop=margarine"><img src="goods/knight/plan-glycerine.webp" width="800" height="310" loading="lazy" alt="Detail of an insurance plan showing two glycerine houses and an acid house" /><b>Margarine and dynamite</b> from the same fats</a><small>Insurance plan, 1900, British Library</small></li>
-          </ul>
-        </article>
-        <article class="start feature is-goods" id="start-howards">
-          <a class="picture" href="world/?goods=howards" tabindex="-1" aria-hidden="true"><img src="goods/howards/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></a>
-          <div>
-            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9" /></svg></span>A factory and the world</p>
-            <h3>Where did the quinine come from?</h3>
-            <p class="story">Howards and Sons made quinine beside the Lea at Stratford. Follow the bark back to the forests of the Andes, the hills of Ceylon and the seeds that changed the trade, and see who paid when the price fell.</p>
-            <p class="facts-line">35 stops · Stratford</p>
-            <a class="go first" href="world/?goods=howards">Start the story</a>
-          </div>
-          <ul class="ways">
-            <li><a href="world/?goods=howards&amp;stop=cutters"><img src="goods/howards/bark-forest-1849.webp" width="1035" height="721" loading="lazy" alt="People stripping bark beside a fallen tree in a mountain forest" /><b>Wild bark</b> from the forests of the Andes</a><small>H. A. Weddell, 1849</small></li>
-            <li><a href="world/?goods=howards&amp;stop=markham"><img src="goods/howards/nilgiri-planting.webp" width="1000" height="723" loading="lazy" alt="A group of men stand in front of hills planted in long rows" /><b>Seeds</b> carried to India and Ceylon</a><small>Wellcome Collection, CC BY 4.0</small></li>
-            <li><a href="world/?goods=howards&amp;stop=rush"><img src="goods/howards/tea-picker.webp" width="660" height="721" loading="lazy" alt="Drawing of a young woman picking tea beside two tall baskets" /><b>Debt, dying trees and tea</b> in Ceylon</a><small>John Ferguson, 1887</small></li>
-            <li><a href="world/?goods=howards&amp;stop=java"><img src="goods/howards/java-bark-1911.webp" width="1015" height="595" loading="lazy" alt="Workers sitting among cut trunks and baskets in a clearing" /><b>Manuel’s trees</b> in Java</a><small>J. Demmeni, 1911, KITLV</small></li>
-          </ul>
-        </article>
-        <article class="start feature is-people" id="start-labour">
-          <a class="picture" href="world/?goods=labour" tabindex="-1" aria-hidden="true"><img src="goods/labour/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></a>
-          <div>
-            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v8H4zM8 12V4h8v8M10.5 7.5h3M9 16h6" /></svg></span>Work and the vote</p>
-            <h3>How did working people win a council?</h3>
-            <p class="story">In November 1898 West Ham elected what is often called the first Labour council in Britain. Follow the match women, gas workers, dockers and voters behind it, through strikes, elections and a summer when the taps ran dry.</p>
-            <p class="facts-line">41 stops · Canning Town</p>
-            <a class="go first" href="world/?goods=labour">Start the story</a>
-          </div>
-          <ul class="ways">
-            <li><a href="world/?goods=labour&amp;stop=won"><img src="goods/labour/match-strike-committee-1888.webp" width="1200" height="856" loading="lazy" alt="Two rows of women in dark dresses around a desk" /><b>The match women</b> who walked out at Bow</a><small>Wellcome Collection, CC BY 4.0</small></li>
-            <li><a href="world/?goods=labour&amp;stop=custom-house"><img src="goods/labour/dock-strike-hands-up-1889.webp" width="1200" height="923" loading="lazy" alt="A huge crowd of men with raised hands" /><b>The dockers</b> and the great strike of 1889</a><small>Illustrated London News, 1889</small></li>
-            <li><a href="world/?goods=labour&amp;stop=settlement"><img src="goods/labour/looking-for-work-1892.webp" width="1105" height="1000" loading="lazy" alt="Men read a notice in a window, with a small girl beside them" /><b>Mansfield House</b> on Barking Road</a><small>Mansfield House, report for 1892</small></li>
-            <li><a href="world/?goods=labour&amp;stop=pitchers"><img src="goods/labour/water-famine-1898-women-at-cart.webp" width="1200" height="883" loading="lazy" alt="Women with jugs and pails crowd round a water cart" /><b>The water famine</b> before the election</a><small>Illustrated London News, 1898</small></li>
-          </ul>
-        </article>
-        <div class="pair">
-          <article class="start is-tour" id="start-tour">
-            <a class="picture" href="world/?story=boulevard" tabindex="-1" aria-hidden="true"><img src="home/boulevard.webp" width="1200" height="750" loading="lazy" alt="" /></a>
-            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m0 1h11l-3 4 3 4H6" /></svg></span>Guided tour</p>
-            <h3>Twelve stops along the river</h3>
-            <p class="story">Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.</p>
-            <p class="facts-line">12 stops · Abbey Mills</p>
-            <p class="actions"><a class="go first" href="world/?story=boulevard">Start the tour</a><a class="go" href="#tour">Read it here</a></p>
+        <h2>Start here</h2>
+        <p class="lead">There are two introductions, one to the town and one to the world that supplied it. Take either one first.</p>
+        <div class="intros">
+          <article class="start intro is-town" id="start-marsh">
+            <a class="picture" href="world/?goods=marsh" tabindex="-1" aria-hidden="true"><img src="goods/marsh/arrival.webp" width="1200" height="600" alt="" /></a>
+            <div>
+              <p class="label">The town</p>
+              <h3>How did a marsh industrialize?</h3>
+              <p class="story">How mills, coal and cheap wet ground turned an Essex marsh into the factory district of London, and what it cost to live there.</p>
+              <p class="facts-line">32 stops</p>
+              <a class="go first" href="world/?goods=marsh">Start here</a>
+            </div>
           </article>
-          <article class="start is-time" id="start-1810">
+          <article class="start intro is-world" id="start-resources">
+            <a class="picture" href="world/?goods=resources" tabindex="-1" aria-hidden="true"><img src="goods/resources/arrival.webp" width="1200" height="675" alt="" /></a>
+            <div>
+              <p class="label">The world</p>
+              <h3>Where did West Ham end?</h3>
+              <p class="story">The fields, grasslands, forests and mines that fed the town and its factories, and the people who lived there.</p>
+              <p class="facts-line">29 stops</p>
+              <a class="go first" href="world/?goods=resources">Start here</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="dives">
+        <h2>Deep dives</h2>
+        <p class="lead">These are longer stories, each about one firm or one struggle. You can start with any of them.</p>
+        <div class="dives">
+          <article class="start dive is-goods" id="start-knight">
+            <a href="world/?goods=knight">
+              <span class="picture"><img src="goods/knight/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></span>
+              <span class="from">Goes deeper from <b>The world</b></span>
+              <h3>Where did the soap come from?</h3>
+              <p class="story">Knight’s of Silvertown, and the grasslands and pine woods behind a bar of soap.</p>
+              <p class="facts-line">34 stops · Silvertown</p>
+            </a>
+          </article>
+          <article class="start dive is-goods" id="start-howards">
+            <a href="world/?goods=howards">
+              <span class="picture"><img src="goods/howards/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></span>
+              <span class="from">Goes deeper from <b>The world</b></span>
+              <h3>Where did the quinine come from?</h3>
+              <p class="story">Howards of Stratford, the forests of the Andes and the hills of Ceylon.</p>
+              <p class="facts-line">35 stops · Stratford</p>
+            </a>
+          </article>
+          <article class="start dive is-goods" id="start-imperial-sawmills">
+            <a href="world/?goods=imperial-sawmills">
+              <span class="picture"><img src="goods/imperial-sawmills/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></span>
+              <span class="from">Goes deeper from <b>The world</b></span>
+              <h3>Whose wood is this?</h3>
+              <p class="story">A stack of pine on Cook’s Road, and the Algonquin territory where it grew.</p>
+              <p class="facts-line">30 stops · Stratford Marsh</p>
+            </a>
+          </article>
+          <article class="start dive is-people" id="start-labour">
+            <a href="world/?goods=labour">
+              <span class="picture"><img src="goods/labour/arrival.webp" width="1200" height="675" loading="lazy" alt="" /></span>
+              <span class="from">Goes deeper from <b>The town</b></span>
+              <h3>How did working people win a council?</h3>
+              <p class="story">Strikes, votes and a water famine, on the road to 1898.</p>
+              <p class="facts-line">41 stops · Canning Town</p>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="look">
+        <h2>Look around for yourself</h2>
+        <div class="looks">
+          <article class="look">
+            <a class="picture" href="world/" tabindex="-1" aria-hidden="true"><img src="home/homes.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+            <h3>The landscape about 1900</h3>
+            <p>Fly or walk through the rivers, factories and streets. It opens in your browser, on a phone or a computer. <a href="#around">Here is how to get around</a>.</p>
+            <p><a class="visit" href="world/">Enter the landscape</a></p>
+          </article>
+          <article class="start look is-time" id="start-1810">
             <a class="picture" href="1810/" tabindex="-1" aria-hidden="true"><img src="home/1810.webp" width="1200" height="750" loading="lazy" alt="" /></a>
-            <p class="label"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 6.5V12l-4 2.5" /></svg></span>Another time</p>
             <h3>The same landscape in 1810</h3>
             <p class="story">Go back ninety years, before the railways, the sewer and the gasworks. Tide mills, calico grounds and open marsh stand where the factories will be.</p>
             <p class="facts-line">City Mills</p>
-            <p class="actions"><a class="go first" href="1810/">Go to 1810</a></p>
+            <p><a class="visit" href="1810/">Go to 1810</a></p>
+          </article>
+          <article class="start look is-tour" id="start-tour">
+            <a class="picture" href="world/?story=boulevard" tabindex="-1" aria-hidden="true"><img src="home/boulevard.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+            <h3>Twelve stops along the river</h3>
+            <p class="story">Begin on the sewer bridge above the Channelsea and follow the back rivers past Abbey Mills, the gasworks and Three Mills to Carpenters Road.</p>
+            <p class="facts-line">12 stops · Abbey Mills</p>
+            <p><a class="visit" href="world/?story=boulevard">Take the tour</a> or <a class="visit" href="tour.html">read it here</a></p>
           </article>
         </div>
       </section>
@@ -133,153 +148,6 @@
         <h2>Did your family live in West Ham?</h2>
         <p class="lead">Look up their street as it was about 1900: the shops and pubs, the houses, the cows and horses, the health of the street, and a view of it in the landscape. There are pages for more than 900 streets, from Stratford to Silvertown.</p>
         <p class="actions"><a class="go first" href="streets/">Find a street</a></p>
-      </section>
-
-      <section class="wrap" id="tour">
-        <h2>Twelve stops along the river</h2>
-        <p class="lead">Read them here, or let the guided tour take you to each one.</p>
-        <ol class="stops">
-          <li class="stop" id="stop-boulevard">
-            <a class="picture" href="world/?story=boulevard" tabindex="-1" aria-hidden="true"
-              ><img src="home/boulevard.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 1 · The sewer bridge</p>
-              <h3>Above the Channelsea: West Ham’s “Boulevard”</h3>
-              <p class="story">Looking around from this bridge, you can see the exact industrial landscape Terrett had in mind: the Abbey Mills Pumping Station, the West Ham and Bromley gasworks, chemical factories along the Channelsea, and soap works toward Bow Bridge.</p>
-              <audio controls preload="none" src="audio/boulevard.mp3" aria-label="Jim Clifford reads stop 1"></audio>
-              <details class="words">
-                <summary>Read the narration</summary>
-                <p>This reconstruction starts on top of the Northern Outfall Sewer, where it crosses the Channelsea River in West Ham around 1900. Built in the early 1860s as part of Joseph Bazalgette’s main drainage system for London, the sewer ran across these low marshes on a raised brick embankment higher than many of the neighbouring houses.</p>
-                <p>In 1902, J.J. Terrett, a local socialist politician, wrote a pamphlet responding to a series of articles in The Times that critiqued Britain’s first Labour municipal government in West Ham. To give readers geographical and social context for what the local council actually faced, Terrett explained that West Ham was “built in a vast marsh, a considerable portion of which is below high-water level, and is intersected by numerous tidal backwaters, on the banks of which factories of every description are erected.”</p>
-                <p>The Times had attacked the Labour council for extravagant spending, and Terrett turned that criticism right back on this embankment. He sarcastically characterized the walkway built on top of the Northern Outfall Sewer as “West Ham’s ‘boulevard’” and asked why The Times did not “severely censure the extravagance involved in this outlay.” He went on to say that the newspaper had missed an opportunity to draw a picture of a “working man, rolling in ill-gotten gains ... recreating himself by promenading along this embankment with a gasworks on his right, a sewage pumping station on his left, two chemical works behind him, and a soap factory in front.”</p>
-                <p>Looking around from this bridge, you can see the exact industrial landscape Terrett had in mind: the Abbey Mills Pumping Station, the West Ham and Bromley gasworks, chemical factories along the Channelsea, and soap works toward Bow Bridge. This was just one of the clusters of heavy industry that West Ham residents saw through their back windows or passed on their way to work. Smokestacks, gasometers, and polluted rivers were simply a fact of life.</p>
-              </details>
-              <a class="visit" href="world/?story=boulevard">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-pumping">
-            <a class="picture" href="world/?story=pumping" tabindex="-1" aria-hidden="true"
-              ><img src="home/pumping.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 2 · Abbey Mills</p>
-              <h3>Abbey Mills and London’s Sewage</h3>
-              <p class="story">Just west of the Channelsea sits the Abbey Mills Pumping Station, built to lift sewage from London’s low-level sewers up into the Northern Outfall Sewer.</p>
-              <a class="visit" href="world/?story=pumping">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-mill">
-            <a class="picture" href="world/?story=mill" tabindex="-1" aria-hidden="true"
-              ><img src="home/mill.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 3 · Abbey Mill</p>
-              <h3>Abbey Mill and the Former Calico Grounds</h3>
-              <p class="story">Just north of the Northern Outfall Sewer crossing stands Abbey Mill, a corn mill that points back to an earlier phase of the Lower Lea’s history.</p>
-              <a class="visit" href="world/?story=mill">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-coal">
-            <a class="picture" href="world/?story=coal" tabindex="-1" aria-hidden="true"
-              ><img src="home/coal.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 4 · The Channelsea</p>
-              <h3>Coal on the Channelsea</h3>
-              <p class="story">Coal barges carried cheap fuel up Bow Creek and deep into the Channelsea and the back rivers, supplying any riverside factory they could reach.</p>
-              <a class="visit" href="world/?story=coal">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-three-mills">
-            <a class="picture" href="world/?story=three-mills" tabindex="-1" aria-hidden="true"
-              ><img src="home/three-mills.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 5 · Three Mills</p>
-              <h3>Three Mills and the Flood Marker</h3>
-              <p class="story">Watermills began the industrial alteration of the Lower Lea on a small scale by harnessing tidal energy during the early Middle Ages. A stone marker near the mills, not shown here, records the floods of 1897, 1904 and 1928.</p>
-              <a class="visit" href="world/?story=three-mills">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-bromley">
-            <a class="picture" href="world/?story=bromley" tabindex="-1" aria-hidden="true"
-              ><img src="home/bromley.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 6 · Bromley-by-Bow</p>
-              <h3>Bromley-by-Bow Gasworks and Mill Meads</h3>
-              <p class="story">On the Ordnance Survey maps of the 1890s, the Bromley Gasworks was the largest addition to the Lower Lea. It was also the last significant industrial site constructed along the river, but it could not compete with the huge Beckton works on the Thames, where ships unloaded coal directly.</p>
-              <a class="visit" href="world/?story=bromley">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-abbey-lane">
-            <a class="picture" href="world/?story=abbey-lane" tabindex="-1" aria-hidden="true"
-              ><img src="home/abbey-lane.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 7 · Abbey Lane</p>
-              <h3>West Ham Gasworks and Abbey Lane</h3>
-              <p class="story">Right beside the West Ham Gasworks stand four pairs of semi-detached houses on Abbey Lane, numbers 116 to 130, built in 1865. They capture how closely housing and heavy industry grew together as West Ham expanded during the nineteenth century.</p>
-              <a class="visit" href="world/?story=abbey-lane">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-soap">
-            <a class="picture" href="world/?story=soap" tabindex="-1" aria-hidden="true"
-              ><img src="home/soap.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 8 · Bow Bridge</p>
-              <h3>Bow Bridge and the East London Soap Works</h3>
-              <p class="story">By the 1890s, factories packed both sides of the river here and along Sugar House Lane: soap works, bone and chemical works, rice-starch factories, matchworks, timber sawmills, and iron foundries.</p>
-              <a class="visit" href="world/?story=soap">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-city-mills">
-            <a class="picture" href="world/?story=city-mills" tabindex="-1" aria-hidden="true"
-              ><img src="home/city-mills.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 9 · Stratford High Street</p>
-              <h3>City Mills, Howards and Sons, and Stratford High Street</h3>
-              <p class="story">This corridor shows both the advantages and the hazards of building heavy industry across a braided wetland.</p>
-              <a class="visit" href="world/?story=city-mills">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-back-rivers">
-            <a class="picture" href="world/?story=back-rivers" tabindex="-1" aria-hidden="true"
-              ><img src="home/back-rivers.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 10 · Stratford Marsh</p>
-              <h3>Stratford Marsh and the Back Rivers</h3>
-              <p class="story">North of Stratford High Street lies Stratford Marsh, crossed by the Channelsea, Waterworks, City Mill, and Pudding Mill Rivers.</p>
-              <a class="visit" href="world/?story=back-rivers">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-railway">
-            <a class="picture" href="world/?story=railway" tabindex="-1" aria-hidden="true"
-              ><img src="home/railway.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 11 · The northern streets</p>
-              <h3>The Great Eastern Railway and the Northern Streets</h3>
-              <p class="story">Manufacturing in West Ham was older than the railway, which opened from Mile End through Stratford in 1839 and reached Shoreditch in 1840. The railway sped up the transformation of the valley.</p>
-              <a class="visit" href="world/?story=railway">See this place in the landscape</a>
-            </div>
-          </li>
-          <li class="stop" id="stop-carpenters-road">
-            <a class="picture" href="world/?story=carpenters-road" tabindex="-1" aria-hidden="true"
-              ><img src="home/carpenters-road.webp" width="1200" height="750" loading="lazy" alt=""
-            /></a>
-            <div>
-              <p class="label">Stop 12 · Carpenters Road</p>
-              <h3>Carpenters Road, Temple Mills, and the 2012 Olympic Park</h3>
-              <p class="story">At the northern edge of this landscape, around Carpenters Road and Temple Mills, the marshland served as West Ham’s periphery for brickyards, piggeries, and municipal waste.</p>
-              <a class="visit" href="world/?story=carpenters-road">See this place in the landscape</a>
-            </div>
-          </li>
-        </ol>
       </section>
 
       <section class="wrap" id="around">

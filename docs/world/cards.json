@@ -1,6 +1,7 @@
 {
   "sources": {
     "ttj-1882": ["Timber Trades Journal, 13 May 1882, p. 299", null],
+    "ttj-1895": ["Timber Trades Journal, 23 February 1895, pp. 299 and 300", null],
     "moh1893": [
       "Annual Report of the Medical Officer of Health, West Ham, for 1893 (Wellcome Collection)",
       "https://wellcomecollection.org/works/dux97urx"
@@ -1246,9 +1247,10 @@
     },
     "797": {
       "text": [
-        "The Imperial Saw Mills Company was registered in 1882 to take over a mill already working here. Sawing went on until 1964. The insurance plan of 1893 shows a three-storey sawmill, a veneer store and steam engines, with stacked timber covering almost all the ground around them and a steam crane at the wharf."
+        "The Imperial Saw Mills Company was registered in 1882 to take over a mill already working here. Sawing went on until 1964. The insurance plan of 1893 shows a three-storey sawmill, a veneer store and steam engines, with stacked timber covering almost all the ground around them and a steam crane at the wharf. A view of 1895 shows walls of logs along the water, travelling cranes on rails and a line of barges."
       ],
-      "sources": ["ttj-1882", "vch", "directories", "goad-f2"]
+      "sources": ["ttj-1882", "ttj-1895", "vch", "directories", "goad-f2"],
+      "goods": { "id": "imperial-sawmills", "question": "Where was the timber cut?" }
     },
     "789": {
       "text": [

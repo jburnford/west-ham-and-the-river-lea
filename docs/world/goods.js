@@ -34,7 +34,9 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
   await styles();
   let story = null,
     stop = -1,
-    lines = null;
+    lines = null,
+    dressed = null,
+    scenery = null; // a model of the story's own, standing in the yard while it is open
 
   /* ---------- The panel ---------- */
   const panel = make('section', { id: 'goods', hidden: true });
@@ -160,11 +162,24 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
   function showPlate(wanted) {
     plate.hidden = !wanted;
     if (!wanted) return plate.replaceChildren();
-    const { file, caption, credit, alt } = wanted;
-    plate.replaceChildren(
-      make('img', { src: new URL(`../goods/${story.id}/${file}`, import.meta.url).href, alt }),
-      make('figcaption', { textContent: `${caption} ${credit}.` })
-    );
+    const { file, caption, credit, alt, video } = wanted;
+    const still = make('img', { src: new URL(`../goods/${story.id}/${file}`, import.meta.url).href, alt });
+    const play = video && make('button', { type: 'button', className: 'goods-play', textContent: video.button });
+    // Nothing is fetched from the video's own site until the reader asks for it.
+    play?.addEventListener('click', () => {
+      const frame = make('iframe', {
+        src: `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`,
+        title: video.title,
+        allow: 'autoplay; encrypted-media; fullscreen; gyroscope; accelerometer; xr-spatial-tracking',
+        allowFullscreen: true,
+        referrerPolicy: 'strict-origin-when-cross-origin',
+      });
+      still.replaceWith(frame);
+      play.remove();
+      plate.querySelector('figcaption').textContent = `${video.title}.`;
+      frame.focus();
+    });
+    plate.replaceChildren(still, ...(play ? [play] : []), make('figcaption', { textContent: `${caption} ${credit}.` }));
     document.body.classList.add('has-goods-map');
   }
   function visit(n, focus = true) {
@@ -184,7 +199,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       sourceList(now.sources)
     );
     text.replaceChildren(
-      make('p', { id: 'goods-stop', textContent: `${now.chapter} · ${stop + 1} of ${story.stops.length}` }),
+      make('p', { id: 'goods-stop', textContent: `${story.overview ? 'Introduction' : 'Deep dive'} · ${stop + 1} of ${story.stops.length} · ${now.chapter}` }),
       make('h1', { id: 'goods-title', textContent: now.title }),
       scopes,
       ...((now.chart || now.map || now.doors) && !now.map?.all ? [make('div', { id: 'goods-note' })] : []),
@@ -461,8 +476,16 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       );
       spot.replaceChildren();
       const each = many.map((m) => ({ ...m, spot: at(places[m.place]) }));
-      for (const { spot: [x, y] } of each) svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}` }, spot);
-      for (const { place, goods, side, spot: [x, y] } of each) {
+      for (const {
+        spot: [x, y],
+      } of each)
+        svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}` }, spot);
+      for (const {
+        place,
+        goods,
+        side,
+        spot: [x, y],
+      } of each) {
         svg('circle', { cx: x, cy: y, r: goods ? 7 : 9 }, spot);
         // The name goes to the left, unless London or the edge of the map is there.
         const right = side ? side !== 'left' : x < 280 || (x > lx && x - lx < 120 && Math.abs(y - ly) < 60),
@@ -508,17 +531,21 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     function draw() {
       const { clientWidth: W, clientHeight: H } = box;
       if (!W || !H) return;
-      const [left, top, bottom] = [54, 8, 24],
+      const [left, top, bottom] = [rows.some((r) => r.total >= 1e6) ? 74 : 54, 8, 24],
         first = rows[0].year,
         slot = (W - left) / (rows.at(-1).year - first + 1),
         wide = Math.min(24, Math.max(2, slot - (slot > 6 ? 2 : 0.6))),
-        most = Math.ceil(Math.max(...rows.map((r) => r.total)) / 20000) * 20000,
+        highest = Math.max(...rows.map((r) => r.total)),
+        // A round step that gives five to ten lines, or half as many where there is little height.
+        power = 10 ** Math.floor(Math.log10(highest / 5)),
+        rise = [1, 2, 5, 10].map((n) => n * power).find((n) => highest / n <= 10),
+        most = Math.ceil(highest / rise) * rise,
         px = (n) => (n / most) * (H - top - bottom),
         x = (year) => left + (year - first) * slot,
         base = H - bottom,
         drawing = svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
       const band = svg('rect', { class: 'goods-band', y: top, height: base - top, width: Math.max(slot, 5) }, drawing);
-      for (let n = 0; n <= most; n += H < 200 ? 40000 : 20000) {
+      for (let n = 0; n <= most; n += H < 200 ? rise * 2 : rise) {
         svg('line', { class: 'goods-grid', x1: left, x2: W, y1: base - px(n), y2: base - px(n) }, drawing);
         svg('text', { x: left - 7, y: base - px(n) + 4, 'text-anchor': 'end' }, drawing, count(n));
       }
@@ -681,9 +708,33 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     engine()?.invalidate();
   }
 
+  /* ---------- Things that stand in the yard only while the story is open ---------- */
+  async function dress() {
+    const wanted = story?.scenery,
+      e = engine();
+    if (!wanted || !e || panel.hidden || (scenery && dressed === e)) return;
+    dressed = e; // a rebuilt picture needs its scenery again
+    const mine = (scenery = { dispose() {} });
+    try {
+      const made = await (await import(`./${wanted}.js`)).default(e);
+      if (scenery === mine) scenery = made;
+      else made.dispose();
+    } catch (error) {
+      if (scenery === mine) scenery = null;
+      console.warn('Scenery not loaded:', error); // the story is told without it
+    }
+  }
+  function undress() {
+    scenery?.dispose();
+    scenery = null;
+  }
+
   /* ---------- Opening and leaving ---------- */
   async function open(id, at) {
-    if (story?.id !== id) story = await json(`${id}.json`);
+    if (story?.id !== id) {
+      story = await json(`${id}.json`);
+      undress();
+    }
     jump.replaceChildren();
     story.stops.forEach((s, i) => {
       if (jump.lastChild?.label !== s.chapter) jump.append(make('optgroup', { label: s.chapter }));
@@ -699,6 +750,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
             story.stops.findIndex((s) => s.id === at)
           )
     );
+    dress();
   }
   function close() {
     if (panel.hidden) return;
@@ -711,6 +763,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     hideDrawings();
     showPlate(null);
     drawLines(null);
+    undress();
     labels()?.only(null);
     document.body.classList.remove('is-touring', 'has-goods');
     const address = new URL(location.href);
@@ -736,6 +789,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       if (panel.hidden) return;
       drawLines(story.stops[stop].lines);
       names();
+      dress();
     },
   };
 }
