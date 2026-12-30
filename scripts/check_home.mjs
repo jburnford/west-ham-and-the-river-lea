@@ -21,7 +21,7 @@ STORIES.forEach((story, i) => {
   }
   assert.ok(existsSync(new URL(`home/${story.id}.webp`, docs)), `${story.id} has no picture`);
 });
-for (const page of ['index.html', 'tour.html', 'about.html'])
+for (const page of ['index.html', 'tour.html', 'about.html', 'project.html'])
   for (const [, link] of read(page).matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
     if (/^https?:/.test(link)) continue;
     const [path, id] = link.split('#');
