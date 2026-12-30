@@ -11,6 +11,7 @@
   src: url(../fonts/atkinson-next-bold.woff2) format('woff2');
 }
 :root {
+  color-scheme: dark; /* scrollbars and lists to match the panels */
   --ink: #0f1716;
   --parchment: #f2ede1;
   --amber: #e9c176;
@@ -156,6 +157,8 @@ button[aria-pressed='true'] {
   top: max(12px, env(safe-area-inset-top));
   right: var(--edge);
   width: 270px;
+  max-height: calc(100dvh - 90px); /* clear of the buttons at the foot */
+  overflow: auto;
   background: var(--glass);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -696,6 +699,7 @@ body:not(.is-ready) #labels {
   }
   .panel {
     width: min(270px, calc(100vw - 28px));
+    max-height: calc(100dvh - 158px);
   }
   .panel:not([open]) {
     width: auto;
@@ -713,12 +717,6 @@ body:not(.is-ready) #labels {
   }
   .flood-panel button {
     min-height: 44px;
-  }
-}
-@media (max-height: 520px) {
-  .panel {
-    max-height: calc(100dvh - 90px);
-    overflow: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
