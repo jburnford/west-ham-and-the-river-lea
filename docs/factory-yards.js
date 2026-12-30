@@ -330,7 +330,7 @@ export function factoryYards({ THREE, scene, materials: m, data, level, box, cyl
     timberStacks = 0;
   for (const site of yards.sites)
     for (const item of site.stock) {
-      if (PIECES[item.kind]) {
+      if (PIECES[item.kind] || item.kind === 'logs') {
         stocks++;
         timberStacks++;
         continue;

@@ -7,7 +7,7 @@ from shapely.geometry import Polygon,LineString,Point
 from shapely.affinity import rotate,translate
 from shapely.geometry import box
 from shapely import STRtree,prepare,intersects
-from shapely.ops import unary_union,nearest_points
+from shapely.ops import unary_union,nearest_points,linemerge
 from abbey_support import station_footprints
 from victoria_stone_grid import build_victoria_stone_grid
 
@@ -26,18 +26,69 @@ def sawmill_clear(wharf,water,buildings,tracks):
         margin=(rule['stovesClearMetres'] if b['id']==wharf['kilns']['buildingId'] else
                 rule['otherBuildingsClearMetres'] if b['siteId']!=797 or not b['id'].startswith('imperial') else rule['millClearMetres'])
         clear.append(shape.buffer(margin))
-    crane=Point(wharf['crane']['x'],wharf['crane']['z']);edge=nearest_points(crane,water)[1]
+    crane=Point(wharf['craneSpace1893']['x'],wharf['craneSpace1893']['z']);edge=nearest_points(crane,water)[1]
     clear.append(LineString([crane,edge]).buffer(rule['craneClearMetres']))
     clear+=[LineString(t['points']).buffer(rule['trackClearMetres']) for t in tracks]
     return unary_union(clear)
 
-def sawmill_stock(free,clear,wharf):
+def wharf_edge(water,parcel):
+    """The water's edge along the yard, from the road bridge northward."""
+    edge=water.boundary.intersection(parcel.buffer(3))
+    lines=[g for g in getattr(edge,'geoms',[edge]) if g.length>1]
+    quay=linemerge(lines) if len(lines)>1 else lines[0]
+    if quay.geom_type!='LineString':quay=max(quay.geoms,key=lambda g:g.length)
+    if quay.coords[0][1]<quay.coords[-1][1]:quay=LineString(list(quay.coords)[::-1])
+    return quay
+
+def beside(quay,water,along,half):
+    """Middle, direction along the wharf and direction over the water of a stretch of the wharf."""
+    a,c=quay.interpolate(along-half),quay.interpolate(along+half)
+    dx,dz=c.x-a.x,c.y-a.y;n=math.hypot(dx,dz);dx/=n;dz/=n
+    side=(-dz,dx);mid=((a.x+c.x)/2,(a.y+c.y)/2)
+    if not water.contains(Point(mid[0]+side[0]*4,mid[1]+side[1]*4)):side=(dz,-dx)
+    return mid,(dx,dz),side
+
+def crane_road(wharf,water,parcel):
+    """Rails along the wharf for the travelling cranes (view of 1895)."""
+    quay=wharf_edge(water,parcel);points=[]
+    for k in range(21):
+        mid,_,side=beside(quay,water,3+k*(quay.length-6)/20,2)
+        points.append([round(mid[i]-side[i]*wharf['waterside']['railFromEdge'],3) for i in (0,1)])
+    return points
+
+def log_stacks(free,clear,wharf,water,parcel):
+    """Tall stacks of logs in rows along the water, end on and lengthwise by turns (view of 1895)."""
+    quay=wharf_edge(water,parcel);w=wharf['waterside'];safe=free.buffer(-.6).difference(clear);rng=random.Random(18950223);out=[]
+    for row in range(w['logRows']):
+        near=w['logsFromEdge']+row*(w['logRowDepth']+1.6);along=4;ends=row==0
+        while along<quay.length-4:
+            log=round(rng.uniform(.45,.72),2);wide=rng.uniform(6,9) if ends else rng.uniform(5.6,6.8);deep=rng.uniform(5.2,6.2) if ends else rng.uniform(4.2,5.4)
+            across=max(6,round((wide if ends else deep)/(log+.02)));size=across*(log+.02)
+            if ends:wide=size
+            else:deep=size
+            if along+wide/2>quay.length-3:break
+            mid,(dx,dz),side=beside(quay,water,along+wide/2,wide/2)
+            x,z=[mid[i]-side[i]*(near+deep/2) for i in (0,1)]
+            spot=translate(rotate(box(-wide/2,-deep/2,wide/2,deep/2),math.degrees(math.atan2(dz,dx)),origin=(0,0)),x,z)
+            if not safe.covers(spot) or any(spot.distance(Polygon(o['footprint']))<.7 for o in out):along+=.5;continue
+            way=side if ends else (dx,dz)
+            out.append({'x':round(x,3),'z':round(z,3),'kind':'logs','lay':'ends' if ends else 'sides','log':log,'across':across,
+              'high':max(4,round(rng.uniform(3.4,5.1)/log)),'angle':round(-math.atan2(way[1],way[0]),4),'length':round(deep if ends else wide,2),
+              'width':round(size,3),'height':0,'shade':rng.randrange(3),'footprint':[[round(v,3) for v in p] for p in spot.exterior.coords]})
+            out[-1]['height']=round(out[-1]['high']*log,2);along+=wide+rng.uniform(.8,1.3);ends=rng.random()<.5 if len(out)>2 else not ends
+    for n,(x,z) in enumerate(w['looseLogs']):
+        a=math.radians(-28);spot=translate(rotate(box(-2.4,-.75,2.4,.75),math.degrees(-a),origin=(0,0)),x,z)
+        out.append({'x':x,'z':z,'kind':'logs','lay':'loose','log':.72,'across':2,'high':2-n%2,'angle':round(a,4),'length':4.8,'width':1.5,'height':1.44,'shade':n%3,
+          'footprint':[[round(v,3) for v in p] for p in spot.exterior.coords]})
+    return out
+
+def sawmill_stock(free,clear,wharf,logs):
     """Close rows of stacks, ends to the alleys, over the ground hatched as timber on the 1893 plan.
 
     Rows follow the yard tramways. In each row the stacks stand side by side with an alley a man can pass;
-    every second gap between rows is wide enough to work in. Nine stacks by the crane hold the lots of June 1891.
+    every second gap between rows is wide enough to work in. Nine stacks close together hold the lots of June 1891.
     """
-    angle=36.5;safe=free.buffer(-1).difference(clear)
+    angle=36.5;safe=free.buffer(-1).difference(clear).difference(unary_union([Polygon(o['footprint']) for o in logs]).buffer(1.1))
     local=rotate(safe,-angle,origin=(0,0));xmin,zmin,xmax,zmax=local.bounds
     rng=random.Random(7971900);objects=[]
     depth,row,z=5.2,0,math.floor(zmin)
@@ -57,45 +108,44 @@ def sawmill_stock(free,clear,wharf):
               'length':length,'width':round(width,3),'height':round(height,2),'shade':rng.randrange(4),
               'footprint':[[round(v,3) for v in p] for p in spot.exterior.coords]})
         row+=1;z+=depth+(1.0 if row%2 else 3.2)
-    crane=Point(wharf['crane']['x'],wharf['crane']['z']);lots=wharf['booth']
+    crane=Point(wharf['craneSpace1893']['x'],wharf['craneSpace1893']['z']);lots=wharf['booth']
     roomy=[o for o in objects if o['width']>=round(lots['dealsWide']*(DEAL[0]+.02),3) and o['length']>=3.81]
-    near=sorted(roomy,key=lambda o:Point(o['x'],o['z']).distance(crane))[:len(lots['lots'])]
+    # The nine stand together: the closest group of stacks, counting the walk from the crane a third as much.
+    apart=lambda a,b:math.hypot(a['x']-b['x'],a['z']-b['z'])
+    groups=[sorted(roomy,key=lambda o:apart(o,c))[:len(lots['lots'])] for c in roomy]
+    near=min(groups,key=lambda g:sum(apart(g[0],o) for o in g)/len(g)+Point(g[0]['x'],g[0]['z']).distance(crane)/3)
+    near.sort(key=lambda o:Point(o['x'],o['z']).distance(crane))
     for n,(o,deals) in enumerate(zip(near,lots['lots'])):
         width=lots['dealsWide']*(DEAL[0]+.02);courses=math.ceil(deals/lots['dealsWide'])
-        o.update(kind='deals',length=3.81,width=round(width,3),height=round(courses*(DEAL[1]+.0035),2),shade=1,lot=n+1,deals=deals)
+        o.update(kind='deals',length=3.81,width=round(width,3),height=round((deals//lots['dealsWide'])*(DEAL[1]+.0035),2),shade=1,lot=n+1,deals=deals)
         spot=translate(rotate(box(-width/2,-3.81/2,width/2,3.81/2),angle,origin=(0,0)),o['x'],o['z'])
         o['footprint']=[[round(v,3) for v in p] for p in spot.exterior.coords]
     return objects
 
-def wharf_barges(wharf,water,parcel):
-    """Boats lying along the wharf: 'along' metres from the road bridge end of the quay, 'offset' from it."""
-    edge=water.boundary.intersection(parcel.buffer(3))
-    lines=[g for g in getattr(edge,'geoms',[edge]) if g.length>1]
-    from shapely.ops import linemerge
-    quay=linemerge(lines) if len(lines)>1 else lines[0]
-    if quay.geom_type!='LineString':quay=max(quay.geoms,key=lambda g:g.length)
-    if quay.coords[0][1]<quay.coords[-1][1]:quay=LineString(list(quay.coords)[::-1])
-    form=wharf['bargeForm'];out=[]
-    for b in wharf['barges']:
-        half=form['length']/2
-        a,c=quay.interpolate(b['along']-half),quay.interpolate(b['along']+half)
-        dx,dz=c.x-a.x,c.y-a.y;n=math.hypot(dx,dz);dx/=n;dz/=n
-        side=(-dz,dx)
-        mid=((a.x+c.x)/2,(a.y+c.y)/2)
-        if not water.contains(Point(mid[0]+side[0]*4,mid[1]+side[1]*4)):side=(dz,-dx)
-        # Slide out until the whole hull lies clear of the bank.
-        for step in range(60):
-            off=b['offset']+step*.1;x,z=mid[0]+side[0]*off,mid[1]+side[1]*off
-            hull=translate(rotate(box(-half,-form['width']/2,half,form['width']/2),math.degrees(math.atan2(dz,dx)),origin=(0,0)),x,z)
-            if water.buffer(.05).covers(hull):break
-        else:raise AssertionError(('barge does not fit the channel',b))
-        out.append({'x':round(x,3),'z':round(z,3),'angle':round(-math.atan2(dz,dx),4),'laden':b['laden']})
-    return out
+def moored(quay,water,item,length,width):
+    """A boat or raft lying along the wharf: 'along' metres from the road bridge, its middle at least 'offset' from the edge."""
+    half=length/2;mid,(dx,dz),side=beside(quay,water,item['along'],half)
+    for step in range(120):
+        off=item['offset']+(step//2+1)*.1*(-1 if step%2 else 1)*(step>0)
+        x,z=mid[0]+side[0]*off,mid[1]+side[1]*off
+        hull=translate(rotate(box(-half,-width/2,half,width/2),math.degrees(math.atan2(dz,dx)),origin=(0,0)),x,z)
+        if water.buffer(.05).covers(hull):return {'x':round(x,3),'z':round(z,3),'angle':round(-math.atan2(dz,dx),4)}
+    raise AssertionError(('does not fit the channel',item))
 
-def crane_heading(wharf,water):
-    """Jib turned over the nearest water (interpretation: the plan gives no direction)."""
-    crane=Point(wharf['crane']['x'],wharf['crane']['z']);edge=nearest_points(crane,water)[1]
-    return round(-math.atan2(edge.y-crane.y,edge.x-crane.x),4)
+def waterside(wharf,water,parcel):
+    quay=wharf_edge(water,parcel);w=wharf['waterside'];form=wharf['bargeForm'];cranes=[]
+    for c in w['cranes']:
+        mid,(dx,dz),side=beside(quay,water,c['along'],2)
+        cranes.append({**w['craneForm'],'x':round(mid[0]-side[0]*w['railFromEdge'],3),'z':round(mid[1]-side[1]*w['railFromEdge'],3),
+          'heading':round(-math.atan2(side[1],side[0]),4),'road':round(-math.atan2(dz,dx),4),'house':c['house']})
+    return {'cranes':cranes,'barges':[{**moored(quay,water,b,form['length'],form['width']),'load':b['load']} for b in wharf['barges']],
+      'rafts':[{**moored(quay,water,f,w['raftForm']['length'],f['logs']*(w['raftForm']['log']+.03)),'logs':f['logs']} for f in w['rafts']],'raftForm':w['raftForm']}
+
+def name_board(wharf,factories):
+    """The board stands over the river end of its building, facing the bridge."""
+    spec=wharf['nameBoard'];b=next(b for b in factories['buildings'] if b['id']==spec['buildingId']);turn=math.radians(b['rotation'])
+    v=b['localBounds'][1][1]-1.2;x,z=b['x']-v*math.sin(turn),b['z']+v*math.cos(turn)
+    return {'x':round(x,3),'z':round(z,3),'angle':round(-turn,4),**{k:spec[k] for k in ('lines','width','height','bottom')}}
 
 def kiln_chimneys(wharf,factories):
     """Chimneys on the gable that faces the photographer: the south-west end of the stoves."""
@@ -146,6 +196,10 @@ def build():
         clipped=LineString(row['points']).intersection(track_space)
         for line in getattr(clipped,'geoms',[clipped]):
             if line.geom_type=='LineString' and line.length>2:tracks.append({'id':row['id'],'points':[list(p) for p in line.coords]})
+    # The crane road runs along the river wall, closer to the yard's mapped edge than the tramways.
+    line=LineString(crane_road(wharf,water,sawmill_parcel)).intersection(sawmill_parcel.difference(blocked.buffer(1)))
+    line=max(getattr(line,'geoms',[line]),key=lambda g:g.length)
+    tracks.append({'id':'wharf-crane-road','points':[list(p) for p in line.coords]})
     from east_depot_tracks import build_east_depot_tracks
     tracks.extend(build_east_depot_tracks(east,infra,blocked))
     # The Abbey Mills Pumping Station coal sidings and lead to the Channelsea quay (data/maps/abbey-mills-coal.json),
@@ -206,7 +260,8 @@ def build():
         if site['id']==797:
             mill_tracks=[t for t in tracks if 'siteId' not in t]
             clear=sawmill_clear(wharf,water,[b for b in factories['buildings'] if Polygon(b['renderPolygons'][0]['outer']).distance(parcel)<8],mill_tracks)
-            objects=sawmill_stock(free,clear,wharf)
+            logs=log_stacks(free,clear,wharf,water,sawmill_parcel)
+            objects=sawmill_stock(free,clear,wharf,logs)+logs
         sites.append({'id':site['id'],'name':name,'surface':kind,'polygons':rings(free),
                       'bounds':list(free.bounds),'areaM2':round(free.area,2),'wearRoutes':routes,'stock':objects})
     surface=unary_union([Polygon(p[0],p[1:]) for s in sites for p in s['polygons']])
@@ -235,9 +290,9 @@ def build():
       'softEdges':soft_edges,
       'tracks':tracks,'trackEvidence':sawmill['interpretation']+' Eastern depot siding centrelines follow OS; standard gauge, low yard elevation and sleepers are interpretations.',
       'evidence':'Parcel and building geometry from the existing GIS/map register. Surface materials, wear, damp patches and small stock groups are typological visual interpretations. Routes describe clear circulation space, not identified historical gates or roads.',
-      'sawmillWharf':{'siteId':797,'source':'data/maps/sawmill-wharf.json','crane':{**wharf['crane'],'heading':crane_heading(wharf,water)},'lowWater':load('docs/data/river-network.json')['tide']['low'],'bargeForm':wharf['bargeForm'],
-        'barges':wharf_barges(wharf,water,sawmill_parcel),'kilns':kiln_chimneys(wharf,factories),
-        'evidence':[wharf['timberGround']['stackEvidence'],wharf['crane']['positionEvidence'],wharf['crane']['formEvidence'],wharf['bargeEvidence'],wharf['kilns']['evidence']]},
+      'sawmillWharf':{'siteId':797,'source':'data/maps/sawmill-wharf.json','lowWater':load('docs/data/river-network.json')['tide']['low'],'bargeForm':wharf['bargeForm'],
+        **waterside(wharf,water,sawmill_parcel),'nameBoard':name_board(wharf,factories),'kilns':kiln_chimneys(wharf,factories),
+        'evidence':[wharf['timberGround']['stackEvidence'],wharf['waterside']['evidence'],wharf['waterside']['estimates'],wharf['bargeEvidence'],wharf['kilns']['evidence']]},
       'counts':{'sites':len(sites),'wearRoutes':sum(len(s['wearRoutes']) for s in sites),'stockGroups':sum(len(s['stock']) for s in sites)}}
     (ROOT/'docs/data/factory-yards.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
     print('Factory yards:',result['counts'])

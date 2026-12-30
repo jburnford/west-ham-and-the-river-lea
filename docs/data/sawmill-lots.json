@@ -5,7 +5,7 @@
  },
  "crs": "EPSG:27700 local metres, x east, z south, y up",
  "source": "data/maps/sawmill-wharf.json",
- "evidence": "Timber Trades Journal, 6 June 1891, p. 713: nine lots listed as “Booth” sold at the Imperial Saw Mills, 6,002 pine deals; almost certainly J. R. Booth of Ottawa. Which stacks they were is not known: the nine nearest the crane are used, and shown as Booth’s only while his story is open.",
+ "evidence": "Timber Trades Journal, 6 June 1891, p. 713: nine lots listed as “Booth” sold at the Imperial Saw Mills, 6,002 pine deals; J. R. Booth of Ottawa (the journal of 27 June 1891, p. 781, discusses this sale and his mill together). Which stacks they were is not known: nine close together behind the wharf are used, and shown as Booth’s only while his story is open.",
  "dealsWide": 14,
  "deal": {
   "length": 3.886,
@@ -16,74 +16,74 @@
   {
    "lot": 1,
    "deals": 600,
-   "x": -990.382,
-   "z": -22.519,
+   "x": -1001.436,
+   "z": -59.31,
    "angle": 0.9338,
-   "ground": 3.01
+   "ground": 2.895
   },
   {
    "lot": 2,
    "deals": 619,
-   "x": -1013.292,
-   "z": -13.596,
+   "x": -1013.31,
+   "z": -57.647,
    "angle": 0.9338,
-   "ground": 3.225
+   "ground": 2.951
   },
   {
    "lot": 3,
    "deals": 600,
-   "x": -994.408,
-   "z": -25.498,
+   "x": -1007.977,
+   "z": -71.863,
    "angle": 0.9338,
-   "ground": 3.073
+   "ground": 2.65
   },
   {
    "lot": 4,
    "deals": 700,
-   "x": -998.447,
-   "z": -28.486,
+   "x": -1016.817,
+   "z": -70.691,
    "angle": 0.9338,
-   "ground": 3.121
+   "ground": 2.664
   },
   {
    "lot": 5,
    "deals": 700,
-   "x": -983.576,
-   "z": -27.932,
+   "x": -1012.119,
+   "z": -74.928,
    "angle": 0.9338,
-   "ground": 3.003
+   "ground": 2.569
   },
   {
    "lot": 6,
    "deals": 700,
-   "x": -987.884,
-   "z": -31.12,
+   "x": -1000.611,
+   "z": -76.862,
    "angle": 0.9338,
-   "ground": 3.02
+   "ground": 2.607
   },
   {
    "lot": 7,
    "deals": 700,
-   "x": -995.849,
-   "z": -37.014,
+   "x": -1016.148,
+   "z": -77.909,
    "angle": 0.9338,
-   "ground": 3.087
+   "ground": 2.49
   },
   {
    "lot": 8,
    "deals": 700,
-   "x": -1000.086,
-   "z": -40.149,
+   "x": -1008.613,
+   "z": -82.783,
    "angle": 0.9338,
-   "ground": 3.106
+   "ground": 2.422
   },
   {
    "lot": 9,
    "deals": 683,
-   "x": -989.753,
-   "z": -40.216,
+   "x": -1020.428,
+   "z": -81.077,
    "angle": 0.9338,
-   "ground": 3.031
+   "ground": 2.407
   }
  ]
 }

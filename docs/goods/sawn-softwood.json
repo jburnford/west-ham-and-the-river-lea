@@ -1,0 +1,785 @@
+{
+ "goods": "Sawn softwood",
+ "unit": "loads",
+ "measure": "loads",
+ "reporting_place": "United Kingdom",
+ "source": "Customs ledgers, CUST 4 (The National Archives), 1843 to 1899; Annual Statement of Trade, 1901 and 1906",
+ "notes": [
+  "A load is 50 cubic feet",
+  "To 1860 the heading is “Deals, battens, boards”; from 1861 it is “Fir, sawn or split”. Both take in pine, spruce and fir together",
+  "Canada means all of British North America",
+  "Totals are the sum of the countries. Where a printed total exists they agree within 0.6 per cent",
+  "Years without a figure: 1849, 1853, 1854, 1856 (ledgers not read); 1842 (one quarter only); 1846 (Norway not read); 1847 (faint film, withheld in the ghost-acres tables); 1848 (Canada not read); 1870 (values only, no quantities)"
+ ],
+ "corrections": [
+  "1861 Russia, Ports within the Baltic: The ledger is 100,000 loads above the printed return. Its own value (£802,370) gives £2.47 a load as written and £3.58 as printed; White Sea timber that year was £3.58.",
+  "1887: the line with no country name (353,910) stands where Norway always stands"
+ ],
+ "rows": [
+  {
+   "year": 1843,
+   "total": 609097,
+   "by_origin": {
+    "Canada": 339415,
+    "Elsewhere": 1024,
+    "Germany": 36307,
+    "Norway": 44951,
+    "Russia": 136443,
+    "Sweden": 50491,
+    "United States": 466
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1844,
+   "total": 727500,
+   "by_origin": {
+    "Canada": 392926,
+    "Elsewhere": 3105,
+    "Germany": 44688,
+    "Norway": 66321,
+    "Russia": 166616,
+    "Sweden": 53471,
+    "United States": 373
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1845,
+   "total": 881594,
+   "by_origin": {
+    "Canada": 489599,
+    "Elsewhere": 2097,
+    "Germany": 61577,
+    "Norway": 63837,
+    "Russia": 186706,
+    "Sweden": 77378,
+    "United States": 400
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1850,
+   "total": 794124,
+   "by_origin": {
+    "Canada": 434808,
+    "Elsewhere": 612,
+    "Germany": 39780,
+    "Norway": 56456,
+    "Russia": 177195,
+    "Sweden": 84744,
+    "United States": 529
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1851,
+   "total": 1009225,
+   "by_origin": {
+    "Canada": 510719,
+    "Elsewhere": 920,
+    "Germany": 48495,
+    "Norway": 93732,
+    "Russia": 184412,
+    "Sweden": 170541,
+    "United States": 406
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1852,
+   "total": 1108356,
+   "by_origin": {
+    "Canada": 567441,
+    "Elsewhere": 631,
+    "Germany": 48464,
+    "Norway": 117748,
+    "Russia": 189779,
+    "Sweden": 183490,
+    "United States": 803
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1855,
+   "total": 894405,
+   "by_origin": {
+    "Canada": 459646,
+    "Elsewhere": 3220,
+    "Germany": 69275,
+    "Norway": 126376,
+    "Russia": 330,
+    "Sweden": 230708,
+    "United States": 4850
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1857,
+   "total": 1316347,
+   "by_origin": {
+    "Canada": 720110,
+    "Elsewhere": 2958,
+    "Germany": 51146,
+    "Norway": 124387,
+    "Russia": 249954,
+    "Sweden": 161204,
+    "United States": 6588
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1858,
+   "total": 1255517,
+   "by_origin": {
+    "Canada": 613273,
+    "Elsewhere": 2036,
+    "Germany": 51566,
+    "Norway": 138889,
+    "Russia": 256663,
+    "Sweden": 191094,
+    "United States": 1996
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1859,
+   "total": 1472541,
+   "by_origin": {
+    "Canada": 733227,
+    "Elsewhere": 2161,
+    "Germany": 67901,
+    "Norway": 158873,
+    "Russia": 255007,
+    "Sweden": 252074,
+    "United States": 3298
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1860,
+   "total": 1452740,
+   "by_origin": {
+    "Canada": 684012,
+    "Elsewhere": 3156,
+    "Germany": 71247,
+    "Norway": 167868,
+    "Russia": 226930,
+    "Sweden": 278265,
+    "United States": 21262
+   },
+   "heading": "deals, battens, boards",
+   "checked": false
+  },
+  {
+   "year": 1861,
+   "total": 1683920,
+   "by_origin": {
+    "Canada": 836738,
+    "Elsewhere": 4227,
+    "Germany": 57041,
+    "Norway": 168028,
+    "Russia": 261420,
+    "Sweden": 300745,
+    "United States": 55721
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1862,
+   "total": 1530200,
+   "by_origin": {
+    "Canada": 597540,
+    "Elsewhere": 5361,
+    "Germany": 64504,
+    "Norway": 197295,
+    "Russia": 291478,
+    "Sweden": 313966,
+    "United States": 60056
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1863,
+   "total": 1662145,
+   "by_origin": {
+    "Canada": 776218,
+    "Elsewhere": 2158,
+    "Germany": 120,
+    "Norway": 233764,
+    "Russia": 282476,
+    "Sweden": 322478,
+    "United States": 44931
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1864,
+   "total": 1946446,
+   "by_origin": {
+    "Canada": 779780,
+    "Elsewhere": 1924,
+    "Germany": 31353,
+    "Norway": 267178,
+    "Russia": 378900,
+    "Sweden": 451485,
+    "United States": 35826
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1865,
+   "total": 2085956,
+   "by_origin": {
+    "Canada": 785537,
+    "Elsewhere": 4424,
+    "Germany": 57731,
+    "Norway": 254705,
+    "Russia": 461916,
+    "Sweden": 499763,
+    "United States": 21880
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1866,
+   "total": 2165969,
+   "by_origin": {
+    "Canada": 807221,
+    "Elsewhere": 1942,
+    "Germany": 59342,
+    "Norway": 299393,
+    "Russia": 483914,
+    "Sweden": 499767,
+    "United States": 14390
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1867,
+   "total": 2163653,
+   "by_origin": {
+    "Canada": 720668,
+    "Elsewhere": 1612,
+    "Germany": 70511,
+    "Norway": 339392,
+    "Russia": 438899,
+    "Sweden": 579010,
+    "United States": 13561
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1868,
+   "total": 2401739,
+   "by_origin": {
+    "Canada": 767485,
+    "Elsewhere": 2985,
+    "Germany": 56115,
+    "Norway": 384217,
+    "Russia": 470513,
+    "Sweden": 704234,
+    "United States": 16190
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1869,
+   "total": 2322584,
+   "by_origin": {
+    "Canada": 751749,
+    "Elsewhere": 1045,
+    "Germany": 25786,
+    "Norway": 389634,
+    "Russia": 481363,
+    "Sweden": 651525,
+    "United States": 21482
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1871,
+   "total": 2616860,
+   "by_origin": {
+    "Canada": 692824,
+    "Elsewhere": 4169,
+    "Germany": 59757,
+    "Norway": 436408,
+    "Russia": 479575,
+    "Sweden": 906280,
+    "United States": 37847
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1872,
+   "total": 2810217,
+   "by_origin": {
+    "Canada": 770448,
+    "Elsewhere": 1924,
+    "Germany": 56698,
+    "Norway": 421146,
+    "Russia": 590891,
+    "Sweden": 929373,
+    "United States": 39737
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1873,
+   "total": 3116962,
+   "by_origin": {
+    "Canada": 958349,
+    "Elsewhere": 6226,
+    "Germany": 59408,
+    "Norway": 399049,
+    "Russia": 684030,
+    "Sweden": 942912,
+    "United States": 66988
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1874,
+   "total": 3486135,
+   "by_origin": {
+    "Canada": 1072053,
+    "Elsewhere": 1255,
+    "Germany": 101709,
+    "Norway": 376556,
+    "Russia": 866531,
+    "Sweden": 943398,
+    "United States": 124633
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1875,
+   "total": 3015032,
+   "by_origin": {
+    "Canada": 948328,
+    "Elsewhere": 3610,
+    "Germany": 78764,
+    "Norway": 292362,
+    "Russia": 773568,
+    "Sweden": 799865,
+    "United States": 118535
+   },
+   "heading": "fir",
+   "checked": false
+  },
+  {
+   "year": 1876,
+   "total": 3759776,
+   "by_origin": {
+    "Canada": 1113269,
+    "Elsewhere": 6923,
+    "Germany": 66579,
+    "Norway": 398510,
+    "Russia": 902373,
+    "Sweden": 1054489,
+    "United States": 217633
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1877,
+   "total": 4219337,
+   "by_origin": {
+    "Canada": 1252206,
+    "Elsewhere": 3788,
+    "Germany": 77290,
+    "Norway": 411256,
+    "Russia": 1026853,
+    "Sweden": 1195845,
+    "United States": 252099
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1878,
+   "total": 3274727,
+   "by_origin": {
+    "Canada": 960438,
+    "Elsewhere": 4691,
+    "Germany": 79983,
+    "Norway": 329574,
+    "Russia": 798138,
+    "Sweden": 930319,
+    "United States": 171584
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1879,
+   "total": 2914751,
+   "by_origin": {
+    "Canada": 898646,
+    "Elsewhere": 1676,
+    "Germany": 63578,
+    "Norway": 257203,
+    "Russia": 625675,
+    "Sweden": 944661,
+    "United States": 123312
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1880,
+   "total": 3795829,
+   "by_origin": {
+    "Canada": 1158653,
+    "Elsewhere": 2847,
+    "Germany": 63973,
+    "Norway": 366400,
+    "Russia": 966513,
+    "Sweden": 1066394,
+    "United States": 171049
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1881,
+   "total": 3336240,
+   "by_origin": {
+    "Canada": 987481,
+    "Elsewhere": 2910,
+    "Germany": 68642,
+    "Norway": 329276,
+    "Russia": 822864,
+    "Sweden": 908475,
+    "United States": 216592
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1882,
+   "total": 3831714,
+   "by_origin": {
+    "Canada": 1018001,
+    "Elsewhere": 2228,
+    "Germany": 72184,
+    "Norway": 367070,
+    "Russia": 1063200,
+    "Sweden": 1088392,
+    "United States": 220639
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1883,
+   "total": 3948295,
+   "by_origin": {
+    "Canada": 1171090,
+    "Elsewhere": 2592,
+    "Germany": 71808,
+    "Norway": 382237,
+    "Russia": 972640,
+    "Sweden": 1125137,
+    "United States": 222791
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1884,
+   "total": 3738087,
+   "by_origin": {
+    "Canada": 970236,
+    "Elsewhere": 7448,
+    "Germany": 58765,
+    "Norway": 365689,
+    "Russia": 1001001,
+    "Sweden": 1082413,
+    "United States": 252535
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1885,
+   "total": 3922387,
+   "by_origin": {
+    "Canada": 984668,
+    "Elsewhere": 4642,
+    "Germany": 67547,
+    "Norway": 356596,
+    "Russia": 1094471,
+    "Sweden": 1188712,
+    "United States": 225751
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1886,
+   "total": 3554747,
+   "by_origin": {
+    "Canada": 937776,
+    "Elsewhere": 954,
+    "Germany": 42320,
+    "Norway": 338988,
+    "Russia": 986617,
+    "Sweden": 1028649,
+    "United States": 219443
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1887,
+   "total": 3565934,
+   "by_origin": {
+    "Canada": 856499,
+    "Elsewhere": 5207,
+    "Germany": 48544,
+    "Norway": 353910,
+    "Russia": 1011546,
+    "Sweden": 1104613,
+    "United States": 185615
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1888,
+   "total": 4129808,
+   "by_origin": {
+    "Canada": 912198,
+    "Elsewhere": 5310,
+    "Germany": 56377,
+    "Norway": 374658,
+    "Russia": 1198319,
+    "Sweden": 1337936,
+    "United States": 245010
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1889,
+   "total": 5027254,
+   "by_origin": {
+    "Canada": 1199872,
+    "Elsewhere": 4485,
+    "Germany": 94714,
+    "Norway": 415009,
+    "Russia": 1425257,
+    "Sweden": 1538917,
+    "United States": 349000
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1890,
+   "total": 4524808,
+   "by_origin": {
+    "Canada": 1153771,
+    "Elsewhere": 11411,
+    "Germany": 75187,
+    "Norway": 388358,
+    "Russia": 1153437,
+    "Sweden": 1448234,
+    "United States": 294410
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1891,
+   "total": 4216989,
+   "by_origin": {
+    "Canada": 865617,
+    "Elsewhere": 3974,
+    "Germany": 77704,
+    "Norway": 373591,
+    "Russia": 1186373,
+    "Sweden": 1421799,
+    "United States": 287931
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1892,
+   "total": 4928507,
+   "by_origin": {
+    "Canada": 1164937,
+    "Elsewhere": 6805,
+    "Germany": 78473,
+    "Norway": 439948,
+    "Russia": 1281532,
+    "Sweden": 1572198,
+    "United States": 384614
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1893,
+   "total": 4611191,
+   "by_origin": {
+    "Canada": 1065955,
+    "Elsewhere": 9893,
+    "Germany": 63152,
+    "Norway": 449183,
+    "Russia": 1268459,
+    "Sweden": 1466358,
+    "United States": 288191
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1894,
+   "total": 5314847,
+   "by_origin": {
+    "Canada": 1231529,
+    "Elsewhere": 9663,
+    "Germany": 68580,
+    "Norway": 456320,
+    "Russia": 1524279,
+    "Sweden": 1604045,
+    "United States": 420431
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1895,
+   "total": 4926426,
+   "by_origin": {
+    "Canada": 1129013,
+    "Elsewhere": 5429,
+    "Germany": 60096,
+    "Norway": 431095,
+    "Russia": 1467445,
+    "Sweden": 1534267,
+    "United States": 299081
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1896,
+   "total": 5877456,
+   "by_origin": {
+    "Canada": 1410186,
+    "Elsewhere": 12797,
+    "Germany": 77331,
+    "Norway": 500171,
+    "Russia": 1658355,
+    "Sweden": 1832613,
+    "United States": 386003
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1897,
+   "total": 6843278,
+   "by_origin": {
+    "Canada": 1926405,
+    "Elsewhere": 16859,
+    "Germany": 78948,
+    "Norway": 529433,
+    "Russia": 1730383,
+    "Sweden": 1967666,
+    "United States": 593584
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1898,
+   "total": 6204487,
+   "by_origin": {
+    "Canada": 1606239,
+    "Elsewhere": 11990,
+    "Germany": 75373,
+    "Norway": 500081,
+    "Russia": 1628202,
+    "Sweden": 1896496,
+    "United States": 486106
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1899,
+   "total": 6426969,
+   "by_origin": {
+    "Canada": 1775969,
+    "Elsewhere": 8810,
+    "Germany": 97364,
+    "Norway": 507699,
+    "Russia": 1702443,
+    "Sweden": 1854939,
+    "United States": 479745
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1901,
+   "total": 6095506,
+   "by_origin": {
+    "Canada": 1470508,
+    "Elsewhere": 25983,
+    "Germany": 99235,
+    "Norway": 464820,
+    "Russia": 1807877,
+    "Sweden": 1673922,
+    "United States": 553161
+   },
+   "heading": "fir",
+   "checked": true
+  },
+  {
+   "year": 1906,
+   "total": 6495047,
+   "by_origin": {
+    "Canada": 1355253,
+    "Elsewhere": 100329,
+    "Germany": 81088,
+    "Norway": 571988,
+    "Russia": 2278393,
+    "Sweden": 1649551,
+    "United States": 458445
+   },
+   "heading": "fir",
+   "checked": true
+  }
+ ]
+}

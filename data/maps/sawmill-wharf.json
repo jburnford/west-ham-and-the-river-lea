@@ -1,47 +1,152 @@
 {
- "siteId": 797,
- "date": "2026-12-28",
- "crs": "EPSG:27700 local metres, origin easting 538900 northing 183209, x east, z south, y up",
- "goadRegistration": {
-  "source": "Goad insurance plan of London, vol. F sheet 2, July 1893 (British Library), detail of the New Imperial Sawmills",
-  "method": "Affine fit of seven building centres read by eye on the plan to the Ordnance Survey footprints of the same buildings (stoves, stable, covered link, iron mill, veneer store, east range, office). Root mean square error 0.6 m, largest 0.9 m.",
-  "metresPerPixelOfDetail": 0.157
- },
- "timberGround": {
-  "evidence": "The 1893 plan hatches the whole yard brown as timber and leaves white only a road round the mill, a ring round the stoves and a small space at the steam crane. The widths below are scaled from those white margins.",
-  "millClearMetres": 6,
-  "stovesClearMetres": 4,
-  "otherBuildingsClearMetres": 1.5,
-  "craneClearMetres": 5,
-  "wharfEdgeClearMetres": 3,
-  "trackClearMetres": 3,
-  "stackEvidence": "Explicit estimate. The plan shows where timber stood, not the separate stacks. Close rows with narrow alleys, and heights of about 2 to 4.5 m, follow two later photographs of London canal timber yards (James Davies, Hayes; James Latham, Clapton) and the size of the lots sold here in June 1891 (600 to 700 deals each). How much timber the yard held is not known."
- },
- "crane": {
-  "x": -996.0,
-  "z": -6.0,
-  "positionEvidence": "Steam crane marked on the 1893 plan at the wharf east of Cook’s Road, carried onto the Ordnance Survey plan with the registration above. A yard tramway on the Ordnance Survey plan runs to the same place.",
-  "formEvidence": "Explicit estimate. The plan says only “steam crane”: the turntable, upright boiler and jib are the common form of a steam wharf crane of the period, with the jib long enough to reach a boat alongside.",
-  "baseRadius": 1.75,
-  "jibReach": 13,
-  "jibTipHeight": 9.6
- },
- "barges": [
-  {"along": 21, "offset": 2.3, "laden": true},
-  {"along": 46, "offset": 2.4, "laden": true}
- ],
- "bargeForm": {"length": 21.9, "width": 4.2, "dealsWide": 13, "courses": 22, "bed": 0.45, "draught": 0.55, "bedEvidence": "The back river almost empties at low water in this model (bed about 0 to 0.6 m here), so the boats sit on the mud and lift when the tide passes their draught. The draught is an estimate for a load of about 50 tons."},
- "bargeEvidence": "Explicit estimate. The 1893 plan marks a steam crane at the water’s edge, so timber was handled between boats and this wharf; no plan or photograph shows a barge here, and how the lots sold here in 1891 arrived is not recorded. Boats of about 72 by 14 feet with the load stacked above the hull follow the later Hayes photograph; the channel is about 15 m wide at this wharf on the Ordnance Survey plan.",
- "kilns": {
-  "buildingId": "imperial-stoves",
-  "evidence": "A photograph in the Timber Trades Journal, 30 May 1891, p. 668, shows Shapland’s patent drying kiln in this yard: a long single-storey brick building with a pitched roof, a square brick chimney with a corbelled cap on the gable, a second kiln and chimney beside it, and the building with louvred windows behind. The “Stoves” of the 1893 plan, beside a range noted with louvred windows, are probably these kilns. Chimney height, about 7 m, is judged against the workmen in the photograph.",
-  "chimneys": [{"fraction": 0.24}, {"fraction": 0.76}],
-  "chimneyTop": 7.6,
-  "chimneyWidth": 0.95
- },
- "booth": {
-  "lots": [600, 619, 600, 700, 700, 700, 700, 700, 683],
-  "dealsWide": 14,
-  "evidence": "Timber Trades Journal, 6 June 1891, p. 713: nine lots listed as “Booth” sold at the Imperial Saw Mills, 6,002 pine deals; almost certainly J. R. Booth of Ottawa. Which stacks they were is not known: the nine nearest the crane are used, and shown as Booth’s only while his story is open."
- }
+  "siteId": 797,
+  "date": "2026-12-29",
+  "crs": "EPSG:27700 local metres, origin easting 538900 northing 183209, x east, z south, y up",
+  "goadRegistration": {
+    "source": "Goad insurance plan of London, vol. F sheet 2, July 1893 (British Library), detail of the New Imperial Sawmills",
+    "method": "Affine fit of seven building centres read by eye on the plan to the Ordnance Survey footprints of the same buildings (stoves, stable, covered link, iron mill, veneer store, east range, office). Root mean square error 0.6 m, largest 0.9 m.",
+    "metresPerPixelOfDetail": 0.157
+  },
+  "timberGround": {
+    "evidence": "The 1893 plan hatches the whole yard brown as timber and leaves white only a road round the mill, a ring round the stoves and a small space at the steam crane. The widths below are scaled from those white margins.",
+    "millClearMetres": 6,
+    "stovesClearMetres": 4,
+    "otherBuildingsClearMetres": 1.5,
+    "craneClearMetres": 5,
+    "wharfEdgeClearMetres": 3,
+    "trackClearMetres": 3,
+    "stackEvidence": "The plan of 1893 shows where timber stood, not the separate stacks. The view of 1895 (see waterside) shows stacks of deals behind the logs, close together and up to about 5 m high. Their exact places and sizes are estimates, with the lots sold here in June 1891 (600 to 700 deals each) as a guide."
+  },
+  "barges": [
+    {
+      "along": 12.5,
+      "offset": 2.7,
+      "load": "logs"
+    },
+    {
+      "along": 34.5,
+      "offset": 2.7,
+      "load": "deals"
+    },
+    {
+      "along": 57,
+      "offset": 2.7,
+      "load": "deals"
+    },
+    {
+      "along": 79.5,
+      "offset": 2.7,
+      "load": "empty"
+    }
+  ],
+  "bargeForm": {
+    "length": 20.5,
+    "width": 4.9,
+    "bed": 0.45,
+    "draught": 0.5,
+    "bedEvidence": "The river beside the mill is held at 0.95 m in this model (docs/data/water-levels.json, pound bow), so boats and rafts stay afloat at low water and lift when the tide rises above that level. The bed value is the underside of a hull at low water. The draught is an estimate."
+  },
+  "bargeEvidence": "The view of 1895 shows open barges in a line along the wharf, pointed at the bow and square at the stern, with timber lying low in the hold. The text says that “ten or a dozen laden with logs or deals” are sometimes here at once; in 1896 “always 6 to 12 barges”. Lengths of about 20 m are scaled by the men in the view. What each boat holds is an estimate.",
+  "kilns": {
+    "buildingId": "imperial-stoves",
+    "evidence": "A photograph in the Timber Trades Journal, 30 May 1891, p. 668, shows Shapland’s patent drying kiln in this yard: a long single-storey brick building with a pitched roof, a square brick chimney with a corbelled cap on the gable, a second kiln and chimney beside it, and the building with louvred windows behind. The “Stoves” of the 1893 plan, beside a range noted with louvred windows, are probably these kilns. Chimney height, about 7 m, is judged against the workmen in the photograph.",
+    "chimneys": [
+      {
+        "fraction": 0.24
+      },
+      {
+        "fraction": 0.76
+      }
+    ],
+    "chimneyTop": 7.6,
+    "chimneyWidth": 0.95
+  },
+  "booth": {
+    "lots": [
+      600,
+      619,
+      600,
+      700,
+      700,
+      700,
+      700,
+      700,
+      683
+    ],
+    "dealsWide": 14,
+    "evidence": "Timber Trades Journal, 6 June 1891, p. 713: nine lots listed as “Booth” sold at the Imperial Saw Mills, 6,002 pine deals; J. R. Booth of Ottawa (the journal of 27 June 1891, p. 781, discusses this sale and his mill together). Which stacks they were is not known: nine close together behind the wharf are used, and shown as Booth’s only while his story is open."
+  },
+  "waterside": {
+    "source": "Timber Trades Journal, 23 February 1895, pp. 299 to 300 (description and full-page view) and 1 February 1896, pp. 185 to 186 (the same view and a second visit)",
+    "evidence": "The view of 1895 is taken from beside the Cook’s Road bridge, looking along the wharf. It shows round and squared logs in tall stacks facing the water, some end on and some lengthwise, with stacks of deals behind them; two steam cranes, the farther with a wooden house; rails along the wharf; seven or eight open barges moored in a line; and rafts of chained logs across the water. The text says that the wharf is “laid with tram rails, on which steam cranes travel for the purpose of unloading barges and piling the logs and timber”, and that generally 12,000 to 13,000 logs of mahogany and other hardwoods lie on it.",
+    "estimates": "An engraver’s view, not a survey. The order of the stacks, their sizes (logs of 0.45 to 0.72 m, stacks up to about 5 m, scaled by the men in the view), the timber in each boat and the crane positions are estimates. The view draws the wharf longer and the water wider than the Ordnance Survey plan, so four boats and two rafts fit here where it shows more. This is about a tenth of the logs the text counts.",
+    "railFromEdge": 3.0,
+    "logsFromEdge": 6.2,
+    "logRows": 2,
+    "logRowDepth": 6.3,
+    "cranes": [
+      {
+        "along": 17,
+        "house": false
+      },
+      {
+        "along": 45,
+        "house": true
+      }
+    ],
+    "craneForm": {
+      "baseRadius": 1.75,
+      "jibReach": 6.6,
+      "jibTipHeight": 7.6
+    },
+    "rafts": [
+      {
+        "along": 22,
+        "offset": 10.6,
+        "logs": 7
+      },
+      {
+        "along": 42,
+        "offset": 10.4,
+        "logs": 6
+      }
+    ],
+    "raftForm": {
+      "length": 11.5,
+      "log": 0.5,
+      "heldWater": 0.95
+    },
+    "looseLogs": [
+      [
+        -1001.5,
+        -8.5
+      ],
+      [
+        -998.5,
+        -10.0
+      ]
+    ]
+  },
+  "craneSpace1893": {
+    "x": -996.0,
+    "z": -6.0,
+    "evidence": "Steam crane marked on the 1893 plan at the wharf east of Cook’s Road, carried onto the Ordnance Survey plan with the registration above. A yard tramway on the Ordnance Survey plan runs to the same place. By 1895 the cranes travelled on rails, so this open space now holds a few loose logs, as in the view of 1895."
+  },
+  "nameBoard": {
+    "buildingId": "imperial-basement-mill",
+    "lines": [
+      "THE NEW",
+      "IMPERIAL",
+      "SAW MILLS"
+    ],
+    "width": 6.4,
+    "height": 2.1,
+    "bottom": 12.3,
+    "evidence": "The view of 1895 shows a board with this name above the roofs, between the house at the corner of Cook’s Road and the arched shed. Its exact place and size are estimates."
+  },
+  "ironMillRoof": {
+    "buildingId": "imperial-iron-mill",
+    "roof": "arch",
+    "evidence": "The view of 1895 shows this shed with a rounded iron roof, and rails running in at a wide door."
+  }
 }

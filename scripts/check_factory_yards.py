@@ -91,18 +91,29 @@ for b in factories['buildings']:
     clear=rule['stovesClearMetres'] if b['id']=='imperial-stoves' else rule['millClearMetres']
     shape=unary_union([Polygon(p['outer'],p['holes']) for p in b['renderPolygons']])
     assert all(shape.distance(s)>clear-.05 for s in stacks), ('stack on the clear ground of the 1893 plan',b['id'])
-crane=Point(built['crane']['x'],built['crane']['z'])
-assert sawmill_surface.covers(crane.buffer(built['crane']['baseRadius'])), 'crane not on the wharf'
-assert all(crane.distance(s)>rule['craneClearMetres']-.05 for s in stacks), 'stack against the crane'
-tip=Point(crane.x+built['crane']['jibReach']*math.cos(built['crane']['heading']),crane.y-built['crane']['jibReach']*math.sin(built['crane']['heading']))
-form=built['bargeForm'];hulls=[]
-for b in built['barges']:
+def lying(item,form):
     l,w=form['length']/2,form['width']/2
-    hull=translate(rotate(Polygon([(-l,-w),(l,-w),(l,w),(-l,w)]),-math.degrees(b['angle']),origin=(0,0)),b['x'],b['z'])
-    assert water.buffer(.06).covers(hull), ('boat aground',b)
-    assert all(hull.distance(o)>.5 for o in hulls), 'boats touching'
-    hulls.append(hull)
-assert water.contains(tip) and min(tip.distance(h) for h in hulls)<1, 'the jib does not reach a boat'
+    return translate(rotate(Polygon([(-l,-w),(l,-w),(l,w),(-l,w)]),-math.degrees(item['angle']),origin=(0,0)),item['x'],item['z'])
+hulls=[lying(b,built['bargeForm']) for b in built['barges']]
+raft_form=wharf['waterside']['raftForm']
+rafts=[lying(r,{'length':raft_form['length'],'width':r['logs']*(raft_form['log']+.03)}) for r in built['rafts']]
+afloat=hulls+rafts
+for i,hull in enumerate(afloat):
+    assert water.buffer(.06).covers(hull), ('boat or raft aground',i)
+    assert all(hull.distance(o)>.5 for o in afloat[:i]), 'boats or rafts touching'
+assert len(built['cranes'])==2 and sum(c['house'] for c in built['cranes'])==1, 'the two cranes of 1895'
+road=next(t for t in yards['tracks'] if t['id']=='wharf-crane-road')
+rails=LineString([p[:2] for p in road['points']])
+for c in built['cranes']:
+    crane=Point(c['x'],c['z'])
+    # The mapped yard stops a little short of the river wall, so the truck is tested against the water itself.
+    assert sawmill_surface.contains(crane) and water.distance(crane)>c['baseRadius']+.5, 'crane not on the wharf'
+    assert rails.distance(crane)<.1, 'crane off its rails'
+    assert all(crane.distance(s)>c['baseRadius']+.5 for s in stacks), 'stack against a crane'
+    tip=Point(crane.x+c['jibReach']*math.cos(c['heading']),crane.y-c['jibReach']*math.sin(c['heading']))
+    assert water.contains(tip) and min(tip.distance(h) for h in hulls)<1, 'a jib does not reach a boat'
+logs=[s for s in sawmill['stock'] if s['kind']=='logs']
+assert len(logs)>8 and all(Polygon(s['footprint']).distance(water)<25 for s in logs), 'the logs of 1895 stand along the water'
 lots=sorted((s['lot'],s['deals']) for s in sawmill['stock'] if 'lot' in s)
 assert [d for _,d in lots]==wharf['booth']['lots'] and sum(d for _,d in lots)==6002, 'lots of June 1891'
 assert 'oilwharf-6' not in {b['id'] for b in factories['buildings']}, 'Yard track misclassified as building'
