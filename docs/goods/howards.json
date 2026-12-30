@@ -15,7 +15,7 @@
   ],
   "the-trade": [
    "The trade",
-   "true of quinine makers and their suppliers in general; no source ties it to this firm"
+   "true of drug makers and their suppliers in general; no source ties it to this firm"
   ],
   "into-britain": [
    "Into Britain",
@@ -64,6 +64,36 @@
    "name": "Ceylon",
    "lat": 7,
    "lon": 80.7,
+   "precision": "country"
+  },
+  "spain": {
+   "name": "Spain",
+   "lat": 38.8,
+   "lon": -4.8,
+   "precision": "country"
+  },
+  "italy": {
+   "name": "Italy",
+   "lat": 42.5,
+   "lon": 12.5,
+   "precision": "country"
+  },
+  "formosa": {
+   "name": "Formosa",
+   "lat": 24,
+   "lon": 121,
+   "precision": "region"
+  },
+  "siam": {
+   "name": "Siam",
+   "lat": 16,
+   "lon": 101,
+   "precision": "country"
+  },
+  "chile": {
+   "name": "Chile",
+   "lat": -23,
+   "lon": -69.5,
    "precision": "country"
   },
   "java": {
@@ -131,19 +161,67 @@
     "fov": 60
    },
    "text": [
-    "On 1 January 1890 the firm counted everything it had. The clerk’s list fills page after page, and it reads like a map of the world.",
-    "There were about 126 tons of cinchona bark, and 853 tons of coal to boil it with. There was boracic acid from Tuscany, where it was collected from hot springs. There were camphor, lemon juice, gum benjamin and crude cocaine.",
+    "On 1 January 1890 the firm counted everything it had. The clerk’s list fills page after page. The map shows where Britain usually got some of the goods in it. For these, the list itself names only one place: Tuscany, for the boracic acid.",
+    "There were about 126 tons of cinchona bark, and 853 tons of coal to boil it with. There were camphor, lemon juice, gum benjamin and crude cocaine. The boracic acid had been collected from hot springs.",
+    "The trade figures show how much Britain relied on a few places. In 1890 more than three fifths of its cinchona bark came from Ceylon, nearly four fifths of its mercury came from Spain, and almost all of its nitrate of soda came from Chile. Howards had bought coca leaves from Bolivia in 1885.",
     "The bark took up the most room of all the drugs. It was not the most valuable thing in the store. Ten years earlier it had been worth more than four times as much, though there was less of it."
    ],
    "more": [
     "Tartar comes from the crust left inside wine casks. Howards made it into tartaric acid and cream of tartar, for medicines and baking powder.",
+    "The map gives one place for each thing, but most had more than one. Camphor also came from Japan, gum benjamin from Sumatra, and tartar from other countries that made wine. Formosa is now Taiwan, and Siam is now Thailand. We have not found where the borate of lime came from.",
     "One digit in the weight of the bark is hard to read, so the figure is approximate. All the stock together came to £62,461."
    ],
    "sources": [
     "stock-1890",
     "stock-1880",
+    "trade-1890",
+    "imports",
+    "botj-tartar",
+    "ta-lemon",
+    "ta-camphor",
+    "ta-benjamin",
+    "ta-coca",
     "goad-f3"
    ],
+   "map": {
+    "places": [
+     {
+      "place": "spain",
+      "goods": "Mercury",
+      "side": "left"
+     },
+     {
+      "place": "italy",
+      "goods": "Boracic acid, tartar, lemon juice",
+      "side": "right"
+     },
+     {
+      "place": "formosa",
+      "goods": "Camphor",
+      "side": "right"
+     },
+     {
+      "place": "siam",
+      "goods": "Gum benjamin",
+      "side": "below"
+     },
+     {
+      "place": "ceylon",
+      "goods": "Cinchona bark",
+      "side": "left"
+     },
+     {
+      "place": "bolivia",
+      "goods": "Coca leaves",
+      "side": "right"
+     },
+     {
+      "place": "chile",
+      "goods": "Nitrate of soda",
+      "side": "below"
+     }
+    ]
+   },
    "table": {
     "title": "From the stock of 1 January 1890",
     "head": [
@@ -172,6 +250,10 @@
       "£2,765"
      ],
      [
+      "Mercury",
+      "£1,083"
+     ],
+     [
       "Lemon juice",
       "£876"
      ],
@@ -186,6 +268,10 @@
      [
       "Camphor",
       "£256"
+     ],
+     [
+      "Nitrate of soda",
+      "£220"
      ]
     ]
    },
@@ -1394,7 +1480,8 @@
    "chapter": "After the bark",
    "title": "Coca leaves, 7 shillings a pound",
    "scope": [
-    "at-works"
+    "at-works",
+    "the-trade"
    ],
    "view": {
     "position": [
@@ -1410,26 +1497,96 @@
     "fov": 62
    },
    "text": [
-    "Howards made more than quinine. In 1885 the firm bought a parcel of coca leaves from Bolivia for 7 shillings a pound. It had “gone in for the manufacture” of cocaine, a London correspondent wrote, which had been almost entirely in American and German hands.",
-    "It was a new medicine then, and legal. Doctors had found the year before that it numbed the eye for operations. The insurance plan of 1893 marks a Cocaine Department beside the river.",
-    "The stock list of 1890 includes 88 pounds of crude cocaine, worth £864 16s. By weight it was worth more than 400 times as much as the bark.",
-    "People in the Andes had chewed coca leaves for thousands of years. The bark cutters chewed them on the long walk out of the forest."
+    "People in the Andes had chewed coca leaves since before the Spanish came. The leaves dulled hunger and tiredness. Bark cutters relied on them on their long journeys through the forest.",
+    "In 1884 doctors in Europe reported that cocaine, the drug in the leaf, could numb the eye for an operation. It was soon being used on teeth and in other small operations. It was legal, and very scarce. In the spring of 1885 a gramme cost 25 shillings.",
+    "Howards moved quickly. That year it bought a parcel of coca leaves from Bolivia for 7 shillings a pound. It had “gone in for the manufacture” of cocaine, a London correspondent wrote, which had been almost entirely in American and German hands.",
+    "The firm was also looking to Ceylon again. In the spring Dillworth Howard, one of the partners, tested coca leaves grown in the botanic garden at Peradeniya, and found that they were good. A London dealer had been urging the island’s planters to grow it, just as others had once urged them to grow cinchona.",
+    "By 1890 the firm had 88 pounds of crude cocaine in its stores, worth £864 16s. By weight it was worth more than 400 times as much as the bark. The insurance plan of 1893 marks a Cocaine Department beside the river."
    ],
    "more": [
+    "The price did not last. By the end of 1885 the same London dealer put cocaine at about 5 shillings a gramme.",
     "The firm said about 1898 that its poisonous substances were made in separate buildings."
    ],
    "sources": [
     "ta-coca",
+    "ta-coca-price",
+    "ta-coca-ceylon",
+    "ta-coca-planters",
+    "ta-coca-eye",
+    "ta-coca-fall",
     "goad-f3",
     "stock-1890",
     "ta-gathering",
-    "history-1898"
+    "history-1898",
+    "walker"
    ],
    "picture": {
     "file": "plan-cocaine.webp",
     "caption": "The Cocaine Department on the plan of 1893.",
     "credit": "British Library",
     "alt": "Detail of the insurance plan showing the cocaine building"
+   }
+  },
+  {
+   "id": "cocaine-habit",
+   "chapter": "After the bark",
+   "title": "From medicine to habit",
+   "scope": [
+    "the-trade"
+   ],
+   "view": {
+    "position": [
+     -640,
+     40,
+     -420
+    ],
+    "target": [
+     -735,
+     5,
+     -280
+    ],
+    "fov": 62
+   },
+   "text": [
+    "At first some doctors and druggists thought that cocaine was almost free from danger. In 1885 a doctor in Vienna claimed that injections of it could cure people of drinking, or of a morphine habit, in ten days.",
+    "It gave some of them a new addiction. By 1889 a German maker had to admit this, though it said that the newspapers were causing needless alarm. In Britain, cocaine was put into tonic wines and throat lozenges. In 1895 a young solicitor who had been injecting it died on the platform of a station in Leeds.",
+    "In India, people began to chew cocaine with betel leaf. By 1902 a doctor in Calcutta was warning that the habit was spreading fast. That year Bengal allowed its sale only as a medicine, and other provinces followed. Smugglers then bought it in Europe, where the law did not stop them. Britain did not control it at home until 1916. An Act of 1920 made licences permanent.",
+    "Coca leaves came to follow the same path as cinchona. By 1908 Java was sending out more than a million pounds of them a year. Ceylon sent 80,000. It was said that the few makers of cocaine had agreed among themselves to pay little for the leaves and to charge more for the drug."
+   ],
+   "more": [
+    "We have not found where Howards sold its cocaine, and no source that we have seen connects the firm with the trade in India.",
+    "The historian James Mills has studied that trade. He found labels from Merck and from Burroughs Wellcome on packets that were seized, but no sign that the makers had set out to create the market. He argues that buyers in India made it, by taking up a new drug in an old custom.",
+    "The reports from India were written by doctors and officials, who mostly saw the people whom cocaine had harmed."
+   ],
+   "sources": [
+    "ta-coca-cure",
+    "ta-coca-price",
+    "ta-coca-maker",
+    "ta-coca-wine",
+    "ta-coca-leeds",
+    "ta-coca-bengal",
+    "ta-coca-india",
+    "mills-2017",
+    "drugs-act",
+    "ta-coca-java"
+   ],
+   "compare": {
+    "title": "Coca leaves sent from Java",
+    "unit": "pounds",
+    "rows": [
+     {
+      "label": "1904",
+      "value": 57032
+     },
+     {
+      "label": "1906",
+      "value": 274259
+     },
+     {
+      "label": "1908",
+      "value": 1026022
+     }
+    ]
    }
   },
   {
@@ -1681,6 +1838,16 @@
      ]
     },
     {
+     "title": "Coca and cocaine",
+     "items": [
+      {
+       "citation": "James Mills, “Decolonising Drugs in Asia: The Case of Cocaine in Colonial India”, Third World Quarterly 39:2 (2018)",
+       "url": "https://doi.org/10.1080/01436597.2017.1357116",
+       "free": true
+      }
+     ]
+    },
+    {
      "title": "Ceylon and its workers",
      "items": [
       {
@@ -1786,6 +1953,14 @@
    "citation": "Howards and Sons, stock taken 1 January 1890 (Redbridge Archives)",
    "checked": "transcription"
   },
+  "trade-1890": {
+   "citation": "Annual Statement of the Trade of the United Kingdom for 1890: imports of quicksilver and of cubic nitre",
+   "checked": "transcription"
+  },
+  "botj-tartar": {
+   "citation": "“The Production of Tartaric Materials in Italy”, Board of Trade Journal, December 1894",
+   "checked": "transcription"
+  },
   "history-1898": {
    "citation": "Illustrated history of Howards and Sons, printed by Spottiswoode, about 1898, pp. 9 to 12",
    "checked": "scan"
@@ -1844,6 +2019,16 @@
    "citation": "R. Briercliffe, The Ceylon Malaria Epidemic, 1934–35, Sessional Paper XXII of 1935 (Colombo, 1935), pp. 27, 39 to 44, 53 and 68 to 70",
    "url": "https://archive.org/details/b32176910_0001",
    "checked": "scan"
+  },
+  "mills-2017": {
+   "citation": "James Mills, “Decolonising Drugs in Asia: The Case of Cocaine in Colonial India”, Third World Quarterly 39:2 (2018)",
+   "url": "https://doi.org/10.1080/01436597.2017.1357116",
+   "checked": "secondary"
+  },
+  "drugs-act": {
+   "citation": "Dangerous Drugs Act, 1920 (10 and 11 Geo. 5, c. 46), sections 6 to 8",
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/10-11/46/enacted",
+   "checked": "transcription"
   },
   "desilva": {
    "citation": "K. M. de Silva, A History of Sri Lanka (Hurst, 1981), pp. 434, 465 and 466",
@@ -1994,6 +2179,81 @@
   "ta-pamphlet": {
    "citation": "“Quinine Manufacture in Java”, The Tropical Agriculturist, January 1893, p. 480",
    "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1893-01/p480-quinine-manufacture-in-java.html",
+   "checked": "transcription"
+  },
+  "ta-coca-price": {
+   "citation": "“Cocaine, Commercially”, The Tropical Agriculturist, June 1885, p. 885",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-06/p885-cocaine-commercially.html",
+   "checked": "transcription"
+  },
+  "ta-coca-ceylon": {
+   "citation": "“Coca Leaves from Ceylon”, The Tropical Agriculturist, May 1885, p. 850",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-05/p850-coca-leaves-from-ceylon-valued-at-13s-per-lb.html",
+   "checked": "transcription"
+  },
+  "ta-coca-planters": {
+   "citation": "“Coca: the New Alkaloid Cocaine”, The Tropical Agriculturist, January 1885, p. 551",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-01/p551-coca-new-alkaloid-cocaine.html",
+   "checked": "transcription"
+  },
+  "ta-coca-eye": {
+   "citation": "“Cocaine”, The Tropical Agriculturist, April 1885, p. 763",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-04/p763-cocaine.html",
+   "checked": "transcription"
+  },
+  "ta-coca-fall": {
+   "citation": "“Cocaine”, The Tropical Agriculturist, January 1886, p. 488",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1886-01/p488-cocaine.html",
+   "checked": "transcription"
+  },
+  "ta-coca-cure": {
+   "citation": "“A Panacea for Alcoholism”, The Tropical Agriculturist, July 1885, p. 36",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1885-07/p36-panacea-for-alcoholism.html",
+   "checked": "transcription"
+  },
+  "ta-coca-maker": {
+   "citation": "“The Value of Cocaine”, The Tropical Agriculturist, December 1889, p. 386",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1889-12/p386-value-of-cocaine.html",
+   "checked": "transcription"
+  },
+  "ta-coca-wine": {
+   "citation": "“The Cocaine Habit”, The Tropical Agriculturist, March 1897, p. 640",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1897-03/p640-cocaine-habit.html",
+   "checked": "transcription"
+  },
+  "ta-coca-leeds": {
+   "citation": "“Poisoned by Cocaine”, The Tropical Agriculturist, October 1895, p. 259",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-10/p259-poisoned-by-cocaine.html",
+   "checked": "transcription"
+  },
+  "ta-coca-bengal": {
+   "citation": "“Cocaine in Bengal”, The Tropical Agriculturist, May 1902, p. 756",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1902-05/p756-cocaine-in-bengal.html",
+   "checked": "transcription"
+  },
+  "ta-coca-india": {
+   "citation": "“Cocaine in India”, The Tropical Agriculturist, May 1908, pp. 452 to 453",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1908-05/p452-cocaine-in-india.html",
+   "checked": "transcription"
+  },
+  "ta-coca-java": {
+   "citation": "“Production and Use of Coca Leaves”, The Tropical Agriculturist, August 1911, pp. 104 to 106",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1911-08/p104-production-and-use-of-coca-leaves.html",
+   "checked": "transcription"
+  },
+  "ta-lemon": {
+   "citation": "“How Lemon, Orange and Bergamot Essence Is Made”, The Tropical Agriculturist, August 1886, p. 143",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1886-08/p143-how-lemon-orange-and-bergamot-essence-is-made.html",
+   "checked": "transcription"
+  },
+  "ta-camphor": {
+   "citation": "“The Camphor Trade: Formosa and Kobé”, The Tropical Agriculturist, September 1895, pp. 158 to 159",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-09/p158-camphor-trade-formosa-and-kob.html",
+   "checked": "transcription"
+  },
+  "ta-benjamin": {
+   "citation": "“Gamboge and Benzoin”, The Tropical Agriculturist, September 1895, pp. 216 to 217",
+   "url": "https://jimclifford.ca/the_tropical_agriculturist/a/1895-09/p216-gamboge-and-benzoin.html",
    "checked": "transcription"
   },
   "ta-coca": {

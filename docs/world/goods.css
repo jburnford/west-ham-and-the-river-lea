@@ -267,6 +267,9 @@
 .goods-place text {
   font-weight: 700;
 }
+.goods-from {
+  font-weight: 400;
+}
 #goods-chart[hidden],
 #goods-map[hidden] {
   display: none;

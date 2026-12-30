@@ -38,7 +38,7 @@ export const STARTS = [
     sort: 'A factory and the world',
     title: 'Where did the quinine come from?',
     text: 'Howards and Sons made quinine beside the Lea at Stratford. Follow the bark back to the forests of the Andes, the hills of Ceylon and the seeds that changed the trade, and see who paid when the price fell.',
-    stops: 34,
+    stops: 35,
     place: 'Stratford',
     at: [-700, 40, -330],
     near: at([-775, 14, -130], [-735, 8, -290]),

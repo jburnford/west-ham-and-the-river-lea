@@ -54,7 +54,9 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         story.trails?.some((t) => t.id === l),
         l
       );
-    if (s.map) assert(story.places[s.map.place]);
+    if (s.map)
+      for (const m of s.map.places || [s.map])
+        assert(story.places[m.place] && (!s.map.places || (m.goods && ['left', 'right', 'below'].includes(m.side))), `${s.id} map`);
   }
   // Only a factory's story follows goods: the routes, the map and the chart of yearly figures go together.
   if (!story.trails) {

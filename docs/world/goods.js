@@ -280,20 +280,27 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     svg('circle', { cx: lx, cy: ly, r: 5, fill: '#f2ede1' }, drawing);
     sheet.append(drawing);
     stage.append(sheet);
-    function show({ place }) {
-      const [x, y] = at(places[place]),
-        // The name goes to the left, unless London is there.
-        right = x > lx && x - lx < 120 && Math.abs(y - ly) < 60;
-      sheet.setAttribute('aria-label', `Map: ${places[place].name}`);
-      spot.replaceChildren();
-      svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}` }, spot);
-      svg('circle', { cx: x, cy: y, r: 9 }, spot);
-      svg(
-        'text',
-        { x: x + (right ? 20 : -16), y: y + 34, 'text-anchor': right ? 'start' : 'end' },
-        spot,
-        places[place].name
+    // One place, or several, each with the goods that came from it.
+    function show({ place, places: many = [{ place }] }) {
+      sheet.setAttribute(
+        'aria-label',
+        `Map: ${many.map((m) => [m.goods, places[m.place].name].filter(Boolean).join(', ')).join('; ')}`
       );
+      spot.replaceChildren();
+      const each = many.map((m) => ({ ...m, spot: at(places[m.place]) }));
+      for (const { spot: [x, y] } of each) svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}` }, spot);
+      for (const { place, goods, side, spot: [x, y] } of each) {
+        svg('circle', { cx: x, cy: y, r: goods ? 7 : 9 }, spot);
+        // The name goes to the left, unless London or the edge of the map is there.
+        const right = side ? side !== 'left' : x < 280 || (x > lx && x - lx < 120 && Math.abs(y - ly) < 60),
+          where = { x: x + (right ? 20 : -16), 'text-anchor': right ? 'start' : 'end' };
+        if (!goods) svg('text', { ...where, y: y + 34 }, spot, places[place].name);
+        else {
+          const label = svg('text', { ...where, y: side === 'below' ? y + 14 : y - 8 }, spot);
+          svg('tspan', { x: where.x, dy: side === 'below' ? '0.8em' : 0 }, label, goods);
+          svg('tspan', { class: 'goods-from', x: where.x, dy: '1.05em' }, label, places[place].name);
+        }
+      }
     }
     return { sheet, show, story: story.id };
   }
