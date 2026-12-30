@@ -749,8 +749,10 @@ const TIDE_SECONDS = 720, // one tide, low water to low water
 trafficBox.checked = params.has('traffic')
   ? params.get('traffic') !== 'off'
   : (memory.get('traffic') ?? (tier !== 'light' && !matchMedia('(prefers-reduced-motion: reduce)').matches));
-// The tide moves by itself only while nobody else has hold of it: the reader, a recording or the flood.
-const tideIsFree = () => trafficBox.checked && !ownTide && !STORIES[stop]?.tide && !engine?.tide.snapshot().playing;
+// The tide moves by itself only while nobody else has hold of it: the reader, a recording, the flood or a story, whose views
+// were chosen at low water.
+const tideIsFree = () =>
+  trafficBox.checked && !ownTide && !document.body.classList.contains('has-goods') && !STORIES[stop]?.tide && !engine?.tide.snapshot().playing;
 async function showTraffic(on, why) {
   trafficBox.checked = on;
   if (why) say(why, 9000);
@@ -1262,6 +1264,7 @@ async function openGoods(id, at) {
     closeFlood();
     $('#explore').open = false;
     $('#destination').value = '';
+    if (!ownTide) engine?.tide.set(0);
     await goods.open(id, at);
     return true;
   } catch (error) {
