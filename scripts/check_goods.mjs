@@ -1,6 +1,7 @@
 // The goods stories (docs/goods/*.json): every reference resolves, every claim says how it is known, and the figures
 // in the charts match the words beside them.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const dir = new URL('../docs/goods/', import.meta.url),
@@ -288,3 +289,6 @@ assert.equal(Math.round(cwt(1886).by_origin.Ceylon / 2000), 57, 'about 5,700 ton
   );
 }
 console.log(`Goods: ${stories} stories, ${rows.length} years of figures`);
+
+// Every source we have a link for shows it.
+execFileSync('python3', [new URL('link_sources.py', import.meta.url).pathname, '--check']);
