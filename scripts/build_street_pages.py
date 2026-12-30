@@ -205,7 +205,7 @@ def page(title, desc, body, path, extra=''):
   <body>
     <header class="top wrap">
       <a class="me" href="../">West Ham and the River Lea</a>
-      <nav aria-label="Site"><a href="./">Find a street</a><a href="../world/">The landscape</a><a href="../about.html">How do we know?</a></nav>
+      <nav aria-label="Site"><a href="./">Find a street</a><a href="../world/">The landscape</a><a href="../maps/">Historic maps</a><a href="../about.html">How do we know?</a></nav>
       <button type="button" class="mode" hidden>Dark mode</button>
     </header>
     <main class="wrap street">
@@ -271,7 +271,7 @@ for s in streets:
       <p class="label">{e(s['place'] + ', West Ham' if s['place'] != 'West Ham' else 'West Ham')}</p>
       <div class="two head"><div>
         <p class="lead">{e(lead)}</p>''')
-    if s['lines']: p.append(f'        <p class="actions"><a class="go first" href="../world/?at={at}&amp;name={e(name)}">See the street in 1900</a></p>')
+    if s['lines']: p.append(f'        <p class="actions"><a class="go first" href="../world/?at={at}&amp;name={e(name)}">See the street in 1900</a> <a class="go" href="../maps/?street={s['slug']}">See it on the old maps</a></p>')
     if twins: p.append(f'        <p class="near"><strong>Not this {e(name)}?</strong> There was more than one in the borough: ' + ', '.join(f'<a href="{q["slug"]}.html">{e(q["name"])} {e(q["where"] if not q["where"][:1].isupper() else "in " + q["where"] if q["where"] != "Barking Road" else "off the Barking Road")}</a>' for q in twins) + '.</p>')
     if near: p.append('        <p class="near"><strong>Streets it met or passed:</strong> ' + ', '.join(f'<a href="{q["slug"]}.html">{e(q["name"])}</a>' for q in near) + '.</p>')
     p.append('      </div>' + (f'<figure>{svg(s, by_length)}<figcaption>Traced from the Ordnance Survey plan of 1893 to 1896. Choose a street to go to its page.</figcaption></figure>' if s['lines'] else '') + '</div>')
@@ -449,6 +449,10 @@ script = '''
     </script>'''
 (OUT / 'index.html').write_text(page('Find a street in West Ham: street histories about 1900', f'Look up {len(streets)} streets in Stratford, Forest Gate, Plaistow, Canning Town, Silvertown and the rest of West Ham, as they were about 1900: shops, pubs, houses, animals, health records, maps and a 3D view. For family and local historians.', body, '', script))
 (ROOT / 'docs/world/streets.json').write_text(json.dumps([{x: v for x, v in s['card'].items() if v is not None and x != 'metres'} for s in order if s['card']], ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"') + '\n')
+# The street lines for the historic maps page, in hundred-thousandths of a degree from 51.5 N, 0 E (about a metre).
+from scene_degrees import degrees
+flat = lambda l: [n for x, z in l for lat, lon in [degrees(x, z)] for n in (round((lat - 51.5) * 1e5), round(lon * 1e5))]
+(ROOT / 'docs/maps/data/streets.json').write_text(json.dumps([{'id': s['slug'], 'n': s['name'].replace("'", '’'), 'p': s['place'], 'l': [flat(l) for l in s['lines']]} for s in order if s['lines']], ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"') + '\n')
 urls = ['', 'world/', '1810/', 'maps/', 'tour.html', 'about.html', 'project.html', 'streets/', 'read/'] + [f'read/{s}.html' for s in ('marsh', 'resources', 'knight', 'howards', 'imperial-sawmills', 'labour', 'health')] + [f"streets/{s['slug']}.html" for s in order]
 (ROOT / 'docs/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 assert all(s['part'] in PARTS for s in streets), 'a street is missing from the list'

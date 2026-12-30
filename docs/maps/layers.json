@@ -4,7 +4,7 @@
     "nls": "https://mapseries-tilesets.s3.amazonaws.com",
     "local": "./tiles"
   },
-  "credit": "Historic maps: <a href=\"https://maps.nls.uk/\">Reproduced with the permission of the National Library of Scotland</a> · 1777 and 1805 sheets georeferenced for this site",
+  "credit": "Maps: <a href=\"https://maps.nls.uk/\">reproduced with the permission of the National Library of Scotland</a>",
   "home": {
     "center": [
       51.5345,
@@ -107,7 +107,7 @@
       "minZoom": 10,
       "maxNative": 18,
       "default": true,
-      "note": "The book's central decade at the largest scale: every house, yard and gasholder. The same series gives the panorama its ground plan."
+      "note": "Every house, yard and gasholder, at the largest scale. The 3D landscape is built on this plan."
     },
     {
       "id": "25-inch-london",
@@ -162,7 +162,7 @@
       "local": "os-popular-england",
       "minZoom": 9,
       "maxNative": 15,
-      "note": "Just after the book's period; the bookend for comparison."
+      "note": "The district just after the First World War."
     },
     {
       "id": "national-grid-early",
@@ -256,9 +256,9 @@
         -0.0037
       ],
       "zoom": 17,
-      "text": "The sewer crossing where the panorama stands. Compare the empty marsh of 1848 with the works of 1893.",
-      "link": "../",
-      "linkText": "Stand on the crossing"
+      "text": "Where the great sewer crosses the Channelsea River. Compare the open marsh of 1848 with the works of 1893.",
+      "link": "../world/",
+      "linkText": "See it in 3D"
     },
     {
       "id": "stratford",
