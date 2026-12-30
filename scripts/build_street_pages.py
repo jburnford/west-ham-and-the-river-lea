@@ -449,7 +449,7 @@ script = '''
     </script>'''
 (OUT / 'index.html').write_text(page('Find a street in West Ham: street histories about 1900', f'Look up {len(streets)} streets in Stratford, Forest Gate, Plaistow, Canning Town, Silvertown and the rest of West Ham, as they were about 1900: shops, pubs, houses, animals, health records, maps and a 3D view. For family and local historians.', body, '', script))
 (ROOT / 'docs/world/streets.json').write_text(json.dumps([{x: v for x, v in s['card'].items() if v is not None and x != 'metres'} for s in order if s['card']], ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"') + '\n')
-urls = ['', 'world/', '1810/', 'maps/', 'tour.html', 'about.html', 'project.html', 'streets/'] + [f'world/?goods={s}' for s in ('marsh', 'resources', 'knight', 'howards', 'imperial-sawmills', 'labour', 'health')] + [f"streets/{s['slug']}.html" for s in order]
+urls = ['', 'world/', '1810/', 'maps/', 'tour.html', 'about.html', 'project.html', 'streets/', 'read/'] + [f'read/{s}.html' for s in ('marsh', 'resources', 'knight', 'howards', 'imperial-sawmills', 'labour', 'health')] + [f"streets/{s['slug']}.html" for s in order]
 (ROOT / 'docs/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 assert all(s['part'] in PARTS for s in streets), 'a street is missing from the list'
 assert sorted(impossible) == [('Boleyn Road', 1909), ('Dundee Road', 1909), ('Grant Street', 1912), ('Liverpool Terrace', 1911), ('Rochester Avenue', 1909)], f'more babies than deaths: look these up in the report: {impossible}'

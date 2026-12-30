@@ -211,6 +211,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       ...(now.map?.all ? [make('div', { id: 'goods-note' })] : []), // the places to choose from follow the words
       ...(now.audio ? [recording(now.audio)] : []),
       ...(now.walk ? [wayTo(now.walk)] : []),
+      ...(stop ? [] : [wayTo({ url: `../read/${story.id}.html`, label: 'Read this story as a page' })]),
       ...(now.doors ? now.doors.map(doorway) : []),
       ...(now.picture ? [picture(now.picture)] : []),
       ...(now.more.length

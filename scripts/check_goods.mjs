@@ -290,5 +290,8 @@ assert.equal(Math.round(cwt(1886).by_origin.Ceylon / 2000), 57, 'about 5,700 ton
 }
 console.log(`Goods: ${stories} stories, ${rows.length} years of figures`);
 
+// The plain pages say what the stories now say.
+execFileSync(process.execPath, [new URL('build_reading_pages.mjs', import.meta.url).pathname, '--check']);
+
 // Every source we have a link for shows it.
 execFileSync('python3', [new URL('link_sources.py', import.meta.url).pathname, '--check']);

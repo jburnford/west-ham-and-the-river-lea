@@ -1,0 +1,41 @@
+/* The stories as pages: one column of text, pictures as wide as it. */
+main.wrap { padding-top: 48px; padding-bottom: 72px; }
+h1 { font-size: clamp(38px, 5.5vw, 64px); line-height: 1.05; letter-spacing: -0.015em; margin: 6px 0 14px; }
+.tale { max-width: 44rem; }
+.tale > h2 { margin-top: 72px; padding-top: 22px; border-top: 3px solid var(--rule); }
+.part { margin-top: 44px; scroll-margin-top: 20px; }
+.part h3 { font-size: 25px; line-height: 1.2; margin-bottom: 12px; }
+.part h4 { font-size: 19px; margin: 26px 0 8px; }
+.part > * + *, .more p + p { margin-top: 14px; }
+.more { padding-left: 18px; border-left: 3px solid var(--rule); font-size: 17px; }
+.tale figure { margin: 22px 0; }
+.tale img { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; border-radius: 4px; background: var(--raised); opacity: var(--dim); }
+figcaption { margin-top: 8px; font-size: 16px; }
+.ways { display: flex; flex-wrap: wrap; gap: 6px 24px; font-weight: 700; }
+.ways a:not(.go) { padding: 4px 0; }
+.tale > .ways { margin-top: 22px; }
+main > h2 { margin-top: 48px; }
+.works { padding-left: 1.2em; font-size: 16px; }
+.works li + li, .places li + li, .contents li + li { margin-top: 6px; }
+.places { padding-left: 1.2em; }
+.contents { margin-top: 36px; }
+.contents h2 { font-size: 21px; margin-bottom: 8px; }
+.contents ol, .contents ul { padding-left: 1.4em; }
+.sheet { overflow-x: auto; margin: 22px 0; }
+.sheet table { border-collapse: collapse; min-width: 60%; font-size: 16px; }
+.sheet caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+.sheet th, .sheet td { text-align: left; vertical-align: top; padding: 8px 22px 8px 0; border-top: 1px solid var(--rule); }
+details .sheet td { text-align: right; font-variant-numeric: tabular-nums; }
+details .sheet thead th + th { text-align: right; }
+audio { display: block; width: 100%; max-width: 420px; }
+.yearly .title { font-weight: 700; margin-bottom: 8px; }
+.yearly svg { display: block; width: 100%; height: auto; }
+.yearly text { font-size: 15px; fill: currentColor; }
+.yearly line { stroke: var(--rule); }
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin-top: 10px; font-size: 16px; }
+.key i { display: inline-block; width: 13px; height: 13px; border-radius: 2px; margin-right: 7px; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 36px 28px; margin: 24px 0 56px; }
+.shelf img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; opacity: var(--dim); }
+.shelf h3 { margin: 12px 0 6px; }
+@media (max-width: 640px) { .yearly text { font-size: 22px; } .yearly .alt { display: none; } }
+@media print { .top, .ways, audio, .contents { display: none; } .part figure, .sheet tr { break-inside: avoid; } }
