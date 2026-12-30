@@ -762,6 +762,9 @@ body:not(.is-ready) #starts,
 .is-people {
   --tint: #a6cf8d;
 }
+.is-health {
+  --tint: #f0a58f;
+}
 .is-time {
   --tint: #a9d8ea;
 }

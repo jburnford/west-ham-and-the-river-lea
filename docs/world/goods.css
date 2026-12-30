@@ -558,26 +558,29 @@
   font-size: 15px;
   text-align: left;
 }
+/* Doors to other stories are blue, so that they are not taken for the amber button to the next card. */
 .goods-door {
   display: block;
   width: 100%;
   margin: 0 0 10px;
   padding: 10px 12px;
   text-align: left;
-  background: var(--amber);
+  background: #a9d8ea;
   color: var(--ink);
   border-color: transparent;
 }
 #goods-return {
   flex: 1 0 100%;
+  border-color: #a9d8ea;
+  color: #a9d8ea;
 }
 .goods-walk {
   display: block;
   margin: 0 0 12px;
   padding: 10px 12px;
-  border: 1px solid var(--amber);
+  border: 1px solid #a9d8ea;
   border-radius: 4px;
-  color: var(--amber);
+  color: #a9d8ea;
 }
 .goods-recording audio {
   display: block;

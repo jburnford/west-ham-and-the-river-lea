@@ -168,7 +168,7 @@ stop('hours', 'Six to six', 'other-end',
       'The men who handled deals earned about nine dollars a week. The mill stopped when the river froze. In winter many went up to the forest camps, for about twenty dollars a month and their board.',
       'Before they left, married men brought their wives to the office. A man on twenty dollars might arrange for his wife to draw fifteen.'],
      ['Nine dollars was then a little under two pounds.',
-      'Chains dragged the logs up the two ramps from the water. The book says that this mill of Booth’s was on the Ottawa River, and does not say where.',
+      'Chains dragged the logs up the two ramps from the water. George Thompson, a lumberman whose memoir of 1895 is one of our sources, says that this mill of Booth’s was on the Ottawa River. He does not say where.',
       'The book-keeper was W. Anderson. He put the money in terms of a year: about 400 dollars, he thought, for a mill hand with winter work.'],
      'labor-1889 thompson-1895', view='stack',
      plate=('mill-1895', '“Up to date” saw mill on the Ottawa River, the property of J. R. Booth.', TH, 'Photograph of a gabled saw mill painted with white diamonds, with two log ramps rising from water full of logs'))

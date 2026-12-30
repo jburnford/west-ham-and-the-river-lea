@@ -94,6 +94,22 @@ export const STARTS = [
     href: 'world/?goods=labour',
   },
   {
+    id: 'health',
+    kind: 'health',
+    group: 'Deep dives',
+    sort: 'Deep dive',
+    from: 'The town',
+    brief: 'A doctor counted the dead street by street, and changed his mind.',
+    title: 'Who died, and where?',
+    text: 'In 1900 people in some streets of West Ham died at almost four times the rate of people less than three miles away. Follow Dr Charles Sanders, who counted them, through bad smells, new science, a sick magistrate and the politics of clean streets.',
+    stops: 42,
+    place: 'Plaistow',
+    at: [2153, 40, -19],
+    near: at([2060, 62, 120], [2153, 10, -19]),
+    picture: 'goods/health/arrival.webp',
+    href: 'world/?goods=health',
+  },
+  {
     id: '1810',
     kind: 'time',
     group: 'Look around',
@@ -116,6 +132,7 @@ const ICONS = {
   goods:
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9"/>',
   people: '<path d="M4 12h16v8H4zM8 12V4h8v8M10.5 7.5h3M9 16h6"/>', // a ballot box
+  health: '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>', // a cross
   time: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l-4 2.5"/>',
 };
 const REACH = 1500, // metres at which a marker can be seen

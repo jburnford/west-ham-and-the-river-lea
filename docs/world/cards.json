@@ -343,10 +343,11 @@
       "Queen Mary’s Hospital for the East End (Lost Hospitals of London)",
       "https://ezitis.myzen.co.uk/queenmaryeastend.html"
     ],
-    "lost-hospitals-plaistow": [
-      "St Mary’s Hospital, Plaistow (Lost Hospitals of London)",
-      "https://ezitis.myzen.co.uk/stmarysplaistow.html"
+    "lost-hospitals-fever": [
+      "Plaistow Hospital (Lost Hospitals of London)",
+      "https://ezitis.myzen.co.uk/plaistow.html"
     ],
+    "moh-1908": ["Annual Report of the Medical Officer of Health, West Ham, for 1908 (Wellcome Collection)", "https://wellcomecollection.org/works/zhtpjhx4"],
     "workhouses": ["Forest Gate District School (The Workhouse)", "https://workhouses.org.uk/ForestGateSD/"],
     "st-angelas": [
       "The story of St Angela’s school (E7 Now and Then)",
@@ -2120,8 +2121,11 @@
       "sources": ["vch-churches"]
     },
     "plaistow-hospital": {
-      "text": ["A small hospital, opened in the 1890s for the streets around it."],
-      "sources": ["lost-hospitals-plaistow", "os"]
+      "text": [
+        "The council’s fever hospital. It opened in 1896 and was finished in 1901. By 1908 it had 210 beds for people with infectious diseases."
+      ],
+      "sources": ["lost-hospitals-fever", "moh-1908"],
+      "goods": { "id": "health", "question": "How did counting disease and death map inequality?" }
     },
     "congregational-church-balaam-street": {
       "text": ["Built in 1860, when Balaam Street was still a village road."],
