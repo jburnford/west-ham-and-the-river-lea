@@ -86,7 +86,7 @@ every road, river, bank, railway and spot height is traced on.
   data): 69% on `main`, 80% now; better in 143, worse in 4.
 - Street trims at render: 415 m² on 22 buildings on `main`, 794 m² on 46 now (the roads in follow-up 1). No building
   loses area to a neighbour that it did not lose on `main`.
-- `TASK_I_before_after.png`: four close views (Sugar House Lane, Bow works and Williams, Howards, Warton Road), `main`
+- `TASK_I_before_after.png` (kept outside the repository since 31 December 2026): four close views (Sugar House Lane, Bow works and Williams, Howards, Warton Road), `main`
   against this branch. The shift is about 2 m and reads as small at this scale; no gaps, overlaps or buildings in the
   water in these views.
 
@@ -132,7 +132,7 @@ Committed task I first (`fef5032`), then `scripts/prepare_task_i_road_retrace.py
 changed road keeps its earlier controls, pixels and width in a `taskIRetrace` record). Each stretch was fitted laterally
 against the printed building tint and the moved outlines, checked with cross-sections for walls and dotted kerbs, and
 every candidate was looked at on the print with the street lettering before it was accepted. Comparison sheet:
-`TASK_I_roads_before_after.png`.
+`TASK_I_roads_before_after.png` (kept outside the repository since 31 December 2026).
 
 - **Sugar House Lane**: controls 2, 4-8 and 11-13 moved 0.9-2.0 m east, centred between the moved Oil and Colour
   Works frontage and the opposite works. The works passage's junction control follows the lane (1.3 m).

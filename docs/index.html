@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script>
-      // Links made when the panorama was the front page still open the panorama.
+      // Links made when the old panorama was the front page now open the landscape.
       if (/[?&](flood|rivers|river-review|view|film|export|quality|terrainEpoch|mainLandscape)(=|&|$)/.test(location.search) || location.hash.startsWith('#chapter-'))
-        location.replace('panorama.html' + location.search + location.hash);
+        location.replace('world/');
       // The twelve stops have a page of their own.
       else if (/^#(tour$|stop-)/.test(location.hash)) location.replace('tour.html' + location.hash);
     </script>
