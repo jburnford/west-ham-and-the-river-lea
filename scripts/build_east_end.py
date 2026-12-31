@@ -231,7 +231,7 @@ class Out(ne.Out):
         at = a[[0, 2]] if at is None else at
         for i in range(4):
             j = (i + 1) % 4
-            self.quad(levels, surface, colour, a + c[i], a + c[j], b + c[j], b + c[i], [(0, 0), (w, 0), (w, n), (0, n)], at)
+            self.quad(levels, surface, colour, a + c[j], a + c[i], b + c[i], b + c[j], [(w, 0), (0, 0), (0, n), (w, n)], at)
 
 
 def sheet(out, levels, surface, colour, flat, height, size=None, lift=0.0, at=None):
@@ -257,7 +257,13 @@ def sheet(out, levels, surface, colour, flat, height, size=None, lift=0.0, at=No
         if tris:
             p = np.array(tris)
             y = np.asarray(height(p.reshape(-1, 2)), float).reshape(-1, 3) + lift
-            out.add(levels, surface, colour, np.stack([p[..., 0], y, p[..., 1]], -1), p, at)
+            q = np.stack([p[..., 0], y, p[..., 1]], -1)
+            if surface in ("road", "ballast"):  # no slivers standing on edge where a bank ends
+                n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+                flat_ = n[:, 1] > 0.45 * np.linalg.norm(n, axis=1)
+                q, p = q[flat_], p[flat_]
+            if len(q):
+                out.add(levels, surface, colour, q, p, at)
 
 
 JOINED = {"Northern Outfall Sewer": 1.11}  # the steeper sides of the bank already drawn, eased into the slope on the map
@@ -273,6 +279,7 @@ def earth(out, land):
         if name in YARDS:  # trodden cinders: the whole floor, so that no grass shows round what stands on it
             sheet(out, [1], "ballast", CINDER, g, flat, 25, -0.05)
             sheet(out, [2], "ballast", CINDER, g, flat, 60, -0.05)
+            sheet(out, [1], "land", GRASS, g, flat, None, -0.12)  # walk.js lets a reader down only where there is land
         else:
             sheet(out, [1, 2], "land", GRASS, g, flat)
         inner = shapely.segmentize(g, 40)
@@ -438,11 +445,11 @@ def retort(out, land, q, note):
                 p = arch(r, t0)
                 for i in range(1, len(p) - 1):
                     tri = [out_(p[0][0], ground + y0 + p[0][1], d), out_(p[i][0], ground + y0 + p[i][1], d), out_(p[i + 1][0], ground + y0 + p[i + 1][1], d)]
-                    out.add([1], surface, tone, [tri if end < 0 else tri[::-1]], [[(0, 0), (1, 0), (1, 1)]], b[:2])
+                    out.add([1], surface, tone, [tri if end > 0 else tri[::-1]], [[(0, 0), (1, 0), (1, 1)]], b[:2])
         a = np.linspace(0, 2 * np.pi, 13)
         for i in range(12):
             tri = [out_(0, eaves + rise * 0.42, 0.08), out_(1.5 * np.cos(a[i]), eaves + rise * 0.42 + 1.5 * np.sin(a[i]), 0.08), out_(1.5 * np.cos(a[i + 1]), eaves + rise * 0.42 + 1.5 * np.sin(a[i + 1]), 0.08)]
-            out.add([1], "stone", STONE, [tri if end > 0 else tri[::-1]], [[(0, 0), (1, 0), (1, 1)]], b[:2])
+            out.add([1], "stone", STONE, [tri if end < 0 else tri[::-1]], [[(0, 0), (1, 0), (1, 1)]], b[:2])
         for t in np.linspace(-W * 0.4, W * 0.4, 8):
             q4 = [out_(t - 0.45, ground + 12, 0.06), out_(t + 0.45, ground + 12, 0.06), out_(t + 0.45, ground + 13.6, 0.06), out_(t - 0.45, ground + 13.6, 0.06)]
             q4 = q4 if end < 0 else q4[::-1]
@@ -548,7 +555,7 @@ def tracks(out, line, height, n, wide, up=0.0, levels=(1,)):
                     out.quad(levels, "rail", RAIL, [a[i][0], y[i], a[i][1]], [b[i][0], y[i], b[i][1]], [b[i + 1][0], y[i + 1], b[i + 1][1]], [a[i + 1][0], y[i + 1], a[i + 1][1]], [(0, 0)] * 4, (a[i] + b[i + 1]) / 2)
 
 
-def viaduct(out, land, line, wide, n, note, roads):
+def viaduct(out, land, line, wide, n, note, roads, others):
     """A level deck of iron and timber on columns, railed, as the photograph of the gasworks shows it."""
     q, v, s = frames(line, 6)
     d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(line[:, :2], axis=0).T))])
@@ -559,8 +566,11 @@ def viaduct(out, land, line, wide, n, note, roads):
         out.quad([1, 2], "plank", TIMBER, P(j, -half, 0), P(i, -half, 0), P(i, half, 0), P(j, half, 0), uv, at)
         out.quad([1], "plank", TIMBER, P(i, -half, -0.7), P(j, -half, -0.7), P(j, half, -0.7), P(i, half, -0.7), uv, at)
         for t in (-half, half):
+            ends = shapely.points([q[k] + v[k] * t * 1.02 for k in (i, j)])
+            if shapely.intersects(others, ends).any():  # open where another deck joins
+                continue
             a, b = (j, i) if t < 0 else (i, j)
-            out.quad([1, 2], "metal", IRON, P(b, t, -0.9) if t > 0 else P(a, t, -0.9), P(a, t, -0.9) if t > 0 else P(b, t, -0.9), P(a, t, 0.12) if t > 0 else P(b, t, 0.12), P(b, t, 0.12) if t > 0 else P(a, t, 0.12), [(0, 0)] * 4, at)
+            out.quad([1, 2], "metal", IRON, P(a, t, -0.9), P(b, t, -0.9), P(b, t, 0.12), P(a, t, 0.12), [(0, 0)] * 4, at)
             for h in (0.55, 1.05):
                 out.beam([1], "metal", IRON, P(i, t * 0.985, h), P(j, t * 0.985, h), 0.07, at)
             out.beam([1], "metal", IRON, P(i, t * 0.985, 0), P(i, t * 0.985, 1.08), 0.1, at)
@@ -577,6 +587,15 @@ def viaduct(out, land, line, wide, n, note, roads):
             for t in (across[0], across[-1]):
                 out.beam([2], "metal", IRON, P(i, t, low - y[i] - 1), P(i, t, -0.7), 0.8, at)
     tracks(out, line, lambda p: np.interp(shapely.line_locate_point(LineString(line[:, :2]), shapely.points(p)), d, line[:, 2]), n, wide, 0.12)
+    if n == 4:  # open slots down the middle of the main deck, and lamps along one side, as in the photograph
+        run = [i for i in range(len(q) - 1) if y[i] > 7.8 and i % 5 < 3]
+        for i in run:
+            for t in (-1.8, 1.8):
+                out.quad([1], "metal", (0.03, 0.03, 0.03), P(i + 1, t - 0.55, 0.05), P(i, t - 0.55, 0.05), P(i, t + 0.55, 0.05), P(i + 1, t + 0.55, 0.05), [(0, 0)] * 4, q[i])
+        for i in run[::7]:
+            out.beam([1], "metal", IRON, P(i, half - 0.6, 0), P(i, half - 0.6, 4.2), 0.16, q[i])
+            m = q[i] + v[i] * (half - 0.6)
+            out.ring([1], "metal", IRON, m, [(0.16, y[i] + 4.2), (0.34, y[i] + 4.75), (0.08, y[i] + 5.0)], 5, at=q[i])
     note["viaduct, metres"] += round(s[-1])
 
 
@@ -595,7 +614,7 @@ def pier(out, land, name, wide, low, high, cranes, line, note):
                 out.quad([1], "plank", TIMBER, P(i, -half, deck - 0.6), P(i + 1, -half, deck - 0.6), P(i + 1, half, deck - 0.6), P(i, half, deck - 0.6), uv, at)
                 for t in (-half, half):
                     a, b = (i, i + 1) if t > 0 else (i + 1, i)
-                    out.quad([1, 2], "plank", TIMBER, P(b, t, deck - 0.8), P(a, t, deck - 0.8), P(a, t, deck), P(b, t, deck), [(0, 0), (5, 0), (5, 1), (0, 1)], at)
+                    out.quad([1, 2], "plank", TIMBER, P(a, t, deck - 0.8), P(b, t, deck - 0.8), P(b, t, deck), P(a, t, deck), [(0, 0), (5, 0), (5, 1), (0, 1)], at)
         if i % 2 == 0:
             bed = max(-7.0, land.base(q[i : i + 1])[0] - 1.5)
             for t in np.linspace(-half * 0.9, half * 0.9, 3 if wide > 9 else 2):
@@ -811,6 +830,7 @@ def build():
     bricks = [g.buffer(0.3) for g in solid]
     beds = shapely.union_all([line(p).buffer(w / 2, cap_style="flat") for _, w, _, p in rails])
     road = shapely.union_all([line(p).buffer(w / 2) for _, w, p in streets] + [line(points(p)).buffer(float(w) / 2) for w, p in register("path")])
+    road = road.difference(shapely.union_all([Polygon(points(p)).buffer(0.8) for (p,) in register("mud")]))
     road_only = ne.less(road, [*bricks, *there]).buffer(-0.6).buffer(0.6).simplify(0.2)
     beds = ne.less(beds, [*there, *[g.buffer(0.1) for g in solid]]).simplify(0.2)
     sheet_on = lambda g, surface, colour, extra=0.0, fine=10: [sheet(out, [lv], surface, colour, g.simplify(0.5) if lv == 2 else g, land.height, fine if lv == 1 else 40, extra) for lv in (1, 2)]
@@ -825,8 +845,9 @@ def build():
     shapely.prepare(crossing)
 
     tell("viaducts and piers")
+    high = [(n, line(points(p)).buffer(float(w) / 2, cap_style="flat")) for n, w, _, p in register("viaduct")]
     for n, w, k, p in register("viaduct"):
-        viaduct(out, land, points(p), float(w), int(k), note, crossing)
+        viaduct(out, land, points(p), float(w), int(k), note, crossing, shapely.union_all([d for m, d in high if m != n]))
     for n, w, low, high, cranes, p in register("pier"):
         pier(out, land, n, float(w), float(low), float(high), int(cranes), points(p), note)
     for n, w, p in register("afloat"):
@@ -896,7 +917,7 @@ def outfall(out, land):
     for a, b in (((6320, 1625), (6347, 1627)), ((6347, 1627), (6362, 1656)), ((6365, 1617), (6381, 1650)), ((6365, 1617), (6382, 1602))):
         a, b = np.array(a, float), np.array(b, float)
         n = np.hypot(*(b - a))
-        out.box([1, 2], "stone", STONE, [*((a + b) / 2), *((b - a) / n), n / 2, 0.7], -4.5, 0.9)
+        out.box([1, 2], "stone", STONE, [*((a + b) / 2), *((b - a) / n), n / 2, 0.7], -4.5, 1.75)
     floor = Polygon([(6330, 1603), (6382, 1597), (6365, 1617), (6362, 1628), (6347, 1627)])
     sheet(out, [1, 2], "stone", STONE, floor, lambda p: np.fmax(land.base(p) + 0.12, -1.6))
     out.box([1, 2], "stone", STONE, [6356, 1595.2, 0.987, -0.161, 24, 0.9], -3, 2.2)
