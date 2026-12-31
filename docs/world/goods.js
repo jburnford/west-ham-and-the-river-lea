@@ -2,6 +2,7 @@
 // the way back, or a history told from place to place. Fetched only when a reader asks. Nothing here names a factory,
 // a commodity or a person: that is all in ../goods/<story>.json.
 import { fetchRetry } from './stream.js';
+import { feedback, WORDS } from './feedback.js';
 
 const $ = (s) => document.querySelector(s);
 const make = (tag, props = {}, ...children) => {
@@ -292,7 +293,8 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
         ? [make('details', {}, make('summary', { textContent: 'Read more' }), ...paragraphs(now.more))]
         : []),
       ...(now.reading ? [readingList(now.reading)] : []),
-      ...(now.sources.length ? [known] : [])
+      ...(now.sources.length ? [known] : []),
+      make('p', { className: 'tell' }, make('a', { textContent: WORDS, href: feedback(`${story.title}, card ${stop + 1}, ${now.title}`), target: '_blank', rel: 'noopener' }))
     );
     $('#goods-note')?.setAttribute('aria-live', 'polite');
     text.scrollTop = 0;

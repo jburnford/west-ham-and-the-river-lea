@@ -187,6 +187,10 @@ def svg(s, all_streets, box=None, label=True):
     out.sort(key=lambda t: t[0])
     return f'<svg class="plan{" all" if s is None else ""}" viewBox="{x0:.0f} {z0:.0f} {w:.0f} {h:.0f}" style="--k:{k:.3f}" role="img" aria-label="Plan of {e(s["title"]) if s else "the streets"} and the streets around it, traced from the Ordnance Survey plan of 1893 to 1896">' + ''.join(t for _, t in out) + '</svg>'
 
+FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLSfJrr1wbomUp-0JcmSDv4CUtZ4FApXw7hWHUnyXUec-7g_jmA/viewform?usp=pp_url&amp;entry.2065892129='  # docs/world/feedback.js
+from urllib.parse import quote
+
+
 def page(title, desc, body, path, extra=''):
     return f'''<!doctype html>
 <html lang="en">
@@ -214,6 +218,7 @@ def page(title, desc, body, path, extra=''):
     </main>
     <footer class="foot wrap"><div>
       <p>A public history project by <a href="https://jimclifford.ca/">Jim Clifford</a>, Department of History, University of Saskatchewan.</p>
+      <p><a href="{FEEDBACK}{quote("About: " + title + chr(10) * 2, safe="")}">Report a mistake or send feedback</a></p>
     </div></footer>{extra}
   </body>
 </html>

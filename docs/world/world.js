@@ -13,6 +13,7 @@ import { STORIES } from './stories.js';
 import { createLabels } from './labels.js';
 import { createStarts } from './starts.js';
 import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
+import { feedback } from './feedback.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -1181,6 +1182,7 @@ function openCard(item, focus = true) {
       return li;
     })
   );
+  $('#card-tell').href = feedback(item.text);
   for (const d of document.querySelectorAll('#card details')) d.open = false;
   const sound = card.audio,
     player = $('#card-audio');

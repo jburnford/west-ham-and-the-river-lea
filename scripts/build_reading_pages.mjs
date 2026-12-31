@@ -7,6 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 globalThis.matchMedia = () => ({ matches: false });
 const { STARTS } = await import('../docs/world/starts.js');
+const { feedback, WORDS } = await import('../docs/world/feedback.js');
 const docs = new URL('../docs/', import.meta.url),
   SITE = 'https://jimclifford.ca/west-ham-and-the-river-lea/';
 const read = (f) => JSON.parse(readFileSync(new URL(f, docs), 'utf8'));
@@ -190,6 +191,7 @@ ${body}
     <footer class="foot wrap"><div>
       <p>A public history project by <a href="https://jimclifford.ca/">Jim Clifford</a>, Department of History, University of Saskatchewan, based on his book <cite>West Ham and the River Lea</cite> (UBC Press, 2017) and his research on global commodities.</p>
       <p>This text was drafted with artificial intelligence. <a href="../project.html">Read how the work was done and checked</a>.</p>
+      <p><a href="${e(feedback(name))}">${WORDS}</a></p>
     </div></footer>
   </body>
 </html>

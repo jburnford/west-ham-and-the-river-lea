@@ -548,6 +548,12 @@ body:not(.is-ready) #labels {
 #card-records ul a {
   color: inherit;
 }
+.tell {
+  font-size: 14px;
+}
+.tell a {
+  color: inherit;
+}
 .card-row {
   display: flex;
   flex-wrap: wrap;
