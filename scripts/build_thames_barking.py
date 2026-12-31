@@ -14,6 +14,7 @@ import shapely
 from scipy.spatial import Delaunay, cKDTree
 from shapely.geometry import Polygon, LineString, MultiPoint, box
 from factory_map_sources import mosaic
+import barking_creek
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/data'
@@ -75,6 +76,9 @@ def build():
     for row in sorted(source.get('lowWaterNorthRefinements',[]),key=lambda r:-r['from']):
         low_north[row['from']:row['to']+1]=[[e-538900,183209-n] for e,n in row['coordinatesBNG']]
     raw_low=Polygon(low_north+world(source['lowWaterSouthNativePixels'][::-1]).tolist())
+    # Barking Creek is taken from the 25-inch plan, finer than the native trace.
+    inputs+=[barking_creek.PATH,barking_creek.SHORE]
+    high=barking_creek.shore(barking_creek.high_line(high.exterior.coords[:]).exterior.coords[:],'high');raw_low=barking_creek.shore(barking_creek.low_line(raw_low.exterior.coords[:]).exterior.coords[:],'low')
     assert high.is_valid and raw_low.is_valid
     # Coincident quay lines and manually traced corners can cross by a few pixels.
     # Report the reconciliation, retain the high-water bank, and never add water inland.
@@ -83,6 +87,7 @@ def build():
     low=raw_low.intersection(high)
     config=source['heightAssumptions']
     cuts=[LineString(world(p)) for p in source['openCutsNativePixels']]
+    cuts=[barking_creek.TOP if c.bounds[1]<400 else c for c in cuts]
     system=read('docs/data/river-system-1900.json')
     main=read('docs/data/main-landscape-1900.json')
     region=read('docs/data/regional-footprints/index.json')

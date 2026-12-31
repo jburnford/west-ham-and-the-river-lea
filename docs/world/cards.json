@@ -485,7 +485,70 @@
       "East London Cemetery (Parks & Gardens UK)",
       "https://www.parksandgardens.org/places/east-london-cemetery-and-crematorium"
     ],
-    "rmg-albion": ["Albion memorial, record M4931 (Royal Museums Greenwich)", "https://memorials.rmg.co.uk/m4931"]
+    "rmg-albion": ["Albion memorial, record M4931 (Royal Museums Greenwich)", "https://memorials.rmg.co.uk/m4931"],
+    "vch-east-ham": [
+      "Victoria County History of Essex, vol. 6: East Ham, introduction",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp1-8"
+    ],
+    "vch-east-ham-work": [
+      "Victoria County History of Essex, vol. 6: East Ham, economic history",
+      "https://www.british-history.ac.uk/vch/essex/vol6/pp14-18"
+    ],
+    "kelly-woolwich": [
+      "Kelly’s Suburban Directory, 1896, pp. 507 and 508, North Woolwich and Beckton (University of Leicester)",
+      "https://leicester.contentdm.oclc.org/digital/collection/p16445coll4"
+    ],
+    "beckton-wiki": [
+      "“Beckton Gas Works”, Wikipedia",
+      "https://en.wikipedia.org/wiki/Beckton_Gas_Works"
+    ],
+    "outfall-oxford": [
+      "Oxford Archaeology, report on the Northern Outfall works, 2004",
+      "https://eprints.oxfordarchaeology.com/1504/"
+    ],
+    "alice-wiki": [
+      "“Sinking of SS Princess Alice”, Wikipedia",
+      "https://en.wikipedia.org/wiki/Sinking_of_SS_Princess_Alice"
+    ],
+    "express-1897": [
+      "Newspaper report of the floods in Essex, 1 December 1897 (cutting, probably from the Stratford Express)",
+      null
+    ],
+    "gardens-trust": [
+      "Royal Victoria Gardens (London Parks and Gardens Trust)",
+      "https://londongardenstrust.org/conservation/inventory/site-record/?ID=NEW027"
+    ],
+    "ferry-greenwich": [
+      "History of the Woolwich Ferry (Royal Borough of Greenwich)",
+      "https://www.royalgreenwich.gov.uk/arts-culture-and-events/local-history-and-heritage/history-woolwich-ferry"
+    ],
+    "ferry-wiki": ["“Woolwich Ferry”, Wikipedia", "https://en.wikipedia.org/wiki/Woolwich_Ferry"],
+    "pier-inheritance": [
+      "“North Woolwich: a station, pier, pleasure gardens and causeway”, A London Inheritance",
+      "https://alondoninheritance.com/the-thames/north-woolwich-a-station-pier-pleasure-gardens-and-causeway"
+    ],
+    "nw-station-wiki": [
+      "“North Woolwich railway station”, Wikipedia",
+      "https://en.wikipedia.org/wiki/North_Woolwich_railway_station"
+    ],
+    "st-john-wiki": [
+      "“St John’s Church, North Woolwich”, Wikipedia",
+      "https://en.wikipedia.org/wiki/St_John%27s_Church,_North_Woolwich"
+    ],
+    "gallions-board": [
+      "Royal Docks heritage boards",
+      "https://royaldocks.london/media/opportunity/RoyalDocks_HeritageBoards_LR.pdf"
+    ],
+    "gallions-po": [
+      "“Gallions Hotel”, P&O heritage pages",
+      "https://www.pandosnco.co.uk/gallions.htm"
+    ],
+    "cyprus-wiki": ["“Cyprus, London”, Wikipedia", "https://en.wikipedia.org/wiki/Cyprus,_London"],
+    "creekmouth-wiki": ["“Creekmouth”, Wikipedia", "https://en.wikipedia.org/wiki/Creekmouth"],
+    "time-1890": [
+      "Officials of the Gas Workers’ Union, “The Gas Strike”, Time, January 1890, pp. 47 to 51",
+      "https://archive.org/details/sim_time-a-monthly-magazine_1890-01_22"
+    ]
   },
   "cards": {
     "odams": {
@@ -2966,6 +3029,136 @@
         "The sewage works began just behind this street. In 1897 it had 32 houses. By 1900 five of them were gone."
       ],
       "sources": ["moh1897", "moh1900"]
+    },
+    "beckton-gasworks": {
+      "text": [
+        "The Gas Light and Coke Company opened these works in 1870 and named them after its governor, Simon Adams Beck. They became the largest gasworks in the world. Coal was baked in the long rows of retort houses to drive off the gas.",
+        "Beckton stood just outside West Ham, but many of its men lived in Canning Town. In 1889 they helped to start the gas workers’ union, and won a working day of eight hours in place of twelve."
+      ],
+      "sources": ["beckton-wiki", "vch-east-ham-work", "book", "time-1890"],
+      "goods": { "id": "labour", "question": "How did working people win a council?" }
+    },
+    "northern-outfall-works": {
+      "text": [
+        "The great sewer from Abbey Mills ended here. The sewage was held in covered tanks, and let into the river as the tide went out.",
+        "On 3 September 1878 the pleasure steamer Princess Alice sank after a collision in Gallions Reach, the stretch of the Thames beside these works. Between 600 and 700 people died. Raw sewage had been let into the river about an hour before.",
+        "By 1889 the works separated the solid waste from the water, and ships carried it out to sea."
+      ],
+      "sources": ["outfall-oxford", "alice-wiki"],
+      "goods": { "id": "marsh", "question": "How did a marsh industrialize?" }
+    },
+    "north-woolwich": {
+      "text": [
+        "Until 1965 this land north of the Thames was part of Woolwich, on the other side of the river. That made it a piece of Kent surrounded by Essex.",
+        "The county history thinks that a Norman lord named Hamon probably joined it to his manor at Woolwich in the 11th century. It adds that there is no absolute proof."
+      ],
+      "sources": ["vch-east-ham"]
+    },
+    "royal-victoria-gardens": {
+      "text": [
+        "In 1851 William Holland, who ran the hotel here, opened these grounds as pleasure gardens. People came for fireworks, balloons, trapeze artists and dancing in the open air.",
+        "The gardens were losing money by the 1880s. A public fund bought them, with £50 from Queen Victoria, and they opened as a free park in 1890."
+      ],
+      "sources": ["gardens-trust", "os"]
+    },
+    "north-woolwich-station": {
+      "text": [
+        "The railway from Stratford reached the river here in 1847. It was built to serve Woolwich, on the other side. Passengers crossed the Thames on the railway’s own steam ferries.",
+        "The free ferry opened next door in 1889. The railway brought 25,000 people here that weekend, and many of them came to ride on it."
+      ],
+      "sources": ["nw-station-wiki", "pier-inheritance", "ferry-greenwich"]
+    },
+    "north-woolwich-pier": {
+      "text": [
+        "The railway company’s steam ferries crossed to Woolwich from this pier. They charged a fare, and after 1889 they had a free rival a short walk away. They kept going until 1908."
+      ],
+      "sources": ["pier-inheritance"]
+    },
+    "woolwich-free-ferry": {
+      "text": [
+        "The ferry opened on 23 March 1889. Lord Rosebery, of the new London County Council, declared it open, and the paddle steamer Gordon made the first crossings.",
+        "Londoners had paid through their rates to make the bridges of west London free. People in Woolwich argued that they should be able to cross the river free of charge too."
+      ],
+      "sources": ["ferry-greenwich", "ferry-wiki"]
+    },
+    "st-john-north-woolwich": {
+      "text": [
+        "The Bishop of Rochester consecrated this church on 26 September 1872. It was destroyed on 7 September 1940, the first day of the Blitz."
+      ],
+      "sources": ["st-john-wiki", "os"]
+    },
+    "cyprus": {
+      "text": [
+        "This estate was begun in 1881 for people who worked at the new Royal Albert Dock. Britain had taken control of the island of Cyprus three years earlier, and the builders named streets after events of the time.",
+        "The county history calls the early estate squalid, with no main drainage. By 1896 it had a row of shops in Cyprus Place, a workmen’s club and a pub, the Ferndale Tavern."
+      ],
+      "sources": ["cyprus-wiki", "vch-east-ham", "kelly-woolwich"]
+    },
+    "gallions-hotel": {
+      "text": [
+        "The dock company built this hotel in the early 1880s for passengers who were waiting to join their ships. Trains stopped beside it, at the end of the line through the docks."
+      ],
+      "sources": ["gallions-board", "gallions-po", "os"]
+    },
+    "beckton-pier-1": {
+      "text": [
+        "Ships brought coal straight to this pier from the sea, and cranes lifted it on to wagons that ran along a viaduct into the works. The gasworks at Bromley-by-Bow, up the Lea, had to bring its coal by barge.",
+        "The pier and its rails are on the map. The places of the cranes are a guess."
+      ],
+      "sources": ["book", "os-thames"]
+    },
+    "beckton-pier-2": {
+      "text": [
+        "The gasworks had a second pier upstream of the first. A long viaduct carried its railway over the marsh to the retort houses."
+      ],
+      "sources": ["os-thames"]
+    },
+    "beckton-tar-works": {
+      "text": [
+        "Baking coal for gas left tar and a foul liquid full of ammonia. From 1879 the company turned them into things to sell, among them pitch, naphthalene for mothballs, and sulphate of ammonia, a fertiliser.",
+        "In 1896 the directory listed Thomas Wilton as manager of these works."
+      ],
+      "sources": ["beckton-wiki", "kelly-woolwich"]
+    },
+    "winsor-terrace": {
+      "text": [
+        "The gas company built these houses for its workers and foremen. In 1896 the directory listed a club at No. 1, a post office at No. 29, a surgeon at No. 31, a dairyman at No. 71 and a co-operative society at No. 99."
+      ],
+      "sources": ["vch-east-ham", "kelly-woolwich"]
+    },
+    "creekmouth": {
+      "text": [
+        "John Bennet Lawes built a village here in the 1850s for people who worked at his chemical and fertiliser factory. It had about fifty houses in two rows, with a school, a mission hall, a shop and a pub.",
+        "The sea flood of 1953 left three feet of water in the village. Nobody died, but it was pulled down soon afterwards."
+      ],
+      "sources": ["creekmouth-wiki"]
+    },
+    "barking-creek": {
+      "text": [
+        "The River Roding meets the Thames here. The sewage works stood on one bank and Lawes’s chemical factory on the other."
+      ],
+      "sources": ["os-thames", "creekmouth-wiki"]
+    },
+    "albert-road-north-woolwich": {
+      "text": [
+        "In 1896 this road had butchers, bakers, grocers, greengrocers, a pawnbroker, a watch maker and a fried fish shop. The Royal Standard, at No. 112, was a pub and a music hall.",
+        "Parts of the road were under water in the flood of 29 November 1897. People in North Woolwich sealed their doors with clay as the river rose."
+      ],
+      "sources": ["kelly-woolwich", "express-1897"]
+    },
+    "high-street-north-woolwich": {
+      "text": [
+        "In 1896 the Three Crowns at No. 1 was a pub and a music hall. Next to it were three shops kept by people named Chatterton: Thomas sold sweets at No. 2, Jane sold linen at No. 3, and George sold tobacco at No. 4.",
+        "They may have been one family. The directory does not say."
+      ],
+      "sources": ["kelly-woolwich"]
+    },
+    "elizabeth-street": {
+      "text": [
+        "Kelly’s directory for 1896 lists two grocers in this street, with a baker, a butcher, a greengrocer, a cowkeeper and a school. William Francis kept his cows at No. 9.",
+        "The newspaper named this street among those “in places quite under water” in the flood of 29 November 1897."
+      ],
+      "sources": ["kelly-woolwich", "express-1897"]
     }
   }
 }

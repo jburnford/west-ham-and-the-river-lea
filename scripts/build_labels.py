@@ -212,6 +212,28 @@ for name, x, z, rank in [("Barking Road", 760, 1455, 1), ("Barking Road", 486, 1
                          ("Thames Wharf sidings", 815, 2590, 1), ("Silvertown Tramway", 1700, 3100, 2)]:
     add(name, "street", x, 8 if "Rail" in name or "Tram" in name else 5, z, rank)
 
+# North Woolwich, Beckton and the mouth of Barking Creek (data/maps/east-end-1893.txt).
+for key, name, kind, x, y, z, rank in [("beckton-gasworks", "Beckton Gasworks", "works", 5480, 38, 1450, 1),
+                                       ("northern-outfall-works", "Northern Outfall sewage works", "works", 6245, 42, 1465, 1),
+                                       ("north-woolwich", "North Woolwich", "place", 4460, 22, 3240, 1),
+                                       ("royal-victoria-gardens", "Royal Victoria Gardens", "place", 4630, 14, 3350, 1),
+                                       ("north-woolwich-station", "North Woolwich station", "place", 4414, 14, 3400, 2),
+                                       ("north-woolwich-pier", "North Woolwich pier", "place", 4443, 7, 3482, 3),
+                                       ("woolwich-free-ferry", "Woolwich Free Ferry", "place", 4297, 7, 3515, 2),
+                                       ("st-john-north-woolwich", "St John’s Church, North Woolwich", "place", 4305, 19, 3217, 3),
+                                       ("cyprus", "Cyprus", "place", 4570, 14, 2235, 1),
+                                       ("gallions-hotel", "Gallions Hotel", "place", 5080, 18, 2525, 2),
+                                       ("beckton-pier-1", "Beckton Pier No. 1", "place", 5975, 19, 1931, 2),
+                                       ("beckton-pier-2", "Beckton Pier No. 2", "place", 5752, 17, 2178, 2),
+                                       ("beckton-tar-works", "Tar and Liquor Works", "works", 4560, 16, 1230, 2),
+                                       ("winsor-terrace", "Winsor Terrace", "street", 4660, 5, 1590, 3),
+                                       ("creekmouth", "Creekmouth", "place", 6850, 14, 1410, 1),
+                                       ("barking-creek", "Barking Creek", "water", 6560, 3, 1250, 1),
+                                       ("albert-road-north-woolwich", "Albert Road", "street", 4570, 5, 3281, 2),
+                                       ("high-street-north-woolwich", "High Street", "street", 4405, 5, 3210, 3),
+                                       ("elizabeth-street", "Elizabeth Street", "street", 4600, 5, 3158, 3)]:
+    add(name, kind, x, y, z, rank, key)
+
 # Streets the 1907 inquiry and the health reports describe, at their printed names on the five-foot plan.
 for name, x, z, rank in [("Bidder Street", 285, 1603, 1), ("Hallsville Road", 730, 1965, 2), ("Vincent Street", 1000, 1712, 1), ("Oriental Road", 2713, 2910, 2), ("Rathbone Street", 775, 1750, 2), ("Arkwright Street", 763, 2030, 2), ("Star Lane", 1176, 1206, 2),
                          ("Croydon Road", 1020, 1088, 2), ("Fisher Street", 1116, 1358, 2), ("Ethel Road", 1576, 914, 2), ("Outram Street", 1578, 1128, 2),
@@ -403,7 +425,7 @@ for x in range(0, 8700, 600):
 south = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in load("data/south-transport.json")["roadPolygons"]])
 for l in labels:
     p = Point(l["at"][0], l["at"][2])
-    if l["kind"] == "street" and p.y > 900 and "Rail" not in l["text"] and "Tram" not in l["text"] and "siding" not in l["text"]:
+    if l["kind"] == "street" and p.y > 900 and p.x < 4240 and "Rail" not in l["text"] and "Tram" not in l["text"] and "siding" not in l["text"]:
         inner = south.buffer(-2.5)
         near = inner.interpolate(0) if inner.is_empty else p if inner.contains(p) else nearest_points(inner, p)[0]
         assert near.distance(p) < 45, (l["text"], round(near.distance(p)))

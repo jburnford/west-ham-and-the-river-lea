@@ -1758,6 +1758,17 @@ try {
     views.set(view.id, view);
     list.append(new Option(view.name, view.id));
   }
+  // The eastern end by the Thames. Each id is the name's own in labels.json, so its card opens as well.
+  for (const [id, name, position, target] of [
+    ['north-woolwich', 'North Woolwich', [4420, 70, 3560], [4480, 5, 3250]],
+    ['woolwich-free-ferry', 'Woolwich Free Ferry', [4180, 45, 3680], [4310, 4, 3500]],
+    ['beckton-gasworks', 'Beckton Gasworks', [6060, 75, 2090], [5700, 5, 1560]],
+    ['northern-outfall-works', 'Northern Outfall sewage works', [6420, 70, 1840], [6230, 5, 1460]],
+    ['creekmouth', 'Creekmouth', [6640, 60, 1660], [6850, 4, 1390]],
+  ]) {
+    views.set(id, { id, name, position, target });
+    list.append(new Option(name, id));
+  }
   // A street page links to its own spot: ?at=eye x,y,z,target x,y,z in scene metres.
   const spot = (params.get('at') || '').split(',').map(Number);
   const place = spot.length === 6 &&

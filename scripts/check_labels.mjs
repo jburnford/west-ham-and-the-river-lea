@@ -42,7 +42,8 @@ for (const { id, text, kind, at, rank } of labels) {
   assert.ok(['works', 'place', 'street', 'water'].includes(kind) && [1, 2, 3].includes(rank), text);
   assert.ok(at.length === 3 && at.every(Number.isFinite), text);
   const [x, , z] = at;
-  if (id === 'river-thames') {
+  if (x > 4240 && id !== 'river-thames' && !docks.includes(id)) assert.ok(x < 6900 && z > 1200 && z < 3530, `${text} is outside the eastern end`);
+  else if (id === 'river-thames') {
     assert.equal(kind, 'water');
     assert.ok(
       lowWaterPolygons.some(([outer, ...holes]) => inRing(x, z, outer) && !holes.some((h) => inRing(x, z, h))),

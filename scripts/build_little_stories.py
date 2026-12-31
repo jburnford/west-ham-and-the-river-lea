@@ -105,6 +105,17 @@ tell('kauri-gum', 'resources', 'varnish', '1900', 'Gum from a lost forest', [165
     'Carriages, pianos, floors and ships all needed varnish. At this works one room was for storing gum, and another was for washing it.',
     'Kauri gum came from the great kauri trees of northern New Zealand. Much of it was dug from the ground where forests had stood long before. Māori, British settlers and people from Dalmatia, on the Adriatic, did the digging.'], side=200)
 
+# ---------- Beckton ----------
+tell('retorts', 'labour', 'beckton pails eight-hours', 'The 1880s', 'Twelve hours at the retorts', [5545, 24, 1330], [
+    'Will Thorne came to work here in the 1880s. The men shovelled coal and coke beside hot retorts, the ovens in which coal was baked to make gas. A shift lasted twelve hours, and Thorne earned 5s. 4d. a day.',
+    'Most of the men lived in Canning Town, about four miles away. In 1889, after an order to work extra hours on Sundays, they helped to start a union. The company soon agreed to a day of eight hours, without a strike.'], side=215, sources=['thorne-beckton', 'thorne-sunday', 'thorne-founding', 'thorne-eight', 'time-1890'],
+    picture=('beckton-viaduct-1912.webp', 'The viaduct and retort houses at Beckton, in a photograph published by the gas company in 1912. Our model shows the works in the 1890s.', 'Railway tracks on a viaduct run between two rows of long brick buildings with short wide chimneys.'))
+tell('seven-hundred-beds', 'labour', 'barracks', '1890', 'Seven hundred beds', [5900, 20, 1900], [
+    'In 1890 the gas company got ready for a strike. It built iron barracks inside these works, with bunks and bedding for 700 strike-breakers. It also brought in a steam machine that the men called the Iron Man.',
+    'On 3 October about 700 marines and soldiers paraded at Chatham, ready to come here. Will Thorne, the leader of the gas workers’ union, said that no strike had been planned.',
+    'We do not know where in the works the barracks stood.'], side=150,
+    picture=('beckton-pier-wyllie.webp', 'The coal pier at Beckton, drawn by W. L. Wyllie in about 1890. Royal Museums Greenwich.', 'A long pier with cranes, seen from the river.'))
+
 # ---------- Forest Gate and the north ----------
 tell('mr-matthew', 'health', 'matthew calendar', '1899', 'Mr Matthew’s smelly drains', [1557, 24, -2100], [
     'In 1899 Charles Matthew of Forest Gate wrote to the government about diphtheria, a dangerous infection of the throat. He was sure that he had found the cause: “the offensive stench from the sewer gratings in the roadways”.',
