@@ -180,9 +180,12 @@ def build():
         for n, t in tree.query(shapely.points(xz), predicate="intersects").T:
             a = around[t]
             try:
-                y[n] = np.linalg.solve(np.column_stack([a[:, 0], a[:, 2], np.ones(3)]), a[:, 1]) @ [*xz[n], 1]
+                level = np.linalg.solve(np.column_stack([a[:, 0], a[:, 2], np.ones(3)]), a[:, 1]) @ [*xz[n], 1]
             except np.linalg.LinAlgError:
-                pass
+                continue
+            # A needle of a triangle gives any height at all (six sheds hung in the air): believe it only within its own corners.
+            if a[:, 1].min() - 0.05 <= level <= a[:, 1].max() + 0.05:
+                y[n] = level
         return y
 
     def height(xz):

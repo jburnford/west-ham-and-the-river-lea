@@ -147,6 +147,13 @@ for (const t of index.tiles) {
   }
   assert.equal(here, t.triangles);
   triangles += here;
+  if (t.level === 0) {
+    assert.ok(
+      index.tiles.some((q) => q.level === 1 && q.x === t.x && q.z === t.z),
+      `${t.file} has no plainer version`
+    );
+    continue;
+  }
   const key = t.level === 2 ? `${t.x},${t.z}` : `${Math.floor(t.x / 2)},${Math.floor(t.z / 2)}`;
   cells.set(key, { ...cells.get(key), [t.level]: true });
 }
@@ -216,6 +223,17 @@ for (const [what, test] of [
   assert.deepEqual(bad.slice(0, 12), [], `${bad.length} square metres of roof ${what}`);
 }
 
+// Nowhere is there a hole: a large triangle of ground belongs to one tile only, and may be missed when single tiles are replaced.
+const holes = inside(
+  (at) =>
+    before.land[at] < -90 &&
+    before.water[at] < -90 &&
+    before.top[at] < -90 &&
+    before.way[at] < -90 &&
+    now.land[at] < -90
+);
+assert.deepEqual(holes.slice(0, 12), [], `${holes.length} square metres without ground or water`);
+
 // ---------- The ground: where the raised ground ends it lies on the ground drawn before, and the bank, roads and railways meet.
 // Walls of brick and one steep wall stand up from the mud on purpose: the register says where.
 const steep = text('../data/maps/east-end-1893.txt')
@@ -260,8 +278,8 @@ const at = (x, z) => Math.floor(z - Z0) * WIDE + Math.floor(x - X0);
 for (const [name, x, z] of [
   ['Albert Road', 3694, 3166],
   ['Beckton Road', 2992, 1486],
-  ['Beckton branch', 3872, 1840],
-  ['Gallions branch', 4437, 2384],
+  ['Beckton branch', 4500, 1647],
+  ['Gallions branch', 4560, 2388],
 ]) {
   let [ours, theirs] = [Infinity, Infinity];
   for (let dx = -12; dx <= 12; dx++)
@@ -272,6 +290,56 @@ for (const [name, x, z] of [
     }
   assert.ok(ours < 6 && theirs < 6, `${name} does not join: ${ours.toFixed(1)} and ${theirs.toFixed(1)} m`);
 }
+
+// ---------- The ships: on the tide, with water under them when it is out, clear of the piers and of one another.
+const rows = (kind) =>
+    text('../data/maps/east-end-1893.txt')
+      .split('\n')
+      .filter((l) => l.startsWith(`${kind} |`))
+      .map((l) => l.split('|').map((s) => s.trim())),
+  SIZE = { 'steam-collier': [62, 9.4], 'sludge-steamer': [72, 11.6], 'paddle-ferry': [50, 18.3] },
+  places = (s) => s.split(' ').map((p) => p.split(',').map(Number)),
+  hulls = rows('ship').flatMap(([, form, heading, , where]) =>
+    places(where).map(([x, z]) => {
+      const a = (heading * Math.PI) / 180,
+        [long, wide] = SIZE[form],
+        points = [];
+      for (let s = -0.5; s <= 0.501; s += 0.02)
+        for (const t of [-0.5, 0, 0.5]) {
+          const w = t * wide * (Math.abs(s) > 0.4 ? 0.5 : 1);
+          points.push([x + w * Math.cos(a) + s * long * Math.sin(a), z - w * Math.sin(a) + s * long * Math.cos(a)]);
+        }
+      return { form, points };
+    })
+  );
+assert.equal(hulls.length, 5);
+const decks = [
+    ...rows('pier').map((f) => [f[2] / 2, places(f[6])]),
+    ...rows('afloat').map((f) => [f[2] / 2, places(f[3])]),
+  ],
+  clear = ([x, z]) =>
+    Math.min(
+      ...decks.flatMap(([half, line]) =>
+        line.slice(1).map(([bx, bz], i) => {
+          const [ax, az] = line[i],
+            t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2))); // prettier-ignore
+          return Math.hypot(ax + t * (bx - ax) - x, az + t * (bz - az) - z) - half;
+        })
+      )
+    );
+for (const [n, { form, points }] of hulls.entries()) {
+  for (const p of points) {
+    assert.ok(before.land[at(...p)] < world.tide.low - 0.4, `${form} ${n} lies on the mud at ${p.map(Math.round)}`);
+    assert.ok(clear(p) > 0.2, `${form} ${n} is in a pier at ${p.map(Math.round)}`);
+  }
+  for (const other of hulls.slice(n + 1))
+    for (const p of points) for (const q of other.points) assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) > 3, 'two ships touch'); // prettier-ignore
+}
+const afloat = index.tiles.filter(
+  (t) => t.level < 2 && [...pieces(t)].some(({ g }) => g.tidalFloat && g.metalness === 0.12)
+);
+assert.ok(afloat.length >= 8, 'the ships do not ride on the tide');
+assert.ok(index.summary['houses with their doors and windows'] > 850);
 
 // ---------- It is asked for only after the opening view, and only by a reader who is near or on the way.
 const stream = text('../docs/world/stream.js');

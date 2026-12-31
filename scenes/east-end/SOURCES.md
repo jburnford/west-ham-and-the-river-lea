@@ -15,7 +15,7 @@ Needs the maps and outlines in `reference/`, which are not in the repository. Th
 1. `python3 scripts/fetch_east_end_tiles.py`: the map tiles, from the public store of the National Library of Scotland
 2. `node scripts/sample_east_end.mjs 2800 7300 400 4000 1 .world-bake/east/built`: what the published landscape holds
 3. `python3 scripts/build_east_end.py outlines <london_buildings_1891-96_corr_v1.gpkg>`, then `read`, then `build`
-4. `node scripts/bake_east_end.mjs`, then `node scripts/check_east_end.mjs`
+4. `node scripts/bake_east_end.mjs`, then `node scripts/check_east_end.mjs`. The houses and ships are drawn at this step by `scripts/east_end_pieces.mjs`, with the borough's own house types (`docs/house-types.js`) and vessels (`docs/coal-vessels.js`).
 
 Tiles that a new baking replaces are moved to `.world-bake/east/stale/`. If the borough's own landscape is baked again, begin at step 2.
 
@@ -44,9 +44,24 @@ The main written source is a report by Oxford Archaeology of 2004 (https://eprin
 - **Buildings.** The engine house, the long building over the end of the sewer, the six open tanks and the smaller buildings stand where the map prints them. The use of some of them is not stated on the map.
 - **The chimney** at (6243, 1464) rests on a small square on the plan beside the engine house. Its height is guessed.
 - **The wall at the river** has nine openings. The wall and the arms on the mud are mapped, and the number and shape of the openings are partly guessed.
-- **The jetty** and its tramway are mapped. Ships took the sludge to sea from here. Six were ordered in June 1887 and the first was the Bazalgette. No ship is drawn.
+- **The jetty** and its tramway are mapped. Ships took the sludge to sea from here. Six were ordered in June 1887 and the first was the Bazalgette.
 - Later treatment works on this site are left out on purpose.
 - No old view of the outfall works in the public domain was found. The search of Wikimedia Commons failed because the site was too busy, so it is worth trying again. M. N. Baker, "British Sewage Works", on the Internet Archive, is a possible lead that was not followed.
+
+## Houses
+
+- 900 or so houses in North Woolwich, Cyprus and Gallions are drawn one by one from the outlines of the five-foot plan. The plan gives the place of each house, its width and depth, its bays and its back addition. The borough's own rules (`scripts/north_houses.py`) then choose among its house types.
+- The doors, windows, colours, chimneys and heights are typical of the type and copy no particular house. Which side of the front the door is on is guessed.
+- All the houses stand at the pavement. Front gardens are not drawn, because the widths of these streets were read too roughly to show which houses had one. The street surface is carried up to the house fronts for the same reason.
+- Shop fronts are drawn only where the plan prints "P.H." or "Post Office" beside a house: five public houses and two post offices. The plan does not say which other houses were shops and no street directory for North Woolwich was used, so every other house is plain. Two more public houses, near (4630, 2271) and (4858, 3312), stand on the plan as larger buildings and keep plain walls.
+
+## Ships
+
+No ship here is a particular vessel, and no name is painted on any of them. Their places are guessed. They ride on the tide, and the mapped low-water line leaves water under all of them at low tide.
+
+- **Three steam colliers**, two at Beckton Pier No. 1 and one at Pier No. 2. They are the borough's own type of collier, 62 m long. The Wyllie watercolour shows steamers at the pier, and the map prints mooring posts along both piers.
+- **A sludge steamer** at the outfall jetty. Six steamers were built for this work between 1887 and 1895, beginning with the Bazalgette, completed at Barrow in 1887 ([Lloyd's Register Foundation](https://hec.lrfoundation.org.uk/archive-library/documents/lrf-pun-brw39-0113-r); the number of steamers comes from a search summary of a Medical Officer of Health's report, which was not opened). No measured drawing was seen. The length of 72 m and the breadth of 11.6 m are estimates, and the hull and masts are those of the collier, with a closed deck.
+- **A paddle ferry** at the pontoon of the Free Ferry. The first boats were 164 ft long and 60 ft wide ([Royal Borough of Greenwich](https://www.royalgreenwich.gov.uk/info/200228/local_history_and_heritage/265/woolwich_ferry_history); [Grace's Guide](https://www.gracesguide.co.uk/Woolwich_Free_Ferry)). That she steered from both ends, the bridge between her paddle boxes and her two tall funnels are drawn from general knowledge of the boats, and the details are guessed.
 
 ## Guesses
 
@@ -58,16 +73,19 @@ The main written source is a report by Oxford Archaeology of 2004 (https://eprin
 
 ## Left out, or not known
 
-- The platforms' roofs at North Woolwich station, doors of houses, fences, allotments, signals, footbridges and many sidings in the gasworks yard.
-- Colliers, tugs, sludge ships and ferry boats.
+- The platforms' roofs at North Woolwich station, fences, allotments, signals, footbridges and many sidings in the gasworks yard.
+- Tugs, lighters and any ship under way.
 - Some small sheds, and 683 traced outlines that were already drawn or lay in the river.
 - Ditches cannot be cut into the published ground, so their water lies between low lips upon it.
 
-## Faults in the published landscape that this work cannot mend
+## Faults of the published landscape that were mended
 
-These need the published tiles to be baked again.
+The published tiles were baked again and only those that touch these places were replaced.
 
-- Five dock sheds at the eastern end of the Royal Albert Dock hang in the air, about x 4858 to 5000 and z 2559 to 2793, in the tiles `19_10` and `20_10` at both the near and middle grades. Their tops are 24 to 43 m high.
-- The Beckton railway leaves the mapped line east of about x = 3900 and is up to 300 m out, and the Gallions railway is wrong east of about x = 4500. Both wrong ends are covered with turf here, and the mapped lines are drawn.
-- Barking Creek is narrower at its mouth than on the map.
-- The marsh is drawn flat.
+- **Dock sheds.** Six sheds at the eastern end of the Royal Albert Dock hung 18 to 33 m in the air. `scripts/build_royal_docks.py` took the height of the old ground under each from needle-shaped triangles, which gave wild answers. It now believes a height only if it lies between the corners of its triangle. No other building in the borough has the same fault.
+- **Railways.** The Beckton branch east of about x = 3870 and the Royal Albert Dock Railway east of about x = 4560 follow the 25-inch map (`data/maps/south-railways-1893.txt`). The tiles of the eastern end carry them on from x = 4500 and 4560.
+- **Barking Creek** follows the 25-inch map (`data/maps/barking-creek-1893.txt`). It is about 142 m wide at its mouth at high tide, where it was about 10 m. Its depth is an estimate.
+- **The shore from North Woolwich to the outfall** follows the same map (`data/maps/beckton-shore-1893.txt`). High water had been drawn where the map has low water, so that marsh lay outside the river walls and the Beckton piers stood on mud at low tide. The entrances of the Royal Albert Dock are as they were.
+- **The ground beside the new shore.** The shaped ground of the borough railways (`docs/data/borough-railways.*`) was cut to the old banks. `scripts/barking_creek.py` cuts it to the new ones and lets it fall to the level of the marsh over the last 15 m. A fresh build of the borough railways reads the new banks for itself.
+
+The marsh is still drawn flat, and ditches lie upon it between low lips.

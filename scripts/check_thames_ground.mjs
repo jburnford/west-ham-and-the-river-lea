@@ -58,7 +58,7 @@ for (const point of [
 for (const point of [
   [1774.427, 3517.898],
   [3750, 3895.24],
-  [5676.803, 2342.894],
+  [5612.1, 2304.5], // between the mapped lines at Gallions; the point used before lies in the river on the plan
   [7557.261, 1590.622],
 ]) {
   const level = sampler.sample(...point);

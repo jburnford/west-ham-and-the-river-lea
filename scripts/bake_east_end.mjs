@@ -8,19 +8,26 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder } from 'meshoptimizer';
+import { PIECES, housePieces, shipPieces } from './east_end_pieces.mjs';
 
 const from = new URL('../.world-bake/east/', import.meta.url),
   target = new URL('../docs/world/east/', import.meta.url),
   world = JSON.parse(readFileSync(new URL('../docs/world/data/world.json', import.meta.url))),
-  { parts, summary } = JSON.parse(readFileSync(new URL('east.json', from))),
-  data = readFileSync(new URL('east.bin', from));
+  { parts, summary, houses, ships } = JSON.parse(readFileSync(new URL('east.json', from))),
+  data = readFileSync(new URL('east.bin', from)),
+  coal = JSON.parse(readFileSync(new URL('../docs/data/coal-traffic.json', import.meta.url)));
 await MeshoptEncoder.ready;
+
+// Houses and ships are drawn finer for a reader who stands near: a level 0 tile, which must then hold all else that is there.
+const pieces = [...housePieces(houses), ...shipPieces(ships, coal, world.tide.low)],
+  fine = new Set(pieces.filter((p) => p.level === 0).map((p) => `${p.x},${p.z}`));
+parts.push(...parts.filter((p) => p.level === 1 && fine.has(`${p.x},${p.z}`)).map((p) => ({ ...p, level: 0 })));
+parts.push(...pieces);
 
 const LIFT = { road: { 1: 0.12, 2: 0.7 }, ground: { 1: 0.1, 2: 0.6 } }; // as LAID in bake_tiles.mjs
 const plain = { map: undefined, weathered: false, metalness: 0 },
   surfaces = {
     land: { shared: 'land' },
-    mud: { shared: 'land' }, // the same ground with river mud over it
     water: { shared: 'water' },
     brick: { roughness: 0.9, weathered: true, wall: true, kind: 'brick' },
     quay: { roughness: 0.9, weathered: true, wall: true, kind: 'brick' },
@@ -34,10 +41,11 @@ const plain = { map: undefined, weathered: false, metalness: 0 },
     rail: { ...plain, roughness: 0.65, metalness: 0.5 },
     leaf: { ...plain, roughness: 0.9 },
     float: { roughness: 0.9, kind: 'wood', tidalFloat: true, any: true },
+    ...PIECES,
   };
 function groupOf(surface, level) {
   const s = surfaces[surface],
-    lift = s.lift?.[level],
+    lift = s.lift?.[level || 1], // the ground is not cut under a road, near or far
     fits = world.groups.map((g) =>
       s.shared
         ? g.shared === s.shared && !g.fixedLevel
@@ -49,6 +57,7 @@ function groupOf(surface, level) {
           !g.program &&
           Boolean(g.tidalFloat) === Boolean(s.tidalFloat) &&
           !g.tidalRest &&
+          (s.side === undefined || g.side === s.side) &&
           !g.alphaTest &&
           !g.polygonOffset &&
           g.cast &&
@@ -67,7 +76,7 @@ function groupOf(surface, level) {
 }
 // The nearest colour the landscape has. Land and water are coloured by their own surface.
 function paintOf(colour, surface) {
-  if (surface === 'land' || surface === 'mud') return 0;
+  if (surface === 'land') return 0;
   const off = world.palette.map((p) => Math.hypot(...p.map((v, k) => v - colour[k]))),
     best = Math.min(...off);
   if (best > 0.035) throw Error(`the landscape has no colour near ${colour} (${surface})`);
@@ -128,9 +137,11 @@ function pack(list) {
       { shared, lift = 0 } = world.groups[group],
       read = pieces.map((p) => ({
         ...p,
-        v: new Float32Array(
-          data.buffer.slice(data.byteOffset + p.offset, data.byteOffset + p.offset + p.vertices * 32)
-        ),
+        v: p.data
+          ? p.data.slice()
+          : new Float32Array(
+              data.buffer.slice(data.byteOffset + p.offset, data.byteOffset + p.offset + p.vertices * 32)
+            ),
       }));
     for (const { v } of read)
       for (let i = 0; i < v.length; i += 8) {
@@ -150,7 +161,7 @@ function pack(list) {
       seen = new Map(),
       index = [];
     let used = 0;
-    for (const { v, paint, surface } of read)
+    for (const { v, paint } of read)
       for (let i = 0; i < v.length; i += 8) {
         const o = used * 20,
           l = Math.hypot(v[i + 3], v[i + 4], v[i + 5]) || 1;
@@ -159,7 +170,6 @@ function pack(list) {
           bytes.setInt8(o + 8 + k, Math.round((v[i + 3 + k] / l) * 127));
         }
         bytes.setUint16(o + 6, paint, true);
-        bytes.setUint8(o + 11, surface === 'mud' ? 255 : 0);
         for (const k of [0, 1])
           bytes.setFloat32(o + 12 + k * 4, shared ? 0 : Math.round(v[i + 6 + k] * 128) / 128 + 0, true);
         const key = String.fromCharCode(...new Uint16Array(packed.buffer, o, 10));
@@ -207,8 +217,7 @@ function pack(list) {
       }),
       material = json.materials.push({ name: `g${group}` }) - 1;
     if (shared === 'land') {
-      const cover = new Uint8Array(used * 4); // plain turf, or mud
-      for (let i = 0; i < used; i++) cover[remap[i] * 4 + 2] = packed[i * 20 + 11];
+      const cover = new Uint8Array(used * 4); // plain turf
       const bare = view(used, 4, 'ATTRIBUTES', MeshoptEncoder.encodeVertexBuffer(cover, used, 4));
       attributes._LANDCOVER = accessor({
         bufferView: bare,

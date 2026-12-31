@@ -114,10 +114,6 @@ class Drawn(ne.Drawn):
         value = np.zeros(lab.max() + 1, "f4")
         value[lab[~bare]] = self.ground[~bare]
         self.ground = value[lab]
-        for p in register("cover"):  # what is covered over does not count as there
-            hide = np.zeros_like(self.wet)
-            cv2.polylines(hide, [np.round(points(p[0]) - [X0, Z0]).astype(np.int32)], False, 1, 26)
-            top[hide > 0] = -99
         self.busy = (top > -90).astype(np.uint8)
         self.near = cv2.dilate(self.busy, np.ones((3, 3), np.uint8))
         self.tall = (top - self.ground > 3.5).astype(np.uint8)
@@ -144,7 +140,6 @@ class Land(Drawn):
         for n, w, slope, surface, p in register("bank"):
             s = [float(v) for v in slope.split(",")]
             self.banks.append((n, float(w) / 2, (s[0], s[-1]), surface, points(p)))
-        self.covers = [points(p) for (p,) in register("cover")]
         for _, _, _, g in self.made:
             shapely.prepare(g)
 
@@ -271,7 +266,7 @@ YARDS = "Gasworks yard", "Outfall yard"
 
 
 def earth(out, land):
-    """Raised ground, banks, walls and the turf over two misplaced railway ends."""
+    """Raised ground, banks and walls."""
     face = {"land": ("land", GRASS), "quay": ("quay", STREET_BRICK)}
     for name, level, slope, g in land.made:
         reach = slope * (level + 0.6)
@@ -326,27 +321,6 @@ def earth(out, land):
             for t in ((c[1], c[2], toe[1]), (c[1], toe[1], toe[0]), (c[0], c[1], toe[0]), (c[2], c[3], toe[1])):
                 t = t if np.cross(t[1] - t[0], t[2] - t[0])[1] > 0 else (t[0], t[2], t[1])
                 out.add([1, 2], "land", GRASS, [list(t)], [[(m[0], m[2]) for m in t]], q[i])
-    crest = cv2.dilate(land.ground, np.ones((3, 3), np.uint8))
-    q = shapely.box(*(np.indices((WIDE // 6, DEEP // 6)).reshape(2, -1).T * 6 + [X0, Z0]).T, *(np.indices((WIDE // 6, DEEP // 6)).reshape(2, -1).T * 6 + [X0 + 6, Z0 + 6]).T)
-    shore = q[land.base(np.column_stack([shapely.get_x(shapely.centroid(q)), shapely.get_y(shapely.centroid(q))])) > -1.7]
-    for (p,) in register("mud"):
-        g = Polygon(points(p))
-        g = g.intersection(shapely.union_all(shore[shapely.intersects(g, shore)]))
-        g = shapely.union_all([k for k in shapely.get_parts(g) if k.area > 200])
-        steep = cv2.dilate(land.ground, np.ones((13, 13), np.uint8)) - cv2.erode(land.ground, np.ones((13, 13), np.uint8)) > 0.5
-        bent = shapely.union_all([k for k in shore[shapely.intersects(g, shore)] if land.at(steep, shapely.get_coordinates(k.centroid))[0]])
-        on = lambda p: np.maximum(land.base(p), land.at(crest, p))
-        sheet(out, [1], "mud", GRASS, g.difference(bent), on, 24, 0.07)
-        sheet(out, [1], "mud", GRASS, g.intersection(bent), on, 4, 0.16)
-        sheet(out, [2], "mud", GRASS, g, on, 15, 0.6)
-    for p in land.covers:
-        q, v, _ = frames(p, 20)
-        for level, up in ((1, 0.58), (2, 1.2)):
-            half, foot = 3.8, 3.8 + 7 * up
-            for i in range(len(q) - 1):
-                r = [[np.array([(q[k] + v[k] * o)[0], float(land.base(q[k] + v[k] * o)[0]) + h, (q[k] + v[k] * o)[1]]) for o, h in ((-foot, -0.15), (-half, up), (half, up), (foot, -0.15))] for k in (i, i + 1)]
-                for k in range(3):
-                    out.quad([level], "land", GRASS, r[0][k], r[0][k + 1], r[1][k + 1], r[1][k], [(0, 0)] * 4, q[i])
 
 
 # ---------------------------------------------------------------- buildings
@@ -487,7 +461,41 @@ def holder(out, land, c, r, note, full):
     note["gasholders"] += 1
 
 
-def house_rows(out, land, shapes, note, solid):
+def terraces(land, shapes, streets):
+    """Every house the five-foot plan shows as one, for docs/house-types.js to draw with its door, windows, bays and yard, as in the rest
+    of the borough; and the shapes that are not plainly houses."""
+    import north_houses as houses
+    from build_canning_town import split
+    from build_silvertown_town import frames as turned
+
+    tree = STRtree(shapes)
+    turns, touching = turned(shapes, tree)
+    shapes = [p for g, a in zip(shapes, turns) for p in (g.area > 45 and split(g, a, 4) or [g])]
+    tree = STRtree(shapes)
+    turns, touching = turned(shapes, tree)
+    # The widths of these streets were read by eye, too roughly to say which houses had a garden before them. All stand on the pavement.
+    dress = houses.dress
+    houses.dress = lambda found, near: ([h.update(room=0.0) for h in found], dress(found, near))
+    road = shapely.union_all([LineString(p[:, :2]).buffer(w / 2) for _, w, p in streets])
+    floor = lambda g: land.height(shapely.get_coordinates(g))
+    found, *rest = houses.raise_houses(shapes, set(), turns, touching, tree, road, floor, [], [], [(n, LineString(p[:, :2]), w) for n, w, p in streets])
+    houses.dress = dress
+    # A scullery behind a corner house is left out where it would stand in the side street.
+    part = lambda h, a, b: Polygon([np.array(h["at"]) + np.array([np.cos(h["turn"]), np.sin(h["turn"])]) * u + np.array([-np.sin(h["turn"]), np.cos(h["turn"])]) * v for u, v in ((a[0], b[0]), (a[1], b[0]), (a[1], b[1]), (a[0], b[1]))])
+    for h in found:
+        if h["rear"] and part(h, h["rear"][:2], (h["v"][1], h["rear"][2])).intersection(road).area > 1:
+            h["rear"] = None
+    # Public houses and post offices, the only shops the plan names, have a shop front: the house nearest each name.
+    walls = [part(h, h["u"], h["v"]) for h in found]
+    for what, p in register("front"):
+        at = Point(points(p)[0])
+        k = min(range(len(found)), key=lambda k: walls[k].distance(at))
+        assert walls[k].distance(at) < 12, (what, p)
+        found[k].update(shop=True, kind="shop", bays=[], porch=None, gablet=False)
+    return found, walls, [g for part in rest for _, g in part], [shapes[h["index"]] for h in found]
+
+
+def house_rows(out, land, shapes, note, solid, levels=(1, 2)):
     """Terraces and small buildings, as in the country to the north-east."""
     for row, way in ne.rows(shapes):
         g = shapely.union_all([shapes[i].buffer(0.3, join_style="mitre") for i in row]).buffer(-0.25, join_style="mitre")
@@ -509,13 +517,13 @@ def house_rows(out, land, shapes, note, solid):
             eaves = ne.EAVES[kind] + (tone % 3 - 1) * 0.2
             if wing:
                 if kind != "shed":
-                    ne.block(out, [1], b, y.min() - 0.8, np.median(y) + min(eaves - 1.3, 4.4), min(b[4], b[5]) * 0.5, wall, roof, across=b[5] > b[4])
+                    ne.block(out, [lv for lv in levels if lv == 1], b, y.min() - 0.8, np.median(y) + min(eaves - 1.3, 4.4), min(b[4], b[5]) * 0.5, wall, roof, across=b[5] > b[4])
                 continue
             rise = min(b[5] * 0.62, 3.1)
-            ne.block(out, [1, 2] if b[4] * b[5] * 4 > 45 else [1], b, y.min() - 0.8, np.median(y) + eaves, rise, wall, roof)
-            if kind == "houses":
+            ne.block(out, [lv for lv in levels if lv == 1 or b[4] * b[5] * 4 > 45], b, y.min() - 0.8, np.median(y) + eaves, rise, wall, roof)
+            if kind == "houses" and 1 in levels:
                 ne.homely(out, b, np.median(y), np.median(y) + eaves, rise, wall)
-            note["house and shop ranges"] += 1
+            note["ranges of outbuildings and plain buildings"] += 1 in levels
 
 
 def church(out, land, g, name, note, solid):
@@ -799,7 +807,15 @@ def build():
             church(out, land, g, k, note, solid)
         else:
             solid += works(out, land, g, 9.5 if k[0] == "hotel" else 7.5 if k[0] == "public" else 6.2, 2, note)
-    house_rows(out, land, plain, note, solid)
+    found, walls, others, whole = terraces(land, plain, streets)
+    dry = [k for k, g in enumerate(walls) if not land.at(land.wet, shapely.get_coordinates(g)).any() and land.share(g) < 0.15]
+    found = [found[k] for k in dry]
+    solid += [walls[k] for k in dry]
+    note["houses with their doors and windows"] = len(found)
+    house_rows(out, land, others, note, solid)
+    house_rows(out, land, whole, note, [], [2])
+    for h in found:
+        h.pop("index")
     for w, h, p in gallery:
         q, v, _ = frames(p, 14)
         for i in range(len(q) - 1):
@@ -830,8 +846,21 @@ def build():
     bricks = [g.buffer(0.3) for g in solid]
     beds = shapely.union_all([line(p).buffer(w / 2, cap_style="flat") for _, w, _, p in rails])
     road = shapely.union_all([line(p).buffer(w / 2) for _, w, p in streets] + [line(points(p)).buffer(float(w) / 2) for w, p in register("path")])
-    road = road.difference(shapely.union_all([Polygon(points(p)).buffer(0.8) for (p,) in register("mud")]))
-    road_only = ne.less(road, [*bricks, *there]).buffer(-0.6).buffer(0.6).simplify(0.2)
+    road_only = ne.less(road, [*bricks, *there]).buffer(-0.6).buffer(0.6)
+    # The widths were read by eye, and a strip was left before most houses: the street is paved up to the fronts beside it.
+    paved = []
+    for h in found:
+        c, turn = np.array(h["at"]), h["turn"]
+        a, b = np.array([np.cos(turn), np.sin(turn)]), np.array([-np.sin(turn), np.cos(turn)])
+        front = LineString([c + a * u + b * h["v"][0] for u in h["u"]])
+        gap = max(Point(q).distance(road) for q in front.coords)
+        if front.distance(road) < 6 and gap < 9:
+            q = np.array(front.coords)
+            paved.append(Polygon([*q, *(q[::-1] - b * (gap + 0.5))]).intersection(road.buffer(9)))
+    paved = shapely.union_all(paved).buffer(0.8, join_style="mitre").buffer(-0.8, join_style="mitre")
+    paved = ne.less(paved, [*there, *[g.buffer(0.02) for g in solid], beds.buffer(0.5)])
+    note["square metres paved before the houses"] = round(paved.area)
+    road_only = shapely.union_all([road_only, paved]).buffer(0.2).buffer(-0.2).simplify(0.1)
     beds = ne.less(beds, [*there, *[g.buffer(0.1) for g in solid]]).simplify(0.2)
     sheet_on = lambda g, surface, colour, extra=0.0, fine=10: [sheet(out, [lv], surface, colour, g.simplify(0.5) if lv == 2 else g, land.height, fine if lv == 1 else 40, extra) for lv in (1, 2)]
     rough = shapely.union_all([LineString(b[4][:, :2]).buffer(b[1] + 8) for b in land.banks] + [shapely.boundary(m[3]).buffer(9) for m in land.made])
@@ -872,7 +901,8 @@ def build():
         offset += len(chunks[-1])
     (WORK / "east.bin").write_bytes(b"".join(chunks))
     summary = {k: v for k, v in sorted(note.items())}
-    (WORK / "east.json").write_text(json.dumps({"parts": head, "summary": summary}))
+    ships = [{"form": n, "x": p[0], "z": p[1], "heading": float(way), "load": float(load)} for n, way, load, at in register("ship") for p in points(at).tolist()]
+    (WORK / "east.json").write_text(json.dumps({"parts": head, "summary": summary, "houses": found, "ships": ships}))
     plan = {"solid": solid, "road": road_only, "beds": beds, "there": there, "holders": [(c.x, c.y, r) for c, r in round_ if r > 20]}
     pickle.dump(plan, open(WORK / "plan.pickle", "wb"))
     print(json.dumps(summary, indent=1))
