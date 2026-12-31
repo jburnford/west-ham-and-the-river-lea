@@ -94,7 +94,17 @@ export async function fetchRetry(url, { tries = 4, signal } = {}) {
   }
 }
 
-export function createStream({ scene, world, materials, pictures, settings, onChange, onMesh, base = './data/' }) {
+export function createStream({
+  scene,
+  world,
+  materials,
+  pictures,
+  settings,
+  onChange,
+  onMesh,
+  base = './data/',
+  beyond = './distance/index.json', // the country outside the landscape proper: scripts/bake_north_east_distance.mjs
+}) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   const parents = buildParents(world),
@@ -111,7 +121,8 @@ export function createStream({ scene, world, materials, pictures, settings, onCh
     disposed = false,
     lift = 0,
     floodMaterial = null,
-    received = 0;
+    received = 0,
+    askBeyond = 0; // when to ask for the country beyond; never once it is here
 
   const release = function () {
     this.array = null;
@@ -202,6 +213,20 @@ export function createStream({ scene, world, materials, pictures, settings, onCh
       if (!disposed) refresh();
     }
   }
+  // The country beyond the borough is no part of the opening: its list is asked for once everything nearer has come.
+  async function fetchBeyond() {
+    askBeyond = Infinity;
+    try {
+      const { tiles } = await (await fetchRetry(beyond, { signal: abortAll.signal })).json();
+      if (disposed) return;
+      world.beyond = tiles; // walk.js reads the same list, so that these houses stop a walker too
+      parents.push(...buildParents({ ...world, tiles }));
+      refresh();
+    } catch (error) {
+      askBeyond = error.final ? Infinity : performance.now() + 30000;
+      if (!disposed) console.warn('The country beyond is not drawn:', error.message);
+    }
+  }
   // What lies well behind the reader can wait until what they are looking at is there.
   function behind({ box }) {
     if (!facing) return false;
@@ -233,6 +258,7 @@ export function createStream({ scene, world, materials, pictures, settings, onCh
       .map(([t, order]) => [t, order + (behind(t) ? 500 : 0)])
       .sort((a, b) => a[1] - b[1]);
     for (const [tile] of queue.slice(0, Math.max(0, settings.loads - pending.size))) start(tile);
+    if (!queue.length && !pending.size && loaded.size && now >= askBeyond) fetchBeyond();
     if (changed) onChange();
   }
   const timer = setInterval(() => failed.size && refresh(), 5000);

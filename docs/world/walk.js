@@ -259,7 +259,7 @@ export function landingNear(w, x, z, lift = 0) {
 /* ---------- Loading ---------- */
 export function createSolidWorld({ world, fetchTile }) {
   const cells = new Map(); // tile -> { parts, promise, used }
-  const tiles = world.tiles.filter((t) => t.level === 1);
+  const tiles = () => [...world.tiles, ...(world.beyond ?? [])].filter((t) => t.level === 1);
   let window = null,
     building = null,
     clock = 0;
@@ -280,7 +280,7 @@ export function createSolidWorld({ world, fetchTile }) {
     return c.promise;
   }
   async function around(x, z) {
-    const parts = await Promise.all([...tiles.filter((t) => near(t, x, z)), world.water].map(cell));
+    const parts = await Promise.all([...tiles().filter((t) => near(t, x, z)), world.water].map(cell));
     for (const [tile] of [...cells].sort((a, b) => b[1].used - a[1].used).slice(16)) cells.delete(tile);
     return buildWindow(parts.flat(), x, z);
   }

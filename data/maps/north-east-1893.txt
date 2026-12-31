@@ -1,0 +1,408 @@
+# The country beyond the borough on the north and east: Leyton, Leytonstone, Manor Park, East Ham, about 1893-96.
+# Read by eye from the Ordnance Survey five-foot plan (1893-96) and, east of its sheets, the 25-inch and six-inch maps (second
+# edition), squared up to scene metres by scripts/north_east_map.py. Scene metres: x = easting - 538900, z = 183209 - northing.
+# Only what the program of scripts/trace_north_east_streets.py cannot follow: tramway roads, roads not yet fenced, and the parts
+# with no five-foot sheet. Used by scripts/build_north_east_distance.py.
+#
+# street | name | width | x,z x,z ...
+street | High Road, Leyton | 13 | -830,-4740 -797,-4690 -790,-4600 -783,-4500 -772,-4400 -772,-4300 -778,-4200 -790,-4100 -815,-4070 -885,-3965 -900,-3900 -905,-3850 -925,-3800 -927,-3700 -915,-3600 -905,-3540 -890,-3480 -880,-3400 -865,-3350 -845,-3290 -820,-3260 -760,-3200 -700,-3130 -650,-3070 -620,-3000 -595,-2940 -570,-2880 -545,-2810 -525,-2740 -515,-2680 -510,-2600 -505,-2520 -480,-2400 -440,-2290
+street | High Road, Leytonstone | 14 | 700,-5100 750,-5000 836,-4750 850,-4717 878,-4667 892,-4606 892,-4556 867,-4500 817,-4456 761,-4411 706,-4361 650,-4306 622,-4272 589,-4239 567,-4206 556,-4167 543,-4080 533,-4000 527,-3917 517,-3833 514,-3683 489,-3600 467,-3517 442,-3433 422,-3378 389,-3294 361,-3239 339,-3183 322,-3128 319,-3072 294,-2989 272,-2906 240,-2800 222,-2700 212,-2620 222,-2530 235,-2460 258,-2380 258,-2290 245,-2230
+street | Romford Road | 14 | 2760,-2080 2850,-2115 2900,-2145 2960,-2190 3050,-2245 3160,-2300 3230,-2360 3350,-2430 3470,-2490 3560,-2560 3620,-2590 3700,-2650 3800,-2700 3880,-2745 3950,-2790 4060,-2850 4110,-2870 4200,-2900 4340,-2955
+street | High Street North, East Ham | 12 | 3155,-2310 3180,-2210 3210,-2110 3225,-2030 3245,-1960 3260,-1850 3280,-1760 3310,-1680 3325,-1580 3335,-1480 3360,-1400 3385,-1310 3400,-1150 3420,-1080 3445,-1010 3475,-860 3510,-760 3560,-610 3595,-520 3650,-410 3680,-370
+street | High Street South, East Ham | 11 | 3680,-370 3715,-300 3750,-210 3785,-120 3795,-20 3812,27 3841,213 3858,340 3887,467 3922,606 3939,670 3899,699 3927,792 3985,907
+street | Barking Road | 14 | 2900,-130 3100,-190 3320,-265 3500,-315 3680,-370 3860,-415 4000,-455 4190,-480 4380,-500 4440,-560 4540,-640 4640,-730
+street | White Horse Lane | 6 | 2700,108 2769,166 2827,176 3094,103 3244,39 3372,184 3511,178 3650,195 3777,207 3835,224
+street | Vicarage Lane | 7 | 3893,467 3997,433 4014,386 4049,354 4205,328 4310,311 4414,271 4530,203
+street | Gooseley Lane | 6 | 4315,323 4368,381 4454,444 4553,520 4669,520 4761,520 4865,539
+street | Lea Bridge Road | 14 | -1275,-4748 -1244,-4767 -1200,-4822 -1147,-4889 -1108,-4939 -1089,-4967 -1050,-5006 -989,-5100
+street | Leyton Green | 9 | -830,-4740 -894,-4772 -950,-4828 -1039,-4883 -1106,-4928
+street | Capworth Street | 10 | -1283,-4439 -1228,-4483 -1139,-4556 -1067,-4628
+street | Fillebrook Road | 10 | 517,-4539 450,-4450 372,-4361 333,-4278 294,-4189 244,-4133
+street | Gainsborough Road | 10 | 530,-4567 567,-4522 611,-4478 640,-4450 700,-4390
+street | Bush Road | 10 | 900,-4567 972,-4506 1033,-4461 1094,-4422 1150,-4394 1300,-4392 1440,-4390
+street | Hollybush Hill | 10 | 900,-4560 905,-4620 945,-4750 1000,-4860 1060,-4985 1115,-5090
+street | Woodville Road | 9 | 817,-4250 889,-4178 950,-4117 958,-4056 961,-3917
+street | Mornington Road | 10 | 767,-4122 794,-4206 808,-4267
+street | Hartley Road | 9 | 900,-4183 1094,-4186
+street | Leyspring Road | 9 | 767,-4100 844,-4097 1094,-4097
+street | Leybourne Road | 9 | 844,-4011 1117,-4014
+street | Avenue Road | 10 | 1017,-4406 1039,-4333 1067,-4250 1094,-4161 1128,-4083 1122,-4017 1083,-3950 1039,-3922 817,-3911
+street | Beacontree Road | 9 | 928,-4367 961,-4278 994,-4189
+street | Stanmore Road | 9 | 839,-4100 853,-3917
+street | Road beside the Flats | 8 | 825,-3906 831,-3800 828,-3706 817,-3628 815,-3461 822,-3378 850,-3310 875,-3261
+street | Malvern Road | 10 | 508,-3597 567,-3589 783,-3583
+street | Montague Road | 10 | 781,-3656 778,-3506 775,-3422 778,-3294 786,-3217
+street | Lansdowne Road, west end | 10 | 435,-3436 556,-3436
+street | Mayville Road | 9 | 144,-3506 233,-3350 283,-3267
+street | Road past St Margaret's Church | 10 | 700,-3064 900,-3066 1044,-3067
+# East Ham and Manor Park beyond the five-foot sheets, from the six-inch map.
+street | Woodhouse Grove | 9 | 3133,-1486 3172,-1259 3210,-1198 3227,-1125
+street | Shelley Road | 9 | 3151,-1435 3327,-1483
+street | Byron Road | 9 | 3172,-1352 3354,-1397
+street | Wordsworth Avenue | 9 | 3200,-1263 3382,-1311
+street | Tennyson Avenue | 9 | 3227,-1187 3392,-1232
+street | Plashet Grove | 10 | 2722,-833 2811,-916 2894,-964 2935,-977 2997,-1002 3066,-1053 3141,-1094 3227,-1124 3306,-1129 3402,-1146
+street | Elizabeth Avenue | 9 | 3121,-1081 3162,-991 3402,-1070
+street | Katherine Road | 10 | 2602,-1115 2708,-1019 2811,-929 2907,-867 2976,-812 3059,-737 3100,-682 3134,-537 3148,-455 3189,-366 3238,-242
+street | Shrewsbury Road | 9 | 2822,-1459 2852,-1362 2894,-1259 2942,-1142 2997,-1005
+street | Lancaster Road | 9 | 2852,-1380 3127,-1483
+street | Edith Road | 8 | 2873,-1046 2921,-957
+street | Victoria Avenue | 9 | 2763,-682 2962,-757 2980,-709
+street | Eversleigh Road | 9 | 2880,-641 3045,-709
+street | Grosvenor and Friar's Roads | 9 | 2956,-647 2997,-537 3031,-420
+street | Spencer Road | 9 | 3021,-668 3059,-572
+street | St Bernard's Road | 9 | 3083,-438 3155,-221
+street | St Stephen's Road | 9 | 2550,-737 2653,-689 2722,-668 2777,-658 2859,-613 2942,-544 2976,-517
+street | Heigham Road | 9 | 3155,-812 3238,-840 3327,-888 3444,-929
+street | Lawrence Road | 9 | 3093,-737 3251,-792 3292,-806
+street | Outram and Harrow Roads | 9 | 3128,-692 3299,-751 3471,-799
+street | Colvin Road | 8 | 3286,-854 3334,-730
+street | Bendish Road | 9 | 3313,-806 3457,-861
+street | Malvern Road | 9 | 3121,-613 3292,-675
+street | Stamford Road | 9 | 3141,-572 3341,-630 3450,-661
+street | Oakfield Road | 9 | 3148,-524 3361,-575 3485,-606
+street | Wakefield Street | 9 | 3162,-448 3396,-503 3512,-544 3567,-565
+street | Holme Road | 9 | 3420,-751 3471,-613 3485,-565
+street | St John's Road | 8 | 3492,-400 3622,-431
+street | Burges Road | 9 | 3471,-943 3609,-981
+street | Lathom Road | 9 | 3485,-881 3619,-916
+street | Clements Road | 9 | 3512,-819 3626,-850
+street | Keppel Road | 9 | 3616,-991 3636,-861
+street | Sibley Grove | 9 | 3423,-1060 3512,-1098 3650,-1168 3690,-1190
+street | Jews Farm Lane | 7 | 3402,-1150 3500,-1168 3560,-1180 3650,-1200 3700,-1213 3760,-1240 3830,-1250
+street | Lane to Little Ilford | 6 | 3396,-1346 3500,-1367 3595,-1388 3620,-1405 3700,-1500
+street | Priory Road | 9 | 2591,-627 2646,-400 2701,-194
+street | Boleyn Road | 9 | 2729,-345 2777,-152
+street | Cleves Road | 9 | 2787,-366 2832,-152
+street | Parr Road | 9 | 2856,-386 2901,-152
+street | Seymour Road | 9 | 2680,-279 2859,-327
+street | Arragon Road | 9 | 2897,-407 2976,-152
+street | Bristol Road | 9 | 2550,-1369 2804,-1466
+street | Stafford Road | 9 | 2550,-1287 2756,-1362 2822,-1387
+street | York Road | 9 | 2577,-1211 2880,-1325
+street | Rutland Road | 9 | 2591,-1156 2804,-1218 2901,-1239
+street | Chester Road | 9 | 2715,-1101 2880,-1163
+street | Wellington Road | 8 | 3913,-400 3945,-260 3975,-145
+street | Melbourne Road | 8 | 3992,-430 4015,-300 4055,-150 4068,-80
+street | Talbot Road | 8 | 4075,-310 4100,-200 4115,-160
+street | Napier Road | 8 | 4130,-440 4145,-320 4175,-170 4195,-95
+street | Ranelagh Road | 8 | 4195,-440 4212,-330 4248,-200 4265,-95
+street | Park Avenue | 8 | 4282,-345 4340,-80
+street | Nelson Street | 8 | 3930,-282 4080,-305 4210,-332 4280,-345
+street | Market Street | 8 | 3975,-150 4060,-158 4180,-190 4250,-200 4320,-208
+street | Kelly Road | 8 | 3790,-105 3925,-135
+street | Mountfield Road | 8 | 4098,100 4150,330
+street | Telham Road | 8 | 4155,100 4200,318
+street | Bonny Downs Road | 8 | 4205,100 4250,318
+street | Wellstead Road | 8 | 4265,90 4310,305
+street | Roman Road | 7 | 3586,1041 3626,1052 3719,1048 3858,1041 3974,1035 4026,1017
+street | High Street South, beyond the sewer | 9 | 4032,1012 4095,1139 4182,1266 4188,1301 4176,1405 4182,1500
+street | Forest Drive | 9 | 3070,-2755 3090,-2540
+street | Salisbury Road | 8 | 3040,-2170 3195,-2110
+street | Church Road, Little Ilford | 8 | 3500,-1995 3620,-2035 3700,-2050 3840,-2080 3960,-2110
+street | Little Ilford Lane | 6 | 3970,-2740 3965,-2680 3945,-2590 3930,-2540 3940,-2380 3965,-2250 3990,-2180 4010,-2120
+street | First Avenue | 8 | 3460,-2290 3560,-2020
+street | Stanley Road | 8 | 3400,-2250 3500,-2000
+street | Second Avenue | 8 | 3470,-2480 3530,-2330
+street | Third Avenue | 8 | 3597,-2330 3690,-2060
+street | Fourth Avenue | 8 | 3590,-2560 3650,-2400
+street | Fifth Avenue | 8 | 3648,-2610 3700,-2490
+street | Sixth Avenue | 8 | 3710,-2630 3765,-2510
+street | Seventh Avenue | 8 | 3765,-2665 3825,-2540
+street | Eighth Avenue | 8 | 3835,-2700 3900,-2560
+# Leyton, Leytonstone and Forest Gate: stretches the program lost.
+street | Dames Road | 11 | 1610,-2990 1600,-2890 1598,-2760 1605,-2600 1605,-2450
+street | Road along the Flats, Cann Hall | 9 | 900,-3215 985,-3190 1050,-3130 1100,-3065 1150,-3005 1190,-2940 1240,-2880 1290,-2820 1345,-2750 1400,-2690
+street | Huxley and neighbouring road | 9 | 1005,-2990 1060,-3020 1110,-3060
+street | High Road end, Wanstead Park | 9 | 1400,-2690 1470,-2610 1540,-2510 1600,-2430
+#
+# without | name | x,z x,z ...   nothing of ours inside
+# West Ham Union Workhouse, Leytonstone: its own land, as walled on the five-foot plan. Built separately.
+without | West Ham Union Workhouse | 122.7,-2932.6 157.7,-2879.1 207.9,-2802.9 210.4,-2708.2 186.5,-2685.6 151.5,-2652.6 133,-2638.2 104.1,-2642.3 63,-2662.9 13.6,-2691.7 -56.5,-2751.4 -21.5,-2786.4 1.2,-2813.2 38.3,-2849 91.8,-2895.6 108.3,-2912
+# Wanstead Flats, its ponds and the houses at its north-west corner. Built separately.
+without | Wanstead Flats | 860,-3221 880,-3240 1240,-2890 1620,-2815 3300,-2815 3300,-4460 860,-4460
+#
+#
+# railway | name | width | x,z,h ...   middle line; h = metres of the rails above the ground beside them. The plan prints "Viaduct" along the
+# Tottenham and Forest Gate line; its height is a guess, from the streets that pass beneath it.
+railway | Great Eastern, Loughton branch | 10 | -692,-2620,0.4 -669,-2690,0.4 -641,-2747,0.4 -598,-2803,0.4 -547,-2854,0.4 -472,-2944,0.4 -415,-2995,0.4 -331,-3094,0.4 -247,-3187,0.4 -172,-3279,0.4 -106,-3336,0.4 -12,-3443,0.4 53,-3523,0.4 100,-3603,0.4 156,-3687,0.4 208,-3800,0.4 245,-3866,0.4 283,-3950,0.4 308,-4010,0.4 336,-4095,0.4 364,-4170,0.4 402,-4254,0.4 453,-4334,0.4 505,-4409,0.4 566,-4480,0.4 600,-4515,0.4
+railway | Tottenham and Forest Gate | 9 | -1392,-4995,1 -1322,-4887,4 -1242,-4761,5.5 -1172,-4667,5.5 -1101,-4592,5.5 -1022,-4517,5.5 -961,-4465,5.5 -900,-4424,5.5 -773,-4340,5.5 -675,-4294,5.5 -553,-4228,5 -431,-4158,4 -290,-4092,4 -200,-4043,5 -12,-3950,6 100,-3880,6 213,-3800,6 292,-3753,5.5 386,-3687,5.5 457,-3645,5.5 494,-3604,5.5 564,-3536,5.5 606,-3475,5.5 663,-3400,5.5 728,-3306,5.5 803,-3212,5.5 888,-3118,5.5 963,-3043,5.5 1055,-2950,5.5 1116,-2856,5.5 1191,-2753,5.5 1261,-2650,5.5 1341,-2556,5.5 1406,-2495,5.5 1503,-2438.5,5.5 1545,-2420.5,5.5 1602,-2403,5.5 1674,-2389,5 1800,-2378,4.5
+#
+# row | kind | depth | x,z x,z   (middle line of a row of houses, or a building, beyond the traced outlines: six-inch map, read by eye)
+row | houses | 11 | 3230,-1286 3295,-1302
+row | houses | 13 | 3250,-1259 3350,-1288
+row | houses | 14 | 3362,-1348 3372,-1320
+row | houses | 13 | 3245,-1212 3362,-1244
+row | houses | 13 | 3255,-1184 3355,-1211
+row | houses | 14 | 3268,-1148 3315,-1156
+row | houses | 13 | 3320,-1150 3358,-1154
+row | houses | 15 | 3382,-1159 3396,-1164
+row | houses | 15 | 3232,-1182 3248,-1132
+row | houses | 15 | 3260,-1112 3288,-1105
+row | houses | 7 | 3192,-1075 3295,-1092
+row | houses | 15 | 3305,-1098 3320,-1100
+row | houses | 11 | 3322,-1110 3342,-1112
+row | houses | 8 | 3375,-1125 3390,-1075
+row | houses | 15 | 3395,-1140 3412,-1082
+row | houses | 15 | 3430,-1150 3448,-1082
+row | houses | 14 | 3472,-1108 3508,-1122
+row | houses | 14 | 3482,-1075 3525,-1092
+row | houses | 10 | 3210,-1015 3300,-1045
+row | houses | 15 | 3300,-1012 3388,-1050
+row | houses | 15 | 3175,-968 3275,-1000
+row | houses | 9 | 3392,-1060 3425,-1066
+row | houses | 8 | 3402,-1020 3435,-1026
+row | public | 10 | 3462,-1035 3475,-1038
+row | public | 11 | 3475,-1022 3492,-1028
+row | houses | 13 | 3515,-1038 3520,-1018
+row | houses | 12 | 3520,-1005 3528,-992
+row | houses | 11 | 3470,-940 3478,-920
+row | houses | 13 | 3490,-945 3502,-925
+row | houses | 12 | 3508,-905 3562,-918
+row | houses | 9 | 3430,-928 3448,-932
+row | houses | 16 | 3345,-918 3392,-935
+row | houses | 10 | 3380,-955 3385,-938
+row | houses | 12 | 3358,-900 3420,-918
+row | houses | 15 | 3415,-878 3438,-885
+row | houses | 12 | 3358,-835 3392,-848
+row | houses | 15 | 3385,-820 3442,-838
+row | houses | 15 | 3240,-822 3252,-805
+row | houses | 11 | 3182,-790 3225,-802
+row | houses | 11 | 3308,-810 3325,-815
+row | houses | 12 | 3472,-852 3482,-810
+row | houses | 7 | 3448,-820 3470,-824
+row | houses | 12 | 3415,-780 3455,-795
+row | houses | 12 | 3442,-770 3475,-780
+row | houses | 14 | 3485,-795 3495,-755
+row | houses | 11 | 3502,-780 3515,-725
+row | houses | 9 | 3515,-780 3528,-785
+row | houses | 12 | 3412,-758 3432,-720
+row | houses | 12 | 3320,-728 3330,-712
+row | houses | 11 | 3348,-720 3375,-732
+row | houses | 13 | 3362,-708 3380,-670
+row | houses | 15 | 3335,-695 3352,-665
+row | houses | 9 | 3298,-685 3302,-665
+row | houses | 14 | 3258,-645 3285,-655
+row | houses | 14 | 3338,-642 3408,-662
+row | houses | 14 | 3425,-680 3450,-695
+row | houses | 13 | 3435,-650 3448,-615
+row | houses | 12 | 3480,-601 3489,-595
+row | houses | 8 | 3408,-638 3420,-640
+row | houses | 14 | 3155,-582 3300,-625
+row | houses | 14 | 3168,-552 3298,-595
+row | houses | 15 | 3302,-600 3330,-610
+row | chapel | 22 | 3338,-612 3355,-615
+row | houses | 15 | 3365,-612 3395,-620
+row | houses | 15 | 3215,-540 3320,-575
+row | houses | 12 | 3322,-578 3400,-598
+row | houses | 13 | 3302,-522 3332,-540
+row | houses | 12 | 3352,-550 3370,-565
+row | houses | 9 | 3332,-510 3372,-525
+row | houses | 11 | 3390,-572 3400,-552
+row | houses | 12 | 3415,-575 3440,-582
+row | houses | 14 | 3448,-585 3462,-552
+row | houses | 11 | 3485,-602 3490,-590
+row | houses | 12 | 3488,-570 3508,-578
+row | houses | 11 | 3438,-548 3448,-552
+row | houses | 11 | 3222,-482 3300,-502
+row | houses | 11 | 3332,-480 3378,-492
+row | houses | 9 | 3375,-500 3400,-502
+row | houses | 10 | 3385,-495 3390,-462
+row | houses | 12 | 3550,-605 3555,-590
+row | houses | 11 | 3532,-642 3538,-625
+row | houses | 12 | 3572,-640 3582,-632
+row | houses | 15 | 3580,-585 3610,-600
+row | houses | 10 | 3618,-608 3620,-585
+row | houses | 9 | 3635,-606 3641,-605
+row | houses | 9 | 3635,-558 3641,-540
+row | houses | 11 | 3520,-558 3565,-570
+row | houses | 13 | 3568,-572 3590,-515
+row | houses | 11 | 3490,-545 3512,-550
+row | houses | 11 | 3552,-518 3558,-505
+row | houses | 13 | 3608,-528 3628,-475
+row | houses | 15 | 3590,-498 3615,-442
+row | houses | 22 | 3640,-448 3675,-445
+row | houses | 12 | 3680,-452 3745,-458
+row | houses | 14 | 3688,-428 3750,-432
+row | houses | 13 | 3538,-430 3572,-438
+row | chapel | 15 | 3605,-410 3638,-412
+row | houses | 12 | 3605,-388 3655,-398
+row | houses | 18 | 3663,-412 3686,-384
+row | houses | 13 | 3643,-384 3658,-367
+row | houses | 18 | 3696,-288 3724,-252
+row | public | 28 | 3716,-250 3732,-196
+row | houses | 10 | 3719,-184 3754,-194
+row | houses | 15 | 3803,-156 3815,-145
+row | houses | 12 | 3795,-115 3922,-140
+row | houses | 11 | 3869,-100 3909,-107
+row | houses | 11 | 3874,-84 3884,-59
+row | houses | 11 | 3902,-92 3912,-77
+row | houses | 12 | 3846,-95 3859,-62
+row | houses | 14 | 3793,-82 3810,-54
+row | houses | 14 | 3775,-89 3787,-92
+row | houses | 9 | 3734,-102 3739,-79
+row | houses | 7 | 3762,-82 3767,-56
+row | houses | 9 | 3813,-92 3841,-92
+row | houses | 18 | 3960,-128 3978,-69
+row | houses | 15 | 3996,-110 4004,-77
+row | houses | 14 | 3955,-181 3960,-161
+row | houses | 14 | 3958,-273 3981,-173
+row | houses | 14 | 4014,-252 4029,-194
+row | houses | 14 | 4044,-229 4057,-191
+row | houses | 10 | 3996,-133 4004,-133
+row | houses | 15 | 4062,-428 4113,-433
+row | houses | 14 | 4075,-410 4098,-318
+row | houses | 15 | 4108,-412 4126,-331
+row | houses | 12 | 4044,-397 4059,-354
+row | houses | 14 | 4067,-334 4070,-313
+row | houses | 14 | 4100,-303 4123,-212
+row | houses | 15 | 4133,-440 4184,-445
+row | houses | 16 | 4179,-430 4202,-344
+row | houses | 14 | 4209,-425 4227,-349
+row | houses | 14 | 4148,-354 4154,-334
+row | houses | 15 | 4199,-443 4232,-435
+row | houses | 12 | 4232,-435 4255,-430
+row | houses | 13 | 4255,-384 4268,-379
+row | houses | 15 | 4128,-161 4169,-168
+row | houses | 14 | 4169,-145 4187,-95
+row | houses | 10 | 4227,-484 4237,-476
+row | houses | 12 | 4291,-451 4349,-453
+row | houses | 12 | 4286,-430 4316,-433
+row | houses | 20 | 4324,-430 4347,-430
+row | houses | 14 | 4306,-481 4382,-494
+row | houses | 9 | 4283,-489 4304,-486
+row | houses | 12 | 4370,-466 4390,-468
+row | houses | 11 | 4398,-476 4433,-506
+row | houses | 10 | 4372,-402 4387,-402
+row | houses | 9 | 4159,-655 4173,-655
+row | houses | 10 | 4141,-631 4148,-623
+row | houses | 18 | 4154,-618 4164,-601
+row | houses | 7 | 4180,-636 4180,-618
+row | houses | 13 | 4187,-590 4207,-590
+row | houses | 13 | 3782,-39 3793,7
+row | houses | 12 | 3803,-39 3805,-21
+row | houses | 9 | 3821,-1 3859,-8
+row | houses | 10 | 3810,-11 3823,-8
+row | houses | 13 | 3859,-26 3866,-11
+row | houses | 9 | 3777,38 3785,61
+row | houses | 8 | 3859,139 3864,157
+row | houses | 12 | 3676,160 3706,172
+row | houses | 8 | 3802,180 3821,177
+row | houses | 7 | 3824,144 3826,180
+row | houses | 9 | 3813,205 3828,205
+row | houses | 15 | 3818,256 3821,302
+row | houses | 14 | 3823,315 3832,348
+row | chapel | 19 | 3876,396 3897,388
+row | houses | 10 | 3832,383 3838,404
+row | houses | 12 | 3808,414 3861,401
+row | houses | 12 | 3971,411 3988,401
+row | houses | 12 | 4001,394 4001,411
+row | houses | 10 | 4016,348 4024,361
+row | houses | 14 | 4080,114 4093,144
+row | houses | 14 | 4100,165 4141,327
+row | houses | 14 | 4123,165 4138,213
+row | houses | 14 | 4174,134 4184,172
+row | houses | 14 | 4182,216 4202,299
+row | houses | 14 | 4207,241 4225,297
+row | houses | 14 | 4204,137 4220,190
+row | houses | 14 | 4230,139 4248,183
+row | houses | 13 | 4215,94 4227,124
+row | houses | 13 | 4148,249 4154,269
+row | houses | 13 | 4253,241 4265,264
+row | houses | 12 | 4291,269 4301,272
+row | houses | 12 | 4319,264 4332,264
+row | houses | 11 | 4159,292 4169,292
+row | houses | 9 | 4151,152 4161,152
+row | houses | 11 | 4222,302 4237,299
+row | houses | 10 | 4192,312 4207,312
+row | houses | 14 | 3816,422 3823,450
+row | houses | 13 | 3826,449 3864,444
+row | houses | 10 | 3861,408 3862,432
+row | houses | 17 | 3886,436 3901,436
+row | houses | 14 | 3891,471 3905,471
+row | houses | 10 | 3907,482 3927,480
+row | houses | 10 | 3904,492 3907,513
+row | houses | 11 | 3907,520 3918,520
+row | houses | 11 | 3908,535 3920,535
+row | houses | 20 | 3918,566 3932,566
+row | houses | 18 | 3923,597 3937,597
+row | houses | 14 | 3948,590 3980,583
+row | houses | 13 | 3723,510 3739,510
+row | houses | 14 | 4012,709 4022,730
+row | houses | 13 | 4033,698 4061,688
+row | houses | 13 | 4044,726 4074,712
+row | houses | 11 | 4089,706 4100,723
+row | chapel | 11 | 4004,836 4041,824
+row | houses | 13 | 3574,989 3569,1030
+row | houses | 13 | 3602,995 3597,1031
+row | houses | 13 | 3714,1042 3830,1022
+row | houses | 11 | 3837,1025 3879,1016
+row | houses | 11 | 3884,1017 3923,1023
+row | houses | 13 | 3928,1019 3969,1031
+row | houses | 14 | 3669,1067 3706,1072
+row | houses | 13 | 3712,1072 3828,1056
+row | houses | 13 | 3840,1052 3850,1052
+row | houses | 13 | 3857,1051 3866,1051
+row | houses | 13 | 3872,1048 3882,1048
+row | houses | 18 | 3294,-897 3336,-910
+row | houses | 13 | 3406,-1288 3423,-1285
+row | houses | 18 | 3402,-1264 3430,-1275
+row | houses | 13 | 3410,-1198 3420,-1174
+row | houses | 13 | 3608,-1212 3633,-1216
+row | houses | 10 | 3654,-1218 3672,-1220
+row | houses | 21 | 3196,-1296 3206,-1268
+row | houses | 18 | 3216,-1226 3230,-1198
+row | houses | 15 | 3206,-1247 3224,-1246
+row | houses | 15 | 3336,-754 3346,-746
+row | houses | 14 | 3378,-526 3398,-540
+row | houses | 18 | 3224,-673 3244,-676
+row | houses | 15 | 3227,-523 3241,-519
+row | chapel | 14 | 3863,-388 3871,-366
+row | houses | 20 | 3878,-394 3899,-394
+row | houses | 15 | 3902,-366 3913,-349
+row | houses | 13 | 3920,-117 3938,-119
+row | public | 24 | 3683,-2430 3713,-2433
+#
+# bank | name | width at the top | at the foot | scene height of the top | middle line.   Northern Outfall Sewer, on from the modelled part
+bank | Northern Outfall Sewer | 14 | 32 | 7.4 | 2706,766 3500,905 4000,985 4460,1064 4900,1143
+#
+# missing | kind | x,z     tinted on the five-foot plan, not in the traced outlines (scripts/find_missing_outlines.py); chosen by eye
+missing | church | 24,-2944
+missing | church | 567,-4252
+missing | chapel | 563,-4023
+missing | chapel | -748,-4407
+missing | public | 317,-3313
+missing | public | 102,-3091
+missing | public | -764,-4199
+missing | public | 815,-4570
+missing | houses | 381,-4563
+missing | houses | 448,-4426
+missing | houses | 730,-4398
+missing | houses | -759,-4975
+missing | houses | -739,-4706
+# About the workhouse, and roads laid out but hardly built on.
+street | Union Road | 11 | -151,-2856 -94,-2791 -56,-2743 -3,-2696 63,-2655 121,-2634 207,-2632
+street | Road by St Patrick's Cemetery, and Elmore Road | 10 | -162,-2864 -247,-2883 -350,-2876 -378,-2911 -387,-2930 -411,-2976 -472,-3047
+street | Calderon Road | 10 | -500,-2756 -425,-2770 -340,-2812 -293,-2822 -237,-2808 -153,-2850
+street | Frith Road | 9 | -509,-2676 -331,-2742 -242,-2793
+street | Millais Road | 9 | -509,-2629 -331,-2681 -204,-2714 -106,-2761
+street | Leslie Road | 9 | -493,-2529 -200,-2636 -171,-2714
+street | Goodall Road | 9 | -528,-2822 -453,-2883 -406,-2944
+street | Webster Road | 9 | -453,-2883 -420,-2779
+street | Quartermile Lane | 7 | -800,-2962 -641,-3070
+street | Road south of Eve Road | 10 | 250,-2454 364,-2514 436,-2574
+street | Borthwick Road, west end | 10 | 270,-2362 352,-2412
+street | Road to Essex Road | 9 | -669,-3931 -481,-4056
+street | Road across Essex Road | 9 | -606,-3788 -562,-3862 -475,-3969
+street | Essex Road | 10 | -881,-3962 -744,-3850 -644,-3737 -494,-3587
+street | Road east of Leyton High Road | 9 | -669,-3425 -581,-3537 -494,-3625
+street | Melbourne Road, Leyton | 9 | -1345,-4639 -1294,-4531 -1251,-4461
+street | Whitney Road | 9 | -1420,-4629 -1383,-4545 -1341,-4475 -1303,-4418
+street | Dunton Road | 9 | -1223,-4775 -1148,-4704 -1069,-4629
+street | Westerham Road | 9 | -1176,-4826 -1097,-4751 -1022,-4686
+street | Bromley Road | 9 | -1144,-4873 -1031,-4789 -956,-4733
+street | Road beside the Forest Gate line | 9 | -1266,-4733 -1125,-4573
+street | Bakers' Avenue | 9 | -1317,-4944 -1247,-5009
+street | Lemna Road | 9 | 636,-4456 566,-4372
+street | Kirkdale Road | 9 | 402,-4222 463,-4292 500,-4344 556,-4362 636,-4297
+street | Church Lane, Leytonstone | 9 | 402,-4203 570,-4203
