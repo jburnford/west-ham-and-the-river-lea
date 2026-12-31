@@ -1,0 +1,24 @@
+/* The factories in the directories: one column, each firm with its printed entries. */
+main.directory { padding-top: 48px; padding-bottom: 72px; }
+.directory h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.015em; margin-bottom: 14px; }
+.directory > :is(p, form), .part { max-width: 46rem; }
+.directory > * + * { margin-top: 18px; }
+.lead { font-size: 21px; }
+.find label { display: block; font-weight: 700; color: var(--title); margin-bottom: 6px; }
+.find input { width: 100%; max-width: 26rem; min-height: 48px; padding: 8px 14px; font: inherit; color: var(--title); background: var(--raised); border: 2px solid var(--second); border-radius: 4px; }
+.directory > .part { margin-top: 56px; padding-top: 20px; border-top: 3px solid var(--rule); }
+.part > p + p, .part > h2 + p { margin-top: 12px; }
+.part > h3 { margin-top: 28px; scroll-margin-top: 20px; }
+.firm { margin-top: 32px; scroll-margin-top: 20px; }
+.firm:target { outline: 3px solid var(--london); outline-offset: 12px; border-radius: 2px; }
+.firm h3, .part > h3 { font-size: 23px; line-height: 1.25; margin-bottom: 6px; }
+.said { list-style: none; padding: 0; margin: 12px 0; }
+.said li { padding: 10px 0 10px 16px; border-left: 3px solid var(--london); }
+.said li + li { margin-top: 8px; }
+.said q { overflow-wrap: anywhere; color: var(--title); }
+.said cite { display: block; font-style: normal; font-size: 16px; color: var(--second); }
+.directory .small { font-size: 16px; }
+.firm summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.firm details ul, .unplaced { padding-left: 1.2em; margin-top: 6px; }
+.firm details li + li, .unplaced li + li { margin-top: 6px; }
+[hidden] { display: none !important; }
