@@ -454,7 +454,7 @@ script = '''
 from scene_degrees import degrees
 flat = lambda l: [n for x, z in l for lat, lon in [degrees(x, z)] for n in (round((lat - 51.5) * 1e5), round(lon * 1e5))]
 (ROOT / 'docs/maps/data/streets.json').write_text(json.dumps([{'id': s['slug'], 'n': s['name'].replace("'", '’'), 'p': s['place'], 'l': [flat(l) for l in s['lines']]} for s in order if s['lines']], ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"') + '\n')
-urls = ['', 'world/', '1810/', 'maps/', 'tour.html', 'about.html', 'project.html', 'streets/', 'read/'] + [f'read/{s}.html' for s in ('marsh', 'resources', 'knight', 'howards', 'imperial-sawmills', 'labour', 'health', 'floods')] + [f"streets/{s['slug']}.html" for s in order]
+urls = ['', 'world/', '1810/', 'maps/', 'tour.html', 'about.html', 'project.html', 'streets/', 'directory/', 'read/'] + [f'read/{s}.html' for s in ('marsh', 'resources', 'knight', 'howards', 'imperial-sawmills', 'labour', 'health', 'floods')] + [f"streets/{s['slug']}.html" for s in order]
 (ROOT / 'docs/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 assert all(s['part'] in PARTS for s in streets), 'a street is missing from the list'
 assert sorted(impossible) == [('Boleyn Road', 1909), ('Dundee Road', 1909), ('Grant Street', 1912), ('Liverpool Terrace', 1911), ('Rochester Avenue', 1909)], f'more babies than deaths: look these up in the report: {impossible}'

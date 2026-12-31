@@ -530,15 +530,22 @@ body:not(.is-ready) #labels {
   font-size: 15px;
   font-weight: 700;
 }
-#card-sources {
+#card-records h2 {
+  margin: 6px 0;
+  font-size: 15px;
+}
+#card-sources,
+#card-records ul {
   margin: 0;
   padding: 0 0 6px 18px;
   font-size: 15px;
 }
-#card-sources li {
+#card-sources li,
+#card-records ul li {
   margin-bottom: 6px;
 }
-#card-sources a {
+#card-sources a,
+#card-records ul a {
   color: inherit;
 }
 .card-row {
@@ -935,4 +942,91 @@ body.is-ready:not(.is-touring, .is-flood-view, .is-elsewhere) .start.is-shown {
   #start img {
     aspect-ratio: 5 / 2;
   }
+}
+/* Little stories (little.js): a small dot at street level, with its title only from close by. */
+#little {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+body:not(.is-ready) #little,
+:is(.is-touring, .is-flood-view, .is-elsewhere) #little {
+  visibility: hidden;
+}
+.little {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--parchment);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.little.is-shown {
+  opacity: 0.92;
+}
+.little::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--pin, 9px) - 3px);
+  top: 100%;
+  width: 2px;
+  height: 12px;
+  background: var(--parchment);
+}
+.little b {
+  display: none;
+  font-weight: 600;
+}
+.little:is(.is-near, .is-hovered, .is-chosen) {
+  height: 26px;
+  padding: 0 11px;
+  line-height: 22px;
+}
+.little:is(.is-near, .is-hovered, .is-chosen) b {
+  display: block;
+}
+.little.is-hovered,
+.little.is-chosen {
+  background: #fff;
+}
+#card #card-from {
+  margin: 0;
+  padding: 6px 18px 14px;
+  font-size: 14px;
+}
+#card-from button {
+  display: inline;
+  min-height: 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#card-words figure {
+  margin: 0 0 12px;
+}
+#card-words img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+#card-words figcaption {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.35;
 }

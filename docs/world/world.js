@@ -97,7 +97,7 @@ const state = { yaw: 184, pitch: -8, fov: 62 };
 // The page opens in flight. world/poster.jpg is this view: render it again (scripts/review_world.py) if this moves.
 const OPENING = { position: [70, 110, 130], target: [-185, 0, -13], fov: 62 };
 const BRIDGE = { yaw: 184, pitch: -8, fov: 62 };
-let world, walker, engine, labels, starts;
+let world, walker, engine, labels, starts, little;
 const views = new Map();
 
 /* ---------- The reader: flying freely, or walking on the ground ---------- */
@@ -639,7 +639,9 @@ async function build() {
     if (moving && reflectAge) settle = setTimeout(invalidate, 160);
     if (corners) corners.render(scene, camera);
     else renderer.render(scene, camera);
-    labels?.place(camera, walker.mode === 'walk', starts?.place(camera));
+    const walking = walker.mode === 'walk',
+      taken = starts?.place(camera);
+    labels?.place(camera, walking, little ? little.place(camera, walking, taken) : taken);
     // If the device cannot keep up, give up the corner shading, then spend fewer pixels, rather than drop frames.
     if (forTraffic) spareDevice(now - lastFrame);
     else if (moving) slow = now - lastFrame > 48 ? slow + 1 : Math.max(0, slow - 0.5);
@@ -816,7 +818,8 @@ async function open() {
   await new Promise((resolve) => {
     const started = performance.now(),
       timer = setInterval(() => {
-        const part = engine.stream.progress(260);
+        // Never wait for finer tiles further off than this level asks for: they would not come.
+        const part = engine.stream.progress(Math.min(260, LEVELS[tier].near1 - 1));
         report('Bringing in the landscape', 0.15 + 0.85 * part);
         if (part >= 1 || performance.now() - started > 45000) {
           clearInterval(timer);
@@ -1013,6 +1016,14 @@ function travel(view) {
   if (view.fov) state.fov = view.fov;
   changed();
 }
+// A panel covers the lower half of an upright phone: open the view out and lift the place clear of it.
+function clearOfPanel() {
+  if (host.clientWidth >= 700 || host.clientWidth >= host.clientHeight) return false;
+  state.fov = Math.min(84, state.fov * 1.3);
+  state.pitch -= state.fov * 0.22;
+  changed();
+  return true;
+}
 function goHome() {
   $('#destination').value = '';
   travel(OPENING);
@@ -1071,6 +1082,11 @@ $('#destination').addEventListener('change', (e) => {
   if (!view) return;
   travel(view);
   foldExplore();
+  const tale = little?.find(view.id.replace('little-', ''));
+  if (tale && view.id.startsWith('little-')) {
+    clearOfPanel();
+    return openCard(tale, false);
+  }
   // The list reaches the same cards as the names do, for readers using a keyboard or a screen reader.
   const name = labels?.find(view.id.replace('factory-', ''));
   if (name && named.checked)
@@ -1103,14 +1119,17 @@ storied.addEventListener('change', () => {
     localStorage.setItem('world-stories', storied.checked ? 'yes' : 'no');
   } catch {}
   starts?.show(storied.checked);
+  little?.show(storied.checked);
+  if (!storied.checked && reading?.little) closeCard();
   engine?.invalidate();
 });
 // Press a name to read about it.
 let cards = null,
+  records = {},
   reading = null;
 const KINDS = { works: 'Works', place: 'Landmark', street: 'Street', water: 'River' };
 function openCard(item, focus = true) {
-  const card = cards?.cards[item.id] || {
+  const card = item.little || cards?.cards[item.id] || {
       text: [
         'The Ordnance Survey named this works on its plan of the 1890s. We have not yet found out who ran it, or who worked here.',
       ],
@@ -1124,7 +1143,9 @@ function openCard(item, focus = true) {
   reading = item;
   labels.choose(item);
   if (document.body.clientWidth < 700) $('#explore').open = false;
-  $('#card-kind').textContent = item.text.includes('Railway')
+  $('#card-kind').textContent = item.little
+    ? `A little story · ${card.when}`
+    : item.text.includes('Railway')
     ? 'Railway'
     : item.text.endsWith('Cut')
       ? 'Canal'
@@ -1133,11 +1154,30 @@ function openCard(item, focus = true) {
         : KINDS[item.kind];
   $('#card-title').textContent = item.text;
   $('#card-words').replaceChildren(...card.text.map((textContent) => make('p', { textContent })));
+  if (card.picture) {
+    const { file, alt, caption } = card.picture,
+      figure = make('figure', {});
+    figure.append(
+      make('img', { src: `../goods/little/${file}`, alt, width: 800, height: 400 }),
+      make('figcaption', { textContent: caption })
+    );
+    $('#card-words').prepend(figure);
+  }
   $('#card-sources').replaceChildren(
     ...card.sources.map((s) => {
       const li = make('li', {}),
         [textContent, href] = Array.isArray(s) ? s : cards.sources[s];
       li.append(href ? make('a', { textContent, href, target: '_blank', rel: 'noopener' }) : textContent);
+      return li;
+    })
+  );
+  // Directories, newspapers and notices that name the firm: records.json, from scripts/build_factory_records.py.
+  const found = (!item.little && records[item.id]) || [];
+  $('#card-records').hidden = !found.length;
+  $('#card-records ul').replaceChildren(
+    ...found.map(([textContent, href]) => {
+      const li = make('li', {});
+      li.append(make('a', { textContent, href, target: '_blank', rel: 'noopener' }));
       return li;
     })
   );
@@ -1161,10 +1201,24 @@ function openCard(item, focus = true) {
   if (card.goods) $('#card-goods').textContent = card.goods.question;
   $('.card-row').hidden = $('#card-go').hidden && $('#card-stop').hidden && $('#card-goods').hidden && !card.more;
   $('#card').hidden = false;
+  longerStory(card);
   document.body.classList.add('is-reading');
   $('.card-text').scrollTop = 0;
   if (focus) $('.card-text').focus({ preventScroll: true });
   engine?.invalidate();
+}
+// A little story says which longer one it comes from, in one quiet line under its words.
+function longerStory({ story, asks }) {
+  let line = $('#card-from');
+  if (!line) {
+    line = Object.assign(document.createElement('p'), { id: 'card-from' });
+    $('#card').append(line);
+  }
+  line.hidden = !story;
+  if (!story) return;
+  const begin = Object.assign(document.createElement('button'), { type: 'button', textContent: asks });
+  begin.addEventListener('click', () => openGoods(story, 0));
+  line.replaceChildren('Part of a longer story: ', begin);
 }
 function closeCard() {
   if (!reading) return;
@@ -1201,6 +1255,9 @@ async function loadNames() {
       ['./labels.json', './cards.json'].map(async (f) => (await fetchRetry(f)).json())
     );
     cards = words;
+    fetchRetry('./records.json')
+      .then(async (r) => (records = await r.json()))
+      .catch(() => {});
     // Every street with a page of its own: a name to press, a short card, and the way to the page.
     const streets = await fetchRetry('./streets.json')
       .then((r) => r.json())
@@ -1222,6 +1279,33 @@ async function loadNames() {
     engine?.invalidate();
   } catch (error) {
     console.warn('Names not loaded:', error);
+  }
+}
+
+// Small dots at street level, each with a story of a few sentences. They come last, and the landscape does without them.
+async function loadLittle() {
+  try {
+    const [{ createLittle }, list] = await Promise.all([
+        import('./little.js'),
+        fetchRetry('./little.json').then((r) => r.json()),
+      ]),
+      group = Object.assign(document.createElement('optgroup'), { label: 'Little stories' });
+    little = createLittle({ host, list, avoid: controls });
+    little.show(storied.checked && params.get('names') !== 'off');
+    for (const { id, title, view } of list) {
+      views.set(`little-${id}`, { id: `little-${id}`, ...view });
+      group.append(new Option(title, `little-${id}`));
+    }
+    $('#destination').append(group);
+    const asked = !goods?.active && little.find(params.get('little'));
+    if (asked) {
+      travel(asked.view);
+      clearOfPanel();
+      openCard(asked, false);
+    }
+    engine?.invalidate();
+  } catch (error) {
+    console.warn('Little stories not loaded:', error);
   }
 }
 
@@ -1411,11 +1495,7 @@ async function openGoods(id, at) {
       engine: () => engine,
       travel(view) {
         travel(view);
-        // The panel covers the lower half of an upright phone: open the view out and lift the place clear of it.
-        if (host.clientWidth < 700 && host.clientWidth < host.clientHeight) {
-          state.fov = Math.min(84, state.fov * 1.3);
-          state.pitch -= state.fov * 0.22;
-        } else {
+        if (!clearOfPanel()) {
           // Elsewhere it stands on the left: turn a little, so the place is in the middle of what is left.
           const { clientHeight: h } = host;
           state.yaw -= (Math.atan((390 / h) * Math.tan((state.fov * Math.PI) / 360)) * 180) / Math.PI;
@@ -1563,7 +1643,7 @@ document.addEventListener('visibilitychange', () => {
 function nameAt(e) {
   const r = host.getBoundingClientRect();
   const spot = [e.clientX - r.left, e.clientY - r.top, e.pointerType === 'mouse' ? 0 : 12];
-  return starts?.at(...spot) || labels?.at(...spot) || null;
+  return starts?.at(...spot) || little?.at(...spot) || labels?.at(...spot) || null;
 }
 // One finger or the mouse looks; two fingers zoom.
 const fingers = new Map();
@@ -1691,8 +1771,8 @@ try {
     Object.assign(state, { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });
   } else travel(OPENING);
   await open();
-  loadNames();
-  if (story < 0 && !place && !goods?.active) welcome();
+  loadNames().then(loadLittle);
+  if (story < 0 && !place && !goods?.active && !params.has('little')) welcome();
   if (place && params.get('name')) say(params.get('name').slice(0, 60));
   if (pose?.feet && !asked && story < 0 && !goods?.active)
     await goWalking(pose.feet[0], pose.feet[2], pose.feet[1], { yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov });

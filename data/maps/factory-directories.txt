@@ -1,0 +1,99 @@
+# Which directory entries belong to which works on the landscape: card id | how the address fits | pattern for the start of the printed entry.
+# N the address names the works; S it gives the street; O it gives only an office; P probably this firm.
+# Read by scripts/extract_factory_directories.py from the local reading of the 1895 and 1896 directories (~/oe_sources/london_directories).
+
+[High Street, Stratford]
+260 | N | ^Howards & Sons
+797 | P | ^Saw Mills Comp
+254 | S | ^Hunt Jared
+255 | S | ^Grays Chalk
+256 | S | ^Harvey & Neville
+259 | N | ^Smith,? Garrett.*(Bow|brew)
+564 | N | ^Hunt F(rederick|redk\.) James
+573 | S | ^(77, 79, 81 & 83 )?Hogarth & Co
+789 | N | ^London Chemical
+796 | N | ^Cook Edward & Co
+
+[Marshgate Lane, Stratford]
+257 | S | ^Du ?Barry
+258 | S | ^Smith Aug(ustus|\.)? & Co
+398 | N | ^Johnson & Hooper
+790 | S | ^Jeffery Alfred
+791 | S | ^Alderson J(oh)?n\.? & S
+872 | S | ^Harris Tho(ma)?s\.? Horatio
+940 | N | ^Slater & Palmer
+
+[Sugar House Lane, Stratford]
+565 | S | ^Lascelles W
+566 | S | ^British Ultramarine
+568 | S | ^French Asphalte
+569 | S | ^Kendrick Jesse
+570 | S | ^Usher & Co.*(ink|Sugar)
+947 | S | ^Dane & Co|^Winstone Benj
+964 | S | ^Dane & Co|^Winstone Benj
+
+[Carpenters’ Road and Warton Road, Stratford]
+498 | N | ^Johnson George & Son|^Johnson Geo\. & Son
+499 | S | ^Boake \(A
+502 | N | ^New Lea Valley
+505 | N | ^Palmer & Co.*Victoria (oil|works)|^Palmer & Co.*\(Victoria
+507 | N | ^Rice Geo.*(fur|Hudson)
+511 | S | ^Jenson
+1017 | N | ^Ritchie W(illia)?m\.? & Son
+
+[West Ham and Abbey Lane]
+513 | N | ^Coates Bro.*(Abbey|Fann)
+562 | S | ^Clark R\w*\.?,? Ingham
+865 | S | ^Leather Cloth Co
+873 | S | ^West Ham Gas
+876 | N | ^Berk F
+965 | N | ^England R\. & Co
+1018 | S | ^Hempleman F\. S
+1125 | S | ^Oil & Stearine
+
+[Three Mills and Bromley-by-Bow]
+229 | S | ^Walmsley H\. B.*Leonard
+250 | S | ^Berger Sam.*starch
+419 | S | ^Nicholson J\. & W
+475 | N | ^Bell R\. & Co\. ?(Lim|LIM)
+514 | S | ^Hemp,? Yarn
+516 | S | ^Day J.*Leonard
+563 | S | ^Hutchi(n)?son D.*(found|Hancock)
+794 | N | ^Jukes,? Coulson
+795 | S | ^Fraser & Fraser
+942 | N | ^Brayne Francis & Co
+9010 | S | ^Safety Oil
+poplar-gas-works | S | ^Commercial Gas
+
+[Bow and Hackney Wick]
+572 | N | ^Bryant & May.*canisters
+match-factory | N | ^Bryant & May.*(merchants, patentees|lucifer)
+clarnico | N | ^Clarke,? Nick
+
+[Canning Town and the Victoria Dock]
+thames-ironworks | N | ^Thames Iron
+orchard-graving-dock | N | ^London Graving
+abram-lyle | N | ^Lyle Abram & S
+anglo-continental | S | ^Anglo.Continental.*Guano
+ceylon-mills | N | ^Goodacre W(illiam|\.) & S
+coal-depot | S | ^Cory W(illia)?m?\.? & Son
+crown-saw-mills | N | ^Crown Saw
+farmer | N | ^Farmer Tho(s|mas)\.? & Co
+gibbs | S | ^Gibbs James &
+grain-elevator | O | ^London Grain Elev
+manhattan-wharf | N | ^Simpson W(illia)?m\.? & Co\.? (importers|petrol|Manh)
+odams | N | ^Odams' M
+turner-varnish | S | ^Turner C(harles|has)\.? & Son
+walmsley | S | ^Walmsley H\. B
+
+[Silvertown]
+john-knight | N | ^Knight John & S
+henry-tate | N | ^Tate (Henry|Hy\.) & Sons
+rubber-works | S | ^India.?rubber,? Gutta
+british-alizarine | S | ^British Alizarine
+brunner-mond | N | ^Brunner,? Mond
+burt-boulton | N | ^Burt,? Boulton
+keiller | N | ^Keiller Ja
+moreland | O | ^Moreland Richard & Son, mill
+silvertown-gasworks | S | ^Gas ?light & Coke.*Silvertown station
+spencer-chapman | S | ^Chapman,? Messel|^Chapman \(Spencer\)
