@@ -29,6 +29,9 @@ PAGE = '''<!doctype html>
 </html>
 '''
 
+# Visits to every page of jimclifford.ca are counted in one place. No cookies; https://www.goatcounter.com/help/privacy
+COUNTER = '<script data-goatcounter="https://jimclifford.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+
 
 def left_out(path):
     parts = path.relative_to(DOCS).parts
@@ -47,6 +50,14 @@ def make(out):
     for name, to in MOVED.items():
         assert (DOCS / name).is_file(), name
         (out / name).write_text(PAGE.format(to=to))
+    for page in out.rglob('*.html'):
+        text = page.read_text()
+        if page.relative_to(out).as_posix() in MOVED or 'name="google-site-verification"' in text[:200]:
+            continue
+        # 1810 has no </head>: its canonical link does as well.
+        spot = re.search(r'</head>', text) or re.search(r'(?<=>)(?=<link rel="canonical")', text)
+        assert spot, f'{page}: nowhere to put the visitor counter'
+        page.write_text(text[:spot.start()] + COUNTER + text[spot.start():])
     files = [f for f in out.rglob('*') if f.is_file()]
     size = sum(f.stat().st_size for f in files) / 1e6
     print(f'{len(files)} files, {size:.0f} MB')

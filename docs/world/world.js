@@ -14,6 +14,7 @@ import { createLabels } from './labels.js';
 import { createStarts } from './starts.js';
 import { BODY, createSolidWorld, landingNear, surfaceAt, walk as stride } from './walk.js';
 import { feedback } from './feedback.js';
+import { count } from './count.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -1130,6 +1131,7 @@ let cards = null,
   reading = null;
 const KINDS = { works: 'Works', place: 'Landmark', street: 'Street', water: 'River' };
 function openCard(item, focus = true) {
+  if (item.little) count(`little-${item.little.id}`, `Little story: ${item.little.title}`);
   const card = item.little || cards?.cards[item.id] || {
       text: [
         'The Ordnance Survey named this works on its plan of the 1890s. We have not yet found out who ran it, or who worked here.',
@@ -1504,7 +1506,11 @@ async function openGoods(id, at) {
         }
         changed();
       },
-      onVisit: (story, n, stops) => starts?.reached(story, n, stops),
+      onVisit: (story, n, stops) => {
+        starts?.reached(story, n, stops);
+        count(`story-${story}`, `Story opened: ${story}`);
+        if (n === stops - 1) count(`story-${story}-finished`, `Story finished: ${story}`);
+      },
       onClose(inside) {
         if (inside) host.focus({ preventScroll: true });
         welcome();
