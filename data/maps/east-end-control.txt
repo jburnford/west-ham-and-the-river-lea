@@ -1,0 +1,22 @@
+# Control points for the eastern end, read by eye from the maps with nothing of the model drawn over them, and used only by
+# scripts/check_east_end.mjs. Scene metres: x = easting - 538900, z = 183209 - northing. All are on 25-inch sheets.
+# kind | name | sheet | x,z      ring: the centre of a gasholder, with its radius.   pier: the end of a deck.   wall: a corner of a building or tank.
+ring | Western gasholder | London 1890s | 5203.6,1785.2 | 36.6
+ring | Eastern gasholder by the river | London 1890s | 5593,1854.8 | 28.8
+wall | Retort house 1, north-west corner | London 1890s | 5114,1236.1
+wall | Retort house 9, south-east corner | later sheet | 5918.2,1730
+wall | Retort house 12, south-east corner | later sheet | 5860.3,1765.1
+pier | Beckton Pier No. 1, outer end | later sheet | 6077,1872.6
+pier | Beckton Pier No. 2, west end | London 1890s | 5685.4,2267.3
+wall | North Woolwich station, east corner | London 1890s | 4427.9,3398.5
+pier | North Woolwich pier, west end of the pontoon | London 1890s | 4423.6,3491
+wall | St John's Church, north-west corner | London 1890s | 4278.4,3210.3
+wall | Albert Road and High Street, north-east corner | London 1890s | 4424.3,3285
+wall | Beaconsfield Street, Cyprus, south-east corner of the north side | London 1890s | 4676.8,2185
+wall | Gallions Hotel, east corner | London 1890s | 5092,2529.5
+wall | Outfall works, engine house, south-east corner | Kent 1890s | 6233.3,1530
+wall | Outfall works, engine house, south-west corner | Kent 1890s | 6215.5,1539.4
+wall | Outfall works, open tanks, north-west corner | Kent 1890s | 6089.6,1536.4
+wall | Outfall works, long building, west end | Essex 1890s | 6149,1378
+pier | Sewage jetty, east end | Kent 1890s | 6380.5,1743
+wall | Chemical works, Creekmouth, south-west corner | Kent 1890s | 6885.6,1563

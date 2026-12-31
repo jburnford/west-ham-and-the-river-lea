@@ -80,6 +80,17 @@ export function buildParents(world) {
   return [...parents.values()].map((p) => ({ ...p, cells: [...p.cells.values()] }));
 }
 
+// North Woolwich, Beckton and the mouth of Barking Creek (scripts/bake_east_end.mjs): is the reader near, or on the way there?
+const EAST = [3000, -5, 560, 7100, 15, 3530];
+export function nearEast(eye, facing) {
+  const d = distanceToBox(EAST, eye);
+  if (d < 1400) return true;
+  if (d > 2600 || !facing) return false;
+  const x = Math.max(EAST[0], Math.min(EAST[3], eye[0])) - eye[0],
+    z = Math.max(EAST[2], Math.min(EAST[5], eye[2])) - eye[2];
+  return x * facing[0] + z * facing[1] > 0.75 * Math.hypot(x, z);
+}
+
 export async function fetchRetry(url, { tries = 4, signal } = {}) {
   for (let attempt = 1; ; attempt++) {
     try {
@@ -104,6 +115,7 @@ export function createStream({
   onMesh,
   base = './data/',
   beyond = './distance/index.json', // the country outside the landscape proper: scripts/bake_north_east_distance.mjs
+  east = './east/index.json', // and its eastern end by the Thames
 }) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
@@ -122,6 +134,8 @@ export function createStream({
     lift = 0,
     floodMaterial = null,
     received = 0,
+    settled = false, // the first view is complete
+    askEast = 0,
     askBeyond = 0; // when to ask for the country beyond; never once it is here
 
   const release = function () {
@@ -220,12 +234,25 @@ export function createStream({
     try {
       const { tiles } = await (await fetchRetry(beyond, { signal: abortAll.signal })).json();
       if (disposed) return;
-      world.beyond = tiles; // walk.js reads the same list, so that these houses stop a walker too
+      world.beyond = [...(world.beyond ?? []), ...tiles]; // walk.js reads the same list, so that these houses stop a walker too
       parents.push(...buildParents({ ...world, tiles }));
       refresh();
     } catch (error) {
       askBeyond = error.final ? Infinity : performance.now() + 30000;
       if (!disposed) console.warn('The country beyond is not drawn:', error.message);
+    }
+  }
+  async function fetchEast() {
+    askEast = Infinity;
+    try {
+      const { tiles } = await (await fetchRetry(east, { signal: abortAll.signal })).json();
+      if (disposed) return;
+      world.beyond = [...(world.beyond ?? []), ...tiles];
+      parents.push(...buildParents({ ...world, tiles }));
+      refresh();
+    } catch (error) {
+      askEast = error.final ? Infinity : performance.now() + 30000;
+      if (!disposed) console.warn('The eastern end is not drawn:', error.message);
     }
   }
   // What lies well behind the reader can wait until what they are looking at is there.
@@ -261,6 +288,8 @@ export function createStream({
     for (const [tile] of queue.slice(0, Math.max(0, settings.loads - pending.size))) start(tile);
     const outThere = eye[0] > 2000 || eye[2] < -1700;
     if ((outThere || (!queue.length && !pending.size && loaded.size)) && now >= askBeyond) fetchBeyond();
+    settled ||= !queue.length && !pending.size && loaded.size > 0;
+    if (settled && now >= askEast && nearEast(eye, facing)) fetchEast();
     if (changed) onChange();
   }
   const timer = setInterval(() => failed.size && refresh(), 5000);
