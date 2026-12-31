@@ -213,7 +213,8 @@ export function createStream({
       if (!disposed) refresh();
     }
   }
-  // The country beyond the borough is no part of the opening: its list is asked for once everything nearer has come.
+  // The country beyond the borough is no part of the opening: its list is asked for once everything nearer has come,
+  // or at once by a reader who is already out there.
   async function fetchBeyond() {
     askBeyond = Infinity;
     try {
@@ -258,7 +259,8 @@ export function createStream({
       .map(([t, order]) => [t, order + (behind(t) ? 500 : 0)])
       .sort((a, b) => a[1] - b[1]);
     for (const [tile] of queue.slice(0, Math.max(0, settings.loads - pending.size))) start(tile);
-    if (!queue.length && !pending.size && loaded.size && now >= askBeyond) fetchBeyond();
+    const outThere = eye[0] > 2000 || eye[2] < -1700;
+    if ((outThere || (!queue.length && !pending.size && loaded.size)) && now >= askBeyond) fetchBeyond();
     if (changed) onChange();
   }
   const timer = setInterval(() => failed.size && refresh(), 5000);

@@ -1,15 +1,17 @@
-"""The tide flood of 29 November 1897 over the drawn ground: docs/data/tide-flood-1897.{json,bin.gz}.
+"""A tide flood over the drawn ground, 1875, 1897, 1904 or 1928: docs/data/tide-flood-<year>.{json,bin.gz}.
 
 1. The ground, banks and water of the finished baked scene (.world-bake/full, from scripts/bake_world.sh) become a 2.5 m height map.
 2. River walls close every gap in the drawn banks. scenes/flood-1897.json gives their height, and the reaches the sources say were overtopped.
 3. A tide with a storm surge runs up the Thames and the Lea and over the low walls: local-inertial shallow water (Bates and others, 2010) on 10 m cells.
-4. The water surface every ten minutes is packed in bytes for docs/world/flood-water.js.
+4. The water surface every ten minutes (or "minutes" in the plan) is packed in bytes for docs/world/flood-water.js.
 
-Run after the bake, in about two minutes: python3 scripts/build_tide_flood.py
+Run after the bake, in about two minutes: python3 scripts/build_tide_flood.py 1897
+scenes/flood-1928.json is the same ground and walls ("like") with that night's water. WORLD_BAKE and FLOOD_OUT name other folders for the scene and the result.
 """
 import gzip
 import json
 import os
+import sys
 import time
 import warnings
 from pathlib import Path as File
@@ -26,10 +28,13 @@ from yard_layer import points as marks, read
 warnings.filterwarnings("ignore", "Mean of empty slice|All-NaN")
 numba.set_num_threads(min(10, max(1, len(os.sched_getaffinity(0)) - 2)))
 ROOT = File(__file__).resolve().parents[1]
-SCENE = ROOT / ".world-bake/full"
-OUT = ROOT / "docs/data"
-NAME = "tide-flood-1897"
-PLAN = json.loads((ROOT / "scenes/flood-1897.json").read_text())
+SCENE = File(os.environ.get("WORLD_BAKE", ROOT / ".world-bake")) / "full"
+OUT = File(os.environ.get("FLOOD_OUT", ROOT / "docs/data"))
+YEAR = sys.argv[1]
+NAME = f"tide-flood-{YEAR}"
+PLAN = json.loads((ROOT / f"scenes/flood-{YEAR}.json").read_text())
+if "like" in PLAN:
+    PLAN = {**json.loads((ROOT / "scenes" / PLAN["like"]).read_text()), **PLAN}
 STEP, CELL = 2.5, 10.0
 K = int(CELL / STEP)
 X0, Z0, X1, Z1 = PLAN["area"]
@@ -205,8 +210,9 @@ def main():
     h = np.where(river, np.maximum(0, tide(0.0, *par) - bed), 0).astype(np.float32)
     qx, qz, t = np.zeros_like(h), np.zeros_like(h), 0.0
     hours, depths = [0.0], [h.copy()]
-    for step in range(1, int(round(s["hours"] * 6)) + 1):
-        t = advance(h, qx, qz, bed, sx, sz, rough, sea, t, step * 600.0, par)
+    every = PLAN.get("minutes", 10) * 60.0
+    for step in range(1, int(round(s["hours"] * 3600 / every)) + 1):
+        t = advance(h, qx, qz, bed, sx, sz, rough, sea, t, step * every, par)
         hours.append(t / 3600)
         depths.append(h.copy())
     depth = np.array(depths)

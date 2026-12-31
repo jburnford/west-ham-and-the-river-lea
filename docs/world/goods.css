@@ -67,16 +67,17 @@
 }
 .goods-picture {
   display: block;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   padding: 0;
   overflow: hidden;
   background: none;
 }
+/* Always the whole picture: a crop took the heads off portraits. */
 .goods-picture img {
   display: block;
-  width: 100%;
-  max-height: 190px;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 280px;
 }
 #goods figcaption {
   margin-top: 4px;
@@ -582,6 +583,29 @@
   border-radius: 4px;
   color: #a9d8ea;
 }
+.goods-flood {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  text-align: left;
+}
+.goods-works ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+}
+.goods-works i {
+  display: inline-block;
+  width: 18px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 2px;
+}
 .goods-recording audio {
   display: block;
   width: 100%;
@@ -610,4 +634,8 @@
   .goods-all:not(.is-chosen) text {
     display: none;
   }
+}
+.goods-hour {
+  margin: 0 0 8px;
+  font-variant-numeric: tabular-nums;
 }

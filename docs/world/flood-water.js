@@ -1,6 +1,6 @@
 // The tide flood in the open world: water surfaces worked out beforehand (scripts/build_tide_flood.py), drawn as one sheet
 // that runs on past its own edge, so that the ground itself makes the shoreline.
-export async function createFlood({ THREE, scene, renderer, fetchData, config, odn, onWater, cover }) {
+export async function createFlood({ THREE, scene, renderer, fetchData, config, odn, onWater, onShow, cover }) {
   const packed = await fetchData(config.file);
   const raw = new Uint8Array(
     await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
@@ -113,9 +113,6 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
   const map = new Uint8Array(size * 2),
     picture = new THREE.DataTexture(map, w, h, THREE.RGFormat);
   picture.minFilter = picture.magFilter = THREE.LinearFilter;
-  cover.floodMap.value = picture;
-  cover.floodPlace.value.set(config.x0 - cell / 2, config.z0 - cell / 2, 1 / (w * cell), 1 / (h * cell));
-  cover.floodHeight.value.set(metres(0), 255 * config.unit);
 
   let level = 0,
     hour = null;
@@ -147,7 +144,7 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
     const v = vertex[j * w + i];
     return depth[v] > 0.02 ? position[v * 3 + 1] : level - odn;
   }
-  return {
+  const layer = {
     set,
     river,
     config,
@@ -161,6 +158,13 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
     show(open) {
       sheet.visible = open;
       cover.floodOn.value = open ? 1 : 0;
+      // More than one flood can have been opened: the one on show has the picture.
+      if (open) {
+        cover.floodMap.value = picture;
+        cover.floodPlace.value.set(config.x0 - cell / 2, config.z0 - cell / 2, 1 / (w * cell), 1 / (h * cell));
+        cover.floodHeight.value.set(metres(0), 255 * config.unit);
+        onShow(layer);
+      }
       if (!open) onWater(null, null);
     },
     tick(seconds) {
@@ -198,4 +202,5 @@ export async function createFlood({ THREE, scene, renderer, fetchData, config, o
       cover.floodOn.value = 0;
     },
   };
+  return layer;
 }

@@ -559,6 +559,13 @@ export function cornerShade(renderer) {
       renderer.setRenderTarget(null);
       renderer.render(stage, flat);
     },
+    // Makes the scene's shaders ready for the picture they are drawn into here
+    prepare(scene, camera) {
+      renderer.setRenderTarget(drawn);
+      const ready = renderer.compileAsync(scene, camera);
+      renderer.setRenderTarget(null);
+      return ready;
+    },
     dispose() {
       for (const t of [drawn.depthTexture, drawn, shade, find, join, sheet.geometry]) t.dispose();
     },

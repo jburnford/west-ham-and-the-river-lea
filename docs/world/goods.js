@@ -37,7 +37,9 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     stop = -1,
     lines = null,
     dressed = null,
-    scenery = null; // a model of the story's own, standing in the yard while it is open
+    scenery = null, // a model of the story's own, standing in the yard while it is open
+    water = null, // a flood that this stop has let in (story-flood.js)
+    waters = 0;
 
   /* ---------- The panel ---------- */
   const panel = make('section', { id: 'goods', hidden: true });
@@ -183,6 +185,75 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     plate.replaceChildren(still, ...(play ? [play] : []), make('figcaption', { textContent: `${caption} ${credit}.` }));
     document.body.classList.add('has-goods-map');
   }
+  // A stop can let in a flood, raise the stadium of 2012, or lay a plan of the rivers over the ground. Either goes when the reader moves on.
+  async function flood(wanted) {
+    const mine = ++waters;
+    water?.end();
+    water = null;
+    if (!wanted || !engine()) return;
+    if (wanted.fog) {
+      const e = engine();
+      water = { end: () => e.showFog() };
+      return e.showFog(wanted.fog);
+    }
+    if (wanted.bombed) {
+      const e = engine(), // Canning Town with and without the buildings lost by 1946 (bombed.js)
+        button = make('button', { type: 'button', className: 'goods-flood' }),
+        show = (gone) => {
+          button.textContent = gone ? 'Put back the houses of 1900' : 'See what was left in 1946';
+          button.onclick = () => show(!gone);
+          return e.showBombed(gone).catch((error) => console.warn('Bombed streets not loaded:', error));
+        };
+      water = { end: () => (button.remove(), e.showBombed(false)) };
+      $('#goods-note')?.replaceChildren(button);
+      return show(true);
+    }
+    if (wanted.farm) {
+      const e = engine(), // the farm at South Ockendon (farm.js), seen from two places
+        first = story.stops[stop].view,
+        button = make('button', { type: 'button', className: 'goods-flood' }),
+        face = (there) => {
+          button.textContent = there ? 'Go back to the trench' : 'See the haystack';
+          button.onclick = () => (face(!there), travel(there ? first : wanted.after));
+        };
+      face(false);
+      water = { end: () => (button.remove(), e.showFarm(false)) };
+      $('#goods-note')?.replaceChildren(button);
+      return e.showFarm(true);
+    }
+    if (wanted.flats) {
+      const e = engine(); // the drain or the lake at Wanstead (wanstead.js)
+      const button = make('button', { type: 'button', className: 'goods-flood' }),
+        show = (state) => {
+          button.textContent = state === 'dig' ? 'Fill the finished lake' : 'Go back to the digging';
+          button.onclick = () => (
+            show(state === 'dig' ? 'lake' : 'dig'),
+            travel(state === 'dig' ? wanted.after : now.view)
+          );
+          return e.showFlats(state);
+        },
+        now = story.stops[stop];
+      water = { end: () => (button.remove(), e.showFlats()) };
+      if (wanted.after) $('#goods-note')?.replaceChildren(button);
+      return show(wanted.flats);
+    }
+    try {
+      const show = wanted.stadium
+        ? await import('./stadium.js').then((m) => (o) => (o.wanted() ? m.raiseStadium(o) : null))
+        : wanted.camp
+          ? (await import('./camp.js')).raiseCamp
+          : wanted.plan
+            ? (await import('./story-works.js')).storyWorks
+            : (await import('./story-flood.js')).storyFlood;
+      const came = await show({ engine: engine(), name: wanted.plan || wanted.name, wanted: () => mine === waters });
+      if (!came) return;
+      water = came;
+      if (came.button) $('#goods-note')?.replaceChildren(came.button);
+    } catch (error) {
+      console.warn('Flood or plan not loaded:', error); // the words stand without it
+    }
+  }
+
   function visit(n, focus = true) {
     stop = Math.max(0, Math.min(story.stops.length - 1, n));
     const now = story.stops[stop],
@@ -200,10 +271,13 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
       sourceList(now.sources)
     );
     text.replaceChildren(
-      make('p', { id: 'goods-stop', textContent: `${story.overview ? 'Introduction' : 'Deep dive'} · ${stop + 1} of ${story.stops.length} · ${now.chapter}` }),
+      make('p', {
+        id: 'goods-stop',
+        textContent: `${story.overview ? 'Introduction' : 'Deep dive'} · ${stop + 1} of ${story.stops.length} · ${now.chapter}`,
+      }),
       make('h1', { id: 'goods-title', textContent: now.title }),
       scopes,
-      ...((now.chart || now.map || now.doors) && !now.map?.all ? [make('div', { id: 'goods-note' })] : []),
+      ...((now.chart || now.map || now.doors || now.flood) && !now.map?.all ? [make('div', { id: 'goods-note' })] : []),
       ...paragraphs(now.text.slice(0, 1)),
       ...(now.compare ? [comparison(now.compare)] : []),
       ...(now.table ? [grid(now.table)] : []),
@@ -226,6 +300,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     next.textContent = now.next || (stop + 1 < story.stops.length ? 'Next' : 'Finish');
     jump.selectedIndex = stop;
     travel(now.view);
+    flood(now.flood);
     showDrawing(now.chart ? 'chart' : 'map', now.chart || now.map);
     showInset(now.where);
     showPlate(now.plate);
@@ -258,7 +333,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     labels().add([...marks, ...ends]);
     labels().only(
       new Set(now.lines ? now.lines.map((id) => `goods-line-${id}`) : marks.map((m) => m.id)),
-      story.places_named
+      story.places_named && !now.mark?.alone // between high walls the names of far places stay away
     );
   }
   function press(id) {
@@ -398,7 +473,13 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
         svg('path', { class: 'goods-tie', d: `M${x} ${y}L${lx} ${ly}`, style: `stroke:${kinds[w.kind][1]}` }, map);
       }
       svg('circle', { cx: lx, cy: ly, r: 7, fill: '#f2ede1' }, map);
-      for (const [place, w] of now) name(map, place, dots(map, place, [w], () => 11), w.side);
+      for (const [place, w] of now)
+        name(
+          map,
+          place,
+          dots(map, place, [w], () => 11),
+          w.side
+        );
       small.replaceChildren(
         map,
         make(
@@ -765,6 +846,7 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     home.hidden = true;
     stop = -1;
     hideDrawings();
+    flood(null);
     showPlate(null);
     drawLines(null);
     undress();
@@ -792,6 +874,13 @@ export async function createGoods({ stage, travel, labels, engine, onVisit, onCl
     restore() {
       if (panel.hidden) return;
       drawLines(story.stops[stop].lines);
+      try {
+        water?.end(); // the names may have arrived in a picture that still stands
+      } catch {
+        // it went with the old picture
+      }
+      water = null;
+      flood(story.stops[stop].flood);
       names();
       dress();
     },

@@ -134,6 +134,7 @@ LONG = {'Barking Road', 'Victoria Dock Road', 'Romford Road @ fg', 'High Street 
 MAIN = {'Barking Road': 'Canning Town and Plaistow', 'Victoria Dock Road': 'Canning Town', 'Romford Road @ fg': 'Stratford and Forest Gate', 'High Street @ s': 'Stratford', 'North Woolwich Road @ sil': 'Silvertown'}
 # These cards say the same as the dated events on the page.
 SAID = {'Hermit Road', 'Fisher Street'}
+def stands(b): return [25, 0, -1090] if b['id'] == 'town-hall' else b['at']   # its name is on the dome, at the far corner from West Ham Lane
 def label_of(s): return next((b['id'] for b in labels if s['lines'] and b['kind'] == 'street' and b['text'].replace('’', "'") == s['name'] and off((b['at'][0], b['at'][2]), s['lines']) < 60), None)
 def an(w): return ('an ' if w[0] in 'aeiou' else 'a ') + w
 def listing(x): return x[0] if len(x) == 1 else ', '.join(x[:-1]) + ' and ' + x[-1]
@@ -293,7 +294,7 @@ for s in streets:
     if card and k not in SAID:
         words = card['text'][:1] if k == 'Stephenson Street' else card['text']
         p.append('      <section id="about"><h2>About the street</h2>' + ''.join(f'<p>{e(w)}</p>' for w in words) + '<p class="source">' + '; '.join(f'<a href="{e(CARDS["sources"][x][1])}">{e(CARDS["sources"][x][0])}</a>' for x in card['sources']) + '.</p></section>')
-    B = [] if not s['lines'] else [(b, cards.get(b['id'])) for b in labels if b['kind'] in ('place', 'works') and s['metres'] < 1500 and close_by(b['at'], s['lines']) and off((b['at'][0], b['at'][2]), s['lines']) < 24]
+    B = [] if not s['lines'] else [(b, cards.get(b['id'])) for b in labels if b['kind'] in ('place', 'works') and s['metres'] < 1500 and close_by(stands(b), s['lines']) and off((stands(b)[0], stands(b)[2]), s['lines']) < 24]
     B = [(b, c) for b, c in B if 'station' not in b['text'].lower() or 'fire' in b['text'].lower()]
     B = [(b, c) for b, c in B if not any(re.sub(r'\W', '', t['name'].lower()).startswith(re.sub(r'\W', '', b['text'].lower())[:9]) for t in shops)]
     if B:
@@ -453,7 +454,7 @@ script = '''
 from scene_degrees import degrees
 flat = lambda l: [n for x, z in l for lat, lon in [degrees(x, z)] for n in (round((lat - 51.5) * 1e5), round(lon * 1e5))]
 (ROOT / 'docs/maps/data/streets.json').write_text(json.dumps([{'id': s['slug'], 'n': s['name'].replace("'", '’'), 'p': s['place'], 'l': [flat(l) for l in s['lines']]} for s in order if s['lines']], ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"') + '\n')
-urls = ['', 'world/', '1810/', 'maps/', 'tour.html', 'about.html', 'project.html', 'streets/', 'read/'] + [f'read/{s}.html' for s in ('marsh', 'resources', 'knight', 'howards', 'imperial-sawmills', 'labour', 'health')] + [f"streets/{s['slug']}.html" for s in order]
+urls = ['', 'world/', '1810/', 'maps/', 'tour.html', 'about.html', 'project.html', 'streets/', 'read/'] + [f'read/{s}.html' for s in ('marsh', 'resources', 'knight', 'howards', 'imperial-sawmills', 'labour', 'health', 'floods')] + [f"streets/{s['slug']}.html" for s in order]
 (ROOT / 'docs/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 assert all(s['part'] in PARTS for s in streets), 'a street is missing from the list'
 assert sorted(impossible) == [('Boleyn Road', 1909), ('Dundee Road', 1909), ('Grant Street', 1912), ('Liverpool Terrace', 1911), ('Rochester Avenue', 1909)], f'more babies than deaths: look these up in the report: {impossible}'

@@ -110,6 +110,22 @@ export const STARTS = [
     href: 'world/?goods=health',
   },
   {
+    id: 'floods',
+    kind: 'flood',
+    group: 'Deep dives',
+    sort: 'Deep dive',
+    from: 'The town',
+    brief: 'Floods, lost work and a plan of 1908 to cure both at once.',
+    title: 'What happened to London’s industrial heart?',
+    text: 'In 1900 this was the industrial heart of London. In 2005 the Olympic bid called it one of the city’s poorest places. Follow the water and the people without work, from a flood in 1875 to the new rivers of the 1930s and the closing of the docks.',
+    stops: 57,
+    place: 'Canning Town',
+    at: [-40, 34, 1392],
+    near: at([110, 60, 1530], [-40, 4, 1392]),
+    picture: 'goods/floods/arrival.webp',
+    href: 'world/?goods=floods',
+  },
+  {
     id: '1810',
     kind: 'time',
     group: 'Look around',
@@ -133,6 +149,7 @@ const ICONS = {
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9"/>',
   people: '<path d="M4 12h16v8H4zM8 12V4h8v8M10.5 7.5h3M9 16h6"/>', // a ballot box
   health: '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>', // a cross
+  flood: '<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>', // water
   time: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l-4 2.5"/>',
 };
 const REACH = 1500, // metres at which a marker can be seen

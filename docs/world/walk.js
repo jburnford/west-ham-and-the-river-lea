@@ -258,7 +258,8 @@ export function landingNear(w, x, z, lift = 0) {
 
 /* ---------- Loading ---------- */
 export function createSolidWorld({ world, fetchTile }) {
-  const cells = new Map(); // tile -> { parts, promise, used }
+  const cells = new Map(), // tile -> { parts, promise, used }
+    standing = []; // solid parts of buildings that are in no tile
   const tiles = () => [...world.tiles, ...(world.beyond ?? [])].filter((t) => t.level === 1);
   let window = null,
     building = null,
@@ -282,9 +283,21 @@ export function createSolidWorld({ world, fetchTile }) {
   async function around(x, z) {
     const parts = await Promise.all([...tiles().filter((t) => near(t, x, z)), world.water].map(cell));
     for (const [tile] of [...cells].sort((a, b) => b[1].used - a[1].used).slice(16)) cells.delete(tile);
-    return buildWindow(parts.flat(), x, z);
+    return buildWindow([...parts.flat(), ...standing], x, z);
   }
   return {
+    // `corners`: x y z of one triangle after another
+    stand(corners) {
+      const points = new Float32Array((corners.length / 3) * 4);
+      for (let i = 0; i < corners.length / 3; i++) points.set(corners.slice(i * 3, i * 3 + 3), i * 4);
+      standing.push({
+        kind: SOLID,
+        points,
+        index: points.map((_, i) => i).subarray(0, points.length / 4),
+        origin: [0, 0, 0],
+        step: 1,
+      });
+    },
     get window() {
       return window;
     },

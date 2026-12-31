@@ -335,6 +335,7 @@ for key, name, kind, x, y, z, rank in [
     ("all-hallows-east-india-docks", "All Hallows Church", "place", -83, 28, 1965, 2),
     ("poplar-hospital", "Poplar Hospital", "place", -507, 20, 2120, 2),
     ("poplar-town-hall", "Poplar Town Hall", "place", -867, 20, 2347, 2),
+    ("workhouse", "West Ham Union Workhouse", "place", 115, 29, -2710, 2),  # docs/world/workhouse.js
     ("poplar-baths", "Poplar Public Baths", "place", -983, 20, 2250, 2),
     ("queens-poplar", "Queen’s Theatre", "place", -612, 24, 2419, 2),
     ("st-michael-poplar", "St Michael and All Angels", "place", -837, 34, 1623, 2),
@@ -373,7 +374,9 @@ for district in ("plaistow", "upton", "stratford", "stratford-new-town", "forest
         found.add(b["name"])
         text, rank = NAMED[b["name"]]
         top = max([b["height"] + b["roofRise"], *[t["height"] + t["spire"] for t in town["towers"] if Point(t["at"]).distance(Polygon(b["footprint"])) < 5]])
-        add(text, "place", b["x"], round(b["landscapeLift"] + b["baseHeight"] + top + 3), b["z"], rank)
+        # The Town Hall is a wide block with its dome at one corner: the name stands on the dome.
+        dome = next((t["at"] for t in town["towers"] if text == "Town Hall" and Point(t["at"]).distance(Polygon(b["footprint"])) < 5), (b["x"], b["z"]))
+        add(text, "place", dome[0], round(b["landscapeLift"] + b["baseHeight"] + top + (1 if text == "Town Hall" else 3)), dome[1], rank)
     for p in town["pubs"]:
         if p["name"]:
             add_pub(p, district)

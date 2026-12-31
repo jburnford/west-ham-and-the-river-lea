@@ -1,0 +1,321 @@
+{
+ "note": "The tide of 15 November 1875 at Canning Town, run over the ground of the 1890s (scenes/flood-1897.json). The walls are low only at the two places where Lewis Angell says that the water came over there. He also reported three breaches in the district, and an overflow from the Victoria Dock, but not where: they are left out. Low ground outside the walls can still go under.",
+ "like": "flood-1897.json",
+ "minutes": 5,
+ "surge": {
+  "low": -0.16,
+  "high": 3.79,
+  "peak": 4.71,
+  "period": 12.42,
+  "highWaterHour": 2.7,
+  "spreadHours": 1.2,
+  "hours": 4.5,
+  "basis": "Angell (West Ham Local Board minutes, 23 November 1875): 16 ft 9 in above Ordnance Datum and 4 ft 4 in above Trinity high water, so his datum is Liverpool; less 1.3 ft for Newlyn that is 4.71 m. Ordinary spring tides stood 3 ft lower at the pumping station. High water is set 22 minutes after 1.50 a.m., the middle of the three quarters of an hour for which the river ran over. How sharply the surge rose is not known: 1.2 hours is a guess."
+ },
+ "walls": {
+  "height": 5.0,
+  "overtopped": [
+   {
+    "name": "The local board's wharf at the pumping station",
+    "height": 4.585,
+    "ring": [
+     [
+      -120,
+      1390
+     ],
+     [
+      70,
+      1390
+     ],
+     [
+      70,
+      1585
+     ],
+     [
+      0,
+      1545
+     ],
+     [
+      -90,
+      1490
+     ],
+     [
+      -120,
+      1470
+     ]
+    ],
+    "basis": "Set so that the tide runs over it for three quarters of an hour, as Angell reports. Where the wharf stood is read from the pumping station."
+   },
+   {
+    "name": "Bank by Victoria Dock Road and Canning Town station",
+    "height": 4.25,
+    "ring": [
+     [
+      330,
+      1740
+     ],
+     [
+      560,
+      1740
+     ],
+     [
+      600,
+      1960
+     ],
+     [
+      545,
+      1960
+     ],
+     [
+      530,
+      1900
+     ],
+     [
+      480,
+      1835
+     ],
+     [
+      420,
+      1812
+     ],
+     [
+      340,
+      1845
+     ]
+    ],
+    "basis": "Fitted: water that came over by Victoria Dock Road stood 3 ft 6 in deep behind the railway wall (Angell)."
+   }
+  ]
+ },
+ "places": [
+  {
+   "name": "Pumping station",
+   "at": [
+    60,
+    1420
+   ]
+  },
+  {
+   "name": "Victoria Dock Road, inside the railway",
+   "at": [
+    525,
+    1885
+   ]
+  },
+  {
+   "name": "Bidder Street",
+   "at": [
+    335,
+    1645
+   ]
+  },
+  {
+   "name": "Beyond the railway",
+   "at": [
+    635,
+    1885
+   ]
+  }
+ ],
+ "banks": [
+  {
+   "name": "Woolwich branch railway",
+   "height": 2.6,
+   "line": [
+    [
+     240.0,
+     905.0
+    ],
+    [
+     244.0,
+     935.0
+    ],
+    [
+     245.6,
+     965.0
+    ],
+    [
+     244.7,
+     995.0
+    ],
+    [
+     243.5,
+     1025.0
+    ],
+    [
+     242.7,
+     1055.0
+    ],
+    [
+     242.6,
+     1085.0
+    ],
+    [
+     243.0,
+     1115.0
+    ],
+    [
+     244.7,
+     1145.0
+    ],
+    [
+     247.7,
+     1175.0
+    ],
+    [
+     251.7,
+     1205.0
+    ],
+    [
+     256.5,
+     1235.0
+    ],
+    [
+     261.1,
+     1265.1
+    ],
+    [
+     268.2,
+     1295.1
+    ],
+    [
+     278.3,
+     1325.1
+    ],
+    [
+     290.0,
+     1355.0
+    ],
+    [
+     301.4,
+     1385.0
+    ],
+    [
+     312.2,
+     1414.9
+    ],
+    [
+     321.7,
+     1444.3
+    ],
+    [
+     329.4,
+     1472.4
+    ],
+    [
+     340.0,
+     1498.7
+    ],
+    [
+     354.5,
+     1526.6
+    ],
+    [
+     369.6,
+     1553.7
+    ],
+    [
+     384.6,
+     1579.6
+    ],
+    [
+     398.4,
+     1606.5
+    ],
+    [
+     412.7,
+     1632.0
+    ],
+    [
+     425.0,
+     1656.8
+    ],
+    [
+     438.2,
+     1684.5
+    ],
+    [
+     452.9,
+     1711.3
+    ],
+    [
+     469.6,
+     1736.0
+    ],
+    [
+     487.5,
+     1760.0
+    ],
+    [
+     504.8,
+     1784.0
+    ],
+    [
+     522.0,
+     1808.0
+    ],
+    [
+     539.8,
+     1831.9
+    ],
+    [
+     556.7,
+     1856.8
+    ],
+    [
+     574.1,
+     1881.0
+    ],
+    [
+     592.0,
+     1907.0
+    ],
+    [
+     606.7,
+     1935.2
+    ],
+    [
+     619.0,
+     1960.8
+    ],
+    [
+     631.5,
+     1986.8
+    ],
+    [
+     642.9,
+     2013.3
+    ],
+    [
+     653.9,
+     2039.4
+    ],
+    [
+     666.1,
+     2065.7
+    ],
+    [
+     677.5,
+     2095.1
+    ],
+    [
+     689.2,
+     2122.8
+    ],
+    [
+     701.0,
+     2150.0
+    ],
+    [
+     712.7,
+     2178.3
+    ],
+    [
+     721.0,
+     2200.0
+    ]
+   ],
+   "basis": "Angell: the railway's boundary wall held back water 3 ft 6 in deep, which saved the houses beyond it."
+  }
+ ]
+}

@@ -58,7 +58,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       );
     for (const d of s.doors || [])
       assert(d.label && read(`${d.story}.json`).stops.some((x) => x.id === d.stop), `${s.id} leads to ${d.story}`);
-    if (s.walk) assert(s.walk.label && existsSync(new URL(s.walk.url.split('?')[0], dir)), `${s.id} leads on`);
+    if (s.walk) assert(s.walk.label && (s.walk.url.startsWith('https://') || existsSync(new URL(s.walk.url.split('?')[0], dir))), `${s.id} leads on`);
     if (s.audio) assert(s.audio.label && s.audio.transcript.length && existsSync(new URL(s.audio.file, dir)), s.id);
     if (s.where) {
       assert(s.where.caption && s.where.places.length, `${s.id} map`);

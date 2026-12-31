@@ -416,6 +416,7 @@
       "All Saints’ Church, Poplar (Survey of London, vols 43-44)",
       "https://www.british-history.ac.uk/survey-london/vols43-4/pp176-180"
     ],
+    "workhouses": ["West Ham, Essex (Peter Higginbotham, The Workhouse)", "https://www.workhouses.org.uk/WestHam/"],
     "sol-newby": [
       "Newby Place area (Survey of London, vols 43-44)",
       "https://www.british-history.ac.uk/survey-london/vols43-4/pp180-188"
@@ -2716,6 +2717,7 @@
       ],
       "sources": ["sol-road"]
     },
+    "workhouse": {"text": ["The workhouse for West Ham and the parishes around it. People who had no money and no other help could live here, but men, women and children were kept apart.", "The buildings and the walls between the yards follow the map of the 1890s, and the front follows a later photograph. The other heights, the roofs and the windows are guesses."], "sources": ["workhouses", "os"], "goods": {"id": "floods", "question": "What happened to London’s industrial heart?"}},
     "poplar-town-hall": {
       "text": [
         "Built in 1870 and 1871 in yellow brick with granite columns. Six stone women hold up the front of its upper floor."
@@ -2936,7 +2938,8 @@
         "Most of West Ham’s sewage ended here, a street away from the houses of Canning Town. It settled in these tanks, and the liquid ran out into Bow Creek.",
         "London’s great sewer had crossed West Ham since the 1860s, but the borough was not allowed to use it. On 23 May 1900 its sewage was at last turned into it, and these tanks were no longer needed."
       ],
-      "sources": ["moh1900", "os"]
+      "sources": ["moh1900", "os"],
+      "goods": { "id": "floods", "question": "What happened to London’s industrial heart?" }
     },
     "gas-pipe-bridge": {
       "text": [

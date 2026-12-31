@@ -1,0 +1,221 @@
+{
+ "note": "The storm tide of 30 December 1904, run over the ground and river walls drawn for the 1890s (scenes/flood-1897.json).",
+ "like": "flood-1897.json",
+ "surge": {
+  "low": -0.16,
+  "high": 3.41,
+  "peak": 4.95,
+  "period": 12.42,
+  "highWaterHour": 3.2,
+  "spreadHours": 3.0,
+  "hours": 7,
+  "basis": "Fitted: two feet of water ran down Stratford High Street (Clifford 2017, p. 183), whose lowest part by the back rivers lies at 4.27 to 4.45 m (Ordnance Survey spot heights). The flood stone near Three Mills marks 1904 above 1897 and below 1928, and so does this. The shape of the tide is that of the 1897 run."
+ },
+ "walls": {
+  "height": 5.0,
+  "overtopped": [
+   {
+    "name": "Bow Creek at Old Canning Town",
+    "height": 3.95,
+    "ring": [
+     [
+      -120,
+      1390
+     ],
+     [
+      330,
+      1390
+     ],
+     [
+      330,
+      1840
+     ],
+     [
+      262,
+      1840
+     ],
+     [
+      222,
+      1760
+     ],
+     [
+      175,
+      1670
+     ],
+     [
+      90,
+      1600
+     ],
+     [
+      0,
+      1545
+     ],
+     [
+      -90,
+      1490
+     ]
+    ],
+    "basis": "Streets and wharves flooded, to the window ledges in places (West Ham Guardian, 4 December 1897)."
+   },
+   {
+    "name": "Thames Ironworks yard",
+    "height": 4.55,
+    "ring": [
+     [
+      500,
+      2150
+     ],
+     [
+      760,
+      2150
+     ],
+     [
+      760,
+      2560
+     ],
+     [
+      500,
+      2560
+     ]
+    ],
+    "basis": "Yard flooded, two boilers burst (same report)."
+   },
+   {
+    "name": "Back rivers",
+    "height": 3.9,
+    "ring": [
+     [
+      -1000,
+      -450
+     ],
+     [
+      -450,
+      -450
+     ],
+     [
+      -450,
+      450
+     ],
+     [
+      -1000,
+      450
+     ]
+    ],
+    "basis": "Lower than in the 1897 run, so that two feet of water can gather in the High Street. A fit, not a measurement."
+   },
+   {
+    "name": "Channelsea River",
+    "height": 3.9,
+    "ring": [
+     [
+      -450,
+      -1100
+     ],
+     [
+      60,
+      -1100
+     ],
+     [
+      60,
+      450
+     ],
+     [
+      -450,
+      450
+     ]
+    ],
+    "basis": "Four feet of water over some Stratford roads (same report)."
+   },
+   {
+    "name": "Marsh between the back rivers and the Great Eastern Railway",
+    "height": 4.2,
+    "ring": [
+     [
+      -905,
+      -500
+     ],
+     [
+      -745,
+      -705
+     ],
+     [
+      -700,
+      -655
+     ],
+     [
+      -650,
+      -607
+     ],
+     [
+      -610,
+      -567
+     ],
+     [
+      -585,
+      -530
+     ],
+     [
+      -565,
+      -495
+     ],
+     [
+      -555,
+      -450
+     ],
+     [
+      -880,
+      -450
+     ]
+    ],
+    "basis": "Assumed. The same walls as the back rivers, carried on to the railway bank, which is the edge of this field. No report names the field."
+   },
+   {
+    "name": "Back rivers, Channelsea and Abbey Creek round the Abbey Mills fields",
+    "height": 4.49,
+    "ring": [
+     [
+      -640,
+      -15
+     ],
+     [
+      -640,
+      -390
+     ],
+     [
+      -520,
+      -390
+     ],
+     [
+      -330,
+      -230
+     ],
+     [
+      -200,
+      -70
+     ],
+     [
+      -100,
+      -15
+     ],
+     [
+      60,
+      -15
+     ],
+     [
+      60,
+      450
+     ],
+     [
+      -590,
+      450
+     ],
+     [
+      -590,
+      -15
+     ]
+    ],
+    "basis": "Only pools stood on the fields at Abbey Mills, and they drained with the tide (Express, 1 December 1897)."
+   }
+  ]
+ }
+}

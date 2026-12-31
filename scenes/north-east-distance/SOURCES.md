@@ -40,9 +40,8 @@ If the borough's own landscape is baked again and its surfaces or colours change
 
 ## Left out, or not known
 
-- **West Ham Union Workhouse, Leytonstone.** Built separately. The land inside its walls is clear; its outline is in the register.
-- **Wanstead Flats and the ponds.** Built separately. The rectangle given for it takes in some houses that stand off the Flats, about Hartley Road,
-  Leybourne Road and Bush Road in Leytonstone, and touches the bakery by Harrow Road: 273 outlines in all are left out for that reason.
+- **West Ham Union Workhouse, Leytonstone.** Drawn by `docs/world/workhouse.js`, which is fetched as the reader comes near. The land inside its walls is clear; its outline is in the register.
+- **Wanstead Flats and the ponds, with the houses beside them** about Hartley, Leybourne and Bush Roads and the bakery by Harrow Road. Drawn by `docs/world/wanstead.js`, which is fetched as the reader comes near.
 - No outlines were traced for Wanstead village east of about x = 2100, Aldersbrook, Ilford or Barking, and nothing is drawn there.
 - Bridges over the Great Eastern's Loughton branch, its cutting north of Leytonstone station, stations, goods yards, sidings and signals.
 - Gardens, fences, trees, glasshouses, ponds, sheds under 18 square metres, the Lea Bridge waterworks and the Beckton tar works.

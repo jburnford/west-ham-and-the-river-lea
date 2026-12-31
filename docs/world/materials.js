@@ -33,6 +33,28 @@ export const floodCover = {
   floodPlace: { value: new THREE.Vector4() }, // west and north edge, 1 / width, 1 / height
   floodHeight: { value: new THREE.Vector2() }, // scene height of zero, metres for a full byte
 };
+// Wanstead Flats (wanstead.js) brings its own ground. While it is there, the plain ground stops at its edge.
+export const landCut = { value: 0 };
+function cutLand(land) {
+  const before = land.onBeforeCompile,
+    key = land.customProgramCacheKey();
+  land.onBeforeCompile = (shader, renderer) => {
+    before?.call(land, shader, renderer);
+    shader.uniforms.landCut = landCut;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLandCut;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLandCut=(modelMatrix*vec4(position,1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLandCut; uniform float landCut;')
+      .replace(
+        '#include <clipping_planes_fragment>',
+        `#include <clipping_planes_fragment>
+        if (landCut > .5 && vLandCut.x > 860. && vLandCut.x < 3300. && vLandCut.z > -4460. && vLandCut.z <
+          mix(mix(-3240.,-2890.,clamp((vLandCut.x-880.)/360.,0.,1.)),-2815.,clamp((vLandCut.x-1240.)/380.,0.,1.))) discard;`
+      );
+  };
+  land.customProgramCacheKey = () => `cut-${key}`;
+}
 function hideUnderFlood(material, lift) {
   const before = material.onBeforeCompile,
     key = material.customProgramCacheKey();
@@ -116,6 +138,7 @@ export function worldMaterials({ world, surfaces, loadPicture, yardAtlas, anisot
   land.userData.yardAtlas = yardAtlas;
   land.userData.yardBounds = new THREE.Vector4(...world.yardBounds);
   surfaces.weather(land);
+  cutLand(land);
 
   const materials = world.groups.map((g) => {
     if (g.shared) return surfaces.materials[g.shared];

@@ -744,7 +744,8 @@ body:not(.is-ready) #labels {
   pointer-events: none;
 }
 body:not(.is-ready) #starts,
-:is(.is-touring, .is-flood-view) #starts {
+:is(.is-touring, .is-flood-view, .is-elsewhere) #starts,
+.is-elsewhere :is(#labels, #walk) {
   visibility: hidden;
 }
 .is-town {
@@ -764,6 +765,9 @@ body:not(.is-ready) #starts,
 }
 .is-health {
   --tint: #f0a58f;
+}
+.is-flood {
+  --tint: #a9b8ec;
 }
 .is-time {
   --tint: #a9d8ea;
@@ -785,7 +789,7 @@ body:not(.is-ready) #starts,
   visibility: hidden;
   will-change: transform;
 }
-body.is-ready:not(.is-touring, .is-flood-view) .start.is-shown {
+body.is-ready:not(.is-touring, .is-flood-view, .is-elsewhere) .start.is-shown {
   visibility: visible;
 }
 .start::after {

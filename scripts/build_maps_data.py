@@ -50,7 +50,7 @@ for sid, body in starts:
         x, _, z = s['mark']['at']; m = marks.setdefault((x, z), {'n': s['mark']['text'], 'll': degrees(x, z), 'stops': []})
         m['stops'].append([s['id'], s['title']])
     stories.append({'id': sid, 'g': get('group'), 'n': get('title'), 't': get('brief') or get('text'), 'll': degrees(int(at[1]), int(at[2])) if at else None, 'marks': list(marks.values())})
-assert len(stories) == 7, [s['id'] for s in stories]
+assert len(stories) == 8, [s['id'] for s in stories]
 
 finds = [{'id': f['id'], 'y': f['year'], 'n': f['title'], 'll': degrees(*f['at'][:2]), 't': f['text'], 's': f['sources']} for f in load('1810/views.json')['finds']]
 data = {'sources': {k: [*SRC[k], group(k)] for k in used}, 'places': places, 'streets': streets, 'stories': stories, 'finds': finds}

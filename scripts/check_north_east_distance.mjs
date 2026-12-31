@@ -109,9 +109,19 @@ const sorted = (s) => [...s].sort((a, b) => a - b),
     .digest('hex');
 assert.equal(meaning, index.meaning, 'surfaces or colours changed: run scripts/bake_north_east_distance.mjs again');
 
-// Nothing of it is asked for before everything nearer has come.
+// Nothing of it is asked for before everything nearer has come, except by a reader who is already beyond the borough.
 const stream = read('../docs/world/stream.js').toString();
-assert.match(stream, /if \(!queue\.length && !pending\.size && loaded\.size && now >= askBeyond\) fetchBeyond\(\);/);
+assert.match(stream, /const outThere = eye\[0\] > 2000 \|\| eye\[2\] < -1700;/);
+assert.match(
+  stream,
+  /if \(\(outThere \|\| \(!queue\.length && !pending\.size && loaded\.size\)\) && now >= askBeyond\) fetchBeyond\(\);/
+);
+const [ox, , oz] = JSON.parse(
+  read('../docs/world/world.js')
+    .toString()
+    .match(/const OPENING = \{ position: (\[[^\]]*\])/)[1]
+);
+assert.ok(ox < 2000 && oz > -1700, 'the opening asks for the country beyond');
 assert.ok(!read('../docs/world/index.html').toString().includes('distance/index.json'));
 console.log(
   `Country beyond on the north and east: ${index.tiles.length} tiles, ${triangles} triangles, ${(size / 1e6).toFixed(1)} MB.`

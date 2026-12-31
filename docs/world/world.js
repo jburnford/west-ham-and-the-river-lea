@@ -231,6 +231,8 @@ async function build() {
   const look = smoky && (await surfacing);
   if (look) smokyLight(renderer, scene, look, shade);
   else lighting(THREE, renderer, scene, shade);
+  let thickness = 1, // a stop of a story can bring down a fog
+    thickening = 1;
   const haze = (scene.fog.density * LEVELS.full.horizon) / settings.horizon;
   renderer.shadowMap.enabled = settings.shadow > 0;
   const key = scene.children.find((o) => o.isDirectionalLight),
@@ -279,10 +281,12 @@ async function build() {
     unreflected = (draw) => {
       const drawn = scene.getObjectByName('explanation');
       if (drawn) drawn.visible = false;
+      if (wantBombed) bombed?.hide(true); // the changed streets stand away from the water
       try {
         draw();
       } finally {
         if (drawn) drawn.visible = true;
+        if (wantBombed) bombed?.hide(false);
       }
     },
     settle = 0,
@@ -291,7 +295,11 @@ async function build() {
     streamedYaw = 0,
     shadowFrom = null,
     tracking = false,
-    flooded = false;
+    flooded = false,
+    bombed = null,
+    bombedAsked = null,
+    wantBombed = false,
+    holding = 0;
   const invalidate = () => {
     if (!dead && !frame) frame = requestAnimationFrame(draw);
   };
@@ -312,6 +320,7 @@ async function build() {
     settings,
     onMesh: look ? paneSizes : undefined,
     onChange() {
+      if (wantBombed) dressStreets();
       reflectAge = 99;
       reshade();
       invalidate();
@@ -360,7 +369,121 @@ async function build() {
   // Barrels, heaps and laden lighters about a works (stock.js), fetched as the reader comes near and hidden beyond.
   const lift = () => (floodLevel ?? tideControl.snapshot().level) - world.tide.low,
     furnished = [{ id: 'knight', at: [1345, 3325] }];
+  // Wanstead Flats and its ponds (wanstead.js), which a stop of a story may show in another state.
+  const flats = { at: [2050, -3600], made: null, asked: null, state: undefined };
+  // The West Ham Union workhouse at Leytonstone (workhouse.js)
+  const workhouse = { at: [110, -2790], made: null, asked: false };
+  function openWorkhouse() {
+    workhouse.asked = true;
+    import('./workhouse.js')
+      .then(({ raiseWorkhouse }) => raiseWorkhouse({ engine: { THREE, scene }, wanted: () => !dead }))
+      .then((made) => {
+        if (!made) return;
+        if (dead) return made.dispose();
+        workhouse.made = made;
+        if (!workhouse.solid) walker.solid.stand(made.solid);
+        workhouse.solid = true;
+        reshade();
+        invalidate();
+      })
+      .catch((error) => console.warn('The workhouse is not loaded:', error)); // the streets round it stand without it
+  }
+  function openFlats() {
+    flats.asked ??= import('./wanstead.js')
+      .then(({ layOutWanstead }) =>
+        layOutWanstead({
+          THREE,
+          scene,
+          invalidate,
+          reshade,
+          land: surfaces.materials.land,
+          tier,
+          still: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+        })
+      )
+      .then((made) => {
+        if (dead) return made.dispose();
+        flats.made = made;
+        made.show(flats.state);
+      })
+      .catch((error) => {
+        flats.asked = null;
+        flats.failed = true;
+        console.warn('Wanstead Flats not loaded:', error); // the plain ground stands without it
+      });
+    return flats.asked;
+  }
+  // The farm at South Ockendon (farm.js), far beyond this landscape: a stop of a story shows it in place of all the rest.
+  let farm = null,
+    atFarm = false;
+  async function showFarm(on) {
+    atFarm = on;
+    document.body.classList.toggle('is-elsewhere', on);
+    if (!on) reshade(); // tiles may have come meanwhile
+    invalidate();
+    if (!on) return;
+    if (farm) {
+      renderer.shadowMap.needsUpdate = true;
+      return;
+    }
+    try {
+      const { layOutFarm } = await import('./farm.js');
+      if (dead || farm) return;
+      farm = layOutFarm({ THREE, tier, environment: scene.environment, shadowSize: settings.shadow });
+    } catch (error) {
+      console.warn('Farm not loaded:', error); // the words stand without it
+      atFarm = false;
+      document.body.classList.remove('is-elsewhere');
+    }
+    renderer.shadowMap.needsUpdate = true;
+    invalidate();
+  }
+  // Canning Town in 1946 (bombed.js): a stop of a story leaves out the buildings that had gone.
+  async function showBombed(on) {
+    wantBombed = on;
+    if (on && !bombed) {
+      bombedAsked ??= import('./bombed.js').then(({ clearStreets }) => clearStreets({ THREE, scene }));
+      try {
+        bombed = await bombedAsked;
+      } finally {
+        bombedAsked = null;
+      }
+      if (dead) return bombed.dispose();
+    }
+    bombed?.show(wantBombed);
+    dressStreets();
+    renderer.shadowMap.needsUpdate = true;
+    invalidate();
+  }
+  // The streets of 1900 stand until all the ground in view has arrived. The changed surfaces are then made ready in the
+  // background, while the last picture stays and the page goes on working.
+  let dressing = false;
+  async function dressStreets() {
+    if (dressing || !bombed) return;
+    dressing = true;
+    const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+      until = performance.now() + 15000;
+    await pause(300);
+    while (!dead && wantBombed && stream.stats().waiting && performance.now() < until) await pause(250);
+    dressing = false;
+    if (dead || !wantBombed || !bombed.dress()) return;
+    holding++;
+    try {
+      await (corners ? corners.prepare(scene, camera) : renderer.compileAsync(scene, camera));
+    } catch (error) {
+      console.warn('Surfaces not made ready ahead:', error); // they are then made ready as they are drawn
+    }
+    holding--;
+    if (dead) return;
+    reshade();
+    invalidate();
+  }
   function furnish(eye) {
+    if (!flats.asked && !flats.failed && Math.hypot(eye[0] - flats.at[0], eye[2] - flats.at[1]) < 700 + settings.horizon * 0.45)
+      openFlats();
+    const toWorkhouse = Math.hypot(eye[0] - workhouse.at[0], eye[2] - workhouse.at[1]) < { full: 1900, phone: 1100, light: 800 }[tier];
+    if (workhouse.made) workhouse.made.group.visible = toWorkhouse;
+    else if (toWorkhouse && !workhouse.asked) openWorkhouse();
     for (const y of furnished) {
       const near = Math.hypot(eye[0] - y.at[0], eye[2] - y.at[1]) < { full: 900, phone: 550, light: 350 }[tier];
       if (y.stock) y.stock.group.visible = near;
@@ -441,6 +564,19 @@ async function build() {
     );
     camera.lookAt(forward.add(camera.position));
     camera.updateMatrixWorld();
+    if (atFarm) {
+      // Until it is ready the last picture stays.
+      const place = farm?.within(eye);
+      if (place?.some((v, i) => v !== eye[i])) {
+        walker.flyTo(place);
+        camera.position.fromArray(place);
+        camera.updateMatrixWorld();
+      }
+      if (farm && corners) corners.render(farm.scene, camera);
+      else if (farm) renderer.render(farm.scene, camera);
+      lastFrame = now;
+      return readouts();
+    }
     const pose = [...eye, state.yaw, state.pitch, state.fov],
       still = followed || pose.every((v, i) => v === lastView[i]),
       forTraffic = trafficAsked && still;
@@ -450,7 +586,11 @@ async function build() {
     field.position.x = eye[0];
     field.position.z = eye[2];
     if (drift) drift(now);
-    scene.fog.density = haze / (1 + Math.max(0, eye[1] - 400) / 260);
+    if (thickness !== thickening) {
+      thickness += Math.sign(thickening - thickness) * Math.min(0.25, Math.abs(thickening - thickness));
+      invalidate();
+    }
+    scene.fog.density = (haze * thickness) / (1 + Math.max(0, eye[1] - 400) / 260);
     const turned = Math.abs(((state.yaw - streamedYaw + 540) % 360) - 180) > 25;
     if (!streamedFrom || turned || Math.hypot(...eye.map((v, i) => v - streamedFrom[i])) > 12) {
       // While the reader travels, load for where they will be in a moment, not for where they are.
@@ -476,6 +616,10 @@ async function build() {
       key.target.position.set(spot[0], 0, spot[1] + 40);
       key.position.copy(key.target.position).add(keyOffset);
       reshade();
+    }
+    if (holding) {
+      lastFrame = now;
+      return readouts();
     }
     const moving = now - lastFrame < 120 || forTraffic,
       reflectEvery = forTraffic ? (tier === 'full' ? 4 : 8) : 3;
@@ -540,7 +684,8 @@ async function build() {
       if (floodLevel === null) applyLevel(s.level);
     },
   });
-  let floodLayer = null;
+  let floodLayer = null; // the flood on show
+  const floods = new Map();
   function setWater(levelODN, material = null) {
     if (tideControl.snapshot().playing) tideControl.pause();
     flooded = levelODN !== null;
@@ -567,11 +712,27 @@ async function build() {
     renderer,
     invalidate,
     lift,
+    showFarm,
+    showBombed,
+    get atFarm() {
+      return atFarm;
+    },
+    showFog(times = 1) {
+      thickening = times;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) thickness = times;
+      invalidate();
+    },
+    async showFlats(state) {
+      flats.state = state;
+      flats.failed = false;
+      if (flats.made) flats.made.show(state);
+      else if (state) await openFlats();
+    },
     async openTideFlood(name) {
-      if (floodLayer) return floodLayer;
+      if (floods.has(name)) return floods.get(name);
       const { createFlood } = await import('./flood-water.js');
       const config = await (await fetchRetry(`../data/${name}.json`)).json();
-      return (floodLayer = await createFlood({
+      const layer = await createFlood({
         THREE,
         scene,
         renderer,
@@ -579,8 +740,11 @@ async function build() {
         odn: world.odnMinusSceneY,
         fetchData: async (file) => (await fetchRetry(`../data/${file}`)).arrayBuffer(),
         onWater: setWater,
+        onShow: (shown) => (floodLayer = shown),
         cover: floodCover,
-      }));
+      });
+      floods.set(name, layer);
+      return layer;
     },
     tide: tideControl,
     async runTraffic(on) {
@@ -631,6 +795,11 @@ async function build() {
       if (corners) corners.dispose();
       if (track) track.dispose();
       for (const y of furnished) y.stock?.dispose();
+      flats.made?.dispose();
+      workhouse.made?.dispose();
+      farm?.dispose();
+      bombed?.dispose();
+      document.body.classList.remove('is-elsewhere');
       renderer.dispose();
       renderer.domElement.remove();
     },
@@ -836,8 +1005,8 @@ function underCeiling({ position, target }) {
 function travel(view) {
   stopTurning();
   if (view.portrait && host.clientWidth < host.clientHeight) {
-    const { eyeFromTarget, fov } = view.portrait;
-    view = { ...view, position: view.target.map((v, i) => v + eyeFromTarget[i]), fov };
+    const { eyeFromTarget, fov, target = view.target } = view.portrait;
+    view = { ...view, target, position: target.map((v, i) => v + eyeFromTarget[i]), fov };
   }
   walker.flyTo(underCeiling(view));
   Object.assign(state, view.target ? viewPose(walker.world(), view.target) : { pitch: -35, fov: 62 });
@@ -861,7 +1030,7 @@ function say(text, time = 5000) {
 }
 let landing = false;
 async function goWalking(x, z, height, pose) {
-  if (landing || !engine) return;
+  if (landing || !engine || engine.atFarm) return;
   stopTurning();
   landing = true;
   letGo();
