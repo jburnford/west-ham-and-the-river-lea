@@ -71,7 +71,7 @@ def neat(out):
     for k, L in out.items():
         keep = []
         for r in L:
-            n, job = r['name'].replace(' —', ''), r['trade']
+            n, job = r['name'].replace(' —', '').replace('Sir John Lawrance', 'Sir John Lawrence'), r['trade']
             if not r['no'] and SCRAP.match(n) and 'public house' not in job: continue
             if POST.match(n) and not r['no']: n, job = 'Post office', ''
             job = ' '.join(re.sub(r"[A-Za-z]+", lambda m: SAID.get(m[0], m[0]), w) for w in job.split(' '))
