@@ -85,7 +85,7 @@ export const STARTS = [
     from: 'The town',
     brief: 'Strikes, votes and a water famine, on the road to 1898.',
     title: 'How did working people win a council?',
-    text: 'In November 1898 West Ham elected what is often called the first Labour council in Britain. Follow the match women, gas workers, dockers and voters behind it, through strikes, elections and a summer when the taps ran dry.',
+    text: 'In November 1898 West Ham elected what is often called the first labour municipal government in Britain. Follow the match women, gas workers, dockers and voters behind it, through strikes, elections and a summer when the taps ran dry.',
     stops: 41,
     place: 'Canning Town',
     at: [740, 44, 1452],
