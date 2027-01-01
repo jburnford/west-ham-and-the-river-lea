@@ -1166,10 +1166,19 @@ function openCard(item, focus = true) {
     );
     $('#card-words').prepend(figure);
   }
+  // Our own maps page opens at this very place: above the library's sheet where one is cited, otherwise last.
+  const cited = card.sources.map((s) => (Array.isArray(s) ? s : cards.sources[s])),
+    sheet = cited.findIndex(([, href]) => href?.startsWith('https://maps.nls.uk/view/')),
+    spot = item.little ? '' : item.kind !== 'street' ? `place=${item.id}` : sheet >= 0 && card.more && `street=${card.more}`;
+  if (spot && !cited.some(([, href]) => href?.startsWith('../maps/')))
+    cited.splice(sheet < 0 ? cited.length : sheet, 0, [
+      `This place on ${card.sources.includes('os') ? 'the 1893 plan, on ' : ''}our Maps page`,
+      // The five-foot plan stops short of Beckton; the six-inch map goes on.
+      `../maps/?${spot}${item.at.x > 5400 ? '#///on:six-inch-2nd' : ''}`,
+    ]);
   $('#card-sources').replaceChildren(
-    ...card.sources.map((s) => {
-      const li = make('li', {}),
-        [textContent, href] = Array.isArray(s) ? s : cards.sources[s];
+    ...cited.map(([textContent, href]) => {
+      const li = make('li', {});
       li.append(href ? make('a', { textContent, href, target: '_blank', rel: 'noopener' }) : textContent);
       return li;
     })
